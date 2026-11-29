@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f7fc">
+<meta name="color-scheme" content="light">
+<title>초등 홈스쿨링 학습 놀이터</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8C%B1%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --ink:#1c2135; --ink2:#4a5270; --ink3:#7c849f;
+    --bg:#f6f7fc; --card:#ffffff; --line:#e7ebf5;
+    --brand:#5b6cff; --brand2:#8b5cf6;
+    --shadow:0 22px 48px -26px rgba(24,32,60,.45), 0 2px 8px rgba(24,32,60,.05);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:"Pretendard","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic","Nanum Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); line-height:1.6; word-break:keep-all;
+    background:
+      radial-gradient(900px 520px at 6% -10%, #e9edff 0%, rgba(233,237,255,0) 62%),
+      radial-gradient(820px 520px at 104% 0%, #fff0eb 0%, rgba(255,240,235,0) 58%),
+      var(--bg);
+    background-attachment:fixed;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+    -webkit-tap-highlight-color:transparent;
+    padding:env(safe-area-inset-top) 0 calc(24px + env(safe-area-inset-bottom));
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px}
+  header.hero{padding:52px 0 8px;text-align:center}
+  .badge{
+    display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);
+    border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;color:#5a6390;
+    box-shadow:0 8px 20px -16px rgba(24,32,60,.5)
+  }
+  h1{
+    margin:16px 0 0;font-size:clamp(25px,5.6vw,38px);letter-spacing:-.04em;line-height:1.25;font-weight:900;
+    background:linear-gradient(120deg,#2b3350 0%,#4b56a8 62%,#7a5bd6 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{margin:12px auto 0;max-width:560px;font-size:14.5px;color:var(--ink2);font-weight:600;line-height:1.7}
+  .cards{display:grid;gap:16px;margin:30px 0 0}
+  @media(min-width:720px){.cards{grid-template-columns:1fr 1fr;gap:20px}}
+  a.card{
+    display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid rgba(231,235,229,.9);border-radius:26px;padding:22px 22px 20px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden;
+    transition:transform .16s ease, box-shadow .16s ease;
+  }
+  a.card::after{
+    content:"";position:absolute;inset:auto -40px -70px auto;width:190px;height:190px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%, var(--glow1,#eef1ff), rgba(255,255,255,0) 70%);pointer-events:none;opacity:.65;
+  }
+  .c-go{position:relative;z-index:1}
+  a.card:hover{transform:translateY(-3px);box-shadow:0 30px 60px -30px rgba(24,32,60,.5),0 2px 8px rgba(24,32,60,.06)}
+  a.card:active{transform:translateY(0) scale(.995)}
+  .card.peach{--glow1:#ffe6dc}
+  .card.indigo{--glow1:#e3e8ff}
+  .c-top{display:flex;align-items:center;gap:13px}
+  .c-emoji{
+    width:60px;height:60px;flex:0 0 60px;border-radius:20px;display:grid;place-items:center;font-size:30px;
+    background:linear-gradient(140deg,#fff6ef,#eef1ff);box-shadow:inset 0 0 0 1px #fff
+  }
+  .card.peach .c-emoji{background:linear-gradient(140deg,#fff2e2,#ffe9f3)}
+  .card.indigo .c-emoji{background:linear-gradient(140deg,#eef1ff,#f2ecff)}
+  .c-t{min-width:0}
+  .c-t b{display:block;font-size:19px;letter-spacing:-.03em;line-height:1.3}
+  .c-t span{display:block;margin-top:3px;font-size:12.5px;font-weight:800;color:var(--ink3)}
+  .c-desc{margin:0;font-size:13.5px;color:var(--ink2);font-weight:600;line-height:1.65}
+  .c-stats{display:flex;flex-wrap:wrap;gap:7px}
+  .chip{background:#f4f6fc;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:800;color:#5a6390}
+  .card.peach .chip{background:#fff7f1;border-color:#ffe3cc;color:#a4652a}
+  .card.indigo .chip{background:#f3f5ff;border-color:#dfe4fb;color:#455089}
+  .c-go{
+    margin-top:2px;display:inline-flex;align-items:center;justify-content:center;gap:7px;
+    border-radius:16px;padding:12px 14px;font-size:14.5px;font-weight:900;color:#fff;
+    background:linear-gradient(135deg,#ff9d6b,#f4718f);box-shadow:0 12px 24px -14px rgba(244,113,143,.9)
+  }
+  .card.indigo .c-go{background:linear-gradient(135deg,#5b6cff,#8b5cf6);box-shadow:0 12px 24px -14px rgba(91,108,255,.9)}
+  .note{
+    margin:22px 0 0;text-align:center;font-size:12.5px;color:var(--ink3);font-weight:700;line-height:1.75;
+  }
+  .note b{color:#4a5270}
+  footer{margin:34px 0 0;text-align:center;font-size:11.5px;color:#9aa1b8;font-weight:700;line-height:1.8}
+  @media(prefers-reduced-motion:reduce){a.card{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <span class="badge">🌱 매일 한 단계씩</span>
+    <h1>초등 홈스쿨링 학습 놀이터</h1>
+    <p class="lead">개념부터 문제까지 스스로 익히는 초등 학습 놀이터예요.<br>학년에 맞는 놀이터를 골라 오늘의 한 단계를 시작해 보세요.</p>
+  </header>
+
+  <main class="cards">
+    <a class="card peach" href="./grade23.html">
+      <div class="c-top">
+        <div class="c-emoji" aria-hidden="true">🐣</div>
+        <div class="c-t">
+          <b>초등 2·3학년 학습 놀이터</b>
+          <span>2학년 2학기 · 3학년 1년</span>
+        </div>
+      </div>
+      <p class="c-desc">국어 · 수학 · 통합교과 · 과학 · 영어를 놀이처럼. 개념 설명을 읽고 5문제씩 차근차근 풀어요.</p>
+      <div class="c-stats">
+        <span class="chip">1,076문제</span>
+        <span class="chip">110단계</span>
+        <span class="chip">한자 8급~1급</span>
+      </div>
+      <span class="c-go">🐣 2·3학년 놀이터 열기 →</span>
+    </a>
+
+    <a class="card indigo" href="./grade56.html">
+      <div class="c-top">
+        <div class="c-emoji" aria-hidden="true">🏰</div>
+        <div class="c-t">
+          <b>초등 5·6학년 학습 놀이터</b>
+          <span>5학년 핵심 복습 · 6학년 예습</span>
+        </div>
+      </div>
+      <p class="c-desc">국어 · 수학 · 사회/한국사 · 과학 · 영어 전 과목. 단원 개념, 서술형, 한자·한능검·문해력까지 담았어요.</p>
+      <div class="c-stats">
+        <span class="chip">2,795문제</span>
+        <span class="chip">135단원</span>
+        <span class="chip">약점 유형 훈련</span>
+      </div>
+      <span class="c-go">🏰 5·6학년 놀이터 열기 →</span>
+    </a>
+  </main>
+
+  <p class="note">
+    🔒 이름과 학습 기록은 <b>이 기기(브라우저)에만</b> 저장돼요.<br>
+    태블릿·휴대폰 홈 화면에 추가하면 앱처럼 바로 열 수 있어요.
+  </p>
+
+  <footer>초등 홈스쿨링 학습 놀이터<br>기록은 기기마다 따로 쌓이고, 백업 파일(JSON)로 옮길 수 있어요.</footer>
+
+</div>
+</body>
+</html>
