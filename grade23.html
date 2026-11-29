@@ -1796,10 +1796,16 @@ body.brief-mode .qtop{margin-top:0}
 .nm-btn.ghost{background:#f4f0fb;color:#6b5d85}
 .nm-btn:active{transform:translateY(1px)}
 .nm-note{font-size:11.5px;color:#9b90b2;font-weight:700;margin:12px 0 0;line-height:1.5}
-@media(max-width:430px){.namebtn{padding:7px 9px}.namebtn .nb-txt{display:none}}
 @media(max-width:560px){
-  .brand-txt b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brand-txt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .brand-txt small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:430px){
+  .namebtn{padding:7px 9px}.namebtn .nb-txt{display:none}
+  .brand-txt b{font-size:13px}.top{gap:7px}
+}
+@media(max-width:380px){
+  .brand-txt b{font-size:14px;white-space:normal;overflow:visible;text-overflow:clip;line-height:1.22}
 }
 
 </style>
