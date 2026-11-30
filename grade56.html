@@ -1467,7 +1467,14 @@ body{
 /* ---------- 상단 헤더 ---------- */
 .top{padding:2px 2px 14px;gap:8px}
 .brand{gap:11px}
-.brand h1{font-size:19.5px;font-weight:900;letter-spacing:-.045em;color:#191c33}
+.brand h1{
+  font-size:19.5px;font-weight:900;letter-spacing:-.045em;color:#232049;
+  background:linear-gradient(100deg,#2b2560 0%,#5443cf 46%,#8b5cf6 100%);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+@supports not ((-webkit-background-clip:text)){
+  .brand h1{background:none;-webkit-text-fill-color:currentColor}
+}
 .brand p{font-size:11.8px;color:#8d93b1;font-weight:700}
 .logo.idol-profile{
   padding:0;border:0;cursor:pointer;background:none;overflow:visible;
