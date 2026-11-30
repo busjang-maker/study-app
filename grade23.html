@@ -2958,11 +2958,22 @@ body.practice-mode .dashnav{display:none}
 .cos-acc{position:absolute;z-index:3;line-height:1;pointer-events:none;user-select:none;
   font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
   filter:drop-shadow(0 2px 3px rgba(35,25,5,.38));font-size:calc(var(--cos-size) * .34);transform-origin:center}
-.cos-acc.cos-crown{top:-11%;left:50%;transform:translateX(-50%) rotate(-9deg);font-size:calc(var(--cos-size) * .46)}
+.cos-acc.cos-crown{top:var(--crown-y,-9%);left:var(--crown-x,50%);transform:translate(-50%,-50%) rotate(var(--crown-r,-9deg));font-size:calc(var(--cos-size) * .46)}
 .cos-acc.cos-shades{top:40%;left:50%;transform:translate(-50%,-50%);font-size:calc(var(--cos-size) * .40)}
-.cos-acc.cos-ribbon{top:-7%;right:-3%;transform:rotate(14deg);font-size:calc(var(--cos-size) * .40)}
+.cos-face>.cos-shades{position:absolute;left:0;top:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible;display:block}
+.cos-shades-icon{width:46px;height:auto;display:block;filter:drop-shadow(0 2px 3px rgba(40,30,10,.22))}
+.cos-acc.cos-ribbon{top:var(--ribbon-y,-4%);left:var(--ribbon-x,96%);transform:translate(-50%,-50%) rotate(var(--ribbon-r,14deg));font-size:calc(var(--cos-size) * .38)}
 .cos-acc.cos-aura{top:50%;left:50%;transform:translate(-50%,-50%);font-size:calc(var(--cos-size) * 1.16);opacity:.62;z-index:1;filter:drop-shadow(0 0 6px rgba(255,220,90,.85))}
-.cos-acc.cos-flower{bottom:1%;left:-3%;transform:rotate(-14deg);font-size:calc(var(--cos-size) * .38)}
+.cos-acc.cos-flower{top:var(--flower-y,96%);left:var(--flower-x,4%);transform:translate(-50%,-50%) rotate(var(--flower-r,-14deg));font-size:calc(var(--cos-size) * .34)}
+/* 🕶️ 아바타별 액세서리(왕관·리본·꽃핀) 머리 위치 실측 보정 */
+.cos-face[data-av="hiphop"]{--crown-x:47%;--crown-y:8%;--ribbon-x:78%;--ribbon-y:28%;--flower-x:22%;--flower-y:64%}
+.cos-face[data-av="pink"]{--crown-x:50%;--crown-y:7%;--ribbon-x:74%;--ribbon-y:29%;--flower-x:25%;--flower-y:67%}
+.cos-face[data-av="beret"]{--crown-x:47%;--crown-y:14%;--ribbon-x:28%;--ribbon-y:36%;--flower-x:23%;--flower-y:71%}
+.cos-face[data-av="headset"]{--crown-x:46%;--crown-y:5%;--ribbon-x:76%;--ribbon-y:29%;--flower-x:21%;--flower-y:65%}
+.cos-face[data-av="purple"]{--crown-x:52%;--crown-y:22%;--ribbon-x:75%;--ribbon-y:41%;--flower-x:23%;--flower-y:63%}
+.cos-face[data-av="starlit"]{--crown-x:50%;--crown-y:24%;--ribbon-x:73%;--ribbon-y:40%;--flower-x:21%;--flower-y:64%}
+.cos-face[data-av="scout"]{--crown-x:50%;--crown-y:10%;--ribbon-x:76%;--ribbon-y:38%;--flower-x:22%;--flower-y:64%}
+.cos-face[data-av="glasses"]{--crown-x:50%;--crown-y:24%;--ribbon-x:72%;--ribbon-y:42%;--flower-x:21%;--flower-y:66%}
 .dhero-av .cos-face{box-shadow:0 0 0 3px var(--cos-ring),0 18px 26px -14px var(--cos-glow)}
 .qmini .cos-face{box-shadow:0 0 0 2px var(--cos-ring)}
 .qmini .cos-acc{font-size:calc(var(--cos-size) * .26)}
@@ -17306,9 +17317,10 @@ DATA.g3.bank = QBANK_G3;
   function sallyFace(size, mood, k, opts) {
     opts = opts || {};
     var c = opts.ov || cosNow();
-    var accs = opts.noAcc ? "" : cosAccSpans(opts.ov);
+    var avK = k || (opts.ov && opts.ov.idol) || (state.avatar && state.avatar.sally) || SALLY_DEFAULT;
+    var accs = opts.noAcc ? "" : cosAccSpans(opts.ov, avK);
     return '<span class="sally-face cos-face' + (mood ? " is-" + mood : "") + (opts.fit ? " is-fit" : "") +
-      '" data-frame="' + c.frame + '" data-mood="' + c.mood +
+      '" data-av="' + avK + '" data-frame="' + c.frame + '" data-mood="' + c.mood +
       '" style="width:' + size + 'px;height:' + size + 'px;--cos-size:' + size + 'px">' +
       sallyImg(k || (opts.ov && opts.ov.idol)) + accs + "</span>";
   }
@@ -17468,6 +17480,83 @@ DATA.g3.bank = QBANK_G3;
   COS_FRAMES.forEach(function (x) { COS_FRAME_MAP[x.key] = x; });
   COS_MOODS.forEach(function (x) { COS_MOOD_MAP[x.key] = x; });
 
+/* 공통 블록: 아바타별 눈 실측값 + 인라인 SVG 선글라스 (grade56 / grade23 공용) */
+  /* 🕶️ 아바타별 눈 위치 실측값 — 192px 아바타 이미지 기준 % 좌표 */
+  var SHADES_FIT = {
+    hiphop:  { l: [27.2, 56.3], r: [51.6, 47.3], lw: 15.6, lh: 15.4, rot: -19.2 },
+    pink:    { l: [35.4, 54.4], r: [58.0, 48.6], lw: 15.0, lh: 14.8, rot: -14.4 },
+    beret:   { l: [30.8, 56.2], r: [56.4, 50.4], lw: 15.4, lh: 15.2, rot: -12.9 },
+    headset: { l: [33.4, 56.4], r: [56.6, 47.8], lw: 15.4, lh: 15.2, rot: -19.0 },
+    purple:  { l: [36.0, 56.6], r: [68.4, 54.8], lw: 14.8, lh: 15.6, rot: -1.7 },
+    starlit: { l: [33.4, 57.2], r: [64.8, 57.2], lw: 14.4, lh: 15.6, rot: 0 },
+    scout:   { l: [36.2, 50.6], r: [66.2, 48.8], lw: 14.8, lh: 15.8, rot: -2.5 },
+    glasses: { l: [30.2, 55.6], r: [60.6, 56.0], lw: 18.2, lh: 18.8, rot: 2.0 }
+  };
+  var SHADES_DEF = { l: [30, 54], r: [56, 48], lw: 15, lh: 15, rot: -12 };
+  function _shN(n) { return Math.round(n * 100) / 100; }
+  function shadesSVG(avKey) {
+    var G = SHADES_FIT[avKey] || SHADES_DEF;
+    var K = 1.92;   /* % → 192 좌표 */
+    var lx = G.l[0] * K, ly = G.l[1] * K, rx = G.r[0] * K, ry = G.r[1] * K;
+    var w = G.lw * K, h = G.lh * K, rot = G.rot || 0;
+    var gid = 'shg-' + (SHADES_FIT[avKey] ? avKey : 'def');
+    var t = rot * Math.PI / 180, co = Math.cos(t), si = Math.sin(t);
+    function P(cx, cy, dx, dy) { return [cx + dx * co - dy * si, cy + dx * si + dy * co]; }
+    var li = P(lx, ly, w * 0.40, 0), ri = P(rx, ry, -w * 0.40, 0);
+    var lo = P(lx, ly, -w * 0.50, 0), ro = P(rx, ry, w * 0.50, 0);
+    var bx = (li[0] + ri[0]) / 2, by = (li[1] + ri[1]) / 2;
+    var arm = h * 0.30;
+    var le = [lo[0] - co * arm, lo[1] - si * arm - arm * 0.8];
+    var re = [ro[0] + co * arm, ro[1] + si * arm - arm * 0.8];
+    function lens(cx, cy) {
+      return '<g transform="translate(' + _shN(cx) + ',' + _shN(cy) + ') rotate(' + rot + ')">' +
+        '<rect x="' + _shN(-w / 2) + '" y="' + _shN(-h / 2) + '" width="' + _shN(w) + '" height="' + _shN(h) +
+          '" rx="' + _shN(h * 0.42) + '" fill="url(#' + gid + ')" stroke="#14161f" stroke-width="2.3"/>' +
+        '<rect x="' + _shN(-w / 2 + 1.7) + '" y="' + _shN(-h / 2 + 1.7) + '" width="' + _shN(w - 3.4) + '" height="' + _shN(h - 3.4) +
+          '" rx="' + _shN((h - 3.4) * 0.42) + '" fill="none" stroke="#f7ca45" stroke-width="1.4" opacity=".92"/>' +
+        '<path d="M' + _shN(-w * 0.24) + ' ' + _shN(-h * 0.16) + ' q ' + _shN(w * 0.06) + ' ' + _shN(-h * 0.22) + ' ' + _shN(w * 0.24) + ' ' + _shN(-h * 0.14) +
+          '" fill="none" stroke="#ffffff" stroke-width="2.1" stroke-linecap="round" opacity=".62"/>' +
+        '<circle cx="' + _shN(w * 0.20) + '" cy="' + _shN(h * 0.12) + '" r="' + _shN(h * 0.055) + '" fill="#fff" opacity=".5"/>' +
+        '</g>';
+    }
+    return '<svg class="cos-shades" viewBox="0 0 192 192" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#2b3050" stop-opacity=".90"/>' +
+        '<stop offset=".55" stop-color="#1a1d2e" stop-opacity=".82"/>' +
+        '<stop offset="1" stop-color="#4a3a6e" stop-opacity=".74"/>' +
+      '</linearGradient></defs>' +
+      '<path d="M' + _shN(lo[0]) + ' ' + _shN(lo[1]) + ' L' + _shN(le[0]) + ' ' + _shN(le[1]) + '" stroke="#14161f" stroke-width="2.1" stroke-linecap="round"/>' +
+      '<path d="M' + _shN(ro[0]) + ' ' + _shN(ro[1]) + ' L' + _shN(re[0]) + ' ' + _shN(re[1]) + '" stroke="#14161f" stroke-width="2.1" stroke-linecap="round"/>' +
+      lens(lx, ly) + lens(rx, ry) +
+      '<path d="M' + _shN(li[0]) + ' ' + _shN(li[1]) + ' Q' + _shN(bx) + ' ' + _shN(by - h * 0.30) + ' ' + _shN(ri[0]) + ' ' + _shN(ri[1]) +
+        '" fill="none" stroke="#14161f" stroke-width="2.8" stroke-linecap="round"/>' +
+      '<path d="M' + _shN(li[0]) + ' ' + _shN(li[1]) + ' Q' + _shN(bx) + ' ' + _shN(by - h * 0.30) + ' ' + _shN(ri[0]) + ' ' + _shN(ri[1]) +
+        '" fill="none" stroke="#f7ca45" stroke-width="1.1" stroke-linecap="round" opacity=".85"/>' +
+    '</svg>';
+  }
+  function shadesIconSVG() {
+    function lens2(cx, cy) {
+      return '<g transform="translate(' + cx + ',' + cy + ')">' +
+        '<rect x="-34" y="-29" width="68" height="58" rx="24" fill="url(#shg-icon)" stroke="#14161f" stroke-width="5"/>' +
+        '<rect x="-31" y="-26" width="62" height="52" rx="21" fill="none" stroke="#f7ca45" stroke-width="3" opacity=".92"/>' +
+        '<path d="M-16 -8 q 4 -14 16 -9" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linecap="round" opacity=".62"/>' +
+        '<circle cx="13" cy="8" r="3.4" fill="#fff" opacity=".5"/></g>';
+    }
+    return '<svg class="cos-shades-icon" viewBox="0 0 200 80" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="shg-icon" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#2b3050" stop-opacity=".92"/>' +
+        '<stop offset=".55" stop-color="#1a1d2e" stop-opacity=".85"/>' +
+        '<stop offset="1" stop-color="#4a3a6e" stop-opacity=".78"/>' +
+      '</linearGradient></defs>' +
+      '<path d="M17 40 L4 28" stroke="#14161f" stroke-width="5" stroke-linecap="round"/>' +
+      '<path d="M183 40 L196 28" stroke="#14161f" stroke-width="5" stroke-linecap="round"/>' +
+      lens2(54, 40) + lens2(146, 40) +
+      '<path d="M88 34 Q100 22 112 34" fill="none" stroke="#14161f" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M88 34 Q100 22 112 34" fill="none" stroke="#f7ca45" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>' +
+    '</svg>';
+  }
+
+
   function cosNow() {
     if (!state.cos || typeof state.cos !== "object") state.cos = { accs: [], frame: "sunshine", mood: "original" };
     var c = state.cos;
@@ -17480,10 +17569,13 @@ DATA.g3.bank = QBANK_G3;
     if (!state.owned["m-original"]) state.owned["m-original"] = 1;
     return c;
   }
-  function cosAccSpans(ov) {
+  function cosAccSpans(ov, avKey) {
     var c = ov || cosNow();
     return COS_ACCS.filter(function (a) { return (c.accs || []).indexOf(a.key) >= 0; })
-      .map(function (a) { return '<span class="cos-acc cos-' + a.key + '" aria-hidden="true">' + a.emoji + "</span>"; }).join("");
+      .map(function (a) {
+        return a.key === "shades" ? shadesSVG(avKey || "purple")
+          : '<span class="cos-acc cos-' + a.key + '" aria-hidden="true">' + a.emoji + "</span>";
+      }).join("");
   }
   function paintBrand() {
     var bm = document.getElementById("brandMark");
@@ -17494,7 +17586,9 @@ DATA.g3.bank = QBANK_G3;
   }
   function cosThumbHTML(kind, item) {
     var c = cosNow();
-    if (kind === "cosacc") return '<span class="cos-thumb cos-emoji" aria-hidden="true">' + item.emoji + "</span>";
+    if (kind === "cosacc") return item.key === "shades"
+      ? '<span class="cos-thumb" aria-hidden="true">' + shadesIconSVG() + "</span>"
+      : '<span class="cos-thumb cos-emoji" aria-hidden="true">' + item.emoji + "</span>";
     var frame = kind === "cosframe" ? item.key : c.frame;
     var mood = kind === "cosmood" ? item.key : c.mood;
     return '<span class="cos-thumb"><span class="sally-face cos-face cos-mini" data-frame="' + frame + '" data-mood="' + mood +
