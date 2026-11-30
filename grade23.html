@@ -2435,6 +2435,505 @@ body.hard-mode .qtop{padding-bottom:6px}
 .goalsel button{background:#f4f0fd;color:#8d86ad}
 .me-items{color:#a7a1c4}
 
+/* ============================================================
+   🖥️ 2·3학년 태블릿 가로 대시보드 · 월간 캘린더 · 폴더형 라이브러리
+   (라벤더 · 퍼플 · 스카이 · 화이트 / 기존 화면은 그대로 두고 위에 얹는 레이어)
+   ============================================================ */
+
+/* ---------- 넓은 화면에서 앱 폭 ---------- */
+body.dash-wide .app{max-width:1180px}
+@media (min-width:768px){
+  body.dash-wide .app{padding-left:22px;padding-right:22px}
+  /* 학년 전환은 태블릿에서 작은 알약 두 개로 */
+  body.dash-wide .gradeswitch{display:inline-flex;width:auto;gap:6px;padding:5px;border-radius:16px;margin:-2px 0 12px}
+  body.dash-wide .gbtn{min-height:40px;padding:7px 14px;border-radius:12px;gap:7px}
+  body.dash-wide .gbtn-emoji{font-size:17px}
+  body.dash-wide .gbtn-txt b{font-size:13.5px}
+  body.dash-wide .gbtn-txt small{display:none}
+  /* 상단 바에 소리 버튼이 있으니 헤더 버튼은 겹치지 않게 */
+  body.dash-wide #soundBtn{display:none}
+  /* 학년 전환이 네비 도구 줄에 들어왔을 때 */
+  .dnav-tools .gradeswitch{display:flex;width:auto;gap:4px;padding:3px;margin:0;border-radius:14px;background:#f7f4ff;border:1.5px solid #ece6fb;box-shadow:none}
+  .dnav-tools .gbtn{min-height:32px;padding:4px 9px;border-radius:10px;gap:4px}
+  .dnav-tools .gbtn-emoji{font-size:13px}
+  .dnav-tools .gbtn-txt b{font-size:11.5px;white-space:nowrap}
+  .dnav-tools .gbtn-txt small{display:none}
+}
+
+/* ---------- 상단 네비 바 ---------- */
+.dashnav{margin:0 0 12px}
+.dashnav-in{
+  display:flex;align-items:center;gap:8px;
+  background:linear-gradient(180deg,#fff,#fbfaff);
+  border:1.5px solid var(--line,#e9e4fa);border-radius:20px;
+  padding:7px 8px;
+  box-shadow:0 3px 0 #efeafd, 0 16px 26px -24px rgba(56,42,120,.55);
+}
+.dnav-tabs{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+.dnav-tabs::-webkit-scrollbar{display:none}
+.dnav-tabs button{
+  flex:0 0 auto;white-space:nowrap;padding:10px 15px;border-radius:14px;
+  font-size:14px;font-weight:900;letter-spacing:-.03em;color:#6a638f;
+  background:transparent;transition:background .16s ease,color .16s ease,transform .12s ease;
+}
+.dnav-tabs button:hover{background:#f4f0ff}
+.dnav-tabs button.is-on{
+  background:linear-gradient(135deg,#7757f0,#9a7bff 58%,#57b6ff);
+  color:#fff;box-shadow:0 3px 0 #4c33c2, 0 12px 18px -14px rgba(90,60,220,.85);
+}
+.dnav-tabs button:active{transform:translateY(1px)}
+.dnav-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.dnav-tools button{
+  display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 11px;
+  border-radius:12px;background:#fff;border:1.5px solid #eae4fb;
+  font-size:12.5px;font-weight:900;color:#5f5885;letter-spacing:-.02em;
+  box-shadow:0 2px 0 #f0ecfd;transition:transform .12s ease,box-shadow .12s ease;
+}
+.dnav-tools button:active{transform:translateY(2px);box-shadow:0 0 0 #f0ecfd}
+.dnav-tools button .dt-e{font-size:15px;line-height:1}
+.dnav-tools button.is-on{background:linear-gradient(180deg,#fff,#f4f0ff);border-color:#cdbdff;color:#5f43d6;box-shadow:0 2px 0 #e6dcff}
+.dnav-tools button.is-off{opacity:.55}
+.dnav-tools #dnavDiff.hard{background:linear-gradient(180deg,#fff4f8,#ffe8f1);border-color:#ffc4dc;color:#c33d6e;box-shadow:0 2px 0 #ffd8e7}
+
+/* 문제 풀이·개념·필기처럼 몰입하는 화면에서는 네비를 숨깁니다 */
+body.quiz-mode .dashnav,
+body.brief-mode .dashnav,
+body.units-mode .dashnav,
+body.practice-mode .dashnav{display:none}
+
+/* ---------- 공통 카드 ---------- */
+.dcard{
+  background:linear-gradient(180deg,#fff,#fcfbff);
+  border:1.5px solid #ebe6fb;border-radius:22px;
+  box-shadow:0 3px 0 #f0ecfd, 0 20px 30px -30px rgba(56,42,120,.6);
+  padding:14px;
+}
+.dcard-h{display:flex;align-items:center;gap:7px;font-size:14.5px;font-weight:900;letter-spacing:-.03em;color:#39325e;margin:0 0 10px}
+.dcard-h small{margin-left:auto;font-size:11.5px;font-weight:800;color:#9a94bb}
+
+/* ---------- 오늘의 학습: 틀 ---------- */
+.dash-wrap{display:grid;gap:12px;min-width:0}
+.dash-grid{display:grid;gap:12px;align-items:start;min-width:0;grid-template-columns:minmax(0,1fr)}
+@media (min-width:768px){
+  .dash-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.32fr);gap:14px}
+  /* 768~999: 오른쪽 카드 3개는 아래 한 줄로 */
+  .dside-r{grid-column:1 / -1;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (min-width:1000px){
+  .dash-grid{grid-template-columns:minmax(232px,.82fr) minmax(0,1.55fr) minmax(248px,.86fr)}
+  .dside-r{grid-column:auto;grid-template-columns:minmax(0,1fr)}
+}
+
+/* 요일 스트립 */
+.dweek{
+  display:flex;align-items:center;gap:12px;
+  background:linear-gradient(135deg,#fff,#f7f4ff 60%,#f1f9ff);
+  border:1.5px solid var(--line,#e9e4fa);border-radius:22px;
+  padding:10px 14px;box-shadow:0 3px 0 #efeafd, 0 18px 26px -28px rgba(56,42,120,.55);
+}
+.dweek-today{flex:0 0 auto;display:flex;flex-direction:column;line-height:1.2;padding-right:12px;border-right:1.5px solid #ece6fb}
+.dweek-today small{font-size:11px;font-weight:900;color:#8d86ad;letter-spacing:.02em}
+.dweek-today b{font-size:16px;font-weight:900;color:#332c5c;letter-spacing:-.03em}
+.dweek-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;flex:1 1 auto;min-width:0}
+.dweek-day{
+  display:flex;flex-direction:column;align-items:center;gap:1px;
+  padding:5px 0 4px;border-radius:14px;background:transparent;
+  font-weight:900;color:#8d86ad;min-width:0;
+}
+.dweek-day b{font-size:11px;letter-spacing:.02em}
+.dweek-day span{font-size:14px;color:#4d4576}
+.dweek-day i{width:5px;height:5px;border-radius:50%;background:#e0daf5;margin-top:1px}
+.dweek-day.has i{background:#22bf95}
+.dweek-day.is-today{background:linear-gradient(135deg,#7757f0,#9a7bff 60%,#57b6ff);box-shadow:0 3px 0 #4c33c2, 0 10px 16px -12px rgba(90,60,220,.8)}
+.dweek-day.is-today b,.dweek-day.is-today span{color:#fff}
+.dweek-day.is-today i{background:#fff}
+.dweek-day.is-today i.none{background:rgba(255,255,255,.45)}
+
+/* 좌측 오늘 할 일 */
+.dtodo{display:flex;flex-direction:column;gap:7px}
+.dtodo-item{
+  display:flex;align-items:center;gap:9px;width:100%;min-width:0;text-align:left;
+  padding:9px 10px;border-radius:16px;border:1.5px solid #eee9fc;background:#fff;
+  box-shadow:0 2px 0 #f4f1fd;transition:border-color .14s ease,box-shadow .14s ease,transform .12s ease;
+}
+.dtodo-item:active{transform:translateY(1px)}
+.dtodo-item.is-sel{border-color:#b7a1ff;background:linear-gradient(180deg,#fff,#faf7ff);box-shadow:0 0 0 3px #f1ebff inset, 0 2px 0 #e9e1ff}
+.dtodo-no{
+  flex:0 0 27px;width:27px;height:27px;border-radius:50%;display:grid;place-items:center;
+  background:#f2eeff;color:#6a45e0;font-size:13px;font-weight:900;
+}
+.dtodo-item.is-done .dtodo-no{background:#dcf8ee;color:#12876a}
+.dtodo-txt{min-width:0;flex:1 1 auto}
+.dtodo-txt b{display:block;font-size:14px;font-weight:900;color:#332c5c;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtodo-txt small{display:block;font-size:11.5px;font-weight:800;color:#9a94bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtodo-chk{flex:0 0 auto;font-size:14px;font-weight:900;color:#bfd8ce}
+.dtodo-item.is-done .dtodo-chk{color:#1cb98d}
+.dtodo-foot{margin-top:9px;display:flex;gap:6px}
+.dtodo-foot button{
+  flex:1 1 0;min-width:0;padding:9px 8px;border-radius:12px;background:#f8f5ff;border:1.5px solid #ece6fb;
+  font-size:12px;font-weight:900;color:#6b5f96;box-shadow:0 2px 0 #f0ecfd;white-space:nowrap;
+}
+.dtodo-foot button:active{transform:translateY(1px)}
+.dside-stats{display:flex;gap:6px;margin-top:10px}
+.dside-stats div{
+  flex:1 1 0;min-width:0;background:#faf8ff;border:1.5px solid #f0ebfd;border-radius:13px;
+  padding:7px 8px;text-align:center;
+}
+.dside-stats b{display:block;font-size:15px;font-weight:900;color:#5f43d6;letter-spacing:-.03em}
+.dside-stats small{display:block;font-size:10.5px;font-weight:800;color:#9a94bb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* 중앙 히어로 카드 */
+.dhero{
+  position:relative;overflow:hidden;border-radius:26px;padding:18px 18px 16px;color:#fff;
+  background:linear-gradient(135deg,#7757f0,#9a7bff 58%,#57b6ff);
+  box-shadow:0 8px 0 rgba(60,40,140,.32), 0 30px 44px -28px rgba(60,40,150,.8);
+  isolation:isolate;
+}
+.dhero::before{
+  content:"";position:absolute;inset:0;z-index:-1;
+  background:
+    radial-gradient(240px 160px at 88% -12%, rgba(255,255,255,.38), rgba(255,255,255,0) 66%),
+    radial-gradient(200px 180px at 6% 108%, rgba(255,255,255,.22), rgba(255,255,255,0) 70%);
+}
+.dhero::after{
+  content:"";position:absolute;right:-40px;bottom:-60px;width:220px;height:220px;border-radius:50%;
+  background:rgba(255,255,255,.10);z-index:-1;
+}
+.dhero-top{display:flex;align-items:flex-start;gap:12px}
+.dhero-txt{min-width:0;flex:1 1 auto}
+.dhero-subj{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  background:rgba(255,255,255,.22);border:1.5px solid rgba(255,255,255,.42);
+  font-size:12px;font-weight:900;letter-spacing:-.02em;backdrop-filter:blur(2px);
+}
+.dhero h2{margin:10px 0 4px;font-size:26px;line-height:1.24;font-weight:900;letter-spacing:-.045em;text-shadow:0 2px 0 rgba(60,30,140,.18)}
+.dhero-focus{margin:0;font-size:13px;font-weight:800;color:rgba(255,255,255,.9);line-height:1.5}
+.dhero-meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.dhero-meta span{
+  display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);
+  font-size:11.5px;font-weight:900;letter-spacing:-.01em;
+}
+.dhero-av{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px}
+.dhero-av .sally-face{width:96px;height:96px;box-shadow:0 0 0 3px #fff, 0 0 0 6px rgba(255,255,255,.34), 0 18px 26px -14px rgba(30,20,80,.6)}
+.dhero-av small{font-size:10.5px;font-weight:900;color:rgba(255,255,255,.92);background:rgba(20,10,60,.22);padding:2px 8px;border-radius:999px;white-space:nowrap}
+.dhero-go{
+  display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:16px;
+  padding:15px 18px;border-radius:18px;background:#fff;color:#4b2fd0;
+  font-size:18px;font-weight:900;letter-spacing:-.03em;
+  box-shadow:0 5px 0 rgba(40,20,110,.22), 0 16px 24px -18px rgba(20,10,80,.8);
+  transition:transform .12s ease,box-shadow .12s ease;
+}
+.dhero-go small{font-size:11.5px;font-weight:900;color:#8d82c4;letter-spacing:0}
+.dhero-go:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(40,20,110,.22)}
+.dhero-foot{display:flex;align-items:center;gap:8px;margin-top:9px}
+.dhero-foot button{
+  flex:1 1 0;min-width:0;padding:9px 8px;border-radius:12px;background:rgba(255,255,255,.16);
+  border:1.5px solid rgba(255,255,255,.34);color:#fff;font-size:12px;font-weight:900;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dhero-foot button:active{transform:translateY(1px)}
+.dhero-go.review{background:#fff6da;color:#8a5b00}
+
+/* 우측: 추천 · 코인 · 퀵 */
+.dside-r{display:grid;gap:12px;min-width:0}
+.drec-main{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  padding:11px;border-radius:16px;background:linear-gradient(135deg,#f7f2ff,#fff 70%);
+  border:1.5px solid #e7e0fb;box-shadow:0 2px 0 #f1ecfd;
+}
+.drec-main:active{transform:translateY(1px)}
+.drec-e{
+  flex:0 0 40px;width:40px;height:40px;border-radius:14px;display:grid;place-items:center;
+  font-size:20px;background:linear-gradient(160deg,#efe8ff,#dcefff);box-shadow:inset 0 -2px 0 rgba(90,60,200,.08);
+}
+.drec-t{min-width:0;flex:1 1 auto}
+.drec-t b{display:block;font-size:13.5px;font-weight:900;color:#332c5c;letter-spacing:-.03em}
+.drec-t small{display:block;font-size:11px;font-weight:800;color:#9a94bb;line-height:1.4;margin-top:1px}
+.drec-go{flex:0 0 auto;font-size:15px;font-weight:900;color:#7a63d8}
+.dcoin-main{display:flex;align-items:flex-end;gap:8px;margin-bottom:6px}
+.dcoin-main b{font-size:30px;line-height:1;font-weight:900;color:#4b3ab0;letter-spacing:-.05em}
+.dcoin-main span{font-size:12px;font-weight:900;color:#9a8fc4;padding-bottom:3px}
+.dcoin .bar{height:9px;border-radius:999px;overflow:hidden;background:#eee8fd}
+.dcoin .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#ffd166,#ffb03a)}
+.dcoin-note{font-size:11.5px;font-weight:800;color:#8d84ae;margin:7px 0 0;line-height:1.45}
+.dcoin-go{
+  width:100%;margin-top:9px;padding:10px;border-radius:12px;
+  background:linear-gradient(180deg,#fff9e8,#ffeec4);border:1.5px solid #ffe0a3;color:#8a5b00;
+  font-size:12.5px;font-weight:900;box-shadow:0 2px 0 #ffeccb;
+}
+.dcoin-go:active{transform:translateY(1px)}
+.dquick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.dquick button{
+  display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 5px;border-radius:16px;
+  background:linear-gradient(180deg,#fff,#faf8ff);border:1.5px solid #ece6fb;
+  box-shadow:0 3px 0 #f0ecfd;min-width:0;
+}
+.dquick button:active{transform:translateY(2px);box-shadow:0 1px 0 #f0ecfd}
+.dquick .dq-e{font-size:19px;line-height:1}
+.dquick .dq-t{font-size:11.5px;font-weight:900;color:#5f5885;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.dquick .dq-n{font-size:10px;font-weight:900;color:#9a94bb}
+.dquick button.q-att{background:linear-gradient(180deg,#fff,#f1fbf6);border-color:#d6f2e6}
+.dquick button.q-rec{background:linear-gradient(180deg,#fff,#f2f7ff);border-color:#d9e9ff}
+.dquick button.q-wrong{background:linear-gradient(180deg,#fff,#fff3f6);border-color:#ffdde6}
+
+/* ---------- 학습기록(로드맵) 돌아가기 바 ---------- */
+.dbackbar{
+  display:flex;align-items:center;gap:9px;width:100%;margin:0 0 12px;padding:10px 13px;
+  border-radius:16px;background:linear-gradient(135deg,#f5f1ff,#eef8ff);
+  border:1.5px solid #e2daff;text-align:left;box-shadow:0 2px 0 #ece6fb;
+}
+.dbackbar span{font-size:18px}
+.dbackbar b{font-size:13.5px;font-weight:900;color:#5f43d6;letter-spacing:-.03em}
+.dbackbar small{margin-left:auto;font-size:11.5px;font-weight:800;color:#9a94bb}
+.dbackbar:active{transform:translateY(1px)}
+
+/* ---------- 📅 캘린더 ---------- */
+.dcal{display:grid;gap:14px;align-items:start}
+@media (min-width:768px){ .dcal{grid-template-columns:minmax(0,1.62fr) minmax(268px,.8fr)} }
+.dcal-card{padding:14px}
+.dcal-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.dcal-head h2{font-size:18px;font-weight:900;letter-spacing:-.04em;color:#332c5c}
+.dcal-nav{display:flex;align-items:center;gap:5px;margin-left:auto}
+.dcal-nav button{
+  min-width:34px;height:34px;padding:0 10px;border-radius:11px;background:#fff;
+  border:1.5px solid #eae4fb;font-size:12.5px;font-weight:900;color:#5f5885;box-shadow:0 2px 0 #f0ecfd;
+}
+.dcal-nav button:active{transform:translateY(1px)}
+.dcal-dow{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:4px}
+.dcal-dow span{text-align:center;font-size:11px;font-weight:900;color:#9a94bb;letter-spacing:.02em}
+.dcal-dow span.sun{color:#e0708c}
+.dcal-dow span.sat{color:#5b8fe0}
+.dcal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.dcal-cell{
+  position:relative;display:flex;flex-direction:column;gap:3px;min-height:68px;
+  padding:5px 5px 4px;border-radius:13px;border:1.5px solid #f0ebfd;background:#fff;text-align:left;
+  overflow:hidden;
+}
+.dcal-cell.is-out{opacity:.36;background:#fbfaff}
+.dcal-cell.is-today{border-color:#b7a1ff;box-shadow:0 0 0 3px #f1ebff;background:linear-gradient(180deg,#fff,#faf6ff)}
+.dcal-cell.is-sel{border-color:#8f74ff;box-shadow:0 0 0 2.5px #e3d9ff inset}
+.dcal-cell.is-has{background:linear-gradient(180deg,#fff,#f9fdff)}
+.dcal-cell:active{transform:scale(.985)}
+.dcal-d{font-size:11.5px;font-weight:900;color:#6a638f;line-height:1.1}
+.dcal-cell.is-today .dcal-d{color:#5f43d6}
+.dcal-cell.sun .dcal-d{color:#d5647f}
+.dcal-cell.sat .dcal-d{color:#4f83d6}
+.dcal-pill{
+  display:block;font-size:9.5px;font-weight:900;line-height:1.5;letter-spacing:-.02em;
+  padding:0 4px;border-radius:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  background:#f2eeff;color:#6a45e0;
+}
+.dcal-pill.p-korean{background:#ffeef2;color:#c23a55}
+.dcal-pill.p-math{background:#eaf2ff;color:#2158c8}
+.dcal-pill.p-theme{background:#e9f8f3;color:#0d7f6c}
+.dcal-pill.p-social{background:#fff6e4;color:#a76b06}
+.dcal-pill.p-science{background:#f4efff;color:#6d3fd6}
+.dcal-pill.p-english{background:#e9f6ff;color:#0a7fb8}
+.dcal-pill.p-all{background:#efeaff;color:#5f43d6}
+.dcal-more{font-size:9px;font-weight:900;color:#a99fd0}
+.dcal-dot{display:none}
+.dcal-detail{margin-top:12px;border-top:1.5px dashed #ece6fb;padding-top:10px}
+.dcal-detail h3{font-size:13px;font-weight:900;color:#4a4270;margin:0 0 7px;letter-spacing:-.03em}
+.dcal-detail h3 small{font-weight:800;color:#a09ac0;font-size:11px;margin-left:5px}
+.dcal-rec{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:11px;background:#faf8ff;border:1.5px solid #f1ecfd;margin-bottom:5px}
+.dcal-rec span{font-size:14px}
+.dcal-rec b{font-size:12px;font-weight:900;color:#4d4576;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dcal-rec em{margin-left:auto;font-style:normal;font-size:11px;font-weight:900;color:#7a63d8;flex:0 0 auto}
+.dcal-empty{font-size:12px;font-weight:800;color:#a09ac0;padding:8px 2px}
+.dprog{display:flex;flex-direction:column;gap:9px}
+.dprog-row{display:grid;grid-template-columns:56px 1fr 42px;align-items:center;gap:8px}
+.dprog-name{font-size:12px;font-weight:900;color:#4d4576;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dprog-bar{height:10px;border-radius:999px;background:#efeafc;overflow:hidden}
+.dprog-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#8b6dff,#57b6ff)}
+.dprog-row.k-korean .dprog-bar i{background:linear-gradient(90deg,#ffa8bd,#ef6a8b)}
+.dprog-row.k-math .dprog-bar i{background:linear-gradient(90deg,#6aa8ff,#2f6fe0)}
+.dprog-row.k-theme .dprog-bar i{background:linear-gradient(90deg,#5fe0bd,#1fae8b)}
+.dprog-row.k-social .dprog-bar i{background:linear-gradient(90deg,#ffd27a,#f0a02f)}
+.dprog-row.k-science .dprog-bar i{background:linear-gradient(90deg,#b79bff,#7a4fe0)}
+.dprog-row.k-english .dprog-bar i{background:linear-gradient(90deg,#7fd4ff,#2f9fe0)}
+.dprog-pct{font-size:11.5px;font-weight:900;color:#6b5f96;text-align:right}
+.dprog-sub{grid-column:1 / -1;font-size:10.5px;font-weight:800;color:#a09ac0;margin-top:-4px}
+.dcal-links{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+.dcal-links button{
+  padding:11px 6px;border-radius:13px;background:#f8f5ff;border:1.5px solid #ece6fb;
+  font-size:12px;font-weight:900;color:#5f5885;box-shadow:0 2px 0 #f0ecfd;
+}
+.dcal-links button:active{transform:translateY(1px)}
+.drecent{display:flex;flex-direction:column;gap:5px;margin-top:10px;max-height:230px;overflow:auto}
+
+/* ---------- 📚 폴더형 단원 라이브러리 ---------- */
+.dlib-head{display:flex;align-items:center;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.dlib-head h2{font-size:19px;font-weight:900;letter-spacing:-.04em;color:#332c5c}
+.dlib-head p{margin:0;font-size:12px;font-weight:800;color:#9a94bb}
+.dlib-grades{display:flex;gap:5px;margin-left:auto}
+.dlib-grades button{
+  padding:8px 13px;border-radius:12px;background:#fff;border:1.5px solid #eae4fb;
+  font-size:12px;font-weight:900;color:#6b5f96;box-shadow:0 2px 0 #f0ecfd;
+}
+.dlib-grades button.is-on{background:linear-gradient(135deg,#7757f0,#9a7bff);color:#fff;border-color:transparent;box-shadow:0 3px 0 #4c33c2}
+.dfolders{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 2px}
+.dfolders::-webkit-scrollbar{display:none}
+.dfolder{
+  flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:11px 17px 10px;
+  border-radius:16px 16px 8px 8px;background:linear-gradient(180deg,#fff,#f8f5ff);
+  border:1.5px solid #e7e0fa;font-size:13.5px;font-weight:900;color:#5f5885;
+  box-shadow:0 3px 0 #f0ecfd;white-space:nowrap;
+}
+.dfolder.is-on{
+  background:linear-gradient(135deg,#7757f0,#9a7bff 58%,#57b6ff);color:#fff;border-color:transparent;
+  box-shadow:0 4px 0 #4c33c2, 0 12px 18px -14px rgba(90,60,220,.8);
+}
+.dfolder em{font-style:normal;font-size:11px;font-weight:900;opacity:.72}
+.dchips{display:flex;gap:6px;flex-wrap:wrap;margin:11px 0 4px}
+.dchip{
+  padding:7px 13px;border-radius:999px;background:#fff;border:1.5px solid #eae4fb;
+  font-size:12px;font-weight:900;color:#6b5f96;box-shadow:0 2px 0 #f3effd;
+}
+.dchip.is-on{background:#332c5c;color:#fff;border-color:#332c5c;box-shadow:0 2px 0 #241f45}
+.dlib-stat{font-size:11.5px;font-weight:800;color:#9a94bb;margin:8px 2px 10px}
+.dlib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px}
+.dlib-grid>.dcal-empty{grid-column:1 / -1;padding:18px 4px}
+.dlib-card{
+  display:flex;flex-direction:column;gap:8px;text-align:left;padding:12px;border-radius:18px;
+  background:linear-gradient(180deg,#fff,#fdfcff);border:1.5px solid #ebe6fb;
+  box-shadow:0 3px 0 #f1ecfd, 0 16px 24px -26px rgba(56,42,120,.5);
+  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;
+}
+.dlib-card:hover{border-color:#d9cdff}
+.dlib-card:active{transform:translateY(2px);box-shadow:0 1px 0 #f1ecfd}
+.dlib-top{display:flex;align-items:center;gap:8px}
+.dlib-e{
+  flex:0 0 38px;width:38px;height:38px;border-radius:13px;display:grid;place-items:center;font-size:19px;
+  box-shadow:inset 0 -2px 0 rgba(60,40,120,.07);
+}
+.dlib-lv{font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:999px;background:#f1ecff;color:#6a45e0}
+.dlib-go{margin-left:auto;font-size:11px;font-weight:900;color:#9a94bb}
+.dlib-card b{display:block;font-size:14.5px;font-weight:900;color:#332c5c;letter-spacing:-.03em;line-height:1.35}
+.dlib-meta{font-size:11.5px;font-weight:800;color:#9a94bb}
+.dlib-foot{display:flex;align-items:center;gap:6px;margin-top:auto}
+.dlib-stars{color:#ffb703;font-size:12px;letter-spacing:.05em}
+.dlib-play{
+  margin-left:auto;padding:6px 12px;border-radius:11px;background:linear-gradient(135deg,#7757f0,#9a7bff);
+  color:#fff;font-size:11.5px;font-weight:900;box-shadow:0 2px 0 #4c33c2;
+}
+.dlib-done{font-size:10.5px;font-weight:900;color:#12876a;background:#e8fbf4;border-radius:999px;padding:2px 7px}
+
+/* ---------- 🎮 쉬는시간 ---------- */
+.dbreak{display:grid;gap:12px}
+@media (min-width:768px){ .dbreak{grid-template-columns:repeat(3,minmax(0,1fr))} }
+.dbk{
+  position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:6px;
+  min-height:168px;padding:18px;border-radius:24px;text-align:left;color:#fff;
+  box-shadow:0 7px 0 rgba(60,40,140,.28), 0 26px 36px -28px rgba(60,40,150,.8);
+}
+.dbk::after{
+  content:"";position:absolute;right:-30px;bottom:-40px;width:150px;height:150px;border-radius:50%;
+  background:rgba(255,255,255,.16);
+}
+.dbk-hj{background:linear-gradient(140deg,#6f52ea,#9a7bff 62%,#c9b6ff)}
+.dbk-hi{background:linear-gradient(140deg,#3f6fe0,#57b6ff 60%,#9ad8ff)}
+.dbk-cr{background:linear-gradient(140deg,#8a5cf0,#b07dff 58%,#ffb7e0)}
+.dbk-e{font-size:38px;line-height:1;filter:drop-shadow(0 4px 8px rgba(20,10,60,.28))}
+.dbk b{font-size:20px;font-weight:900;letter-spacing:-.04em;text-shadow:0 2px 0 rgba(40,20,110,.18)}
+.dbk small{font-size:12px;font-weight:800;color:rgba(255,255,255,.92);line-height:1.45}
+.dbk .dbk-go{
+  margin-top:auto;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.94);color:#4b2fd0;
+  font-size:12px;font-weight:900;box-shadow:0 3px 0 rgba(30,15,90,.2);
+}
+.dbreak-note{
+  margin-top:12px;padding:12px 14px;border-radius:16px;background:#faf8ff;border:1.5px dashed #e2daff;
+  font-size:12px;font-weight:800;color:#867cae;line-height:1.55;
+}
+
+/* ---------- 출석 팝업 ---------- */
+.dattend{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:16px}
+.dattend[hidden]{display:none}
+.dattend-bg{position:absolute;inset:0;background:rgba(46,34,86,.46)}
+.dattend-card{
+  position:relative;width:100%;max-width:400px;text-align:center;padding:22px 20px 18px;
+  background:linear-gradient(180deg,#fff,#fcfaff);border-radius:26px;
+  box-shadow:0 30px 60px -22px rgba(40,25,90,.6);animation:dattendIn .28s ease;
+}
+@keyframes dattendIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.dattend-e{font-size:40px;line-height:1}
+.dattend-card h2{margin:8px 0 4px;font-size:20px;font-weight:900;letter-spacing:-.04em;color:#332c5c}
+.dattend-card p{margin:0 0 14px;font-size:12.5px;font-weight:800;color:#8d84ae;line-height:1.55}
+.dattend-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:14px}
+.dattend-day{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0;border-radius:12px;background:#f7f4ff;border:1.5px solid #ece6fb}
+.dattend-day b{font-size:10.5px;font-weight:900;color:#8d86ad}
+.dattend-day span{font-size:16px;line-height:1}
+.dattend-day.on{background:linear-gradient(180deg,#f1fbf6,#dcf8ee);border-color:#bdeedd}
+.dattend-day.today{box-shadow:0 0 0 2.5px #d9ccff inset}
+.dattend-btn{
+  width:100%;padding:13px;border-radius:15px;background:linear-gradient(135deg,#7757f0,#9a7bff);
+  color:#fff;font-size:15px;font-weight:900;box-shadow:0 4px 0 #4c33c2;
+}
+.dattend-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #4c33c2}
+
+/* ---------- 모바일 ---------- */
+@media (max-width:760px){
+  /* 모바일에는 헤더에 소리 버튼이 있으니 네비 쪽은 숨깁니다 */
+  #dnavSound{display:none}
+  .dweek{padding:9px 10px;gap:8px}
+  .dweek-today{padding-right:8px}
+  .dweek-today b{font-size:14px}
+  .dweek-day span{font-size:12.5px}
+  .dhero{padding:16px 15px 14px;border-radius:22px}
+  .dhero h2{font-size:22px}
+  .dhero-av .sally-face{width:76px;height:76px}
+  .dhero-go{font-size:16.5px;padding:14px}
+  .dcal-cell{min-height:66px;padding:4px}
+  .dcal-pill{font-size:8.5px;padding:0 3px}
+  .dlib-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+  .dlib-card b{font-size:13.5px}
+}
+@media (max-width:560px){
+  .dashnav-in{flex-wrap:wrap;row-gap:6px}
+  .dnav-tabs{flex:1 1 100%;width:100%}
+  .dnav-tools{flex:1 1 100%;justify-content:flex-end}
+  .dnav-tools::before{content:"학습 도구";margin-right:auto;padding-left:6px;font-size:11px;font-weight:900;color:#a09ac0;letter-spacing:-.01em}
+  .dweek{flex-wrap:wrap;gap:8px}
+  .dweek-today{width:100%;flex-direction:row;align-items:baseline;gap:7px;padding:0 0 6px;border-right:0;border-bottom:1.5px solid #ece6fb}
+  .dweek-days{width:100%;flex:1 1 100%}
+  .dweek-day{padding:6px 0 5px}
+  .dashnav-in{padding:6px;border-radius:16px;gap:6px}
+  .dnav-tabs button{padding:9px 11px;font-size:13px}
+  .dnav-tools button{height:36px;padding:0 9px}
+  .dnav-tools button .dt-t{display:none}
+  .dash-grid{grid-template-columns:minmax(0,1fr)}
+  .dside-r{order:3}
+  .dhero-slot{order:1}
+  .dside{order:2}
+  .dhero-av .sally-face{width:66px;height:66px}
+  .dhero h2{font-size:20px}
+  .dcal-cell{min-height:46px;padding:3px 3px 2px;gap:2px}
+  .dcal-pill{display:none}
+  .dcal-dot{display:none;width:4px;height:4px;border-radius:50%;background:#22bf95;margin:auto}
+  .dcal-cell.is-has .dcal-dot{display:block}
+  .dlib-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .dlib-card{padding:10px;gap:6px}
+  .dlib-meta{font-size:10.5px}
+  .dlib-card b{font-size:12.5px;line-height:1.3}
+  .dlib-play{padding:5px 9px;font-size:10.5px}
+  .dcal-head h2{font-size:16px}
+  .dfolder{padding:10px 13px;font-size:12.5px}
+  .dbreak{grid-template-columns:1fr}
+  .dbk{min-height:132px}
+}
+@media (max-width:430px){
+  .dweek-today{border-right:0;padding-right:0}
+  .dweek-today small{font-size:10px}
+  .dweek-day b{font-size:10px}
+  .dquick .dq-t{font-size:10.5px}
+}
+@media (max-width:380px){
+  .dlib-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  .dashnav,.dbackbar,.dquick,.dcal-links{display:none !important}
+}
+
 </style>
 </head>
 <body>
@@ -2453,6 +2952,23 @@ body.hard-mode .qtop{padding-bottom:6px}
     <button class="sndbtn" id="soundBtn" type="button" aria-label="소리 켜기/끄기" aria-pressed="true">🔊</button>
   </header>
 
+  <nav class="dashnav" id="dashNav" aria-label="주요 메뉴">
+    <div class="dashnav-in">
+      <div class="dnav-tabs">
+        <button data-dnav="dash" class="is-on" type="button">오늘의 학습</button>
+        <button data-dnav="weak" type="button">약점 맞춤</button>
+        <button data-dnav="library" type="button">단원평가</button>
+        <button data-dnav="break" type="button">쉬는시간</button>
+      </div>
+      <div class="dnav-tools">
+        <button data-dnav="avatar" type="button" aria-label="아바타 상점"><span class="dt-e">🦎</span><span class="dt-t">아바타</span></button>
+        <button data-dnav="cal" type="button" aria-label="학습 캘린더"><span class="dt-e">📅</span><span class="dt-t">캘린더</span></button>
+        <button id="dnavSound" data-dnav="sound" type="button" aria-label="효과음 켜기/끄기"><span class="dt-e">🔊</span><span class="dt-t">ON</span></button>
+        <button id="dnavDiff" data-dnav="diff" type="button" aria-label="난이도"><span class="dt-e">🔥</span><span class="dt-t">기본</span></button>
+      </div>
+    </div>
+  </nav>
+
   <div class="gradeswitch" id="gradeSwitch">
     <button class="gbtn is-on" data-grade="g2" type="button">
       <span class="gbtn-emoji">🐣</span>
@@ -2468,8 +2984,8 @@ body.hard-mode .qtop{padding-bottom:6px}
 
   <nav class="tabbar" id="tabbar">
     <div class="tabbar-in">
-      <button data-tab="home" class="is-on" type="button"><span>🏠</span>로드맵</button>
-      <button data-tab="subject" type="button"><span>🧩</span>과목별</button>
+      <button data-tab="home" class="is-on" type="button"><span>🏠</span>오늘</button>
+      <button data-tab="subject" type="button"><span>🧩</span>단원평가</button>
       <button data-tab="wrong" type="button"><span>📒</span>오답노트<i class="badge" id="wrongBadge" hidden>0</i></button>
       <button data-tab="marks" type="button"><span>🔖</span>책갈피<i class="badge" id="markBadge" hidden>0</i></button>
     </div>
@@ -2491,6 +3007,17 @@ body.hard-mode .qtop{padding-bottom:6px}
     <button class="tool" id="toolClear" type="button">🗑 지우기</button>
     <button class="tool" id="toolPenOnly" type="button">✋ 펜 전용</button>
     <button class="dock-close" id="dockClose" type="button">필기 끄기</button>
+  </div>
+</div>
+
+<div class="dattend" id="dashAttend" hidden>
+  <div class="dattend-bg" data-act="dash-attend-close"></div>
+  <div class="dattend-card" role="dialog" aria-modal="true" aria-labelledby="dashAttendTitle">
+    <div class="dattend-e" aria-hidden="true">🗓️</div>
+    <h2 id="dashAttendTitle">오늘도 출석 완료!</h2>
+    <p id="dashAttendSub">이번 주 기록을 모았어요.</p>
+    <div class="dattend-grid" id="dashAttendGrid"></div>
+    <button class="dattend-btn" data-act="dash-attend-close" type="button">좋아요</button>
   </div>
 </div>
 
@@ -17372,6 +17899,916 @@ DATA.g3.bank = QBANK_G3;
     rate: function () { return { pitch: KO_PITCH, rate: KO_RATE }; }
   };
 
+  /* ============================================================
+     🖥️ 태블릿 가로 대시보드 · 월간 캘린더 · 폴더형 라이브러리 (2·3학년)
+     · 기존 로드맵/문제/저장 기록은 그대로 두고 '오늘의 학습' 화면을 새로 얹습니다.
+     · 저장 키(homeschool23.v2)는 건드리지 않고, 날짜별 학습 로그만 따로 쌓습니다.
+     ============================================================ */
+  var DASH_CAL_KEY = "homeschool23.cal.v1";
+  var DASH_DOW = ["일", "월", "화", "수", "목", "금", "토"];
+  var DASH_GRAD = {
+    korean:  "linear-gradient(135deg,#7b5cf0,#a48bff 60%,#c9b6ff)",
+    math:    "linear-gradient(135deg,#3f6fe0,#57b6ff 62%,#9ad8ff)",
+    theme:   "linear-gradient(135deg,#6a5ae0,#8ea2ff 60%,#bcd0ff)",
+    social:  "linear-gradient(135deg,#5f6bd6,#8a9bff 60%,#bcc6ff)",
+    science: "linear-gradient(135deg,#8a5cf0,#b894ff 60%,#d6c2ff)",
+    english: "linear-gradient(135deg,#2f8fe8,#6ecbff 60%,#b6e8ff)",
+    all:     "linear-gradient(135deg,#7757f0,#9a7bff 58%,#57b6ff)"
+  };
+
+  var dashSel = 0;
+  var dashTasksCache = [];
+  var dashCalMonth = null;
+  var dashCalDay = "";
+  var dashRecentOpen = false;
+  var dashLib = { g: "", folder: "all", filter: "all" };
+
+  function dSubjName(k) {
+    if (!k || k === "all") return "전과목";
+    if (k === "theme") return "바슬즐";
+    return (SUBJ[k] && SUBJ[k].name) || k;
+  }
+  function dSubjEmoji(k) {
+    if (k === "all") return "🌟";
+    return (SUBJ[k] && SUBJ[k].emoji) || "🌱";
+  }
+  function dPad(n) { return (n < 10 ? "0" : "") + n; }
+  function dYmd(d) { return d.getFullYear() + "-" + dPad(d.getMonth() + 1) + "-" + dPad(d.getDate()); }
+  function dKr(s) {
+    var p = String(s || "").split("-");
+    if (p.length < 3) return s || "";
+    return (+p[1]) + "월 " + (+p[2]) + "일";
+  }
+  function dWeekStart(base) {
+    var d = new Date(base.getTime());
+    var w = (d.getDay() + 6) % 7;
+    d.setDate(d.getDate() - w);
+    d.setHours(12, 0, 0, 0);
+    return d;
+  }
+
+  /* ---------- 날짜별 학습 로그 (새 퀴즈 기록) ---------- */
+  function dLogRead() {
+    try {
+      var raw = window.localStorage.getItem(DASH_CAL_KEY);
+      var a = raw ? JSON.parse(raw) : [];
+      return Object.prototype.toString.call(a) === "[object Array]" ? a : [];
+    } catch (e) { return []; }
+  }
+  function dLogWrite(a) {
+    try { window.localStorage.setItem(DASH_CAL_KEY, JSON.stringify(a.slice(-800))); } catch (e) {}
+  }
+  function dLogAdd(o) {
+    if (!o || !o.d) return;
+    var a = dLogRead();
+    a.push(o);
+    dLogWrite(a);
+  }
+
+  function dStepByNo(g, no) {
+    var s = DATA[g].steps;
+    for (var i = 0; i < s.length; i++) if (s[i].no === no) return s[i];
+    return null;
+  }
+  function dStepOfRoad(g, rk, key) {
+    var r = ROADS[g] && ROADS[g][rk];
+    if (!r) return null;
+    for (var i = 0; i < r.steps.length; i++) if (r.steps[i].key === key) return r.steps[i];
+    return null;
+  }
+  function dStepSubj(g, st) {
+    if (!st) return "all";
+    if (st.subj) return st.subj;
+    var c = {}, best = "all", n = 0;
+    (st.questions || []).forEach(function (q) {
+      c[q.s] = (c[q.s] || 0) + 1;
+      if (c[q.s] > n) { n = c[q.s]; best = q.s; }
+    });
+    return best;
+  }
+  function dStepConcept(st) {
+    var c = {}, best = "", n = 0;
+    (st.questions || []).forEach(function (q) {
+      if (!q.concept) return;
+      c[q.concept] = (c[q.concept] || 0) + 1;
+      if (c[q.concept] > n) { n = c[q.concept]; best = q.concept; }
+    });
+    return best;
+  }
+
+  /* 기존 저장 기록(단계·과목 연습·단원) + 새 로그를 날짜별로 모읍니다 */
+  function dEntries() {
+    var map = {}, seen = {};
+    function add(d, sub, label, pct, kind) {
+      if (!d) return;
+      var key = d + "|" + (sub || "all") + "|" + (kind || label);
+      if (seen[key]) return;
+      seen[key] = 1;
+      (map[d] = map[d] || []).push({
+        sub: sub || "all", label: label || "", pct: pct || 0, kind: kind || ""
+      });
+    }
+    ["g2", "g3"].forEach(function (g) {
+      var steps = state.steps[g] || {};
+      Object.keys(steps).forEach(function (key) {
+        var rec = steps[key];
+        if (!rec || !rec.date) return;
+        var sub = "all", label = "";
+        if (key.indexOf("all-") === 0) {
+          var st = dStepByNo(g, parseInt(key.slice(4), 10));
+          sub = dStepSubj(g, st);
+          label = st ? st.title : "";
+        } else {
+          var parts = key.split("-");
+          var rk = parts[0], no = parseInt(parts[1], 10);
+          var st2 = dStepOfRoad(g, rk, key) || dStepByNo(g, no);
+          sub = rk;
+          label = st2 ? st2.title : "";
+        }
+        add(rec.date, sub, label, rec.qn ? Math.round((rec.score || 0) / rec.qn * 100) : 0, "step");
+      });
+      var pr = state.practice[g] || {};
+      Object.keys(pr).forEach(function (s) {
+        var p = pr[s];
+        if (p && p.date) add(p.date, s, dSubjName(s) + " 연습", p.total ? Math.round(p.score / p.total * 100) : 0, "subject");
+      });
+      var un = (state.units && state.units[g]) || {};
+      Object.keys(un).forEach(function (k) {
+        var u = un[k];
+        if (!u || !u.date) return;
+        var pp = k.split("|");
+        add(u.date, pp[0], pp[1], u.total ? Math.round(u.score / u.total * 100) : 0, "unit");
+      });
+    });
+    dLogRead().forEach(function (e) { add(e.d, e.s, e.t, e.p, e.k); });
+    return map;
+  }
+  function dDaySubs(map, d) {
+    var list = map[d] || [], out = [], seen = {};
+    list.forEach(function (it) {
+      if (seen[it.sub]) return;
+      seen[it.sub] = 1;
+      out.push(it.sub);
+    });
+    return out;
+  }
+
+  /* ---------- 오늘 할 일 3단계 ---------- */
+  function dTasks() {
+    var g = state.grade;
+    var subs = DATA[g].subjects.map(function (s) { return s.key; });
+    var cur = state.road[g] || "all";
+    /* 요일에 따라 순서를 돌려, 일주일이면 모든 과목이 한 번씩 앞에 옵니다 */
+    var off = new Date().getDay() % subs.length;
+    subs = subs.slice(off).concat(subs.slice(0, off));
+    if (cur !== "all" && subs.indexOf(cur) >= 0) {
+      subs = [cur].concat(subs.filter(function (k) { return k !== cur; }));
+    }
+    var t = today(), out = [];
+    subs.forEach(function (k) {
+      var road = ROADS[g][k];
+      if (!road || !road.steps.length) return;
+      var pick = null, doneToday = false, i;
+      for (i = 0; i < road.steps.length; i++) {
+        var rec0 = state.steps[g][road.steps[i].key];
+        if (rec0 && rec0.date === t) { pick = road.steps[i]; doneToday = true; break; }
+      }
+      if (!pick) {
+        for (i = 0; i < road.steps.length; i++) {
+          if (!state.steps[g][road.steps[i].key]) { pick = road.steps[i]; break; }
+        }
+      }
+      var doneAll = false;
+      if (!pick) {
+        doneAll = true;
+        pick = road.steps.slice(0).sort(function (a, b) {
+          var ra = state.steps[g][a.key] || {}, rb = state.steps[g][b.key] || {};
+          return (ra.stars || 0) - (rb.stars || 0) || a.no - b.no;
+        })[0];
+      }
+      if (!pick) return;
+      var rec = state.steps[g][pick.key];
+      out.push({
+        sub: k, road: k, step: pick, done: doneToday, doneAll: doneAll,
+        stars: (rec && rec.stars) || 0, rec: rec || null
+      });
+    });
+    return out.slice(0, 3);
+  }
+
+  /* ---------- 요일 스트립 ---------- */
+  function dWeekHTML() {
+    var map = dEntries();
+    var t = today();
+    var start = dWeekStart(new Date());
+    var h = '<section class="dweek" aria-label="이번 주 요일">';
+    h += '<div class="dweek-today"><small>오늘</small><b>' + dKr(t) + ' ' + DASH_DOW[new Date().getDay()] + '요일</b></div>';
+    h += '<div class="dweek-days">';
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start.getTime());
+      d.setDate(start.getDate() + i);
+      var ds = dYmd(d), has = !!(map[ds] && map[ds].length), isT = ds === t;
+      h += '<div class="dweek-day' + (isT ? " is-today" : "") + '">' +
+        '<b>' + DASH_DOW[d.getDay()] + '</b><span>' + d.getDate() + '</span>' +
+        '<i class="' + (has ? "" : "none") + '"></i></div>';
+    }
+    h += "</div></section>";
+    return h;
+  }
+
+  /* ---------- 좌측: 오늘 할 일 ---------- */
+  function dTodoHTML(tasks) {
+    var g = state.grade;
+    var day = dailyOf(g);
+    var map = dEntries();
+    var t = today();
+    var monthN = Object.keys(map).filter(function (k) { return k.slice(0, 7) === t.slice(0, 7) && map[k].length; }).length;
+    var h = '<div class="dcard-h">📋 오늘 할 일<small>' + tasks.length + '단계</small></div>';
+    h += '<div class="dtodo">';
+    tasks.forEach(function (x, i) {
+      var st = x.step;
+      var n = (st.questions || []).length;
+      h += '<button class="dtodo-item' + (i === dashSel ? " is-sel" : "") + (x.done ? " is-done" : "") +
+        '" data-act="dash-pick" data-i="' + i + '" type="button">';
+      h += '<span class="dtodo-no">' + (x.done ? "✓" : "①②③".charAt(i)) + "</span>";
+      h += '<span class="dtodo-txt"><b>' + esc(dSubjName(x.sub)) + " · " + esc(st.title) + "</b><small>" +
+        esc(st.focus || "") + " · " + n + "문제</small></span>";
+      h += '<span class="dtodo-chk">' + (x.done ? "✓" : "›") + "</span>";
+      h += "</button>";
+    });
+    if (!tasks.length) h += '<div class="dcal-empty">오늘 할 단원을 찾지 못했어요.</div>';
+    h += "</div>";
+    h += '<div class="dtodo-foot">';
+    h += '<button data-act="dash-roadmap" type="button">🗺️ 전체 로드맵</button>';
+    h += '<button data-act="units" data-road="all" type="button">🎯 단원 지정</button>';
+    h += "</div>";
+    h += '<div class="dside-stats">';
+    h += '<div><b>' + day.n + "/" + day.goal + "</b><small>오늘 목표</small></div>";
+    h += '<div><b>' + (state.streak.count || 0) + "일</b><small>연속 학습</small></div>";
+    h += '<div><b>' + monthN + "일</b><small>이번 달</small></div>";
+    h += "</div>";
+    return h;
+  }
+
+  /* ---------- 가운데: 히어로 카드 ---------- */
+  function dHeroHTML(t) {
+    if (!t) {
+      return '<section class="dcard" style="padding:22px"><div class="dcal-empty">오늘 할 단원을 찾지 못했어요. 전체 로드맵에서 골라 보세요.</div>' +
+        '<button class="dcoin-go" data-act="dash-roadmap" type="button" style="margin-top:10px">🗺️ 전체 로드맵 보기</button></section>';
+    }
+    var g = state.grade, st = t.step, meta = SUBJ[t.sub] || { name: t.sub, emoji: "🌱" };
+    var n = (st.questions || []).length;
+    var award = (typeof sallyFace === "function") ? sallyFace(96, t.done ? "happy" : "idle") : "";
+    var goLabel = t.done ? "🔁 다시 풀기" : (t.doneAll ? "🔁 복습하기" : "▶ 학습시작");
+    var avName = (typeof sallyOf === "function") ? sallyOf().name : "도룡뇽";
+    var concept0 = dStepConcept(st);
+    var heroTitle = st.title;
+    if (concept0 && heroTitle.indexOf(" 외 ") > 0) heroTitle = concept0;
+    var h = '<section class="dhero" style="background:' + (DASH_GRAD[t.sub] || DASH_GRAD.all) + '">';
+    h += '<div class="dhero-top">';
+    h += '<div class="dhero-txt">';
+    h += '<span class="dhero-subj">' + meta.emoji + " " + esc(dSubjName(t.sub)) + "</span>";
+    h += "<h2>" + esc(heroTitle) + "</h2>";
+    h += '<p class="dhero-focus">' + esc(st.focus || "") + "</p>";
+    h += '<div class="dhero-meta"><span>📝 ' + n + "문제</span><span>" + esc(st.level || "개념") + "</span>" +
+      (t.stars ? "<span>⭐ " + t.stars + "/3</span>" : "") +
+      "<span>" + (t.done ? "오늘 완료!" : dGradeLabel(g)) + "</span></div>";
+    h += "</div>";
+    h += '<div class="dhero-av">' + award + "<small>" + esc(avName) + "</small></div>";
+    h += "</div>";
+    h += '<button class="dhero-go' + (t.done || t.doneAll ? " review" : "") + '" data-act="start-step" data-road="' + t.road +
+      '" data-step="' + st.key + '" type="button">' + goLabel + "<small>" + (t.done ? "한 번 더 풀면 별이 늘어요" : "개념부터 차근차근") + "</small></button>";
+    h += '<div class="dhero-foot">';
+    var concept = dStepConcept(st);
+    if (concept) {
+      h += '<button data-act="dash-unit" data-g="' + g + '" data-s="' + t.sub + '" data-c="' + esc(concept) + '" type="button">🎯 이 단원만 풀기</button>';
+    }
+    h += '<button data-act="dash-roadmap" type="button">🗺️ 로드맵 전체</button>';
+    h += "</div></section>";
+    return h;
+  }
+  function dGradeLabel(g) { return g === "g2" ? "2학년 2학기" : "3학년 1년"; }
+
+  /* ---------- 우측: 추천 · 코인 · 퀵 버튼 ---------- */
+  function dRecHTML() {
+    var g = state.grade, wrong = state.wrong[g] || [];
+    var r = null;
+    if (wrong.length) {
+      var c = {}, best = "", bn = 0;
+      wrong.forEach(function (w) {
+        var q = QIDX[g][w.qid];
+        if (!q) return;
+        var k = ((SUBJ[q.s] ? SUBJ[q.s].name + " " : "") + (q.concept || "")).trim();
+        c[k] = (c[k] || 0) + 1;
+        if (c[k] > bn) { bn = c[k]; best = k; }
+      });
+      r = { e: "📒", t: "오답 " + wrong.length + "문제 다시 풀기", s: best ? "‘" + best + "’에서 자주 틀렸어요" : "틀린 문제를 모아 뒀어요", act: 'data-act="retry-all-wrong"' };
+    }
+    if (!r) {
+      var weak = (typeof weakListOf === "function") ? weakListOf(g) : [];
+      if (weak.length) r = { e: "🎯", t: "약점 유형 " + weak.length + "개 마스터", s: "연속 3문제 맞히면 졸업!", act: 'data-act="weak-list"' };
+    }
+    if (!r) {
+      var hj = (typeof hanjaDailyOf === "function") ? hanjaDailyOf() : null;
+      if (hj && hj.n < hj.goal) r = { e: "🀄", t: "오늘의 한자 " + (hj.goal - hj.n) + "자 더", s: "8급부터 1급까지 " + (typeof HANJA !== "undefined" ? HANJA.length : 200) + "자", act: 'data-act="hanja"' };
+      else r = { e: "🃏", t: "영단어 5개 외우기", s: "암기장에서 오늘의 단어를 골라요", act: 'data-act="cards"' };
+    }
+    var h = '<section class="dcard">';
+    h += '<div class="dcard-h">✨ 오늘의 추천<small>맞춤</small></div>';
+    h += '<button class="drec-main" ' + r.act + ' type="button">';
+    h += '<span class="drec-e">' + r.e + "</span>";
+    h += '<span class="drec-t"><b>' + esc(r.t) + "</b><small>" + esc(r.s) + "</small></span>";
+    h += '<span class="drec-go">→</span></button>';
+    h += "</section>";
+    return h;
+  }
+  function dCoinHTML() {
+    var c = coinBalance(), next = null;
+    var list = (typeof SALLY_AV !== "undefined") ? SALLY_AV.slice(0) : [];
+    list.sort(function (a, b) { return a.price - b.price; });
+    for (var i = 0; i < list.length; i++) {
+      var owned = (typeof sallyOwned === "function") ? sallyOwned(list[i].key) : false;
+      if (list[i].price > c && !owned) { next = list[i]; break; }
+    }
+    var pct = next ? Math.min(100, Math.round(c / next.price * 100)) : 100;
+    var h = '<section class="dcard dcoin">';
+    h += '<div class="dcard-h">⭐ 도전! 내 코인<small>' + ((typeof sallyOf === "function") ? esc(sallyOf().name) : "") + "</small></div>";
+    h += '<div class="dcoin-main"><b>' + c + '</b><span>코인</span></div>';
+    h += '<div class="bar"><i style="width:' + pct + '%"></i></div>';
+    h += '<p class="dcoin-note">' + (next
+      ? "다음 <b>" + esc(next.name) + "</b>까지 " + Math.max(0, next.price - c) + "🪙 남았어요"
+      : "아바타를 모두 모았어요! 대단해요 🎉") + "</p>";
+    h += '<button class="dcoin-go" data-act="avatar" type="button">🎨 아바타 상점 열기</button>';
+    h += "</section>";
+    return h;
+  }
+  function dQuickHTML() {
+    var g = state.grade;
+    var wrongN = (state.wrong[g] || []).length;
+    var h = '<section class="dcard"><div class="dcard-h">바로 가기</div><div class="dquick">';
+    h += '<button class="q-att" data-act="dash-attend" type="button"><span class="dq-e">🗓️</span><span class="dq-t">출석</span><span class="dq-n">' + (state.streak.count || 0) + "일</span></button>";
+    h += '<button class="q-rec" data-act="dash-cal" type="button"><span class="dq-e">📅</span><span class="dq-t">학습기록</span><span class="dq-n">캘린더</span></button>';
+    h += '<button class="q-wrong" data-act="tab-go" data-tab-go="wrong" type="button"><span class="dq-e">📒</span><span class="dq-t">오답노트</span><span class="dq-n">' + wrongN + "문제</span></button>";
+    h += "</div></section>";
+    return h;
+  }
+
+  function renderDash() {
+    document.body.classList.add("dash-wide");
+    var tasks = dTasks();
+    dashTasksCache = tasks;
+    if (dashSel >= tasks.length) dashSel = 0;
+    if (dashSel < 0) dashSel = 0;
+    var h = '<div class="dash-wrap">';
+    h += dWeekHTML();
+    h += '<div class="dash-grid">';
+    h += '<section class="dcard dside" id="dashTodo">' + dTodoHTML(tasks) + "</section>";
+    h += '<section class="dhero-slot" id="dashHero">' + dHeroHTML(tasks[dashSel]) + "</section>";
+    h += '<aside class="dside-r">' + dRecHTML() + dCoinHTML() + dQuickHTML() + "</aside>";
+    h += "</div></div>";
+    main.innerHTML = h;
+    dashSyncNav();
+    dPlaceGrade();
+    if (typeof swapMascots === "function") { try { swapMascots(main); } catch (e) {} }
+  }
+
+  function openDash() {
+    setView("home");
+    renderDash();
+    window.scrollTo(0, 0);
+    sfxTap();
+  }
+
+  /* ---------- 📅 월간 캘린더 ---------- */
+  function openCalendar() {
+    var n = new Date();
+    dashCalMonth = { y: n.getFullYear(), m: n.getMonth() };
+    dashCalDay = today();
+    dashRecentOpen = false;
+    setView("calendar");
+    renderCalendar();
+    window.scrollTo(0, 0);
+    sfxTap();
+  }
+
+  /* 과목별로 '한 번이라도 푼 문제' 를 세어 달성률을 냅니다 (기본·단원 학습 모두 반영) */
+  function dSeenBySubject(g) {
+    var seen = {}, out = {};
+    DATA[g].subjects.forEach(function (s) { out[s.key] = { n: 0, total: 0 }; });
+    function mark(q) { if (q && out[q.s]) seen[q.id] = 1; }
+    var steps = state.steps[g] || {};
+    Object.keys(steps).forEach(function (key) {
+      var rec = steps[key];
+      if (!rec || !rec.marks) return;
+      var qs = [];
+      if (key.indexOf("all-") === 0) {
+        var st = dStepByNo(g, parseInt(key.slice(4), 10));
+        if (st) qs = st.questions;
+      } else {
+        var st2 = dStepOfRoad(g, key.split("-")[0], key);
+        if (st2) qs = st2.questions;
+      }
+      qs.forEach(function (q, i) { if (rec.marks[i] != null) mark(q); });
+    });
+    var un = (state.units && state.units[g]) || {};
+    Object.keys(un).forEach(function (k) {
+      var p = k.split("|");
+      unitQuestions(g, p[0], p[1]).forEach(mark);
+    });
+    poolAll(g).forEach(function (q) {
+      if (!out[q.s]) return;
+      out[q.s].total++;
+      if (seen[q.id]) out[q.s].n++;
+    });
+    return out;
+  }
+  function dProgHTML() {
+    var g = state.grade;
+    var stats = (typeof subjectStats === "function") ? subjectStats(g) : [];
+    var cov = dSeenBySubject(g);
+    var h = '<div class="dcard-h">📊 과목별 달성률<small>' + dGradeLabel(g) + "</small></div>";
+    h += '<div class="dprog">';
+    DATA[g].subjects.forEach(function (s) {
+      var c = cov[s.key] || { n: 0, total: 0 };
+      var pct = c.total ? Math.round(c.n / c.total * 100) : 0;
+      var st = stats.filter(function (x) { return x.key === s.key; })[0];
+      h += '<div class="dprog-row k-' + s.key + '">';
+      h += '<span class="dprog-name">' + dSubjEmoji(s.key) + " " + esc(dSubjName(s.key)) + "</span>";
+      h += '<span class="dprog-bar"><i style="width:' + pct + '%"></i></span>';
+      h += '<span class="dprog-pct">' + pct + "%</span>";
+      h += '<span class="dprog-sub">' + c.n + "/" + c.total + "문제" + (st && st.a ? " · 정답률 " + st.pct + "%" : " · 아직 기록 없음") + "</span>";
+      h += "</div>";
+    });
+    h += "</div>";
+    return h;
+  }
+  function dRecentHTML() {
+    var map = dEntries();
+    var keys = Object.keys(map).sort().reverse();
+    var rows = [];
+    keys.forEach(function (d) {
+      map[d].slice(0, 3).forEach(function (it) { rows.push({ d: d, it: it }); });
+    });
+    rows = rows.slice(0, 12);
+    var h = '<div class="dcard-h" style="margin-top:4px">🗂️ 최근 학습기록<small>' + rows.length + "건</small></div>";
+    if (!rows.length) return h + '<div class="dcal-empty">아직 기록이 없어요. 오늘 한 단원을 풀어 볼까요?</div>';
+    h += '<div class="drecent">';
+    rows.forEach(function (r) {
+      h += '<div class="dcal-rec"><span>' + dSubjEmoji(r.it.sub) + "</span><b>" + dKr(r.d) + " · " + esc(r.it.label || dSubjName(r.it.sub)) +
+        "</b><em>" + (r.it.kind === "step" || r.it.kind === "subject" || r.it.kind === "unit" ? r.it.pct + "%" : "") + "</em></div>";
+    });
+    h += "</div>";
+    return h;
+  }
+
+  function renderCalendar() {
+    document.body.classList.add("dash-wide");
+    var map = dEntries();
+    if (!dashCalMonth) {
+      var nn = new Date();
+      dashCalMonth = { y: nn.getFullYear(), m: nn.getMonth() };
+    }
+    var y = dashCalMonth.y, m = dashCalMonth.m;
+    if (!dashCalDay) dashCalDay = today();
+    var first = new Date(y, m, 1);
+    var startDow = first.getDay();
+    var gridStart = new Date(y, m, 1 - startDow);
+    var t = today();
+    var h = '<div class="dcal">';
+    h += '<section class="dcard dcal-card">';
+    h += '<div class="dcal-head"><h2>📅 ' + y + "년 " + (m + 1) + "월</h2>";
+    h += '<div class="dcal-nav">';
+    h += '<button data-act="dash-month" data-delta="-1" type="button" aria-label="이전 달">‹</button>';
+    h += '<button data-act="dash-month" data-delta="0" type="button">오늘</button>';
+    h += '<button data-act="dash-month" data-delta="1" type="button" aria-label="다음 달">›</button>';
+    h += "</div></div>";
+    h += '<div class="dcal-dow">';
+    ["일", "월", "화", "수", "목", "금", "토"].forEach(function (d, i) {
+      h += '<span class="' + (i === 0 ? "sun" : i === 6 ? "sat" : "") + '">' + d + "</span>";
+    });
+    h += "</div>";
+    h += '<div class="dcal-grid">';
+    for (var i = 0; i < 42; i++) {
+      var d = new Date(gridStart.getTime());
+      d.setDate(gridStart.getDate() + i);
+      var ds = dYmd(d);
+      var out = d.getMonth() !== m;
+      var subs = dDaySubs(map, ds);
+      var dow = d.getDay();
+      h += '<button class="dcal-cell' + (out ? " is-out" : "") + (ds === t ? " is-today" : "") +
+        (ds === dashCalDay ? " is-sel" : "") + (subs.length ? " is-has" : "") +
+        (dow === 0 ? " sun" : dow === 6 ? " sat" : "") +
+        '" data-act="dash-day" data-d="' + ds + '" type="button" aria-label="' + dKr(ds) + '">';
+      h += '<span class="dcal-d">' + d.getDate() + "</span>";
+      subs.slice(0, 2).forEach(function (s) {
+        h += '<span class="dcal-pill p-' + s + '">' + esc(dSubjName(s)) + "</span>";
+      });
+      if (subs.length > 2) h += '<span class="dcal-more">+' + (subs.length - 2) + "</span>";
+      h += '<span class="dcal-dot"></span>';
+      h += "</button>";
+    }
+    h += "</div>";
+    /* 선택한 날 기록 */
+    var list = map[dashCalDay] || [];
+    h += '<div class="dcal-detail"><h3>' + dKr(dashCalDay) + " 기록<small>" + list.length + "건</small></h3>";
+    if (!list.length) h += '<div class="dcal-empty">이 날은 기록이 없어요. 쉬어 간 날도 괜찮아요 🌱</div>';
+    list.slice(0, 8).forEach(function (it) {
+      h += '<div class="dcal-rec"><span>' + dSubjEmoji(it.sub) + "</span><b>" + esc(it.label || dSubjName(it.sub)) +
+        "</b><em>" + (it.pct ? it.pct + "%" : "") + "</em></div>";
+    });
+    h += "</div></section>";
+    /* 우측 */
+    h += '<aside class="dside-r">';
+    h += '<section class="dcard">' + dProgHTML();
+    h += '<div class="dcal-links">';
+    h += '<button data-act="dash-recent" type="button">📋 학습기록</button>';
+    h += '<button data-act="tab-go" data-tab-go="wrong" type="button">📒 오답노트</button>';
+    h += "</div>";
+    if (dashRecentOpen) h += dRecentHTML();
+    h += "</section></aside>";
+    h += "</div>";
+    main.innerHTML = h;
+    dashSyncNav();
+    dPlaceGrade();
+  }
+
+  /* ---------- 📚 폴더형 단원 라이브러리 ---------- */
+  function dUnitLevel(g, s, c) {
+    var qs = unitQuestions(g, s, c);
+    if (!qs.length) return "개념";
+    return qs[0].__level || "개념";
+  }
+  function openLibrary() {
+    dashLib.g = state.grade;
+    dashLib.folder = "all";
+    dashLib.filter = "all";
+    setView("library");
+    renderLibrary();
+    window.scrollTo(0, 0);
+    sfxTap();
+  }
+  function renderLibrary() {
+    document.body.classList.add("dash-wide");
+    var g = dashLib.g || state.grade;
+    var units = unitListOf(g);
+    var subOrder = ["all"].concat(DATA[g].subjects.map(function (s) { return s.key; }));
+    var inFolder = units.filter(function (u) { return dashLib.folder === "all" || u.s === dashLib.folder; });
+    var levels = {};
+    inFolder.forEach(function (u) { levels[u.s + "|" + u.concept] = dUnitLevel(g, u.s, u.concept); });
+    var counts = { all: inFolder.length, "개념": 0, "단원평가": 0, "심화": 0 };
+    inFolder.forEach(function (u) {
+      var lv = levels[u.s + "|" + u.concept];
+      if (counts[lv] == null) counts[lv] = 0;
+      counts[lv]++;
+    });
+    var rows = inFolder.filter(function (u) {
+      return dashLib.filter === "all" || levels[u.s + "|" + u.concept] === dashLib.filter;
+    });
+    rows.sort(function (a, b) {
+      var d = subOrder.indexOf(a.s) - subOrder.indexOf(b.s);
+      return d !== 0 ? d : (a.first - b.first) || (a.concept < b.concept ? -1 : 1);
+    });
+    var qn = 0;
+    rows.forEach(function (u) { qn += u.n; });
+
+    var h = '<div class="dlib-head"><h2>📚 ' + DATA[g].short + " 단원평가</h2><p>과목 폴더에서 단원을 골라 바로 풀어요</p>";
+    h += '<div class="dlib-grades">';
+    ["g2", "g3"].forEach(function (k) {
+      h += '<button class="' + (g === k ? "is-on" : "") + '" data-act="dash-lib-grade" data-g="' + k + '" type="button">' +
+        (k === "g2" ? "🐣 2학년" : "🚀 3학년") + "</button>";
+    });
+    h += "</div></div>";
+
+    h += '<div class="dfolders" role="tablist">';
+    subOrder.forEach(function (k) {
+      var n = units.filter(function (u) { return k === "all" || u.s === k; }).length;
+      h += '<button class="dfolder' + (dashLib.folder === k ? " is-on" : "") + '" data-act="dash-lib-folder" data-k="' + k + '" type="button" role="tab">' +
+        (k === "all" ? "📂 전체" : dSubjEmoji(k) + " " + esc(dSubjName(k))) + " <em>" + n + "</em></button>";
+    });
+    h += "</div>";
+
+    h += '<div class="dchips">';
+    ["all", "개념", "단원평가", "심화"].forEach(function (lv) {
+      var lab = lv === "all" ? "전체" : lv;
+      h += '<button class="dchip' + (dashLib.filter === lv ? " is-on" : "") + '" data-act="dash-lib-filter" data-k="' + lv + '" type="button">' + lab +
+        " <b>" + (counts[lv] || 0) + "</b></button>";
+    });
+    h += "</div>";
+    h += '<div class="dlib-stat">' + esc(dashLib.folder === "all" ? "전과목" : dSubjName(dashLib.folder)) + " · " + rows.length + "단원 · " + qn + "문제</div>";
+
+    h += '<div class="dlib-grid">';
+    if (!rows.length) h += '<div class="dcal-empty">이 학년에는 ‘' + (dashLib.filter === "all" ? "" : dashLib.filter) + "’ 단원이 아직 없어요.</div>";
+    rows.forEach(function (u) {
+      var meta = SUBJ[u.s] || { name: u.s, emoji: "🌱", soft: "#f5f3ff", ink: "#6a45e0" };
+      var key = unitKey(u.s, u.concept);
+      var rec = (state.units && state.units[g] && state.units[g][key]) || null;
+      var lv = levels[u.s + "|" + u.concept] || "개념";
+      h += '<button class="dlib-card" data-act="dash-unit" data-g="' + g + '" data-s="' + u.s + '" data-c="' + esc(u.concept) + '" type="button">';
+      h += '<span class="dlib-top"><span class="dlib-e" style="background:' + meta.soft + ";color:" + meta.ink + '">' + meta.emoji + "</span>";
+      h += '<span class="dlib-lv">' + esc(lv) + "</span></span>";
+      h += "<b>" + esc(u.concept) + "</b>";
+      h += '<span class="dlib-meta">' + esc(meta.name) + " · " + u.n + "문제" + (u.term ? " · " + esc(u.term) : "") + "</span>";
+      h += '<span class="dlib-foot">';
+      if (rec) {
+        h += '<span class="dlib-done">최근 ' + rec.score + "/" + rec.total + "</span>";
+        h += '<span class="dlib-stars">' + "★★★".slice(0, rec.stars || 0) + "</span>";
+      } else {
+        h += '<span class="dlib-meta">아직 안 풀었어요</span>';
+      }
+      h += '<span class="dlib-play">풀기 ▶</span></span>';
+      h += "</button>";
+    });
+    h += "</div>";
+    main.innerHTML = h;
+    dashSyncNav();
+    dPlaceGrade();
+  }
+
+  /* ---------- 🎮 쉬는시간 ---------- */
+  function openBreak() {
+    setView("break");
+    renderBreak();
+    window.scrollTo(0, 0);
+    sfxTap();
+  }
+  function renderBreak() {
+    document.body.classList.add("dash-wide");
+    var hjN = (typeof HANJA !== "undefined") ? HANJA.length : 200;
+    var histN = (typeof histClearedCount === "function") ? histClearedCount() : 0;
+    var h = '<div class="dlib-head"><h2>⚡ 즐거운 쉬는 시간</h2><p>공부 사이사이 머리를 식혀요</p></div>';
+    h += '<div class="dbreak">';
+    h += '<button class="dbk dbk-hj" data-act="hanja" type="button">' +
+      '<span class="dbk-e">🀄</span><b>한자 학습장</b>' +
+      '<small>8급부터 1급까지 ' + hjN + '자 · 외우기 · 따라쓰기 · 급수 퀴즈</small>' +
+      '<span class="dbk-go">열기 →</span></button>';
+    h += '<button class="dbk dbk-hi" data-act="history" type="button">' +
+      '<span class="dbk-e">🏯</span><b>한국사 놀이터</b>' +
+      '<small>시대 여행 5단계 · 위인 짝맞추기 · 30초 O/X<br>지금 ' + histN + '/5 시대 클리어</small>' +
+      '<span class="dbk-go">열기 →</span></button>';
+    h += '<button class="dbk dbk-cr" data-act="create" type="button">' +
+      '<span class="dbk-e">🎨</span><b>만들기</b>' +
+      '<small>상상 그리기 · 4컷 만화 앨범<br>그린 그림은 이 기기에 저장돼요</small>' +
+      '<span class="dbk-go">열기 →</span></button>';
+    h += "</div>";
+    h += '<div class="dbreak-note">💡 쉬는 시간에도 배운 것이 쌓여요. 한자 한 자, 한국사 한 시대, 그림 한 장이면 충분해요.</div>';
+    main.innerHTML = h;
+    dashSyncNav();
+    dPlaceGrade();
+  }
+
+  /* ---------- 출석 팝업 ---------- */
+  function openAttend() {
+    var box = document.getElementById("dashAttend");
+    if (!box) return;
+    var grid = document.getElementById("dashAttendGrid");
+    var map = dEntries();
+    var t = today();
+    var start = dWeekStart(new Date());
+    var html = "";
+    for (var i = 0; i < 7; i++) {
+      var d = new Date(start.getTime());
+      d.setDate(start.getDate() + i);
+      var ds = dYmd(d), on = (ds === t) || !!(map[ds] && map[ds].length);
+      html += '<div class="dattend-day' + (on ? " on" : "") + (ds === t ? " today" : "") + '"><b>' +
+        DASH_DOW[d.getDay()] + "</b><span>" + (on ? "✅" : "·") + "</span></div>";
+    }
+    if (grid) grid.innerHTML = html;
+    var monthN = Object.keys(map).filter(function (k) { return k.slice(0, 7) === t.slice(0, 7) && map[k].length; }).length;
+    var sub = document.getElementById("dashAttendSub");
+    if (sub) sub.innerHTML = "연속 <b>" + (state.streak.count || 0) + "일</b> · 이번 달 <b>" + monthN + "일</b> 학습했어요";
+    box.hidden = false;
+    sfxTap();
+  }
+  function closeAttend() {
+    var box = document.getElementById("dashAttend");
+    if (box) box.hidden = true;
+  }
+
+  /* 태블릿에서는 학년 전환을 상단 네비 안으로 (모바일·로드맵에서는 제자리) */
+  function dPlaceGrade() {
+    var gs = document.getElementById("gradeSwitch");
+    var nav = document.getElementById("dashNav");
+    if (!gs || !nav || !main) return;
+    var wide = (view === "home" || view === "library" || view === "calendar" || view === "break");
+    var tools = nav.querySelector(".dnav-tools");
+    var isWide = window.matchMedia && window.matchMedia("(min-width:1000px)").matches;
+    if (wide && isWide && tools) {
+      if (gs.parentNode !== tools) tools.insertBefore(gs, tools.firstChild);
+      dGradeLabels(true);
+    } else {
+      if (gs.parentNode !== main.parentNode) main.parentNode.insertBefore(gs, main);
+      dGradeLabels(false);
+    }
+  }
+  var D_GRADE_FULL = { g2: "2학년 2학기", g3: "3학년 1년" };
+  function dGradeLabels(short) {
+    var gs = document.getElementById("gradeSwitch");
+    if (!gs) return;
+    Array.prototype.forEach.call(gs.querySelectorAll(".gbtn"), function (b) {
+      var k = b.getAttribute("data-grade");
+      var t = b.querySelector(".gbtn-txt b");
+      if (t && D_GRADE_FULL[k]) t.textContent = short ? (k === "g2" ? "2학년" : "3학년") : D_GRADE_FULL[k];
+    });
+  }
+  window.addEventListener("resize", function () { dPlaceGrade(); });
+
+  /* ---------- 네비 상태 ---------- */
+  function dashSyncNav() {
+    var nav = document.getElementById("dashNav");
+    if (!nav) return;
+    var active = ({ home: "dash", weak: "weak", library: "library", break: "break", calendar: "cal" })[view] || "";
+    Array.prototype.forEach.call(nav.querySelectorAll(".dnav-tabs [data-dnav]"), function (b) {
+      b.classList.toggle("is-on", b.getAttribute("data-dnav") === active);
+    });
+    var s = document.getElementById("dnavSound");
+    if (s) {
+      s.classList.toggle("is-off", !state.sound);
+      s.innerHTML = '<span class="dt-e">' + (state.sound ? "🔊" : "🔇") + '</span><span class="dt-t">' + (state.sound ? "ON" : "OFF") + "</span>";
+      s.setAttribute("aria-label", state.sound ? "효과음 끄기" : "효과음 켜기");
+    }
+    var d = document.getElementById("dnavDiff");
+    if (d) {
+      var hard = state.diff && state.diff[state.grade] === "hard";
+      d.classList.toggle("hard", !!hard);
+      d.innerHTML = '<span class="dt-e">🔥</span><span class="dt-t">' + (hard ? "심화" : "기본") + "</span>";
+      d.setAttribute("aria-label", "난이도 " + (hard ? "심화" : "기본"));
+    }
+    var cal = nav.querySelector('[data-dnav="cal"]');
+    if (cal) cal.classList.toggle("is-on", active === "cal");
+  }
+
+  /* ---------- 기존 함수에 얹기 ---------- */
+  var _dashSetView = setView;
+  setView = function (v) {
+    _dashSetView(v);
+    document.body.classList.toggle("dash-wide", v === "home" || v === "library" || v === "calendar" || v === "break");
+    if (v !== "calendar") dashRecentOpen = false;
+    dashSyncNav();
+    dPlaceGrade();
+  };
+
+  var _dashPumpHeader = pumpHeader;
+  pumpHeader = function () {
+    _dashPumpHeader();
+    dashSyncNav();
+  };
+
+  var _dashGoTab = goTab;
+  goTab = function (t) {
+    if (t === "subject") { openLibrary(); return; }
+    _dashGoTab(t);
+    dashSyncNav();
+  };
+
+  var _dashClassicHome = renderHome;
+  renderHome = function () {
+    if (view === "roadmap") { renderRoadmap(); return; }
+    renderDash();
+  };
+  function renderRoadmap() {
+    document.body.classList.remove("dash-wide");
+    _dashClassicHome();
+    if (!main.firstChild) return;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "dbackbar";
+    b.setAttribute("data-dnav", "dash");
+    b.innerHTML = "<span>🏠</span><b>오늘의 학습으로</b><small>대시보드로 돌아가기 →</small>";
+    main.insertBefore(b, main.firstChild);
+    dPlaceGrade();
+    if (typeof swapMascots === "function") { try { swapMascots(main); } catch (e) {} }
+  }
+
+  /* 완료한 퀴즈를 날짜별 로그에 남깁니다 (기존 기록과 함께 캘린더에 표시) */
+  var _dashFinish = finishSession;
+  finishSession = function () {
+    var prev = lastResult;
+    _dashFinish();
+    try {
+      /* 레벨테스트처럼 기록을 새로 만들지 않는 흐름은 건너뜁니다 */
+      if (lastResult && lastResult !== prev && lastResult.total) {
+        var sub = "all";
+        if (lastResult.subj) sub = lastResult.subj;
+        else if (lastResult.roadKey && lastResult.roadKey !== "all" && lastResult.roadKey !== "unit") sub = lastResult.roadKey;
+        else if (lastResult.stepKey) {
+          var st = dStepOfRoad(lastResult.g, lastResult.roadKey || "all", lastResult.stepKey) || dStepByNo(lastResult.g, parseInt(String(lastResult.stepKey).replace("all-", ""), 10));
+          sub = dStepSubj(lastResult.g, st);
+        }
+        dLogAdd({
+          d: today(), s: sub, t: lastResult.title || "", p: lastResult.pct || 0,
+          k: lastResult.kind || "quiz", st: lastResult.stars || 0
+        });
+      }
+    } catch (e) {}
+  };
+
+  /* ---------- 클릭 처리 ---------- */
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest("[data-dnav]") : null;
+    if (!b) return;
+    var k = b.getAttribute("data-dnav");
+    if (k === "dash") { openDash(); return; }
+    if (k === "weak") { openWeak(); return; }
+    if (k === "library") { openLibrary(); return; }
+    if (k === "break") { openBreak(); return; }
+    if (k === "cal") { openCalendar(); return; }
+    if (k === "avatar") { openShop(); return; }
+    if (k === "sound") { state.sound = !state.sound; save(); pumpHeader(); if (state.sound) beep([880, 1100], 0.09); return; }
+    if (k === "diff") { setDiff((state.diff && state.diff[state.grade] === "hard") ? "basic" : "hard"); return; }
+  });
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    if (act === "dash-pick") {
+      var i = parseInt(el.getAttribute("data-i"), 10) || 0;
+      dashSel = i;
+      Array.prototype.forEach.call(main.querySelectorAll(".dtodo-item"), function (x, ix) {
+        x.classList.toggle("is-sel", ix === i);
+      });
+      var slot = document.getElementById("dashHero");
+      if (slot) slot.innerHTML = dHeroHTML(dashTasksCache[i]);
+      if (typeof swapMascots === "function") { try { swapMascots(main); } catch (e2) {} }
+      sfxTap();
+      return;
+    }
+    if (act === "dash-roadmap") { setView("roadmap"); renderRoadmap(); window.scrollTo(0, 0); sfxTap(); return; }
+    if (act === "dash-cal") { openCalendar(); return; }
+    if (act === "dash-attend") { openAttend(); return; }
+    if (act === "dash-attend-close") { closeAttend(); return; }
+    if (act === "dash-month") {
+      var delta = parseInt(el.getAttribute("data-delta"), 10) || 0;
+      var keep = window.scrollY;
+      if (!dashCalMonth) { var nn = new Date(); dashCalMonth = { y: nn.getFullYear(), m: nn.getMonth() }; }
+      if (delta === 0) {
+        var now = new Date();
+        dashCalMonth = { y: now.getFullYear(), m: now.getMonth() };
+        dashCalDay = today();
+      } else {
+        var mm = dashCalMonth.m + delta, yy = dashCalMonth.y;
+        if (mm < 0) { mm = 11; yy--; }
+        if (mm > 11) { mm = 0; yy++; }
+        dashCalMonth = { y: yy, m: mm };
+      }
+      renderCalendar();
+      window.scrollTo(0, keep);
+      sfxTap();
+      return;
+    }
+    if (act === "dash-day") {
+      var keep2 = window.scrollY;
+      dashCalDay = el.getAttribute("data-d") || today();
+      renderCalendar();
+      window.scrollTo(0, keep2);
+      sfxTap();
+      return;
+    }
+    if (act === "dash-recent") {
+      dashRecentOpen = !dashRecentOpen;
+      renderCalendar();
+      sfxTap();
+      return;
+    }
+    if (act === "dash-lib-grade") {
+      var gg = el.getAttribute("data-g") || state.grade;
+      dashLib.g = gg;
+      dashLib.folder = "all";
+      dashLib.filter = "all";
+      renderLibrary();
+      sfxTap();
+      return;
+    }
+    if (act === "dash-lib-folder") { dashLib.folder = el.getAttribute("data-k") || "all"; renderLibrary(); sfxTap(); return; }
+    if (act === "dash-lib-filter") { dashLib.filter = el.getAttribute("data-k") || "all"; renderLibrary(); sfxTap(); return; }
+    if (act === "dash-unit") {
+      var ug = el.getAttribute("data-g") || state.grade;
+      if (ug !== state.grade) { state.grade = ug; save(); pumpHeader(); }
+      var us = el.getAttribute("data-s"), uc = el.getAttribute("data-c");
+      if (!us || !uc) return;
+      startUnit(us, uc, ug, { mode: "only", count: unitWant() });
+      return;
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    var box = document.getElementById("dashAttend");
+    if (e.key === "Escape" && box && !box.hidden) closeAttend();
+  });
+
+  /* ---------- 검증용 ---------- */
+  window.__DASH__ = {
+    view: function () { return view; },
+    tasks: function () {
+      return dTasks().map(function (t) { return { sub: t.sub, step: t.step.key, title: t.step.title, done: t.done }; });
+    },
+    entries: function () { return dEntries(); },
+    log: function () { return dLogRead(); },
+    lib: function () { return { g: dashLib.g, folder: dashLib.folder, filter: dashLib.filter }; },
+    units: function (g) { return unitListOf(g || state.grade).length; },
+    month: function () { return dashCalMonth; },
+    openDash: openDash, openCalendar: openCalendar, openLibrary: openLibrary, openBreak: openBreak
+  };
   /* ================= 이벤트 ================= */
   gradeSwitch.addEventListener("click", function (e) {
     var b = e.target.closest(".gbtn");
