@@ -4830,6 +4830,7 @@ body{line-height:1.66;letter-spacing:-.01em}
   }
   function hardTimeout() {
     if (!session || session.mode !== 'learn') return;
+    if ($('view-quiz') && $('view-quiz').hidden) return;
     var g = session.grade;
     var q = QMAP[g][session.ids[session.idx]];
     if (!q || session.answers[session.idx] !== null) return;
@@ -5878,6 +5879,7 @@ body{line-height:1.66;letter-spacing:-.01em}
 
   function showView(name) {
     view = name;
+    if (name !== 'quiz') stopHardTimer();
     if (name !== 'result') stopConfetti();
     VIEWS.forEach(function (v) {
       var node = $('view-' + v);
