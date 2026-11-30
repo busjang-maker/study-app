@@ -1894,10 +1894,78 @@ body{
 #qStreak{animation:streakPulse 1.6s ease-in-out infinite}
 @keyframes streakPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
 
-/* ---------- 상점 공부 친구 캡션 ---------- */
+/* ---------- 상점 아바타 캡션 ---------- */
 .avatar-preview-cap{
   display:flex;align-items:center;justify-content:center;gap:6px;
   font-size:11.5px;font-weight:900;color:#9a8f70;margin:8px 0 2px;letter-spacing:-.02em;
+}
+
+
+/* ============================================================
+   👑 코스튬 오버레이 — 액세서리 · 프레임 컬러 · 캐릭터 무드
+   ============================================================ */
+.cos-face{
+  position:relative;display:block;width:100%;height:100%;border-radius:50%;
+  line-height:0;--cos-size:64px;--cos-ring:#ffcf3c;--cos-glow:rgba(255,180,20,.55);
+  --cos-bg:linear-gradient(150deg,#fff8dc,#ffe08a 55%,#ffc93c);
+  background:var(--cos-bg);
+  box-shadow:0 0 0 3px var(--cos-ring),0 10px 22px -12px var(--cos-glow),inset 0 0 0 1px rgba(255,255,255,.7);
+  transition:box-shadow .18s ease,background .18s ease;
+}
+.cos-face>.idol-img{
+  width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;
+  position:relative;z-index:2;transition:filter .22s ease;
+}
+#meMascot .cos-face>.me-idol-img{width:100%;height:100%}
+.cos-face[data-frame="sunshine"]{--cos-ring:#ffcf3c;--cos-glow:rgba(255,180,20,.58);--cos-bg:linear-gradient(150deg,#fff8dc,#ffe08a 55%,#ffc93c)}
+.cos-face[data-frame="lavender"]{--cos-ring:#b18cff;--cos-glow:rgba(130,90,240,.58);--cos-bg:linear-gradient(150deg,#f6efff,#ddccff 55%,#b18cff)}
+.cos-face[data-frame="mint"]{--cos-ring:#5fd6c0;--cos-glow:rgba(30,180,155,.55);--cos-bg:linear-gradient(150deg,#eafff9,#bdf3e6 55%,#5fd6c0)}
+.cos-face[data-frame="coral"]{--cos-ring:#ff9d8a;--cos-glow:rgba(240,110,80,.58);--cos-bg:linear-gradient(150deg,#fff1ec,#ffc9b8 55%,#ff9d8a)}
+.cos-face[data-frame="navy"]{--cos-ring:#3d4f9e;--cos-glow:rgba(25,40,110,.7);--cos-bg:linear-gradient(150deg,#dfe6ff,#8fa2e8 55%,#3d4f9e)}
+.cos-face[data-mood="gold"]>.idol-img{filter:sepia(.45) saturate(1.45) hue-rotate(-12deg) brightness(1.06)}
+.cos-face[data-mood="mint"]>.idol-img{filter:hue-rotate(95deg) saturate(1.12) brightness(1.03)}
+.cos-face[data-mood="pastel"]>.idol-img{filter:saturate(.68) brightness(1.14) contrast(.9)}
+.cos-acc{
+  position:absolute;z-index:3;line-height:1;pointer-events:none;user-select:none;
+  font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+  filter:drop-shadow(0 2px 3px rgba(35,25,5,.38));
+  font-size:calc(var(--cos-size) * .34);
+  transform-origin:center;
+}
+.cos-acc.cos-crown{top:-11%;left:50%;transform:translateX(-50%) rotate(-9deg);font-size:calc(var(--cos-size) * .46)}
+.cos-acc.cos-shades{top:40%;left:50%;transform:translate(-50%,-50%);font-size:calc(var(--cos-size) * .40)}
+.cos-acc.cos-ribbon{top:-7%;right:-3%;transform:rotate(14deg);font-size:calc(var(--cos-size) * .40)}
+.cos-acc.cos-aura{top:50%;left:50%;transform:translate(-50%,-50%);font-size:calc(var(--cos-size) * 1.16);opacity:.62;z-index:1;filter:drop-shadow(0 0 6px rgba(255,220,90,.85))}
+.cos-acc.cos-flower{bottom:1%;left:-3%;transform:rotate(-14deg);font-size:calc(var(--cos-size) * .38)}
+#idolProfile .cos-face{--cos-size:43px}
+#mascotHome .cos-face{--cos-size:104px}
+#mascotQuiz .cos-face{--cos-size:62px}
+#meMascot .cos-face{--cos-size:104px}
+.idol-card .idol-ring .cos-face{--cos-size:58px}
+.avatar-preview .cos-face{--cos-size:112px;width:112px;height:112px;margin:0 auto}
+
+/* 코스튬 상점 카드 */
+.cos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.cos-item{
+  border:1.5px solid var(--line,#eadfc4);background:#fff;border-radius:14px;padding:6px 4px 7px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;font:inherit;
+  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;
+}
+.cos-item:active{transform:translateY(2px)}
+.cos-item.is-owned{border-color:#f4dc9e;background:linear-gradient(180deg,#fffdf2,#fff8e2)}
+.cos-item.is-on{border-color:#f0b400;background:linear-gradient(160deg,#fff8dc,#fff1c0);box-shadow:0 8px 18px -14px rgba(190,130,0,.9)}
+.cos-thumb{width:54px;height:54px;display:grid;place-items:center;line-height:0}
+.cos-thumb.cos-emoji{font-size:30px;filter:drop-shadow(0 3px 4px rgba(90,60,0,.22));font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.cos-thumb .cos-mini{width:46px;height:46px;--cos-size:46px}
+.cos-name{font-size:10.5px;font-weight:900;color:#4a4231;text-align:center;line-height:1.25;letter-spacing:-.02em}
+.cos-price{font-size:10px;font-weight:900;color:#8a5a00;background:#fff7dc;border-radius:99px;padding:2px 7px;white-space:nowrap}
+.cos-item.is-on .cos-price{background:#ffe08a;color:#5a3b00}
+.cos-item.is-owned:not(.is-on) .cos-price{background:#e8f7ef;color:#0b7a45}
+@media (max-width:420px){
+  .cos-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .cos-thumb{width:46px;height:46px}
+  .cos-thumb .cos-mini{width:40px;height:40px;--cos-size:40px}
+  .cos-name{font-size:9.5px}
 }
 
 /* ---------- 모바일: 모달을 아래에서 올라오는 시트로 ---------- */
@@ -2160,6 +2228,9 @@ body{
 .tb-hero-stats b{font-size:15px;font-weight:900;color:#243055;letter-spacing:-.04em;white-space:nowrap}
 .tb-hero-stats span{font-size:9.5px;font-weight:800;color:#a3976f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tb-hero-art{position:relative;flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tb-hero-art .cos-face{width:104px;height:104px;--cos-size:104px}
+.tb-hero-art .cos-face>.idol-img{width:100%;height:100%}
+
 .tb-hero-avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;background:#fff;
   box-shadow:0 0 0 4px #fff,0 0 0 7px rgba(255,201,60,.5),0 16px 24px -16px rgba(180,130,10,.75)}
 .tb-hero-speech{font-size:9.5px;font-weight:900;color:#8a5300;background:#fff6dd;border:1px solid #ffe08a;
@@ -2353,6 +2424,7 @@ body{
   .tb-hero{padding:13px 14px 14px;min-height:0}
   .tb-hero h2{font-size:21px}
   .tb-hero-avatar{width:84px;height:84px}
+  .tb-hero-art .cos-face{width:84px;height:84px;--cos-size:84px}
   .tb-hero-speech{display:none}
   .tb-hero-acts{flex-direction:column}
   .tb-ghost{min-height:38px}
@@ -2495,7 +2567,7 @@ body{
         <div class="mascot-wrap">
           <div class="mascot" id="mascotHome" data-mood="idle" aria-hidden="true"></div>
           <div class="bubble" id="mascotSay">오늘도 같이 달려 보자!</div>
-          <button type="button" class="avatar-btn" id="avatarBtn" title="공부 친구를 꾸며 보세요">🎨<span>꾸미기</span></button>
+          <button type="button" class="avatar-btn" id="avatarBtn" title="내 아바타를 꾸며 보세요">🎨<span>꾸미기</span></button>
         </div>
         <div class="xp-top">
           <span class="lv-badge" id="xpLevel">Lv.1</span>
@@ -2858,14 +2930,14 @@ body{
         <div class="me-preview">
           <div class="me-mascot" id="meMascot" aria-hidden="true"></div>
           <div class="me-info">
-            <b id="meName">공부 친구</b>
+            <b id="meName">내 아바타</b>
             <span id="meCoins">🪙 0 코인</span>
             <span>문제를 풀어 모은 코인으로 꾸며 보세요</span>
           </div>
         </div>
         <div class="me-act">
           <button type="button" class="btn primary" id="shopOpenBtn">🎨 아바타 상점 열기</button>
-          <button type="button" class="btn ghost" id="avatarBtn2">👗 옷 갈아입히기</button>
+          <button type="button" class="btn ghost" id="avatarBtn2">👑 코스튬 꾸미기</button>
         </div>
       </section>
 
@@ -3737,24 +3809,22 @@ body{
 <div class="modal" id="avatarModal" hidden aria-hidden="true">
   <div class="modal-card" role="dialog" aria-label="아바타 꾸미기">
     <div class="modal-top">
-      <h2>🎨 아바타 꾸미기 <span class="modal-sub">🪙 상점</span></h2>
+      <h2>🎨 아바타 · 코스튬 상점 <span class="modal-sub">🪙</span></h2>
       <button type="button" class="icon-btn tiny" id="avatarClose" aria-label="닫기">✕</button>
     </div>
     <h3 class="shop-title idol-title">💛 아이돌 아바타 <span class="idol-owned-tag" id="idolOwnedTag">1 / 4 해금</span></h3>
     <div class="idol-grid" id="idolGrid"></div>
     <p class="shop-note" style="margin:-6px 0 14px">아이돌 아바타는 홈 헤더 · 퀴즈 · 내 캐릭터에 함께 나타나요. 문제를 풀어 모은 코인으로 해금해요.</p>
     <div class="avatar-preview" id="avatarPreview"></div>
-    <p class="avatar-preview-cap">🎒 공부 친구 — 아래 상점에서 옷과 모자를 갈아입혀요</p>
+    <p class="avatar-preview-cap">👑 지금 내 아바타 — 아래에서 코스튬을 골라 보세요</p>
     <div class="coin-line">🪙 <b id="avatarCoins">0</b> 코인 <span>공부해서 모은 코인으로 꾸며요</span></div>
-    <h3 class="shop-title">👗 옷 / 의상</h3>
-    <div class="shop-grid" id="outfitGrid"></div>
-    <h3 class="shop-title">🎩 모자 / 머리</h3>
-    <div class="shop-grid" id="hatGrid"></div>
-    <h3 class="shop-title">🕶️ 안경 / 소품</h3>
-    <div class="shop-grid" id="accGrid"></div>
-    <h3 class="shop-title">🎨 몸 색깔</h3>
-    <div class="shop-grid" id="colorGrid"></div>
-    <p class="shop-note">문제를 풀면 코인을 받아요 · 답 고르기 +5 · 정답 +10 · 단계 완료 +30 · 보스 단계 +60 · 오늘 목표 달성 +50</p>
+    <h3 class="shop-title idol-title">👑 액세서리 <span class="idol-owned-tag" id="cosAccTag">0 / 5</span></h3>
+    <div class="cos-grid" id="cosAccGrid"></div>
+    <p class="shop-note" style="margin:4px 0 14px">여러 개를 동시에 착용할 수 있어요. 한 번 사면 계속 써요.</p>
+    <h3 class="shop-title idol-title">🎨 배경 · 프레임 <span class="idol-owned-tag" id="cosFrameTag">1 / 5</span></h3>
+    <div class="cos-grid" id="cosFrameGrid"></div>
+    <h3 class="shop-title idol-title">🌈 컬러 무드 <span class="idol-owned-tag" id="cosMoodTag">1 / 4</span></h3>
+    <div class="cos-grid" id="cosMoodGrid"></div>
   </div>
 </div>
 
@@ -4341,6 +4411,33 @@ body{
   AV_HATS.forEach(function (x) { AV_MAP.hat[x.key] = x; });
   AV_ACCS.forEach(function (x) { AV_MAP.acc[x.key] = x; });
 
+  /* ---------------- 👑 코스튬 (액세서리 · 프레임 · 컬러 무드) ---------------- */
+  var COS_ACCS = [
+    { key: 'crown',  name: '골드 왕관',      emoji: '👑', price: 70 },
+    { key: 'shades', name: '스타 선글라스',  emoji: '🕶️', price: 60 },
+    { key: 'ribbon', name: '반짝 리본',      emoji: '🎀', price: 40 },
+    { key: 'aura',   name: '별빛 오라',      emoji: '✨️', price: 90 },
+    { key: 'flower', name: '봄꽃 핀',        emoji: '🌸', price: 50 }
+  ];
+  var COS_FRAMES = [
+    { key: 'sunshine', name: '선샤인 골드', price: 0 },
+    { key: 'lavender', name: '라벤더 퍼플', price: 70 },
+    { key: 'mint',     name: '민트 스카이', price: 70 },
+    { key: 'coral',    name: '코랄 피치',   price: 90 },
+    { key: 'navy',     name: '로얄 네이비', price: 120 }
+  ];
+  var COS_MOODS = [
+    { key: 'original', name: '오리지널',        price: 0 },
+    { key: 'gold',     name: '골드 스포트라이트', price: 80 },
+    { key: 'mint',     name: '쿨 민트',          price: 80 },
+    { key: 'pastel',   name: '드림 파스텔',      price: 80 }
+  ];
+  var COS_ACC_MAP = {}, COS_FRAME_MAP = {}, COS_MOOD_MAP = {};
+  COS_ACCS.forEach(function (x) { COS_ACC_MAP[x.key] = x; });
+  COS_FRAMES.forEach(function (x) { COS_FRAME_MAP[x.key] = x; });
+  COS_MOODS.forEach(function (x) { COS_MOOD_MAP[x.key] = x; });
+
+
   /* ---------------- state ---------------- */
   function emptyGradeState() {
     return {
@@ -4359,7 +4456,9 @@ body{
       activeGrade: '5',
       coins: 0,
       avatar: { color: 'sky', outfit: 'basic', hat: 'none', acc: 'none', idol: 'hiphop' },
-      owned: { color: ['sky'], outfit: ['basic'], hat: ['none'], acc: ['none'], idol: ['hiphop'] },
+      owned: { color: ['sky'], outfit: ['basic'], hat: ['none'], acc: ['none'], idol: ['hiphop'],
+               cosAcc: [], cosFrame: ['sunshine'], cosMood: ['original'] },
+      cos: { accs: [], frame: 'sunshine', mood: 'original' },
       settings: {
         mode: { '5': 'learn', '6': 'learn' },
         strict: { '5': true, '6': true },
@@ -4449,6 +4548,25 @@ body{
         });
         base.owned[k] = Object.keys(keep);
       });
+      ['cosAcc', 'cosFrame', 'cosMood'].forEach(function (k) {
+        var list = raw.owned[k];
+        if (!Array.isArray(list)) return;
+        var keep = {};
+        base.owned[k].forEach(function (x) { keep[x] = true; });
+        list.forEach(function (x) {
+          if (k === 'cosAcc' && COS_ACC_MAP[x]) keep[x] = true;
+          if (k === 'cosFrame' && COS_FRAME_MAP[x]) keep[x] = true;
+          if (k === 'cosMood' && COS_MOOD_MAP[x]) keep[x] = true;
+        });
+        base.owned[k] = Object.keys(keep);
+      });
+    }
+    if (raw.cos && typeof raw.cos === 'object') {
+      if (COS_FRAME_MAP[raw.cos.frame]) base.cos.frame = raw.cos.frame;
+      if (COS_MOOD_MAP[raw.cos.mood]) base.cos.mood = raw.cos.mood;
+      if (Array.isArray(raw.cos.accs)) {
+        base.cos.accs = raw.cos.accs.filter(function (k) { return !!COS_ACC_MAP[k]; }).slice(0, COS_ACCS.length);
+      }
     }
     if (raw.settings && typeof raw.settings === 'object') {
       var s = raw.settings;
@@ -5492,7 +5610,7 @@ body{
   function renderMe() {
     var g = state.activeGrade;
     var me = $('meMascot');
-    if (me) me.innerHTML = (typeof idolImg === 'function') ? idolImg(null, 'me-idol-img') : mascotSVG();
+    if (me) me.innerHTML = cosFaceHTML(null, 'me-face', 'me-idol-img');
     var info = levelInfo(state.grades[g].xp || 0);
     if ($('meName')) $('meName').textContent = 'Lv.' + info.lv + ' ' + info.title;
     if ($('meCoins')) $('meCoins').textContent = '🪙 ' + coinCount() + ' 코인';
@@ -5508,9 +5626,9 @@ body{
     $('xpMeta').textContent = info.next ? xp + ' / ' + info.next + ' XP' : xp + ' XP (MAX)';
     $('xpBar').style.width = info.pct + '%';
     var home = $('mascotHome');
-    if (home && !home.firstChild) home.innerHTML = mascotSVG();
+    if (home && !home.firstChild) home.innerHTML = cosFaceHTML(null, 'home-face');
     var quiz = $('mascotQuiz');
-    if (quiz && !quiz.firstChild) quiz.innerHTML = mascotSVG();
+    if (quiz && !quiz.firstChild) quiz.innerHTML = cosFaceHTML(null, 'quiz-face');
     var mood = totalStamps(g) > 0 ? 'happy' : 'idle';
     mascotSay(null, mood, pickLine('idle'));
     var homeSay = $('mascotSay');
@@ -14070,6 +14188,182 @@ body{
     }
   }
 
+
+  /* ============================================================
+     👑 코스튬 오버레이 — 액세서리 · 프레임 · 컬러 무드 (v6)
+     ============================================================ */
+  function ensureCos() {
+    if (!state.cos || typeof state.cos !== 'object') state.cos = { accs: [], frame: 'sunshine', mood: 'original' };
+    var c = state.cos;
+    if (!Array.isArray(c.accs)) c.accs = [];
+    c.accs = c.accs.filter(function (k) { return !!COS_ACC_MAP[k]; }).slice(0, COS_ACCS.length);
+    if (!COS_FRAME_MAP[c.frame]) c.frame = 'sunshine';
+    if (!COS_MOOD_MAP[c.mood]) c.mood = 'original';
+    if (!state.owned || typeof state.owned !== 'object') state.owned = {};
+    ['cosAcc', 'cosFrame', 'cosMood'].forEach(function (k) {
+      if (!Array.isArray(state.owned[k])) state.owned[k] = [];
+    });
+    if (state.owned.cosFrame.indexOf('sunshine') < 0) state.owned.cosFrame.push('sunshine');
+    if (state.owned.cosMood.indexOf('original') < 0) state.owned.cosMood.push('original');
+    return c;
+  }
+
+  function cosFaceHTML(key, faceCls, imgCls) {
+    var c = ensureCos();
+    var it = idolOf(key);
+    var accs = COS_ACCS.filter(function (a) { return c.accs.indexOf(a.key) >= 0; });
+    return '<span class="cos-face' + (faceCls ? ' ' + faceCls : '') + '" data-frame="' + c.frame + '" data-mood="' + c.mood + '">' +
+      '<img class="idol-img' + (imgCls ? ' ' + imgCls : '') + '" src="' + it.src + '" alt="' + it.name + ' 아바타" draggable="false" decoding="async">' +
+      accs.map(function (a) { return '<span class="cos-acc cos-' + a.key + '" aria-hidden="true">' + a.emoji + '</span>'; }).join('') +
+      '</span>';
+  }
+
+  function cosThumbHTML(kind, item) {
+    var c = ensureCos();
+    var it = idolOf();
+    if (kind === 'cosacc') return '<span class="cos-thumb cos-emoji" aria-hidden="true">' + item.emoji + '</span>';
+    if (kind === 'cosframe') {
+      return '<span class="cos-thumb"><span class="cos-face cos-mini" data-frame="' + item.key + '" data-mood="' + c.mood + '">' +
+        '<img class="idol-img" src="' + it.src + '" alt="" aria-hidden="true"></span></span>';
+    }
+    return '<span class="cos-thumb"><span class="cos-face cos-mini" data-frame="' + c.frame + '" data-mood="' + item.key + '">' +
+      '<img class="idol-img" src="' + it.src + '" alt="" aria-hidden="true"></span></span>';
+  }
+
+  function cosCardHTML(kind, item) {
+    var c = ensureCos();
+    var ownKey = { cosacc: 'cosAcc', cosframe: 'cosFrame', cosmood: 'cosMood' }[kind] || kind;
+    var owned = (state.owned[ownKey] || []).indexOf(item.key) >= 0;
+    var on = kind === 'cosacc' ? c.accs.indexOf(item.key) >= 0 :
+      (kind === 'cosframe' ? c.frame === item.key : c.mood === item.key);
+    var badge = on ? (kind === 'cosacc' ? '착용 중 ✓' : '적용 중 ✓') :
+      (owned ? (kind === 'cosacc' ? '착용' : '적용') : (item.price > 0 ? '🪙 ' + item.price : '무료'));
+    return '<button type="button" class="cos-item' + (on ? ' is-on' : '') + (owned ? ' is-owned' : '') + '"' +
+      ' data-shop-kind="' + kind + '" data-shop-key="' + item.key + '" aria-pressed="' + (on ? 'true' : 'false') + '"' +
+      ' aria-label="' + escHtml(item.name) + '">' + cosThumbHTML(kind, item) +
+      '<span class="cos-name">' + escHtml(item.name) + '</span>' +
+      '<span class="cos-price">' + badge + '</span></button>';
+  }
+
+  function renderCosShop() {
+    ensureCos();
+    function fill(id, list, kind) {
+      var el = $(id);
+      if (el) el.innerHTML = list.map(function (x) { return cosCardHTML(kind, x); }).join('');
+    }
+    fill('cosAccGrid', COS_ACCS, 'cosacc');
+    fill('cosFrameGrid', COS_FRAMES, 'cosframe');
+    fill('cosMoodGrid', COS_MOODS, 'cosmood');
+    function tag(id, n, total) { var el = $(id); if (el) el.textContent = n + ' / ' + total; }
+    tag('cosAccTag', COS_ACCS.filter(function (x) { return state.owned.cosAcc.indexOf(x.key) >= 0; }).length, COS_ACCS.length);
+    tag('cosFrameTag', COS_FRAMES.filter(function (x) { return state.owned.cosFrame.indexOf(x.key) >= 0; }).length, COS_FRAMES.length);
+    tag('cosMoodTag', COS_MOODS.filter(function (x) { return state.owned.cosMood.indexOf(x.key) >= 0; }).length, COS_MOODS.length);
+    var p = $('avatarPreview');
+    if (p) p.innerHTML = cosFaceHTML(null, 'preview-face');
+  }
+
+  function buyCos(kind, key) {
+    var lists = { cosacc: COS_ACCS, cosframe: COS_FRAMES, cosmood: COS_MOODS };
+    var list = lists[kind] || [];
+    var item = null;
+    list.forEach(function (x) { if (x.key === key) item = x; });
+    if (!item) return;
+    var c = ensureCos();
+    var ownKey = { cosacc: 'cosAcc', cosframe: 'cosFrame', cosmood: 'cosMood' }[kind] || kind;
+    var owned = (state.owned[ownKey] || []).indexOf(key) >= 0;
+    if (!owned) {
+      var price = Math.max(0, Math.floor(Number(item.price) || 0));
+      if (coinCount() < price) {
+        toast('🪙 코인이 ' + (price - coinCount()) + '개 부족해요. 문제를 풀어 모아 봐요!');
+        beep('no');
+        return;
+      }
+      state.coins = coinCount() - price;
+      state.owned[ownKey].push(key);
+      toast('✨ ' + item.name + ' 구매 완료!');
+      beep('win');
+      confettiSoon();
+    } else {
+      beep('tap');
+    }
+    if (kind === 'cosacc') {
+      var i = c.accs.indexOf(key);
+      if (i >= 0) { c.accs.splice(i, 1); toast('👑 ' + item.name + '을(를) 벗었어요'); }
+      else { c.accs.push(key); toast('✨ ' + item.name + ' 착용!'); }
+    } else if (kind === 'cosframe') {
+      c.frame = key;
+      toast('🎨 ' + item.name + ' 프레임 적용!');
+    } else {
+      c.mood = key;
+      toast('🌈 ' + item.name + ' 무드 적용!');
+    }
+    saveState();
+    renderAvatarShop();
+    refreshMascots();
+    renderCoins();
+  }
+
+  renderIdolHeader = function () {
+    var el = $('idolProfile');
+    if (!el) return;
+    var info = levelInfo((state.grades[state.activeGrade] || {}).xp || 0);
+    el.innerHTML = '<span class="idol-ring">' + cosFaceHTML(null, 'ring-face') + '</span>' +
+      '<span class="idol-lv">Lv.' + info.lv + '</span>';
+    el.setAttribute('aria-label', '내 아바타 꾸미기. 지금은 ' + idolOf().name + ', 레벨 ' + info.lv);
+    el.title = '내 아바타 · ' + idolOf().name;
+  };
+  renderIdolHome = function () {
+    var el = $('mascotHome'); if (el) el.innerHTML = cosFaceHTML(null, 'home-face');
+    var arts = document.querySelectorAll('.tb-hero-art .cos-face');
+    for (var i = 0; i < arts.length; i++) {
+      var box = document.createElement('span'); box.innerHTML = cosFaceHTML(null, 'tb-hero-face');
+      if (box.firstChild) arts[i].parentNode.replaceChild(box.firstChild, arts[i]);
+    }
+  };
+  renderIdolQuiz = function () { var el = $('mascotQuiz'); if (el) el.innerHTML = cosFaceHTML(null, 'quiz-face'); };
+  renderIdolMe = function () { var el = $('meMascot'); if (el) el.innerHTML = cosFaceHTML(null, 'me-face', 'me-idol-img'); };
+
+  var _buyOrEquipBase = buyOrEquip;
+  buyOrEquip = function (kind, key) {
+    if (kind === 'cosacc' || kind === 'cosframe' || kind === 'cosmood') { buyCos(kind, key); return; }
+    _buyOrEquipBase(kind, key);
+  };
+  var _renderAvatarShopBase = renderAvatarShop;
+  renderAvatarShop = function () { _renderAvatarShopBase(); renderCosShop(); renderCoins(); };
+  var _refreshMascotsBase = refreshMascots;
+  refreshMascots = function () {
+    _refreshMascotsBase();
+    var p = $('avatarPreview');
+    if (p) p.innerHTML = cosFaceHTML(null, 'preview-face');
+  };
+
+  window.__MW.cos = {
+    list: function () {
+      return {
+        accs: COS_ACCS.map(function (x) { return { key: x.key, name: x.name, emoji: x.emoji, price: x.price }; }),
+        frames: COS_FRAMES.map(function (x) { return { key: x.key, name: x.name, price: x.price }; }),
+        moods: COS_MOODS.map(function (x) { return { key: x.key, name: x.name, price: x.price }; })
+      };
+    },
+    state: function () {
+      var c = ensureCos();
+      return {
+        accs: c.accs.slice(), frame: c.frame, mood: c.mood,
+        ownedAcc: (state.owned.cosAcc || []).slice(),
+        ownedFrame: (state.owned.cosFrame || []).slice(),
+        ownedMood: (state.owned.cosMood || []).slice(),
+        coins: coinCount()
+      };
+    },
+    coins: function (n) {
+      if (n == null) return coinCount();
+      state.coins = Math.max(0, Math.floor(Number(n) || 0));
+      saveState(); renderCoins(); renderAvatarShop();
+      return state.coins;
+    },
+    pick: function (kind, key) { buyCos(kind, key); return window.__MW.cos.state(); }
+  };
+
   /* ---------------- Web Audio 신디사이저 효과음 ---------------- */
   var sfxCtx = null, sfxOut = null;
 
@@ -14582,7 +14876,7 @@ body{
             '<div><b>' + t.todayN + '</b><span>오늘 푼 문제</span></div>' +
             '<div><b>' + streakOf(g) + '일</b><span>연속 학습</span></div>' +
           '</div>' +
-          '<div class="tb-hero-art">' + idolImg(null, 'tb-hero-avatar') +
+          '<div class="tb-hero-art">' + cosFaceHTML(null, 'tb-hero-face') +
             '<span class="tb-hero-speech">' + escHtml(tbHeroLine(t)) + '</span></div>' +
         '</div>' +
         '<div class="tb-hero-acts">' +

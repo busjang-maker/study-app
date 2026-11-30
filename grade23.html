@@ -2124,7 +2124,7 @@ body.quiz-mode.focus-mode .qtop{background:rgba(250,249,255,.97);box-shadow:0 1p
 
 /* 퀴즈 미니 프로필 */
 .qmini{
-  flex:0 0 auto;width:32px;height:32px;border-radius:50%;overflow:hidden;display:block;
+  flex:0 0 auto;width:32px;height:32px;border-radius:50%;overflow:visible;display:block;
   background:linear-gradient(140deg,#ffe3f1,#e2dbff 55%,#d9f1ff);
   box-shadow:0 0 0 2px #fff, 0 4px 10px -6px rgba(96,70,220,.6);
 }
@@ -2933,6 +2933,59 @@ body.practice-mode .dashnav{display:none}
 @media print{
   .dashnav,.dbackbar,.dquick,.dcal-links{display:none !important}
 }
+
+/* ============================================================
+   👑 코스튬 오버레이 — 액세서리 · 프레임 컬러 · 컬러 무드
+   ============================================================ */
+.sally-face.cos-face{overflow:visible}
+.cos-face{
+  position:relative;border-radius:50%;line-height:0;--cos-size:64px;
+  --cos-ring:#ffcf3c;--cos-glow:rgba(255,180,20,.55);
+  --cos-bg:linear-gradient(150deg,#fff8dc,#ffe08a 55%,#ffc93c);
+  background:var(--cos-bg);
+  box-shadow:0 0 0 3px var(--cos-ring),0 10px 22px -12px var(--cos-glow),0 0 0 1px rgba(255,255,255,.7) inset;
+  transition:box-shadow .18s ease,background .18s ease;
+}
+.cos-face>img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;position:relative;z-index:2;transition:filter .22s ease}
+.cos-face[data-frame="sunshine"]{--cos-ring:#ffcf3c;--cos-glow:rgba(255,180,20,.58);--cos-bg:linear-gradient(150deg,#fff8dc,#ffe08a 55%,#ffc93c)}
+.cos-face[data-frame="lavender"]{--cos-ring:#b18cff;--cos-glow:rgba(130,90,240,.58);--cos-bg:linear-gradient(150deg,#f6efff,#ddccff 55%,#b18cff)}
+.cos-face[data-frame="mint"]{--cos-ring:#5fd6c0;--cos-glow:rgba(30,180,155,.55);--cos-bg:linear-gradient(150deg,#eafff9,#bdf3e6 55%,#5fd6c0)}
+.cos-face[data-frame="coral"]{--cos-ring:#ff9d8a;--cos-glow:rgba(240,110,80,.58);--cos-bg:linear-gradient(150deg,#fff1ec,#ffc9b8 55%,#ff9d8a)}
+.cos-face[data-frame="navy"]{--cos-ring:#3d4f9e;--cos-glow:rgba(25,40,110,.7);--cos-bg:linear-gradient(150deg,#dfe6ff,#8fa2e8 55%,#3d4f9e)}
+.cos-face[data-mood="gold"]>img{filter:sepia(.45) saturate(1.45) hue-rotate(-12deg) brightness(1.06)}
+.cos-face[data-mood="mint"]>img{filter:hue-rotate(95deg) saturate(1.12) brightness(1.03)}
+.cos-face[data-mood="pastel"]>img{filter:saturate(.68) brightness(1.14) contrast(.9)}
+.cos-acc{position:absolute;z-index:3;line-height:1;pointer-events:none;user-select:none;
+  font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif;
+  filter:drop-shadow(0 2px 3px rgba(35,25,5,.38));font-size:calc(var(--cos-size) * .34);transform-origin:center}
+.cos-acc.cos-crown{top:-11%;left:50%;transform:translateX(-50%) rotate(-9deg);font-size:calc(var(--cos-size) * .46)}
+.cos-acc.cos-shades{top:40%;left:50%;transform:translate(-50%,-50%);font-size:calc(var(--cos-size) * .40)}
+.cos-acc.cos-ribbon{top:-7%;right:-3%;transform:rotate(14deg);font-size:calc(var(--cos-size) * .40)}
+.cos-acc.cos-aura{top:50%;left:50%;transform:translate(-50%,-50%);font-size:calc(var(--cos-size) * 1.16);opacity:.62;z-index:1;filter:drop-shadow(0 0 6px rgba(255,220,90,.85))}
+.cos-acc.cos-flower{bottom:1%;left:-3%;transform:rotate(-14deg);font-size:calc(var(--cos-size) * .38)}
+.dhero-av .cos-face{box-shadow:0 0 0 3px var(--cos-ring),0 18px 26px -14px var(--cos-glow)}
+.qmini .cos-face{box-shadow:0 0 0 2px var(--cos-ring)}
+.brand-mark.cos-brand{overflow:visible;background:transparent}
+.brand-mark.cos-brand .cos-face{width:44px;height:44px;--cos-size:44px}
+
+/* 코스튬 상점 */
+.cos-sec{display:flex;align-items:center;gap:7px;margin:15px 2px 8px}
+.cos-sec b{font-size:13.5px;letter-spacing:-.03em;color:#3a2f7a;flex:1}
+.cos-sec small{display:block;font-size:10.5px;font-weight:800;color:#9a94bb;letter-spacing:-.2px;margin-top:1px}
+.cos-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cos-item{position:relative;background:#fff;border:2px solid var(--line,#eadfc4);border-radius:16px;padding:8px 5px 7px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:var(--sh-s,0 3px 8px rgba(90,60,20,.08));min-height:104px}
+.cos-item:active{transform:scale(.97)}
+.cos-item.is-on{border-color:#b18cff;background:#faf7ff;box-shadow:0 0 0 3px rgba(140,100,255,.16)}
+.cos-item.is-owned:not(.is-on){border-color:#d9ccff}
+.cos-thumb{width:54px;height:54px;display:grid;place-items:center;line-height:0}
+.cos-thumb.cos-emoji{font-size:30px;filter:drop-shadow(0 3px 4px rgba(90,60,0,.22));font-family:'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif}
+.cos-thumb .cos-mini{width:46px;height:46px;--cos-size:46px}
+.cos-name{font-size:10.5px;font-weight:900;letter-spacing:-.3px;color:var(--ink-2,#4a4231);text-align:center;line-height:1.3}
+.cos-price{font-size:10px;font-weight:900;border-radius:99px;padding:2px 7px;letter-spacing:-.2px;white-space:nowrap;
+  background:#fff3d6;color:#a86a00;border:1px solid #ffd98a}
+.cos-item.is-on .cos-price{background:#e8fbf3;color:#1d9a6c;border-color:#bfeada}
+.cos-item.is-owned:not(.is-on) .cos-price{background:#eef4ff;color:#2358b8;border-color:#cfe0ff}
 
 </style>
 </head>
@@ -9771,7 +9824,8 @@ DATA.g3.bank = QBANK_G3;
       v: 2, grade: "g2", sound: true, voice: true, focus: false, coins: 0,
       diff: { g2: "basic", g3: "basic" },
       avatar: { color: "mint", outfit: "basic", hat: "none", acc: "none" },
-      owned: { "c-mint": 1, "c-peach": 1, "o-basic": 1, "h-none": 1, "a-none": 1 },
+      cos: { accs: [], frame: "sunshine", mood: "original" },
+      owned: { "c-mint": 1, "c-peach": 1, "o-basic": 1, "h-none": 1, "a-none": 1, "f-sunshine": 1, "m-original": 1 },
       written: { g2: {}, g3: {} }, drafts: { g2: {}, g3: {} }, hanja: {},
       reading: { g2: {}, g3: {} }, news: {}, ideas: {}, comics: [],
       comicDaily: { date: "", n: 0 },
@@ -9818,7 +9872,7 @@ DATA.g3.bank = QBANK_G3;
     state.voice = src.voice !== false;
     state.focus = !!src.focus;
     state.coins = Math.max(0, parseInt(src.coins, 10) || 0);
-    var seedOwned = { "c-mint": 1, "c-peach": 1, "o-basic": 1, "h-none": 1, "a-none": 1 };
+    var seedOwned = { "c-mint": 1, "c-peach": 1, "o-basic": 1, "h-none": 1, "a-none": 1, "f-sunshine": 1, "m-original": 1 };
     var savedOwned = (src.owned && typeof src.owned === "object") ? src.owned : null;
     if (savedOwned) Object.keys(savedOwned).forEach(function (k) { seedOwned[k] = savedOwned[k] ? 1 : 0; });
     state.owned = seedOwned;
@@ -10828,7 +10882,7 @@ DATA.g3.bank = QBANK_G3;
     { id: "space",    name: "우주복",      price: 200, emoji: "🚀" }
   ];
   var AV_HATS = [
-    { id: "none",    name: "없음",      price: 0,   emoji: "✨" },
+    { id: "none",    name: "없음",      price: 0,   emoji: "✨️" },
     { id: "bow",     name: "리본",      price: 50,  emoji: "🎀" },
     { id: "cap",     name: "캡모자",    price: 90,  emoji: "🧢" },
     { id: "headset", name: "헤드셋",    price: 120, emoji: "🎧" },
@@ -10836,10 +10890,10 @@ DATA.g3.bank = QBANK_G3;
     { id: "crown",   name: "황금 왕관", price: 250, emoji: "👑" }
   ];
   var AV_ACCS = [
-    { id: "none",    name: "없음",        price: 0,   emoji: "✨" },
+    { id: "none",    name: "없음",        price: 0,   emoji: "✨️" },
     { id: "glasses", name: "똑똑이 안경", price: 80,  emoji: "👓" },
     { id: "shades",  name: "썬글라스",    price: 100, emoji: "🕶️" },
-    { id: "aura",    name: "반짝이 오라", price: 140, emoji: "✨" },
+    { id: "aura",    name: "반짝이 오라", price: 140, emoji: "✨️" },
     { id: "wand",    name: "마법봉",      price: 180, emoji: "🪄" }
   ];
   var AV_CATS = [
@@ -10921,6 +10975,9 @@ DATA.g3.bank = QBANK_G3;
 
   /* ---------- 마스코트 ---------- */
   function mascot(mood, size, avOverride) {
+    return sallyFace(size || 96, mood || "idle", avOverride && avOverride.sally);
+  }
+  function mascotSVGLegacy(mood, size, avOverride) {
     var av = avOverride || AV;
     var s = size || 96;
     var cls = "mascot " + (mood || "idle");
@@ -11005,7 +11062,7 @@ DATA.g3.bank = QBANK_G3;
     var h = "";
     h += '<div class="avprev">';
     h += '<div class="avprev-m">' + mascot("idle", 100) + "</div>";
-    h += '<div class="avprev-t"><b>' + possName() + ' 공부 친구</b><span>' + esc(colorOf(AV.color).name) + " · " +
+    h += '<div class="avprev-t"><b>' + possName() + ' 도룡뇽 친구</b><span>' + esc(colorOf(AV.color).name) + " · " +
       esc(avName(AV_OUTFITS, AV.outfit)) + " · " + esc(avName(AV_HATS, AV.hat)) + " · " + esc(avName(AV_ACCS, AV.acc)) + "</span></div>";
     h += "</div>";
     h += '<div class="shoptabs">';
@@ -12776,8 +12833,8 @@ DATA.g3.bank = QBANK_G3;
       h += '<div class="sec-title">🛍️ 내 캐릭터 · 상점<small>공부한 코인으로 꾸며요</small><span class="line"></span></div>';
       h += '<section class="card mecard">';
       h += '<div class="me-prev">' + mascot("happy", 124) + "</div>";
-      h += '<b class="me-name">' + possName() + ' 공부 친구</b>';
-      h += '<span class="me-items">' + esc(colorOf(AV.color).name) + " · " + esc(avName(AV_OUTFITS, AV.outfit)) + " · " + esc(avName(AV_HATS, AV.hat)) + " · " + esc(avName(AV_ACCS, AV.acc)) + "</span>";
+      h += '<b class="me-name">' + possName() + ' 도룡뇽 친구</b>';
+      h += '<span class="me-items">🦎 ' + esc(sallyOf().name) + "</span>";
       h += '<div class="me-coins">🪙 ' + coinBalance() + " 코인</div>";
       h += '<button class="btn-primary" style="width:100%;margin-top:10px" data-act="avatar" type="button">🎨 아바타 상점 열기</button>';
       h += "</section>";
@@ -17220,9 +17277,13 @@ DATA.g3.bank = QBANK_G3;
     return '<img class="' + (cls || "") + '" src="' + it.src + '" alt="' + esc(it.name) + ' 아바타"' +
       ' draggable="false" decoding="async">';
   }
-  function sallyFace(size, mood, k) {
-    return '<span class="sally-face' + (mood ? " is-" + mood : "") + '" style="width:' + size + 'px;height:' + size + 'px">' +
-      sallyImg(k) + "</span>";
+  function sallyFace(size, mood, k, opts) {
+    opts = opts || {};
+    var c = cosNow();
+    var accs = opts.noAcc ? "" : cosAccSpans();
+    return '<span class="sally-face cos-face' + (mood ? " is-" + mood : "") + '" data-frame="' + c.frame +
+      '" data-mood="' + c.mood + '" style="width:' + size + 'px;height:' + size + 'px;--cos-size:' + size + 'px">' +
+      sallyImg(k) + accs + "</span>";
   }
   function ensureSally() {
     if (!state.avatar || typeof state.avatar !== "object") state.avatar = {};
@@ -17254,6 +17315,14 @@ DATA.g3.bank = QBANK_G3;
         if (src.owned[SALLY_KEY + SALLY_AV[i].key]) state.owned[SALLY_KEY + SALLY_AV[i].key] = 1;
       }
     }
+    var cs = (src && src.cos && typeof src.cos === "object") ? src.cos : null;
+    state.cos = { accs: [], frame: "sunshine", mood: "original" };
+    if (cs) {
+      if (Array.isArray(cs.accs)) state.cos.accs = cs.accs.filter(function (k) { return !!COS_ACC_MAP[k]; }).slice(0, COS_ACCS.length);
+      if (COS_FRAME_MAP[cs.frame]) state.cos.frame = cs.frame;
+      if (COS_MOOD_MAP[cs.mood]) state.cos.mood = cs.mood;
+    }
+    cosNow();
     ensureSally();
   };
 
@@ -17276,12 +17345,9 @@ DATA.g3.bank = QBANK_G3;
       var mood = svg.classList.contains("happy") ? "happy" : (svg.classList.contains("sad") ? "sad" : "");
       var w = parseInt(svg.getAttribute("width"), 10) || 72;
       var size = Math.max(26, Math.min(140, w));
-      var span = document.createElement("span");
-      span.className = "sally-face" + (mood ? " is-" + mood : "");
-      span.style.width = size + "px";
-      span.style.height = size + "px";
-      span.innerHTML = sallyImg();
-      svg.parentNode.replaceChild(span, svg);
+      var box = document.createElement("span");
+      box.innerHTML = sallyFace(size, mood);
+      svg.parentNode.replaceChild(box.firstChild, svg);
     }
   }
   var sallySwapTimer = 0;
@@ -17311,22 +17377,7 @@ DATA.g3.bank = QBANK_G3;
     h += "</div></div>";
     return h;
   }
-  var _sallyRenderShop = renderShop;
-  renderShop = function () {
-    _sallyRenderShop();
-    var body = document.getElementById("shopBody");
-    if (!body) return;
-    var old = document.getElementById("sallyBox");
-    if (old) old.parentNode.removeChild(old);
-    body.insertAdjacentHTML("afterbegin", sallyBoxHTML());
-    var prev = body.querySelector(".avprev");
-    if (prev) {
-      var pb = prev.querySelector(".avprev-t b");
-      if (pb) pb.textContent = "옷장 미리보기";
-      var psvg = prev.querySelector(".avprev-m svg");
-      if (psvg) { psvg.setAttribute("width", "84"); psvg.setAttribute("height", "84"); }
-    }
-  };
+  /* 상점은 아래 코스튬 엔진이 통째로 그립니다. */
 
   function sallyPick(key) {
     var it = sallyOf(key);
@@ -17358,6 +17409,173 @@ DATA.g3.bank = QBANK_G3;
     sfxTap();
     toast(it.name + " 선택 완료!");
   }
+
+
+  /* ============================================================
+     👑 코스튬 — 액세서리 · 프레임 · 컬러 무드 (v2)
+     ============================================================ */
+  var COS_ACCS = [
+    { key: "crown",  name: "골드 왕관",     emoji: "👑", price: 70 },
+    { key: "shades", name: "스타 선글라스", emoji: "🕶️", price: 60 },
+    { key: "ribbon", name: "반짝 리본",     emoji: "🎀", price: 40 },
+    { key: "aura",   name: "별빛 오라",     emoji: "✨️", price: 90 },
+    { key: "flower", name: "봄꽃 핀",       emoji: "🌸", price: 50 }
+  ];
+  var COS_FRAMES = [
+    { key: "sunshine", name: "선샤인 골드", price: 0 },
+    { key: "lavender", name: "라벤더 퍼플", price: 70 },
+    { key: "mint",     name: "민트 스카이", price: 70 },
+    { key: "coral",    name: "코랄 피치",   price: 90 },
+    { key: "navy",     name: "로얄 네이비", price: 120 }
+  ];
+  var COS_MOODS = [
+    { key: "original", name: "오리지널",         price: 0 },
+    { key: "gold",     name: "골드 스포트라이트", price: 80 },
+    { key: "mint",     name: "쿨 민트",           price: 80 },
+    { key: "pastel",   name: "드림 파스텔",       price: 80 }
+  ];
+  var COS_ACC_MAP = {}, COS_FRAME_MAP = {}, COS_MOOD_MAP = {};
+  COS_ACCS.forEach(function (x) { COS_ACC_MAP[x.key] = x; });
+  COS_FRAMES.forEach(function (x) { COS_FRAME_MAP[x.key] = x; });
+  COS_MOODS.forEach(function (x) { COS_MOOD_MAP[x.key] = x; });
+
+  function cosNow() {
+    if (!state.cos || typeof state.cos !== "object") state.cos = { accs: [], frame: "sunshine", mood: "original" };
+    var c = state.cos;
+    if (!Array.isArray(c.accs)) c.accs = [];
+    c.accs = c.accs.filter(function (k) { return !!COS_ACC_MAP[k]; }).slice(0, COS_ACCS.length);
+    if (!COS_FRAME_MAP[c.frame]) c.frame = "sunshine";
+    if (!COS_MOOD_MAP[c.mood]) c.mood = "original";
+    if (!state.owned || typeof state.owned !== "object") state.owned = {};
+    if (!state.owned["f-sunshine"]) state.owned["f-sunshine"] = 1;
+    if (!state.owned["m-original"]) state.owned["m-original"] = 1;
+    return c;
+  }
+  function cosAccSpans() {
+    var c = cosNow();
+    return COS_ACCS.filter(function (a) { return c.accs.indexOf(a.key) >= 0; })
+      .map(function (a) { return '<span class="cos-acc cos-' + a.key + '" aria-hidden="true">' + a.emoji + "</span>"; }).join("");
+  }
+  function paintBrand() {
+    var bm = document.getElementById("brandMark");
+    if (!bm) return;
+    bm.classList.add("cos-brand");
+    bm.innerHTML = sallyFace(44, "idle", null, { noAcc: true });
+    bm.setAttribute("title", "내 도룡뇽 친구 · " + sallyOf().name);
+  }
+  function cosThumbHTML(kind, item) {
+    var c = cosNow();
+    if (kind === "cosacc") return '<span class="cos-thumb cos-emoji" aria-hidden="true">' + item.emoji + "</span>";
+    var frame = kind === "cosframe" ? item.key : c.frame;
+    var mood = kind === "cosmood" ? item.key : c.mood;
+    return '<span class="cos-thumb"><span class="sally-face cos-face cos-mini" data-frame="' + frame + '" data-mood="' + mood +
+      '" style="width:46px;height:46px;--cos-size:46px">' + sallyImg() + "</span></span>";
+  }
+  function cosCardHTML(kind, item, pref) {
+    var c = cosNow();
+    var owned = !!state.owned[pref + item.key];
+    var on = kind === "cosacc" ? c.accs.indexOf(item.key) >= 0 :
+      (kind === "cosframe" ? c.frame === item.key : c.mood === item.key);
+    var badge = on ? (kind === "cosacc" ? "착용 중 ✓" : "적용 중 ✓") :
+      (owned ? (kind === "cosacc" ? "착용" : "적용") : (item.price > 0 ? "🪙 " + item.price : "무료"));
+    return '<button type="button" class="cos-item' + (on ? " is-on" : "") + (owned ? " is-owned" : "") +
+      '" data-act="cos-pick" data-kind="' + kind + '" data-key="' + item.key + '" aria-pressed="' + (on ? "true" : "false") + '"' +
+      ' aria-label="' + esc(item.name) + '">' + cosThumbHTML(kind, item) +
+      '<span class="cos-name">' + esc(item.name) + '</span><span class="cos-price">' + badge + "</span></button>";
+  }
+  function cosSectionHTML(title, desc, kind, list, pref) {
+    var have = list.filter(function (x) { return !!state.owned[pref + x.key]; }).length;
+    var h = '<div class="cos-sec"><b>' + title + '<small>' + desc + '</small></b><span class="sally-tag">' +
+      have + " / " + list.length + " 해금</span></div><div class=\"cos-grid\">";
+    list.forEach(function (item) { h += cosCardHTML(kind, item, pref); });
+    return h + "</div>";
+  }
+  function cosPick(kind, key) {
+    var lists = { cosacc: COS_ACCS, cosframe: COS_FRAMES, cosmood: COS_MOODS };
+    var prefs = { cosacc: "x-", cosframe: "f-", cosmood: "m-" };
+    var item = null;
+    (lists[kind] || []).forEach(function (x) { if (x.key === key) item = x; });
+    if (!item) return;
+    var c = cosNow();
+    var pref = prefs[kind] || "";
+    var owned = !!state.owned[pref + key];
+    if (!owned) {
+      var price = Math.max(0, Math.floor(Number(item.price) || 0));
+      if (coinBalance() < price) {
+        toast("코인이 " + (price - coinBalance()) + "개 더 필요해요");
+        sfxWrong();
+        return;
+      }
+      state.coins = coinBalance() - price;
+      state.owned[pref + key] = 1;
+      toast("🪙 " + price + "코인! " + item.name + " 구매 완료 🎉");
+      sfx("unlock");
+      confetti(24);
+    } else {
+      sfxTap();
+    }
+    if (kind === "cosacc") {
+      var i = c.accs.indexOf(key);
+      if (i >= 0) { c.accs.splice(i, 1); toast(item.name + " 벗었어요"); }
+      else { c.accs.push(key); toast("✨ " + item.name + " 착용!"); }
+    } else if (kind === "cosframe") {
+      c.frame = key;
+      toast("🎨 " + item.name + " 프레임 적용!");
+    } else {
+      c.mood = key;
+      toast("🌈 " + item.name + " 무드 적용!");
+    }
+    save();
+    pumpCoins();
+    renderShop();
+    paintBrand();
+    if (view === "home") renderHome();
+    if (session) renderQuiz();
+  }
+
+  var _sallyRenderShopCos = renderShop;
+  renderShop = function () {
+    var body = document.getElementById("shopBody");
+    if (!body) return;
+    cosNow();
+    var h = "";
+    h += '<div class="avprev cos-preview"><div class="avprev-m">' + sallyFace(96, "idle") + "</div>" +
+      '<div class="avprev-t"><b>내 도룡뇽 친구</b><span>' + esc(sallyOf().name) +
+      " · 액세서리 · 프레임 · 무드로 꾸며요</span></div></div>";
+    h += sallyBoxHTML();
+    h += cosSectionHTML("👑 액세서리", "여러 개를 동시에 착용할 수 있어요", "cosacc", COS_ACCS, "x-");
+    h += cosSectionHTML("🎨 배경 · 프레임", "아바타 뒤 배경과 테두리 링 색", "cosframe", COS_FRAMES, "f-");
+    h += cosSectionHTML("🌈 컬러 무드", "CSS 필터로 색감을 바꿔요", "cosmood", COS_MOODS, "m-");
+    h += '<p class="shopnote">🪙 코인은 공부할수록 솔솔 쌓여요. 문제 +5, 정답 +10, 단계 완료 +30(보스 +60), 오늘 목표 달성 +50!</p>';
+    body.innerHTML = h;
+    pumpCoins();
+  };
+
+  /* 새 코스튬 카드 클릭 */
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest('[data-act="cos-pick"]') : null;
+    if (!el) return;
+    cosPick(el.getAttribute("data-kind"), el.getAttribute("data-key"));
+  });
+
+  window.__COS__ = {
+    list: function () {
+      return {
+        accs: COS_ACCS.map(function (x) { return { key: x.key, name: x.name, emoji: x.emoji, price: x.price }; }),
+        frames: COS_FRAMES.map(function (x) { return { key: x.key, name: x.name, price: x.price }; }),
+        moods: COS_MOODS.map(function (x) { return { key: x.key, name: x.name, price: x.price }; })
+      };
+    },
+    state: function () {
+      var c = cosNow();
+      return { accs: c.accs.slice(), frame: c.frame, mood: c.mood, coins: coinBalance(),
+        ownedAcc: Object.keys(state.owned).filter(function (k) { return k.indexOf("x-") === 0; }),
+        ownedFrame: Object.keys(state.owned).filter(function (k) { return k.indexOf("f-") === 0; }),
+        ownedMood: Object.keys(state.owned).filter(function (k) { return k.indexOf("m-") === 0; }) };
+    },
+    coins: function (n) { if (n == null) return coinBalance(); state.coins = Math.max(0, Math.floor(Number(n) || 0)); save(); pumpCoins(); renderShop(); return state.coins; },
+    pick: function (kind, key) { cosPick(kind, key); return window.__COS__.state(); }
+  };
 
   /* ---------- 🔊 Web Audio 효과음 ---------- */
   var SFX_CTX = null, SFX_OUT = null;
@@ -17720,7 +17938,7 @@ DATA.g3.bank = QBANK_G3;
         var mini = document.createElement("span");
         mini.className = "qmini";
         mini.title = "내 도룡뇽 친구 · " + sallyOf().name;
-        mini.innerHTML = sallyImg();
+        mini.innerHTML = sallyFace(32, "idle");
         if (back && back.parentNode === row) row.insertBefore(mini, back.nextSibling);
         else row.insertBefore(mini, row.firstChild);
       }
@@ -17861,7 +18079,7 @@ DATA.g3.bank = QBANK_G3;
   (function sallyBoot() {
     ensureSally();
     var bm = document.getElementById("brandMark");
-    if (bm) { bm.innerHTML = sallyImg(); bm.setAttribute("title", "보라 도룡뇽"); }
+    if (bm) { paintBrand(); }
     try {
       var mo = new MutationObserver(function () { pumpSally(main); });
       mo.observe(main, { childList: true, subtree: true });
