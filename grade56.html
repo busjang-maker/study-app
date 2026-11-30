@@ -7513,7 +7513,7 @@ body{
   }
 
   function showView(name) {
-    if (name !== 'quiz' && view === 'quiz') proStopSpeech();
+    if (name !== 'quiz') proStopSpeech();
     view = name;
     if (name !== 'quiz') stopHardTimer();
     if (name !== 'result') stopConfetti();

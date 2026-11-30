@@ -11049,7 +11049,7 @@ DATA.g3.bank = QBANK_G3;
 
   function setView(v) {
     if (v !== "hspeed") stopHSpeed();
-    if (v !== "quiz" && view === "quiz") proStopAll();
+    if (v !== "quiz") proStopAll();
     view = v;
     document.body.classList.toggle("quiz-mode", v === "quiz");
     document.body.classList.toggle("brief-mode", v === "brief");
