@@ -2989,6 +2989,29 @@ body.practice-mode .dashnav{display:none}
 .cos-item.is-on .cos-price{background:#e8fbf3;color:#1d9a6c;border-color:#bfeada}
 .cos-item.is-owned:not(.is-on) .cos-price{background:#eef4ff;color:#2358b8;border-color:#cfe0ff}
 
+/* ---------- 👀 피팅룸 (미리 입어보기) ---------- */
+.avprev.is-fit{box-shadow:inset 0 0 0 2px #b18cff,0 0 0 3px rgba(140,100,255,.22)}
+.fit-bar{display:flex;flex-direction:column;gap:7px;margin:8px 0 4px;padding:10px 11px;border-radius:16px;
+  background:linear-gradient(180deg,#f7f2ff,#fdfbff);border:1.5px dashed #b9a3ff;animation:fitIn .2s ease}
+@keyframes fitIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.fit-head{display:flex;align-items:center;gap:8px}
+.fit-badge{flex:1;font-size:12px;font-weight:900;color:#5b47d6;letter-spacing:-.02em}
+.fit-reset{flex:0 0 auto;font:inherit;font-size:11.5px;font-weight:900;color:#6b5d85;background:#fff;
+  border:1.5px solid #e2d8f8;border-radius:99px;padding:5px 10px;cursor:pointer}
+.fit-reset:active{transform:translateY(1px)}
+.fit-items{display:flex;flex-wrap:wrap;gap:5px}
+.fit-chip{font-size:11px;font-weight:800;color:#5b47d6;background:#fff;border:1px solid #e2d8f8;border-radius:99px;padding:3px 8px}
+.fit-chip b{color:#7b5cf0}
+.fit-buy{font:inherit;width:100%;font-size:13px;font-weight:900;color:#fff;border:0;border-radius:13px;padding:10px 12px;cursor:pointer;
+  background:linear-gradient(135deg,#8c6cf5,#6a45e0);box-shadow:0 10px 22px -12px rgba(106,69,224,.75)}
+.fit-buy:active{transform:translateY(1px)}
+.fit-buy.is-short{background:linear-gradient(180deg,#ece7f7,#e2dbef);color:#8b7fa6;box-shadow:none}
+.fit-note{margin:0;font-size:11px;font-weight:800;color:#9b90b2;letter-spacing:-.02em}
+.sally-card.is-fit,.cos-item.is-fit{border-color:#b18cff;background:linear-gradient(180deg,#faf7ff,#f1ebff);
+  box-shadow:0 0 0 3px rgba(140,100,255,.18)}
+.sally-card.is-fit .sally-price,.cos-item.is-fit .cos-price{color:#5b47d6;background:#efeaff;border-color:#d9ccff}
+
+
 </style>
 </head>
 <body>
@@ -17282,11 +17305,12 @@ DATA.g3.bank = QBANK_G3;
   }
   function sallyFace(size, mood, k, opts) {
     opts = opts || {};
-    var c = cosNow();
-    var accs = opts.noAcc ? "" : cosAccSpans();
-    return '<span class="sally-face cos-face' + (mood ? " is-" + mood : "") + '" data-frame="' + c.frame +
-      '" data-mood="' + c.mood + '" style="width:' + size + 'px;height:' + size + 'px;--cos-size:' + size + 'px">' +
-      sallyImg(k) + accs + "</span>";
+    var c = opts.ov || cosNow();
+    var accs = opts.noAcc ? "" : cosAccSpans(opts.ov);
+    return '<span class="sally-face cos-face' + (mood ? " is-" + mood : "") + (opts.fit ? " is-fit" : "") +
+      '" data-frame="' + c.frame + '" data-mood="' + c.mood +
+      '" style="width:' + size + 'px;height:' + size + 'px;--cos-size:' + size + 'px">' +
+      sallyImg(k || (opts.ov && opts.ov.idol)) + accs + "</span>";
   }
   function ensureSally() {
     if (!state.avatar || typeof state.avatar !== "object") state.avatar = {};
@@ -17368,9 +17392,10 @@ DATA.g3.bank = QBANK_G3;
     h += '<div class="sally-head"><b>🦎 도룡뇽 친구</b><span class="sally-tag">' + have + " / " + SALLY_AV.length + " 해금</span></div>";
     h += '<div class="sally-grid">';
     SALLY_AV.forEach(function (it) {
-      var owned = sallyOwned(it.key), on = cur === it.key;
-      var badge = on ? "쓰는 중 ✓" : (owned ? "입기" : (it.price ? "🪙 " + it.price : "무료"));
-      h += '<button type="button" class="sally-card' + (on ? " is-on" : "") + (owned ? " is-owned" : "") + '"' +
+      var owned = sallyOwned(it.key), on = cur === it.key, fit = fitHas("idol", it.key);
+      var badge = on ? "쓰는 중 ✓" : (owned ? "입기" :
+        (it.price ? (fit ? "미리보기 중 👀" : "👀 🪙" + it.price) : "무료"));
+      h += '<button type="button" class="sally-card' + (on ? " is-on" : "") + (owned ? " is-owned" : "") + (fit ? " is-fit" : "") + '"' +
         ' data-act="sally-pick" data-key="' + it.key + '" aria-pressed="' + (on ? "true" : "false") + '"' +
         ' aria-label="' + esc(it.name) + (on ? " 사용 중" : (owned ? " 로 바꾸기" : " (" + it.price + " 코인에 해금)")) + '">' +
         '<span class="sally-ring">' + sallyImg(it.key) + "</span>" +
@@ -17455,9 +17480,9 @@ DATA.g3.bank = QBANK_G3;
     if (!state.owned["m-original"]) state.owned["m-original"] = 1;
     return c;
   }
-  function cosAccSpans() {
-    var c = cosNow();
-    return COS_ACCS.filter(function (a) { return c.accs.indexOf(a.key) >= 0; })
+  function cosAccSpans(ov) {
+    var c = ov || cosNow();
+    return COS_ACCS.filter(function (a) { return (c.accs || []).indexOf(a.key) >= 0; })
       .map(function (a) { return '<span class="cos-acc cos-' + a.key + '" aria-hidden="true">' + a.emoji + "</span>"; }).join("");
   }
   function paintBrand() {
@@ -17480,9 +17505,11 @@ DATA.g3.bank = QBANK_G3;
     var owned = !!state.owned[pref + item.key];
     var on = kind === "cosacc" ? c.accs.indexOf(item.key) >= 0 :
       (kind === "cosframe" ? c.frame === item.key : c.mood === item.key);
+    var fit = fitHas(kind, item.key);
     var badge = on ? (kind === "cosacc" ? "착용 중 ✓" : "적용 중 ✓") :
-      (owned ? (kind === "cosacc" ? "착용" : "적용") : (item.price > 0 ? "🪙 " + item.price : "무료"));
-    return '<button type="button" class="cos-item' + (on ? " is-on" : "") + (owned ? " is-owned" : "") +
+      (owned ? (kind === "cosacc" ? "착용" : "적용") :
+        (item.price > 0 ? (fit ? "미리보기 중 👀" : "👀 🪙" + item.price) : "무료"));
+    return '<button type="button" class="cos-item' + (on ? " is-on" : "") + (owned ? " is-owned" : "") + (fit ? " is-fit" : "") +
       '" data-act="cos-pick" data-kind="' + kind + '" data-key="' + item.key + '" aria-pressed="' + (on ? "true" : "false") + '"' +
       ' aria-label="' + esc(item.name) + '">' + cosThumbHTML(kind, item) +
       '<span class="cos-name">' + esc(item.name) + '</span><span class="cos-price">' + badge + "</span></button>";
@@ -17537,19 +17564,205 @@ DATA.g3.bank = QBANK_G3;
     if (session) renderQuiz();
   }
 
+
+  /* ============================================================
+     👀 피팅룸 — 미리 입어보기 (구매 전 착용샷 · v3)
+     state.cos / state.avatar / state.owned 는 절대 건드리지 않습니다.
+     ============================================================ */
+  var FIT = null;
+
+  function fitPriceOf(v) { return Math.max(0, Math.floor(Number(v) || 0)); }
+
+  function fitSnap() {
+    var c = cosNow();
+    return { idol: sallyOf().key, accs: c.accs.slice(), frame: c.frame, mood: c.mood };
+  }
+
+  function fitHas(kind, key) {
+    if (!FIT) return false;
+    if (kind === "idol") return FIT.idol === key;
+    if (kind === "cosacc") return FIT.accs.indexOf(key) >= 0;
+    if (kind === "cosframe") return FIT.frame === key;
+    if (kind === "cosmood") return FIT.mood === key;
+    return false;
+  }
+
+  function fitFaceHTML(size, mood) {
+    if (!FIT) return sallyFace(size, mood || "idle");
+    return sallyFace(size, mood || "idle", FIT.idol, { ov: FIT, fit: true });
+  }
+
+  function fitToggle(kind, key) {
+    if (!FIT) FIT = fitSnap();
+    var c = cosNow();
+    if (kind === "idol") FIT.idol = (FIT.idol === key) ? sallyOf().key : key;
+    else if (kind === "cosacc") {
+      var i = FIT.accs.indexOf(key);
+      if (i >= 0) FIT.accs.splice(i, 1); else FIT.accs.push(key);
+    } else if (kind === "cosframe") { FIT.frame = (FIT.frame === key) ? c.frame : key; }
+    else if (kind === "cosmood") { FIT.mood = (FIT.mood === key) ? c.mood : key; }
+  }
+
+  function fitPending() {
+    if (!FIT) return [];
+    var out = [];
+    if (FIT.idol !== sallyOf().key && !sallyOwned(FIT.idol)) {
+      var iv = sallyOf(FIT.idol);
+      out.push({ kind: "idol", key: iv.key, name: iv.name, price: fitPriceOf(iv.price) });
+    }
+    COS_ACCS.forEach(function (a) {
+      if (FIT.accs.indexOf(a.key) >= 0 && !state.owned["x-" + a.key]) {
+        out.push({ kind: "cosacc", key: a.key, name: a.name, price: fitPriceOf(a.price) });
+      }
+    });
+    if (!state.owned["f-" + FIT.frame] && COS_FRAME_MAP[FIT.frame]) {
+      var f = COS_FRAME_MAP[FIT.frame];
+      out.push({ kind: "cosframe", key: f.key, name: f.name, price: fitPriceOf(f.price) });
+    }
+    if (!state.owned["m-" + FIT.mood] && COS_MOOD_MAP[FIT.mood]) {
+      var m = COS_MOOD_MAP[FIT.mood];
+      out.push({ kind: "cosmood", key: m.key, name: m.name, price: fitPriceOf(m.price) });
+    }
+    return out;
+  }
+
+  function fitBarHTML() {
+    if (!FIT) return "";
+    var pend = fitPending();
+    var total = 0;
+    pend.forEach(function (x) { total += x.price; });
+    var canBuy = pend.length > 0 && coinBalance() >= total;
+    var h = '<div class="fit-bar" id="fitBar"><div class="fit-head"><span class="fit-badge">👀 미리보기 중 · 구매 전</span>' +
+      '<button type="button" class="fit-reset" data-act="fit-reset" aria-label="미리보기 지우고 원래대로">원래대로</button></div>';
+    if (pend.length) {
+      h += '<div class="fit-items">' + pend.map(function (x) {
+        return '<span class="fit-chip">' + esc(x.name) + ' <b>🪙 ' + x.price + '</b></span>';
+      }).join("") + "</div>";
+      h += '<button type="button" class="fit-buy' + (canBuy ? "" : " is-short") + '" data-act="fit-buy">🪙 ' + total +
+        ' · 미리보기 그대로 구매하기</button>';
+      if (!canBuy) h += '<p class="fit-note">코인이 ' + (total - coinBalance()) + '개 더 필요해요. 지금은 미리보기만 된 상태예요.</p>';
+    } else {
+      h += '<p class="fit-note">이미 가진 것들만 조합한 모습이에요. 카드를 다시 누르면 미리보기에서 빠져요.</p>';
+    }
+    return h + "</div>";
+  }
+
+  function fitBuyAll() {
+    var pend = fitPending();
+    if (!pend.length) return;
+    var total = 0;
+    pend.forEach(function (x) { total += x.price; });
+    if (coinBalance() < total) {
+      toast("🪙 코인이 " + (total - coinBalance()) + "개 더 필요해요. 문제를 풀어 모아 봐요!");
+      sfxWrong();
+      return;
+    }
+    var names = pend.map(function (x) { return x.name; });
+    FIT = null;
+    pend.forEach(function (x) {
+      if (x.kind === "idol") _sallyPickFit(x.key);
+      else _cosPickFit(x.kind, x.key);
+    });
+    renderShop();
+    if (view === "home") renderHome();
+    toast("🛍️ " + names.join(" · ") + " 구매 완료!");
+  }
+
+  /* 미보유 카드 클릭 → 미리보기. 보유 카드는 실제 착용으로 넘깁니다. */
+  var _sallyPickFit = sallyPick;
+  sallyPick = function (key) {
+    var it = sallyOf(key);
+    if (!it) return;
+    if (!sallyOwned(it.key)) {
+      fitToggle("idol", it.key);
+      toast("👀 미리보기예요 · 구매하면 진짜로 써요");
+      sfxTap();
+      renderShop();
+      return;
+    }
+    if (FIT) FIT = null;
+    _sallyPickFit(key);
+  };
+
+  var _cosPickFit = cosPick;
+  cosPick = function (kind, key) {
+    var prefs = { cosacc: "x-", cosframe: "f-", cosmood: "m-" };
+    var maps = { cosacc: COS_ACC_MAP, cosframe: COS_FRAME_MAP, cosmood: COS_MOOD_MAP };
+    var pref = prefs[kind] || "", mid = maps[kind];
+    if (!mid || !mid[key]) return;
+    if (!state.owned[pref + key]) {
+      fitToggle(kind, key);
+      toast("👀 미리보기예요 · 구매하면 진짜로 써요");
+      sfxTap();
+      renderShop();
+      return;
+    }
+    if (FIT) FIT = null;
+    _cosPickFit(kind, key);
+  };
+
+  var _openShopFit = openShop;
+  openShop = function () { FIT = null; _openShopFit(); };
+  var _closeShopFit = closeShop;
+  closeShop = function () {
+    var wasFit = !!FIT;
+    FIT = null;
+    _closeShopFit();
+    if (wasFit && view === "home") renderHome();
+  };
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest ? e.target.closest("[data-act]") : null;
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    if (act === "fit-reset") {
+      e.preventDefault();
+      FIT = null;
+      renderShop();
+      sfxTap();
+      return;
+    }
+    if (act === "fit-buy") { e.preventDefault(); fitBuyAll(); return; }
+  });
+
+  window.__FIT__ = {
+    state: function () {
+      var c = cosNow();
+      return {
+        active: !!FIT,
+        idol: FIT ? FIT.idol : sallyOf().key,
+        accs: FIT ? FIT.accs.slice() : c.accs.slice(),
+        frame: FIT ? FIT.frame : c.frame,
+        mood: FIT ? FIT.mood : c.mood,
+        pending: fitPending().map(function (x) { return x.kind + ":" + x.key; }),
+        total: fitPending().reduce(function (s, x) { return s + x.price; }, 0),
+        coins: coinBalance()
+      };
+    },
+    preview: function (kind, key) {
+      if (kind === "idol") sallyPick(key); else cosPick(kind, key);
+      return window.__FIT__.state();
+    },
+    reset: function () { FIT = null; renderShop(); return window.__FIT__.state(); },
+    buy: function () { fitBuyAll(); return window.__FIT__.state(); }
+  };
+
   var _sallyRenderShopCos = renderShop;
   renderShop = function () {
     var body = document.getElementById("shopBody");
     if (!body) return;
     cosNow();
     var h = "";
-    h += '<div class="avprev cos-preview"><div class="avprev-m">' + sallyFace(96, "idle") + "</div>" +
-      '<div class="avprev-t"><b>내 도룡뇽 친구</b><span>' + esc(sallyOf().name) +
-      " · 액세서리 · 프레임 · 무드로 꾸며요</span></div></div>";
+    h += '<div class="avprev cos-preview' + (FIT ? " is-fit" : "") + '"><div class="avprev-m">' + fitFaceHTML(96) + "</div>" +
+      '<div class="avprev-t"><b>' + (FIT ? "👀 미리보기 중" : "내 도룡뇽 친구") + '</b><span>' +
+      esc(FIT ? sallyOf(FIT.idol).name : sallyOf().name) +
+      (FIT ? " · 아직 구매 전이라 실제로는 바뀌지 않았어요" : " · 액세서리 · 프레임 · 무드로 꾸며요") + "</span></div></div>";
+    h += fitBarHTML();
     h += sallyBoxHTML();
     h += cosSectionHTML("👑 액세서리", "여러 개를 동시에 착용할 수 있어요", "cosacc", COS_ACCS, "x-");
     h += cosSectionHTML("🎨 배경 · 프레임", "아바타 뒤 배경과 테두리 링 색", "cosframe", COS_FRAMES, "f-");
     h += cosSectionHTML("🌈 컬러 무드", "CSS 필터로 색감을 바꿔요", "cosmood", COS_MOODS, "m-");
+    h += '<p class="shopnote">👀 아직 사지 않은 도룡뇽·코스튬도 눌러서 미리 입어 볼 수 있어요. 마음에 들면 위 미리보기에서 바로 구매해요.</p>';
     h += '<p class="shopnote">🪙 코인은 공부할수록 솔솔 쌓여요. 문제 +5, 정답 +10, 단계 완료 +30(보스 +60), 오늘 목표 달성 +50!</p>';
     body.innerHTML = h;
     pumpCoins();
