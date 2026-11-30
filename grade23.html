@@ -3028,9 +3028,9 @@ body.practice-mode .dashnav{display:none}
 /* ==================================================================
    PRO 업그레이드 (2026-12-01): 입체 버튼 · 글자 크기 3단계 · 홈 배너
    ================================================================== */
-html{--qfs:20.5px}
-html[data-qfs="big"]{--qfs:24px}
-html[data-qfs="huge"]{--qfs:27.5px}
+html{--qfs:20.5px;--fs-scale:1}
+html[data-qfs="big"]{--qfs:24px;--fs-scale:1.14}
+html[data-qfs="huge"]{--qfs:27.5px;--fs-scale:1.28}
 
 .btn-primary,.btn-ghost,.btn,.choice,.penbtn,.readbtn,.listenbtn,.iconbtn,.qcount,.subjtab,.catb,.quick{
   transition:transform .1s ease,box-shadow .1s ease,background .12s ease;
@@ -3075,6 +3075,13 @@ html[data-qfs="huge"]{--qfs:27.5px}
   box-shadow:0 6px 16px -14px rgba(30,40,90,.5);background:#fff}
 .qfigure svg text{font-family:inherit}
 .readbtn.is-reading{background:#fff2d6;border-color:#ffc23c;color:#8a5300;font-weight:900}
+
+/* 개념 읽기(brief)도 같은 글자 크기 단계를 따른다 */
+body.brief-mode .briefhero .bfocus{font-size:calc(13.5px * var(--fs-scale))}
+body.brief-mode .cpttop b{font-size:calc(16px * var(--fs-scale))}
+body.brief-mode .cptkeys{font-size:calc(14.5px * var(--fs-scale))}
+body.brief-mode .cptwhy,body.brief-mode .cptexl{font-size:calc(14px * var(--fs-scale))}
+body.brief-mode .cptmiss,body.brief-mode .cptex,body.brief-mode .cpttip{font-size:calc(14px * var(--fs-scale))}
 
 /* 홈 배너 */
 .home-banner{position:relative;display:flex;align-items:center;min-height:120px;border-radius:24px;
@@ -10377,6 +10384,7 @@ DATA.g3.bank = QBANK_G3;
     h += '<button class="iconbtn" data-act="brief-quit" type="button" aria-label="나가기">←</button>';
     h += '<div class="qtop-title"><b>📖 단원 개념 먼저 보기</b><small>' + esc(brief.title) + "</small></div>";
     h += '<span class="qcount">' + brief.qs.length + "문제</span>";
+    h += '<span class="fs-ctl" role="group" aria-label="개념 글자 크기">' + fsCtlHTML() + '</span>';
     h += "</div></div>";
     h += '<div class="briefwrap">';
     h += '<section class="briefhero">';
@@ -10645,6 +10653,16 @@ DATA.g3.bank = QBANK_G3;
   function proFontSize() {
     var v = storeGet(PRO_FONT_KEY);
     return (v === "big" || v === "huge") ? v : "normal";
+  }
+  /* 문제 풀이·개념 읽기 두 화면이 같은 버튼 세트를 쓴다 */
+  function fsCtlHTML() {
+    var cur = proFontSize();
+    return '<span class="fs-lab" aria-hidden="true">글자 크기</span>' +
+      ['normal|보통', 'big|크게', 'huge|아주 크게'].map(function (x) {
+        var v = x.split('|')[0], n = x.split('|')[1];
+        return '<button class="fs-btn' + (cur === v ? ' is-on' : '') + '" data-act="qfs" data-fs="' + v +
+          '" type="button" aria-pressed="' + (cur === v ? 'true' : 'false') + '" title="' + n + '">' + n + '</button>';
+      }).join('');
   }
   function proApplyFontSize(v, saveIt) {
     var val = (v === "big" || v === "huge") ? v : "normal";
@@ -15046,12 +15064,7 @@ DATA.g3.bank = QBANK_G3;
       }
     }
     h += '<button class="iconbtn focusbtn' + (state.focus ? " is-on" : "") + '" data-act="focus" type="button" aria-label="집중 모드" aria-pressed="' + (state.focus ? "true" : "false") + '" title="집중 모드">🎯</button>';
-    h += '<span class="fs-ctl" role="group" aria-label="문제 글자 크기"><span class="fs-lab" aria-hidden="true">글자 크기</span>' +
-      ['normal|보통', 'big|크게', 'huge|아주 크게'].map(function (x) {
-        var v = x.split('|')[0], n = x.split('|')[1];
-        return '<button class="fs-btn' + (proFontSize() === v ? ' is-on' : '') + '" data-act="qfs" data-fs="' + v +
-          '" type="button" aria-pressed="' + (proFontSize() === v ? 'true' : 'false') + '" title="' + n + '">' + n + '</button>';
-      }).join('') + '</span>';
+    h += '<span class="fs-ctl" role="group" aria-label="문제 글자 크기">' + fsCtlHTML() + '</span>';
 
     h += "</div>";
     if (speed) h += '<div class="speedbar"><i id="speedBar" style="width:' + (session.timeLeft / 60) * 100 + '%"></i></div>';
@@ -18776,14 +18789,13 @@ DATA.g3.bank = QBANK_G3;
     return out;
   }
 
-  /* ---------- 오늘 할 일 3단계 ---------- */
+  /* ---------- 오늘 할 일: 전 과목 ---------- */
+  var DASH_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
   function dTasks() {
     var g = state.grade;
     var subs = DATA[g].subjects.map(function (s) { return s.key; });
     var cur = state.road[g] || "all";
-    /* 요일에 따라 순서를 돌려, 일주일이면 모든 과목이 한 번씩 앞에 옵니다 */
-    var off = new Date().getDay() % subs.length;
-    subs = subs.slice(off).concat(subs.slice(0, off));
+    /* 2026-12-01: 요일에 따라 3과목만 돌려 보여 주던 제한을 풀고, 과목 순서 그대로 전 과목을 보여 준다 */
     if (cur !== "all" && subs.indexOf(cur) >= 0) {
       subs = [cur].concat(subs.filter(function (k) { return k !== cur; }));
     }
@@ -18816,7 +18828,7 @@ DATA.g3.bank = QBANK_G3;
         stars: (rec && rec.stars) || 0, rec: rec || null
       });
     });
-    return out.slice(0, 3);
+    return out;
   }
 
   /* ---------- 요일 스트립 ---------- */
@@ -18851,9 +18863,12 @@ DATA.g3.bank = QBANK_G3;
     tasks.forEach(function (x, i) {
       var st = x.step;
       var n = (st.questions || []).length;
+      var mark = x.done
+        ? "✓"
+        : ((DASH_NUMS && DASH_NUMS[i]) ? DASH_NUMS[i] : String(i + 1));
       h += '<button class="dtodo-item' + (i === dashSel ? " is-sel" : "") + (x.done ? " is-done" : "") +
         '" data-act="dash-pick" data-i="' + i + '" type="button">';
-      h += '<span class="dtodo-no">' + (x.done ? "✓" : "①②③".charAt(i)) + "</span>";
+      h += '<span class="dtodo-no">' + mark + "</span>";
       h += '<span class="dtodo-txt"><b>' + esc(dSubjName(x.sub)) + " · " + esc(st.title) + "</b><small>" +
         esc(st.focus || "") + " · " + n + "문제</small></span>";
       h += '<span class="dtodo-chk">' + (x.done ? "✓" : "›") + "</span>";

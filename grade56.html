@@ -2492,9 +2492,9 @@ body{
   /* ==================================================================
      PRO 업그레이드 (2026-12-01): 입체 버튼 · 글자 크기 3단계 · 히어로 배너
      ================================================================== */
-  html{--qfs:20.5px}
-  html[data-qfs="big"]{--qfs:24px}
-  html[data-qfs="huge"]{--qfs:27.5px}
+  html{--qfs:20.5px;--fs-scale:1}
+  html[data-qfs="big"]{--qfs:24px;--fs-scale:1.14}
+  html[data-qfs="huge"]{--qfs:27.5px;--fs-scale:1.28}
 
   /* --- 3D 눌림 버튼: 아래 립(두께) + 눌리면 내려앉는 손맛 --- */
   .btn{
@@ -2597,11 +2597,21 @@ body{
   /* 읽는 중 표시 */
   .speak-btn.is-speaking{background:#fff2d6;border-color:#ffc23c;color:#8a5300;font-weight:900}
   @media (max-width:560px){
-    #view-quiz .quiz-top{flex-wrap:wrap;row-gap:6px;column-gap:6px}
-    #fsCtl{flex:0 0 auto;order:10;margin-left:0;width:100%}
+    #view-quiz .quiz-top,#view-brief .quiz-top{flex-wrap:wrap;row-gap:6px;column-gap:6px}
+    #fsCtl,#fsCtlBrief{flex:0 0 auto;order:10;margin-left:0;width:100%}
     .fs-lab{display:inline;margin-right:auto;padding-left:4px}
     .fs-btn{padding:5px 7px}
   }
+
+  /* 개념 읽기(#view-brief)도 같은 글자 크기 단계를 따른다 */
+  #view-brief .uc-head b{font-size:calc(14px * var(--fs-scale))}
+  #view-brief .uc-core li{font-size:calc(12.5px * var(--fs-scale))}
+  #view-brief .uc-formula{font-size:calc(12px * var(--fs-scale))}
+  #view-brief .uc-ex p{font-size:calc(12.5px * var(--fs-scale))}
+  #view-brief .uc-ex ol{font-size:calc(12px * var(--fs-scale))}
+  #view-brief .uc-a{font-size:calc(12px * var(--fs-scale))}
+  #view-brief .uc-table{font-size:calc(11.5px * var(--fs-scale))}
+  #view-brief .uc-memo,#view-brief .uc-trap,#view-brief .uc-tip{font-size:calc(12px * var(--fs-scale))}
 
   /* 홈 히어로 배너 */
   .tb-banner{
@@ -3184,6 +3194,12 @@ body{
       <button class="icon-btn" id="briefBack" type="button" aria-label="홈으로 나가기">←</button>
       <div class="crumbs"><span id="briefGrade">5학년</span><span class="dot">·</span><span id="briefTitle">개념 브리핑</span></div>
       <span class="counter" id="briefCount">5단원</span>
+      <div class="fs-ctl" id="fsCtlBrief" role="group" aria-label="개념 글자 크기">
+        <span class="fs-lab" aria-hidden="true">글자 크기</span>
+        <button type="button" class="fs-btn" data-fs="normal" aria-pressed="true" title="보통 크기">보통</button>
+        <button type="button" class="fs-btn" data-fs="big" aria-pressed="false" title="크게">크게</button>
+        <button type="button" class="fs-btn" data-fs="huge" aria-pressed="false" title="아주 크게">아주 크게</button>
+      </div>
     </div>
 
     <section class="card brief-hero">
@@ -5564,13 +5580,16 @@ body{
 
   function proSetupFontSize() {
     proApplyFontSize(proFontSize(), false);
-    var ctl = $('fsCtl');
-    if (!ctl) return;
-    ctl.addEventListener('click', function (e) {
-      var b = e.target.closest ? e.target.closest('.fs-btn') : null;
-      if (!b) return;
-      proApplyFontSize(b.getAttribute('data-fs'), true);
-      beep('tap');
+    /* 문제 풀이(fsCtl)와 개념 읽기(fsCtlBrief) 두 곳의 버튼이 같은 글자 크기를 함께 바꾼다 */
+    ['fsCtl', 'fsCtlBrief'].forEach(function (id) {
+      var ctl = $(id);
+      if (!ctl) return;
+      ctl.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.fs-btn') : null;
+        if (!b) return;
+        proApplyFontSize(b.getAttribute('data-fs'), true);
+        beep('tap');
+      });
     });
   }
 
@@ -15306,6 +15325,9 @@ body{
     return TB_SUBJ[k] || { name: subjTabName(k), emoji: subjTabEmoji(k), color: '#8a7f61', ink: '#6d6547' };
   }
   function tbPct(a, b) { return b > 0 ? Math.round((a / b) * 100) : 0; }
+  /* 과목이 3개를 넘어도 번호 배지가 비지 않도록 */
+  var TB_NUMS = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩'];
+  function tbNumMark(i) { return TB_NUMS[i] || String(i + 1); }
   function tbShortName(k) { return String(tbSub(k).name).split('/')[0]; }
   function tbScrollTo(el, gap) {
     if (!el) return;
@@ -15358,9 +15380,9 @@ body{
     if (!subs.length) return out;
     var tk = todayKey();
     var log = tbDayLog(g, tk);
-    var start = Math.floor(Date.now() / 86400000) % subs.length;
-    for (var i = 0; i < 3 && i < subs.length; i++) {
-      var rm = subs[(start + i) % subs.length];
+    /* 2026-12-01: 하루 3과목만 돌려 보여 주던 제한을 풀고, 로드맵 순서 그대로 전 과목을 보여 준다 */
+    for (var i = 0; i < subs.length; i++) {
+      var rm = subs[i];
       var allDone = false;
       var st = currentStageIn(g, rm);
       if (!st) { allDone = true; st = rm.stages[rm.stages.length - 1]; }
@@ -15520,7 +15542,7 @@ body{
       var p = n ? Math.min(100, tbPct(t.todayN, n)) : 0;
       tasksHtml += '<button type="button" class="tb-task' + (idx === tbTaskIdx ? ' is-on' : '') + (t.done ? ' is-done' : '') +
         '" data-tb-task="' + idx + '" aria-pressed="' + (idx === tbTaskIdx ? 'true' : 'false') + '">' +
-        '<span class="num" style="background:' + info.color + '22;color:' + info.ink + '">' + ['①', '②', '③'][idx] + '</span>' +
+        '<span class="num" style="background:' + info.color + '22;color:' + info.ink + '">' + tbNumMark(idx) + '</span>' +
         '<span class="body"><b>' + info.emoji + ' ' + escHtml(info.name) + (t.done ? ' <i class="done-tag">완료</i>' : '') + '</b>' +
         '<span class="tunit">' + escHtml(t.stage ? (t.stage.name + (t.units[0] ? ' · ' + t.units[0] : '')) : '단원 준비 중') + '</span>' +
         '<span class="bar"><i style="width:' + p + '%"></i></span></span>' +
