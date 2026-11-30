@@ -17593,6 +17593,14 @@ DATA.g3.bank = QBANK_G3;
     return sallyFace(size, mood || "idle", FIT.idol, { ov: FIT, fit: true });
   }
 
+  function fitSame() {
+    if (!FIT) return true;
+    var c = cosNow();
+    if (FIT.idol !== sallyOf().key || FIT.frame !== c.frame || FIT.mood !== c.mood) return false;
+    if (FIT.accs.length !== c.accs.length) return false;
+    return FIT.accs.every(function (k) { return c.accs.indexOf(k) >= 0; });
+  }
+
   function fitToggle(kind, key) {
     if (!FIT) { FIT = fitSnap(); fitNew = true; }
     var c = cosNow();
@@ -17602,6 +17610,7 @@ DATA.g3.bank = QBANK_G3;
       if (i >= 0) FIT.accs.splice(i, 1); else FIT.accs.push(key);
     } else if (kind === "cosframe") { FIT.frame = (FIT.frame === key) ? c.frame : key; }
     else if (kind === "cosmood") { FIT.mood = (FIT.mood === key) ? c.mood : key; }
+    if (fitSame()) FIT = null;  /* 실제 모습과 같아지면 미리보기 종료 */
   }
 
   function fitPending() {
