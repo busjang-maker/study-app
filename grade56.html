@@ -14382,6 +14382,7 @@ body{
      state.cos / state.avatar / state.owned 는 절대 건드리지 않습니다.
      ============================================================ */
   var FIT = null;
+  var fitNew = false;
 
   function fitSnap() {
     var c = ensureCos();
@@ -14403,7 +14404,7 @@ body{
   }
 
   function fitToggle(kind, key) {
-    if (!FIT) FIT = fitSnap();
+    if (!FIT) { FIT = fitSnap(); fitNew = true; }
     var c = ensureCos();
     if (kind === 'idol') FIT.idol = (FIT.idol === key) ? idolOf().key : key;
     else if (kind === 'cosacc') {
@@ -14470,6 +14471,12 @@ body{
     if (!FIT) { bar.hidden = true; bar.innerHTML = ''; return; }
     bar.innerHTML = fitBarHTML();
     bar.hidden = false;
+    if (fitNew) {
+      fitNew = false;
+      requestAnimationFrame(function () {
+        try { bar.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } catch (e) { /* 무시 */ }
+      });
+    }
   }
 
   function fitClear() {
@@ -14822,7 +14829,7 @@ body{
           saveState(); renderCoins(); renderIdolShop();
           return state.coins;
         },
-        equip: function (k) { buyOrEquip('idol', k); return state.avatar.idol; },
+        equip: function (k) { _buyOrEquipBase('idol', k); return state.avatar.idol; },
         sfx: function (k) { sfxPlay(k || 'tap'); return { ctx: !!sfxCtx, state: sfxCtx ? sfxCtx.state : null }; },
         star: starPop,
         rate: function () { return { rate: 0.95, pitch: 1.06, voice: (koVoice() || {}).name || '' }; }

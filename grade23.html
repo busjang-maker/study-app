@@ -17570,6 +17570,7 @@ DATA.g3.bank = QBANK_G3;
      state.cos / state.avatar / state.owned 는 절대 건드리지 않습니다.
      ============================================================ */
   var FIT = null;
+  var fitNew = false;
 
   function fitPriceOf(v) { return Math.max(0, Math.floor(Number(v) || 0)); }
 
@@ -17593,7 +17594,7 @@ DATA.g3.bank = QBANK_G3;
   }
 
   function fitToggle(kind, key) {
-    if (!FIT) FIT = fitSnap();
+    if (!FIT) { FIT = fitSnap(); fitNew = true; }
     var c = cosNow();
     if (kind === "idol") FIT.idol = (FIT.idol === key) ? sallyOf().key : key;
     else if (kind === "cosacc") {
@@ -17766,6 +17767,13 @@ DATA.g3.bank = QBANK_G3;
     h += '<p class="shopnote">🪙 코인은 공부할수록 솔솔 쌓여요. 문제 +5, 정답 +10, 단계 완료 +30(보스 +60), 오늘 목표 달성 +50!</p>';
     body.innerHTML = h;
     pumpCoins();
+    if (fitNew) {
+      fitNew = false;
+      requestAnimationFrame(function () {
+        var fb = document.getElementById("fitBar");
+        if (fb && fb.scrollIntoView) { try { fb.scrollIntoView({ block: "nearest", behavior: "smooth" }); } catch (e) {} }
+      });
+    }
   };
 
   /* 새 코스튬 카드 클릭 */
