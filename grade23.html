@@ -2471,6 +2471,7 @@ body.dash-wide .app{max-width:1180px}
   box-shadow:0 3px 0 #efeafd, 0 16px 26px -24px rgba(56,42,120,.55);
 }
 .dnav-tabs{display:flex;align-items:center;gap:4px;flex:1 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none}
+@media (min-width:1000px){.dnav-tabs{flex-wrap:wrap;overflow:visible;row-gap:3px}}
 .dnav-tabs::-webkit-scrollbar{display:none}
 .dnav-tabs button{
   flex:0 0 auto;white-space:nowrap;padding:10px 15px;border-radius:14px;
@@ -2483,6 +2484,15 @@ body.dash-wide .app{max-width:1180px}
   color:#fff;box-shadow:0 3px 0 #4c33c2, 0 12px 18px -14px rgba(90,60,220,.85);
 }
 .dnav-tabs button:active{transform:translateY(1px)}
+.dnav-tabs button[data-dnav="lab"],.dnav-tabs button[data-dnav="ena"]{
+  background:linear-gradient(180deg,#f8f5ff,#eff8ff);border:1.5px solid #e3daff;color:#5b41c9;
+  box-shadow:0 2px 0 #ece6fb;
+}
+.dnav-tabs button[data-dnav="lab"]:hover,.dnav-tabs button[data-dnav="ena"]:hover{background:linear-gradient(180deg,#f2ecff,#e9f4ff)}
+.dnav-tabs button[data-dnav="lab"].is-on,.dnav-tabs button[data-dnav="ena"].is-on{
+  background:linear-gradient(135deg,#7757f0,#9a7bff 58%,#57b6ff);color:#fff;border-color:transparent;
+  box-shadow:0 3px 0 #4c33c2, 0 12px 18px -14px rgba(90,60,220,.85);
+}
 .dnav-tools{display:flex;align-items:center;gap:6px;flex:0 0 auto}
 .dnav-tools button{
   display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 11px;
@@ -3398,6 +3408,219 @@ body.wx-mode #main{padding-bottom:88px}
 .ws-wrong-a{font-size:12px;color:#2f7a5b;font-weight:900;margin-bottom:4px}
 .ws-wrong-ex{font-size:11.5px;color:#6b5545;line-height:1.7;letter-spacing:-.2px}
 
+/* ================= 🔬 과학 실험실 ================= */
+.lab-head{margin:2px 2px 12px}
+.lab-head h2{font-size:22px;letter-spacing:-.8px}
+.lab-head p{margin:5px 0 0;font-size:12.5px;color:var(--ink-3);font-weight:800;letter-spacing:-.2px}
+.lab-note{display:flex;gap:8px;align-items:flex-start;padding:11px 14px;border-radius:16px;background:#f4f0ff;border:1.5px dashed #ded4ff;font-size:12px;font-weight:800;color:#6b5aa8;line-height:1.6;margin:0 0 14px}
+.lab-grid{display:grid;gap:14px;grid-template-columns:1fr}
+@media (min-width:720px){.lab-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1080px){.lab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.lab-card{position:relative;display:flex;flex-direction:column;gap:5px;padding:13px 13px 14px;border-radius:24px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--sh);text-align:left;transition:transform .12s ease}
+.lab-card:active{transform:scale(.99)}
+.lab-card.is-done{border-color:#bfeada;background:linear-gradient(180deg,#f4fffb,#fff)}
+.lab-thumb{position:relative;border-radius:18px;overflow:hidden;background:linear-gradient(160deg,#eef5ff,#f7f2ff);border:1px solid #e6eefc;margin-bottom:5px}
+.lab-thumb svg{display:block;width:100%;height:auto}
+.lab-card b{font-size:16.5px;letter-spacing:-.45px}
+.lab-card small{font-size:11.5px;font-weight:800;color:var(--ink-3);letter-spacing:-.2px}
+.lab-card .lab-go{margin-top:9px;align-self:flex-start;padding:7px 14px;border-radius:99px;background:linear-gradient(150deg,#ffb066,#ff8a3d);color:#fff;font-size:12px;font-weight:900;box-shadow:0 3px 0 rgba(200,90,20,.22);letter-spacing:-.2px}
+.lab-card .lab-badge{position:absolute;right:11px;top:11px;z-index:3;background:#2eb37a;color:#fff;font-size:10.5px;font-weight:900;border-radius:99px;padding:3px 9px;box-shadow:0 3px 8px rgba(46,179,122,.35)}
+.lab-card .lab-badge.quiz{background:#7c5cf0}
+
+.lab-stage{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#eff7ff,#ffffff);border:1.5px solid #e2ecff;box-shadow:var(--sh)}
+.lab-stage svg.lab-art{display:block;width:100%;height:auto}
+.lab-ctl{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px}
+.lab-btn{display:flex;align-items:center;justify-content:center;gap:5px;min-height:52px;border-radius:16px;font-size:13px;font-weight:900;letter-spacing:-.3px;padding:0 6px}
+.lab-btn:active{transform:translateY(2px)}
+.lab-btn.play{background:linear-gradient(150deg,#ff9d4d,#ff7a26);color:#fff;box-shadow:0 6px 0 #dd6212}
+.lab-btn.re{background:#fff;border:1.5px solid var(--line-2);color:var(--ink-2);box-shadow:0 6px 0 #f0e3d6}
+.lab-btn.ex{background:linear-gradient(150deg,#9280ff,#6f55e6);color:#fff;box-shadow:0 6px 0 #5a41c9}
+.lab-btn:active{box-shadow:none}
+.lab-cap{margin-top:10px;padding:12px 14px;border-radius:16px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--sh-s)}
+.lab-cap b{display:block;font-size:13.5px;color:var(--orange-d);letter-spacing:-.3px}
+.lab-cap span{display:block;font-size:13px;color:var(--ink-2);line-height:1.68;margin-top:3px}
+.lab-dots{display:flex;gap:5px;margin-top:10px}
+.lab-dots button{flex:1;height:22px;border-radius:8px;background:#f2e9df;border:0;padding:0;display:grid;place-items:center;font-size:10px;font-weight:900;color:#b3a294}
+.lab-dots button.ok{background:linear-gradient(90deg,#63d3b4,#2eb37a);color:#fff}
+.lab-dots button.is-on{background:linear-gradient(90deg,#ffb066,#ff8a3d);color:#fff}
+.lab-principle{margin-top:14px;padding:14px 16px;border-radius:20px;background:linear-gradient(150deg,#fff8ec,#fff1e0);border:1.5px solid #ffe0bc}
+.lab-principle h4{font-size:14px;letter-spacing:-.3px;color:#a15c15}
+.lab-principle p{margin:6px 0 0;font-size:13px;color:#7c5b3c;line-height:1.7}
+.lab-principle ul{margin:7px 0 0;padding-left:17px;font-size:12.5px;color:#7c5b3c;line-height:1.75}
+.lab-sect{margin:18px 2px 9px;font-size:15px;font-weight:900;letter-spacing:-.4px;display:flex;align-items:center;gap:7px}
+.lab-sect small{font-size:11.5px;font-weight:800;color:var(--ink-3)}
+.lab-q{padding:14px 15px;border-radius:20px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--sh-s);margin-bottom:10px}
+.lab-q .lq-n{display:inline-block;font-size:11px;font-weight:900;color:#7c5cf0;background:#f3efff;border-radius:99px;padding:2px 9px;margin-bottom:6px}
+.lab-q .lq-t{font-size:14.5px;font-weight:800;letter-spacing:-.3px;line-height:1.6}
+.lab-q .choices{margin-top:10px}
+.lab-q .lq-ex{margin-top:9px;font-size:12.5px;font-weight:800;color:#1c7a5a;background:#f0fdf7;border:1.5px solid #b9eeda;border-radius:13px;padding:9px 12px;line-height:1.65}
+.lab-q .lq-ex.bad{color:#a8402f;background:#fff6f3;border-color:#ffd3c9}
+.lab-done{margin-top:14px;padding:16px;border-radius:22px;background:linear-gradient(150deg,#eafaf4,#f4f0ff);border:1.5px solid #c9efe2;text-align:center}
+.lab-done b{display:block;font-size:15.5px;letter-spacing:-.4px;color:#157a5c}
+.lab-done small{display:block;font-size:12px;color:#6b8f83;font-weight:800;margin-top:4px}
+
+/* 실험 SVG 애니메이션 */
+.lab-art .fx{transition:transform .8s cubic-bezier(.34,.08,.28,1),opacity .5s ease}
+.lab-art .fil{opacity:0;transition:opacity .7s ease}
+.lab-art .vapor{opacity:0;transition:opacity .6s ease}
+.lab-art .vapor.on{animation:labVapor 2.4s linear infinite}
+@keyframes labVapor{0%{transform:translateY(0);opacity:0}18%{opacity:.85}70%{opacity:.55}100%{transform:translateY(-58px);opacity:0}}
+.lab-art .bean{transition:transform .25s ease}
+.lab-art .bean.on{animation:labBean .5s ease-in-out infinite}
+@keyframes labBean{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+.lab-art .wave{opacity:0;transform-box:fill-box;transform-origin:center;transition:opacity .3s ease}
+.lab-art .wave.on{animation:labWave 1.7s ease-out infinite}
+@keyframes labWave{0%{opacity:.05;transform:scale(.55)}55%{opacity:.65;transform:scale(1)}100%{opacity:0;transform:scale(1.4)}}
+.lab-art .glow{animation:labGlow 1.5s ease-in-out infinite alternate}
+@keyframes labGlow{from{opacity:.28}to{opacity:.9}}
+.lab-art .drop{opacity:0;transition:opacity .5s ease}
+.lab-art .drop.on{animation:labDrop 2s ease-in infinite}
+@keyframes labDrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{transform:translateY(26px);opacity:1}100%{transform:translateY(34px);opacity:0}}
+.lab-art .rot{transform-box:fill-box;transform-origin:center}
+.lab-art .spin{animation:labSpin 9s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes labSpin{to{transform:rotate(360deg)}}
+.lab-art .blink{animation:labBlink 1.1s ease-in-out infinite alternate}
+@keyframes labBlink{from{opacity:.25}to{opacity:1}}
+
+/* ================= 🎧 영어 6단계 아카데미 ================= */
+.ena-head{margin:2px 2px 12px}
+.ena-head h2{font-size:22px;letter-spacing:-.8px}
+.ena-head p{margin:5px 0 0;font-size:12.5px;color:var(--ink-3);font-weight:800;letter-spacing:-.2px}
+.ena-lv{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.ena-lvbtn{position:relative;flex:1 1 0;min-width:98px;display:flex;flex-direction:column;align-items:center;gap:1px;padding:10px 8px;border-radius:18px;background:#fff;border:2px solid var(--line);box-shadow:var(--sh-s);transition:transform .12s ease}
+.ena-lvbtn .ev-n{position:absolute;right:8px;top:7px;font-size:9.5px;font-weight:900;color:#a49bc7}
+.ena-lvbtn:active{transform:scale(.98)}
+.ena-lvbtn .ev-e{font-size:20px;line-height:1.1}
+.ena-lvbtn b{font-size:13px;letter-spacing:-.3px;color:var(--ink-2)}
+.ena-lvbtn small{font-size:10.5px;font-weight:800;color:var(--ink-3)}
+.ena-lvbtn.is-on{border-color:#8f7bff;background:linear-gradient(160deg,#f3efff,#eef4ff);box-shadow:0 8px 20px rgba(120,90,240,.18)}
+.ena-lvbtn.is-on b{color:#5b41c9}
+.ena-lvbtn.lv-starter.is-on{border-color:#37bfa2;background:linear-gradient(160deg,#e9fbf5,#effcff);box-shadow:0 8px 20px rgba(55,191,162,.18)}
+.ena-lvbtn.lv-starter.is-on b{color:#12866d}
+.ena-lvbtn.lv-builder.is-on{border-color:#59a8f5;background:linear-gradient(160deg,#eaf5ff,#eef2ff);box-shadow:0 8px 20px rgba(89,168,245,.2)}
+.ena-lvbtn.lv-builder.is-on b{color:#1668b8}
+.ena-lvbtn.lv-master.is-on{border-color:#9b7cf0;background:linear-gradient(160deg,#f4efff,#fdefff);box-shadow:0 8px 20px rgba(155,124,240,.2)}
+.ena-lvbtn.lv-master.is-on b{color:#6a3fc9}
+
+.ena-path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:13px 10px 12px;border-radius:24px;background:linear-gradient(160deg,#eef4ff,#f7f0ff);border:1.5px solid #e3e9ff}
+@media (min-width:560px){.ena-path{grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:22px}
+  .ena-stone:nth-child(even){margin-top:12px}}
+.ena-stone{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 4px 8px;border-radius:16px;background:rgba(255,255,255,.72);border:2px solid #e6e0ff;box-shadow:0 3px 0 rgba(150,130,220,.12);transition:transform .12s ease}
+.ena-stone:active{transform:translateY(2px)}
+.ena-stone .st-no{font-size:10.5px;font-weight:900;color:#9b8bc9}
+.ena-stone .st-e{font-size:22px;line-height:1.15}
+.ena-stone b{font-size:12px;letter-spacing:-.4px;color:var(--ink-2)}
+.ena-stone small{font-size:9.5px;font-weight:800;color:var(--ink-3);text-align:center;line-height:1.25}
+.ena-stone .st-badge{margin-top:3px;font-size:9.5px;font-weight:900;color:#8a7fb8;background:#fff;border:1px solid #e6e0ff;border-radius:99px;padding:1px 7px}
+.ena-stone.is-on{background:#fff;border-color:#8f7bff;box-shadow:0 8px 18px rgba(120,90,240,.22)}
+.ena-stone.is-on b{color:#5b41c9}
+.ena-stone.is-full .st-badge{background:#2eb37a;color:#fff;border-color:#2eb37a}
+
+.ena-panel{margin-top:14px;padding:16px;border-radius:24px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--sh)}
+.ena-panel .ep-top{display:flex;align-items:center;gap:11px}
+.ena-panel .ep-e{width:50px;height:50px;flex:0 0 50px;border-radius:17px;display:grid;place-items:center;font-size:25px;background:linear-gradient(160deg,#eef4ff,#f4eeff)}
+.ena-panel h3{font-size:16.5px;letter-spacing:-.45px}
+.ena-panel .ep-sub{font-size:11.5px;font-weight:800;color:var(--ink-3);margin-top:1px}
+.ena-panel p.ep-desc{margin:11px 0 0;font-size:13px;color:var(--ink-2);line-height:1.7}
+.ena-panel .ep-bar{height:9px;border-radius:99px;background:#f1ecff;margin-top:12px;overflow:hidden}
+.ena-panel .ep-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a48bff,#7c5cf0)}
+.ena-panel .ep-meta{display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#8a7fb8;margin-top:6px}
+.ena-start{margin-top:13px;width:100%;min-height:56px;border-radius:18px;color:#fff;font-size:16px;font-weight:900;letter-spacing:-.3px;background:linear-gradient(150deg,#8f7bff,#6b4ee8);box-shadow:0 7px 0 #5334c9}
+.ena-start:active{transform:translateY(3px);box-shadow:0 4px 0 #5334c9}
+.ena-start small{display:block;font-size:11px;font-weight:800;opacity:.9;margin-top:1px}
+.ena-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px}
+.ena-tile{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:13px 14px;border-radius:18px;background:linear-gradient(160deg,#fff9f2,#fff4ea);border:1.5px solid #ffe2c6;text-align:left;box-shadow:var(--sh-s)}
+.ena-tile:active{transform:scale(.99)}
+.ena-tile b{font-size:14px;letter-spacing:-.3px;color:#a15c15}
+.ena-tile small{font-size:11px;font-weight:800;color:#bd8a5c}
+.ena-tile.blue{background:linear-gradient(160deg,#f2f8ff,#eaf2ff);border-color:#d3e5ff}
+.ena-tile.blue b{color:#1a64b0}.ena-tile.blue small{color:#6d94c4}
+
+/* 활동 공통 */
+.ena-top{position:sticky;top:0;z-index:30;margin:-14px -16px 10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 9px;background:rgba(255,248,241,.95);backdrop-filter:blur(10px);border-bottom:1.5px solid rgba(242,227,214,.9);display:flex;align-items:center;gap:9px}
+.ena-top .ena-title{flex:1;min-width:0}
+.ena-top .ena-title b{display:block;font-size:15px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ena-top .ena-title small{display:block;font-size:11px;color:var(--ink-3);font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ena-card{padding:17px;border-radius:24px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--sh)}
+.ena-big{font-size:27px;font-weight:900;letter-spacing:-.8px;line-height:1.35;color:#15466e;word-break:break-word}
+.ena-big,.ena-wordbig,.ena-passage,.ena-msg .em-en,.ena-face .ef-ex,.ena-blank,.ena-face .ena-wordbig{font-family:Roboto,"Helvetica Neue",Arial,"Noto Sans KR",system-ui,sans-serif}
+.ena-big.sm{font-size:21px}
+.ena-ko{margin-top:6px;font-size:14px;font-weight:800;color:#8a6a52}
+.ena-soundrow{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.ena-snd{display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 15px;border-radius:13px;background:#eef8ff;border:1.5px solid #bfe0ff;color:#0a6fb3;font-size:12.5px;font-weight:900}
+.ena-snd.green{background:#eefaf5;border-color:#bfeada;color:#12866d}
+.ena-snd.pink{background:#fff0f6;border-color:#ffc9df;color:#c43b76}
+.ena-snd:active{transform:scale(.96)}
+.ena-snd .sp-e{font-size:15px}
+.ena-mic{margin-top:13px;width:100%;min-height:54px;border-radius:17px;background:linear-gradient(150deg,#ffe1ef,#ffd0e3);border:1.5px solid #ffb3d1;color:#c43b76;font-size:15px;font-weight:900;letter-spacing:-.3px;box-shadow:0 6px 0 #ffc0d8}
+.ena-mic:active{transform:translateY(3px);box-shadow:0 3px 0 #ffc0d8}
+.ena-mic.rec{background:linear-gradient(150deg,#ff8fb1,#ff5f8b);color:#fff;border-color:#ff5f8b;box-shadow:0 6px 0 #d63d68}
+.ena-hint{margin-top:9px;font-size:12px;font-weight:800;color:#8a5a72;background:#fff5fa;border:1.5px dashed #ffc9df;border-radius:14px;padding:10px 12px;line-height:1.65}
+.ena-hint.ok{color:#12866d;background:#f0fdf7;border-color:#b9eeda}
+.ena-acts{display:grid;gap:8px;margin-top:13px}
+.ena-passage{font-size:15px;line-height:2.05;color:#3f4b63;font-weight:600;letter-spacing:-.05px}
+.ena-passage b{color:#15466e}
+.ena-trans{margin-top:11px;padding:12px 13px;border-radius:14px;background:#f8f6ff;border:1.5px dashed #dcd3ff;font-size:12.5px;color:#5f5580;line-height:1.85;font-weight:700}
+.ena-wordbig{font-size:38px;font-weight:900;color:#15466e;letter-spacing:-1px;text-align:center;word-break:break-word}
+.ena-wordko{font-size:17px;font-weight:900;color:#a85a1a;text-align:center;margin-top:4px}
+.ena-inrow{display:flex;gap:8px;margin-top:12px}
+.ena-inrow input{flex:1;min-width:0;height:54px;border-radius:16px;border:2px solid var(--line-2);background:#fff;padding:0 14px;font-size:19px;font-weight:800;color:#15466e;font-family:inherit;letter-spacing:.5px}
+.ena-inrow input:focus{outline:0;border-color:#8f7bff;box-shadow:0 0 0 4px rgba(143,123,255,.15)}
+.ena-inrow button{flex:0 0 auto;min-width:96px;height:54px;border-radius:16px;background:linear-gradient(150deg,#8f7bff,#6b4ee8);color:#fff;font-size:14px;font-weight:900;box-shadow:0 5px 0 #5334c9}
+.ena-inrow button:active{transform:translateY(3px);box-shadow:0 2px 0 #5334c9}
+.ena-flip{position:relative;min-height:240px;border-radius:22px;perspective:900px;cursor:pointer}
+.ena-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;border:2px solid #c9e2ff;background:linear-gradient(160deg,#eef8ff,#e6f1ff);transition:transform .5s cubic-bezier(.3,.9,.4,1)}
+.ena-face.back{transform:rotateY(180deg);border-color:#ffe0bc;background:linear-gradient(160deg,#fff8ec,#ffefd9)}
+.ena-flip.flip .ena-face.front{transform:rotateY(-180deg)}
+.ena-flip.flip .ena-face.back{transform:rotateY(0deg)}
+.ena-face .ef-e{font-size:38px}
+.ena-face .ef-t{font-size:15px;font-weight:900;color:#7fa8c8;letter-spacing:-.2px}
+.ena-face .ef-ex{font-size:12.5px;font-weight:800;color:#8a6a52;line-height:1.6}
+.ena-face .ef-ex b{display:block;font-size:16px;font-weight:900;color:#15466e;letter-spacing:-.2px;margin-bottom:2px}
+.ena-talkrow{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:11px 13px;text-align:left;box-shadow:var(--sh-s);width:100%}
+.ena-talkrow.done{background:#f2fdf8;border-color:#bfeada}
+.ena-talkrow b{display:block;font-size:14px;letter-spacing:-.3px}
+.ena-talkrow small{display:block;font-size:11px;color:var(--ink-3);font-weight:800}
+.ena-chat{display:flex;flex-direction:column;gap:9px;margin:12px 0}
+.ena-msg{max-width:92%;padding:11px 13px;border-radius:18px;font-size:14.5px;line-height:1.6;box-shadow:var(--sh-s)}
+.ena-msg.npc{background:#fff;border:1.5px solid var(--line);align-self:flex-start;border-bottom-left-radius:7px}
+.ena-msg.me{background:linear-gradient(150deg,#eaf4ff,#dcecff);border:1.5px solid #c9e2ff;align-self:flex-end;border-bottom-right-radius:7px}
+.ena-msg .em-en{font-weight:800;letter-spacing:-.2px}
+.ena-msg .em-ko{font-size:11.5px;color:var(--ink-3);margin-top:3px;font-weight:700}
+.ena-blank{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:16px;font-weight:800;color:#15466e;background:#f8f6ff;border:1.5px dashed #dcd3ff;border-radius:14px;padding:11px 13px;margin-top:10px}
+.ena-blank .eb-line{width:54px;height:3px;border-radius:2px;background:#8f7bff;display:inline-block;transform:translateY(4px)}
+.ena-res{margin-top:14px;padding:18px;border-radius:24px;background:linear-gradient(150deg,#f0fdf7,#f4f0ff);border:1.5px solid #c9efe2;text-align:center}
+.ena-res .er-n{font-size:34px;font-weight:900;color:#157a5c;letter-spacing:-1px}
+.ena-res p{margin:4px 0 0;font-size:12.5px;font-weight:800;color:#6b8f83}
+.ena-ground{display:flex;gap:8px;margin-top:12px}
+.ena-ground button{flex:1;min-height:52px;border-radius:16px;font-size:13.5px;font-weight:900}
+.ena-ground .eg-main{background:linear-gradient(150deg,#63d3b4,#2eb37a);color:#fff;box-shadow:0 5px 0 #1f9463}
+.ena-ground .eg-sub{background:#fff;border:1.5px solid var(--line-2);color:var(--ink-2);box-shadow:0 5px 0 #f0e3d6}
+.ena-ground button:active{transform:translateY(3px);box-shadow:none}
+.ena-guide{display:grid;gap:8px;margin-top:14px}
+@media (min-width:640px){.ena-guide{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.egu{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:16px;background:#fff;border:1.5px solid var(--line);box-shadow:var(--sh-s)}
+.egu b{flex:0 0 24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:12px;color:#fff;background:linear-gradient(150deg,#a48bff,#7c5cf0)}
+.egu span{font-size:12.5px;font-weight:900;color:var(--ink-2);letter-spacing:-.2px;line-height:1.5}
+.egu span small{display:block;font-size:10.5px;font-weight:800;color:var(--ink-3)}
+.ena-wrap > .dots{margin-top:14px}
+
+/* 진입 경로 · 폭 정리 */
+.lab-wrap{max-width:900px;margin:0 auto}
+.ena-wrap{max-width:880px;margin:0 auto}
+.dquick button.q-sci{background:linear-gradient(180deg,#fff,#f4f0ff);border-color:#e2daff}
+.dquick button.q-ena{background:linear-gradient(180deg,#fff,#eef8ff);border-color:#d3e8ff}
+.dbk-sci{background:linear-gradient(140deg,#4c3fb0,#7c5cf0 62%,#b7a4ff)}
+.dbk-ena{background:linear-gradient(140deg,#0f6f8f,#2aa3c4 58%,#8fe0ef)}
+@media (max-width:560px){
+  .lab-ctl{grid-template-columns:1fr 1fr}
+  .lab-ctl .lab-btn.play{grid-column:1 / -1}
+  .ena-path{gap:6px;padding:11px 8px}
+  .ena-stone{padding:8px 3px 7px}
+  .ena-stone small{display:none}
+  .ena-big{font-size:23px}
+}
+
 </style>
 </head>
 <body>
@@ -3425,6 +3648,8 @@ body.wx-mode #main{padding-bottom:88px}
         <button data-dnav="break" type="button">쉬는시간</button>
         <button data-dnav="lit" type="button">문해력</button>
         <button data-dnav="wsat" type="button">모의평가</button>
+        <button data-dnav="lab" type="button">🔬 실험실</button>
+        <button data-dnav="ena" type="button">🎧 영어</button>
       </div>
       <div class="dnav-tools">
         <button data-dnav="avatar" type="button" aria-label="아바타 상점"><span class="dt-e">🦎</span><span class="dt-t">아바타</span></button>
@@ -22860,6 +23085,1942 @@ function wpToBank(list, g) {
       return { checked: checked, bad: bad.slice(0, 40) };
     }
   };
+
+  /* ============================================================
+     🔬 과학 실험실 (인터랙티브 SVG 실험 8종)
+     ============================================================ */
+  var LAB_KEY = "study23.sci.v1";
+  var LAB = { done: {}, quiz: {} };
+  (function () {
+    try {
+      var raw = localStorage.getItem(LAB_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === "object") { LAB.done = o.done || {}; LAB.quiz = o.quiz || {}; }
+    } catch (e) {}
+  })();
+  function labSave() { try { localStorage.setItem(LAB_KEY, JSON.stringify(LAB)); } catch (e) {} }
+  var labCur = 0, labStep = 0, labTimers = [], labPlaying = false, labExplainOn = false;
+
+  function lq1(r, s) { return r ? r.querySelector(s) : null; }
+  function lset(r, s, p, v) { var el = lq1(r, s); if (el) el.style[p] = v; return el; }
+  function lopa(r, s, v) { return lset(r, s, "opacity", v); }
+  function ltrn(r, s, v) { return lset(r, s, "transform", v); }
+  function lfill(r, s, v) { var el = lq1(r, s); if (el) el.setAttribute("fill", v); return el; }
+
+  function labArrow(x1, y1, x2, y2, c) {
+    var a = Math.atan2(y2 - y1, x2 - x1);
+    var hx = x2 - Math.cos(a) * 10, hy = y2 - Math.sin(a) * 10;
+    var lx = -Math.sin(a) * 6.5, ly = Math.cos(a) * 6.5;
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + hx.toFixed(1) + '" y2="' + hy.toFixed(1) + '" stroke="' + c + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<path d="M' + x2.toFixed(1) + ' ' + y2.toFixed(1) + ' L' + (hx + lx).toFixed(1) + ' ' + (hy + ly).toFixed(1) + ' L' + (hx - lx).toFixed(1) + ' ' + (hy - ly).toFixed(1) + ' Z" fill="' + c + '"/>';
+  }
+  function labSpikes(x, y, dir, n) {
+    var out = "", angs = [-62, -38, -13, 13, 38, 62];
+    for (var i = 0; i < angs.length; i++) {
+      var rr = angs[i] * Math.PI / 180;
+      var len = (n === 3 && (i === 2 || i === 3)) ? 24 : 17;
+      var x2 = x + dir * Math.cos(rr) * len, y2 = y + Math.sin(rr) * len;
+      out += '<line x1="' + x + '" y1="' + y + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#8a99ad" stroke-width="2.2" stroke-linecap="round"/>';
+    }
+    return out;
+  }
+  function labSky(c) {
+    return '<rect x="0" y="0" width="360" height="240" fill="' + (c || "#eef6ff") + '"/>' +
+      '<circle cx="318" cy="34" r="52" fill="#fff" opacity=".55"/><circle cx="42" cy="24" r="34" fill="#fff" opacity=".5"/>';
+  }
+  function labTable(y, c) {
+    return '<rect x="0" y="' + y + '" width="360" height="' + (240 - y) + '" fill="' + (c || "#f3e6d6") + '"/>' +
+      '<rect x="0" y="' + y + '" width="360" height="4" fill="#e5d2bd"/>';
+  }
+
+  var SCI = [
+    /* ---------- 1. 자석의 극 ---------- */
+    {
+      id: "magnet", emoji: "🧲", title: "자석의 극 · 끌고 밀기", tag: "3학년 1학기 · 자석의 이용",
+      steps: [
+        { t: "자석을 철가루에 가까이", d: "자석 양 끝에 철가루가 삐죽삐죽 달라붙어요. 힘이 가장 센 곳이 바로 극이에요." },
+        { t: "다른 극끼리 (N–S)", d: "빨간 N극과 파란 S극은 서로 끌어당겨요. 두 자석이 딱 붙어요." },
+        { t: "같은 극끼리 (N–N)", d: "같은 극끼리는 서로 밀어내요. 자석이 뒤로 밀려나요." },
+        { t: "철가루가 보여 주는 힘", d: "철가루는 양 끝(극)에 많이, 가운데에는 적게 붙어요. 가운데는 힘이 약해요." }
+      ],
+      principle: "자석에는 N극과 S극이 늘 함께 있어요. <b>다른 극은 끌어당기고, 같은 극은 밀어내요.</b> 힘은 가운데보다 양 끝에서 세게 나타나요.",
+      quiz: [
+        { q: "자석의 두 극을 가까이 했을 때 서로 밀어내는 경우는?", choices: ["N극과 N극", "N극과 S극", "S극과 S극과 N극", "자석은 늘 붙기만 해요"], a: 0, ex: "같은 극(N–N, S–S)은 밀어내고, 다른 극(N–S)은 끌어당겨요." },
+        { q: "자석의 힘이 가장 센 곳은 어디일까요?", choices: ["가운데", "양 끝(극)", "자석 뒤쪽", "어디나 같아요"], a: 1, ex: "철가루가 양 끝에 많이 붙는 것처럼 힘은 극에서 가장 세요." },
+        { q: "철가루가 자석 가운데에 적게 붙는 까닭은?", choices: ["가운데는 힘이 약해서", "가운데는 색이 달라서", "가운데는 철이 없어서", "가운데는 무거워서"], a: 0, ex: "자석의 힘은 가운데에서 약하고 양 끝에서 세기 때문이에요." }
+      ],
+      svg: function () {
+        var s = labSky("#eef6ff") + labTable(188);
+        s += '<text x="180" y="34" text-anchor="middle" font-size="13" font-weight="800" fill="#8a9bb5">자석과 철가루</text>';
+        s += '<g class="fil fillL">' + labSpikes(70, 158, -1, 0) + "</g>";
+        s += '<g class="fil fillR">' + labSpikes(166, 158, 1, 0) + "</g>";
+        s += '<g><rect x="70" y="136" width="48" height="44" rx="7" fill="#ef5f5f"/><rect x="118" y="136" width="48" height="44" rx="7" fill="#4a7fe0"/>' +
+          '<text x="94" y="166" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">N</text>' +
+          '<text x="142" y="166" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">S</text></g>';
+        s += '<g class="mB fx rot" style="transform:translateX(150px);opacity:0">' +
+          '<rect x="166" y="136" width="48" height="44" rx="7" fill="#ef5f5f"/><rect x="214" y="136" width="48" height="44" rx="7" fill="#4a7fe0"/>' +
+          '<text x="190" y="166" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">N</text>' +
+          '<text x="238" y="166" text-anchor="middle" font-size="21" font-weight="900" fill="#fff">S</text></g>';
+        s += '<g class="arrAtt fx" style="opacity:0">' + labArrow(176, 118, 206, 118, "#2eb37a") +
+          '<text x="196" y="104" text-anchor="middle" font-size="13" font-weight="900" fill="#2eb37a">끌어당겨요</text></g>';
+        s += '<g class="arrRep fx" style="opacity:0">' + labArrow(236, 118, 206, 118, "#ef5f5f") +
+          '<text x="252" y="104" text-anchor="middle" font-size="13" font-weight="900" fill="#ef5f5f">밀어내요</text></g>';
+        s += '<text x="94" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#8a7fb8">N극</text>';
+        s += '<text x="142" y="214" text-anchor="middle" font-size="12" font-weight="800" fill="#8a7fb8">S극</text>';
+        return '<svg class="lab-art" viewBox="0 0 360 240" role="img" aria-label="자석의 극 실험 그림">' + s + "</svg>";
+      },
+      apply: function (r, n) {
+        var B = lq1(r, ".mB");
+        if (B) {
+          if (n === 0 || n === 3) { B.style.opacity = "0"; B.style.transform = "translateX(150px)"; }
+          else if (n === 1) { B.style.opacity = "1"; B.style.transform = "translateX(0px)"; }
+          else { B.style.opacity = "1"; B.style.transform = "translateX(78px) rotate(180deg)"; }
+        }
+        lopa(r, ".arrAtt", n === 1 ? "1" : "0");
+        lopa(r, ".arrRep", n === 2 ? "1" : "0");
+        lopa(r, ".fillL", (n === 3 || n === 0) ? "1" : ".42");
+        lopa(r, ".fillR", (n === 3 || n === 0) ? "1" : ".42");
+      }
+    },
+    /* ---------- 2. 자석에 붙는 것 ---------- */
+    {
+      id: "attract", emoji: "📎", title: "자석에 붙는 것 · 안 붙는 것", tag: "3학년 1학기 · 물질의 성질",
+      steps: [
+        { t: "물건을 나란히 놓아요", d: "자석 옆에 철로 된 물건과 철이 아닌 물건을 함께 놓았어요." },
+        { t: "철로 된 것은 끌어당겨요", d: "클립, 못, 나사는 철로 만들어서 자석 쪽으로 달려가 붙어요." },
+        { t: "철이 아닌 것은 그대로", d: "연필(나무), 스펀지, 유리컵은 철이 아니라서 움직이지 않아요." },
+        { t: "정리해 볼까요", d: "자석은 철로 된 물건만 끌어당겨요. 쇠붙이처럼 보여도 철이 아니면 붙지 않아요." }
+      ],
+      principle: "자석은 <b>철로 된 물건</b>을 끌어당겨요. 나무·플라스틱·유리·종이로 만든 물건은 붙지 않아요. 알루미늄처럼 금속이어도 철이 아니면 붙지 않아요.",
+      quiz: [
+        { q: "자석에 붙는 물건은 어느 것일까요?", choices: ["나무젓가락", "철 클립", "유리컵", "고무장갑"], a: 1, ex: "철로 만든 클립은 자석에 붙어요. 나무·유리·고무는 붙지 않아요." },
+        { q: "자석에 붙지 않는 물건은?", choices: ["못", "나사", "나무 연필", "철 핀"], a: 2, ex: "연필은 나무로 만들어서 자석에 붙지 않아요." },
+        { q: "자석에 붙는 물건들의 공통점은?", choices: ["가벼워요", "철로 되어 있어요", "색이 있어요", "물에 뜨는 것들이에요"], a: 1, ex: "자석은 철로 된 물건을 끌어당겨요." }
+      ],
+      svg: function () {
+        var s = labSky("#f2fbff") + labTable(196);
+        s += '<g class="mgA"><rect x="26" y="96" width="34" height="52" rx="5" fill="#ef5f5f"/><rect x="26" y="148" width="34" height="52" rx="5" fill="#4a7fe0"/>' +
+          '<text x="43" y="126" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">N</text>' +
+          '<text x="43" y="180" text-anchor="middle" font-size="17" font-weight="900" fill="#fff">S</text></g>';
+        s += '<line x1="176" y1="44" x2="176" y2="196" stroke="#d9e6f5" stroke-width="2" stroke-dasharray="6 7"/>';
+        var iron = [["📎", 74], ["🔩", 122], ["🧷", 170]];
+        iron.forEach(function (it, i) {
+          s += '<text class="fx oi' + i + '" x="126" y="' + (it[1] + 12) + '" text-anchor="middle" font-size="34">' + it[0] + "</text>";
+        });
+        var non = [["✏️", 74], ["🧽", 122], ["🥛", 170]];
+        non.forEach(function (it, i) {
+          s += '<text class="oni' + i + '" x="262" y="' + (it[1] + 12) + '" text-anchor="middle" font-size="34">' + it[0] + "</text>";
+          s += '<text class="fx nox nox' + i + '" x="292" y="' + (it[1] - 2) + '" text-anchor="middle" font-size="20" style="opacity:0">❌</text>';
+        });
+        s += '<text class="fx lbl1" x="126" y="222" text-anchor="middle" font-size="12" font-weight="900" fill="#12866d" style="opacity:0">철로 된 것 → 붙어요</text>';
+        s += '<text class="fx lbl2" x="262" y="222" text-anchor="middle" font-size="12" font-weight="900" fill="#c24040" style="opacity:0">철이 아님 → 그대로</text>';
+        return '<svg class="lab-art" viewBox="0 0 360 240" role="img" aria-label="자석에 붙는 물건 실험 그림">' + s + "</svg>";
+      },
+      apply: function (r, n) {
+        for (var i = 0; i < 3; i++) {
+          var el = lq1(r, ".oi" + i);
+          if (el) el.style.transform = (n === 1 || n === 3) ? "translate(-58px,0)" : "translate(0,0)";
+          lopa(r, ".nox" + i, (n === 2 || n === 3) ? "1" : "0");
+        }
+        lopa(r, ".lbl1", n === 3 ? "1" : "0");
+        lopa(r, ".lbl2", n === 3 ? "1" : "0");
+      }
+    },
+    /* ---------- 3. 그림자 크기 ---------- */
+    {
+      id: "shadow", emoji: "🔦", title: "그림자 크기 변화", tag: "3학년 2학기 그림자와 거울 · 2학년 여름 '그림자'",
+      steps: [
+        { t: "손전등을 비춰요", d: "벽 쪽으로 손전등을 비추면 빛이 곧게 나아가요." },
+        { t: "물체를 손전등 가까이", d: "물체가 빛에 가까울수록 빛을 많이 가려서 그림자가 커져요." },
+        { t: "물체를 벽 가까이", d: "물체가 벽에 가까울수록 그림자가 작아져요." },
+        { t: "그림자가 생기는 까닭", d: "빛은 물체를 지나가지 못해요. 물체 뒤에 빛이 닿지 않는 곳이 생기고, 그곳이 어두운 그림자가 돼요." }
+      ],
+      principle: "빛은 곧게 나아가다가 물체를 만나면 지나가지 못해요. 그래서 <b>물체 뒤에 그림자</b>가 생겨요. 물체가 빛에 가까우면 그림자가 커지고, 벽에 가까우면 작아져요.",
+      quiz: [
+        { q: "물체를 손전등에 가까이 하면 그림자는?", choices: ["커져요", "작아져요", "없어져요", "색이 생겨요"], a: 0, ex: "물체가 빛에 가까울수록 빛을 많이 가려 그림자가 커져요." },
+        { q: "그림자가 생기는 까닭은?", choices: ["빛이 물체를 지나가지 못해서", "물체가 검은색이라서", "바람이 불어서", "그림자가 물체를 만드는 것이라서"], a: 0, ex: "빛이 물체를 지나가지 못해 물체 뒤가 어두워지는 것이 그림자예요." },
+        { q: "손전등과 물체 사이를 더 멀리 하면 그림자는?", choices: ["커져요", "작아져요", "그대로예요", "두 개가 돼요"], a: 1, ex: "물체가 빛에서 멀어지면 빛을 덜 가려서 그림자가 작아져요." }
+      ],
+      svg: function () {
+        var s = labSky("#f7f2ff");
+        s += '<rect x="306" y="20" width="18" height="200" rx="4" fill="#d8d0ea"/><rect x="306" y="20" width="6" height="200" fill="#c9bfe0"/>';
+        s += '<polygon class="beam fx" points="70,126 300,44 300,208" fill="#ffe9a8" opacity=".5"/>';
+        s += '<g class="sh fx" style="transform-box:view-box;transform-origin:312px 120px"><ellipse cx="312" cy="120" rx="5.5" ry="38" fill="#4b3f6b" opacity=".5"/></g>';
+        s += '<g class="obj fx"><text x="180" y="146" text-anchor="middle" font-size="42">🧸</text></g>';
+        s += '<g><rect x="34" y="112" width="30" height="30" rx="6" fill="#4d7ecb"/><polygon points="64,112 82,127 64,142" fill="#ffe08a"/>' +
+          '<rect x="20" y="118" width="16" height="18" rx="4" fill="#3b66ab"/>' +
+          '<path d="M30 122 h26" stroke="#fff" stroke-width="3" stroke-dasharray="3 4"/></g>';
+        s += '<text x="52" y="164" text-anchor="middle" font-size="12" font-weight="900" fill="#5b6f8c">손전등</text>';
+        s += '<text x="288" y="228" text-anchor="end" font-size="12" font-weight="900" fill="#6d5b8a">벽</text>';
+        return '<svg class="lab-art" viewBox="0 0 360 240" role="img" aria-label="그림자 크기 실험 그림">' + s + "</svg>";
+      },
+      apply: function (r, n) {
+        var obj = lq1(r, ".obj"), sh = lq1(r, ".sh"), beam = lq1(r, ".beam");
+        var ox = 180, k = 0.9;
+        if (n === 1) { ox = 118; k = 1.85; }
+        else if (n === 2) { ox = 262; k = 0.48; }
+        if (obj) obj.style.transform = "translate(" + (ox - 180) + "px,0)";
+        if (sh) sh.style.transform = "scaleY(" + k + ")";
+        if (beam) beam.style.opacity = "0.5";
+        lopa(r, ".nte", n === 3 ? "1" : "0");
+      }
+    },
+    /* ---------- 4. 물의 상태 변화 ---------- */
+    {
+      id: "water", emoji: "💧", title: "물의 상태 변화 · 증발과 응결", tag: "3학년 2학기 물질의 상태 · 2학년 겨울 '물과 얼음'",
+      steps: [
+        { t: "물이 담긴 컵을 따뜻한 곳에", d: "햇빛이 따뜻한 곳에 물컵을 두었어요." },
+        { t: "물이 수증기로 변해요 (증발)", d: "물이 눈에 보이지 않는 수증기로 변해 공기 중으로 흩어져요. 그래서 물이 줄어요." },
+        { t: "차가운 유리판을 대면 (응결)", d: "위로 올라간 수증기가 차가운 유리판을 만나 작은 물방울로 맺혀요." },
+        { t: "물방울이 다시 떨어져요", d: "물방울이 커지면 무거워져서 아래로 떨어져요. 물은 이렇게 계속 상태를 바꿔요." }
+      ],
+      principle: "물은 <b>액체 → 기체(수증기)</b>로 변하기도 하고(증발), <b>기체 → 액체(물방울)</b>로 다시 변하기도 해요(응결). 따뜻해지면 증발이 빨라지고, 차가워지면 응결이 일어나요.",
+      quiz: [
+        { q: "물이 수증기로 변하는 것을 무엇이라고 할까요?", choices: ["증발", "응결", "용해", "결빙"], a: 0, ex: "액체인 물이 기체인 수증기로 변하는 것은 증발이에요." },
+        { q: "차가운 유리판에 물방울이 맺히는 까닭은?", choices: ["수증기가 차가워져 물이 되어서", "유리판에 물이 묻어 있어서", "물이 얼어서", "빛이 반사돼서"], a: 0, ex: "수증기가 차가운 곳을 만나 액체인 물방울로 변하는 것을 응결이라고 해요." },
+        { q: "빨래가 마르는 것은 어떤 변화 때문일까요?", choices: ["증발", "응결", "녹기", "얼기"], a: 0, ex: "빨래의 물이 수증기로 변해 공기 중으로 흩어지는 증발 때문이에요." }
+      ],
+      svg: function () {
+        var s = labSky("#f2fbff");
+        s += '<circle class="spin" cx="316" cy="36" r="20" fill="#ffd166" opacity=".9"/>';
+        s += '<path d="M132 108 h96 l-8 84 a10 10 0 0 1 -10 9 h-60 a10 10 0 0 1 -10 -9 z" fill="#e8f7ff" opacity=".85"/>';
+        s += '<rect class="wtr fx" x="138" y="150" width="84" height="48" fill="#5bb8f0" style="transform-box:fill-box;transform-origin:bottom"/>';
+        s += '<path d="M132 108 h96 l-8 84 a10 10 0 0 1 -10 9 h-60 a10 10 0 0 1 -10 -9 z" fill="none" stroke="#9fd6f2" stroke-width="3"/>';
+        var vap = [[152, 140], [176, 136], [200, 142], [224, 136], [164, 130], [212, 128], [186, 134], [236, 134]];
+        vap.forEach(function (v, i) {
+          s += '<circle class="vapor vp' + i + '" cx="' + v[0] + '" cy="' + v[1] + '" r="' + (5 + (i % 3)) + '" fill="#8fd0f0" style="animation-delay:' + (i * .28) + 's"/>';
+        });
+        s += '<g class="fx va" style="opacity:0">' + labArrow(156, 148, 156, 96, "#59a8f5") + labArrow(180, 148, 180, 86, "#59a8f5") + labArrow(204, 148, 204, 96, "#59a8f5") + "</g>";
+        s += '<g class="lid fx" style="opacity:0"><rect x="122" y="96" width="116" height="11" rx="5" fill="#cfe8ff"/><rect x="122" y="96" width="116" height="4" rx="2" fill="#eaf5ff"/></g>';
+        var drops = [[146, 112], [168, 112], [192, 112], [214, 112]];
+        drops.forEach(function (d, i) {
+          s += '<circle class="drop dp' + i + '" cx="' + d[0] + '" cy="' + d[1] + '" r="4.2" fill="#7cc6f0" style="animation-delay:' + (i * .45) + 's"/>';
+        });
+        var dots = [[150, 110], [174, 110], [198, 110], [220, 110], [162, 112], [208, 110]];
+        dots.forEach(function (d, i) {
+          s += '<circle class="dotfx dtx' + i + '" cx="' + d[0] + '" cy="' + d[1] + '" r="3.2" fill="#9ad9f7" style="opacity:0"/>';
+        });
+        s += '<text x="180" y="226" text-anchor="middle" font-size="12" font-weight="900" fill="#5b8ba8">따뜻한 곳 · 유리컵</text>';
+        return '<svg class="lab-art" viewBox="0 0 360 240" role="img" aria-label="물의 상태 변화 실험 그림">' + s + "</svg>";
+      },
+      apply: function (r, n) {
+        var w = lq1(r, ".wtr");
+        if (w) w.style.transform = "scaleY(" + (n === 0 ? 1 : n === 1 ? 0.62 : n === 2 ? 0.5 : 0.72) + ")";
+        for (var i = 0; i < 8; i++) {
+          var v = lq1(r, ".vp" + i);
+          if (v) v.classList.toggle("on", n === 1 || n === 2);
+        }
+        lopa(r, ".va", n === 1 ? "1" : "0");
+        lopa(r, ".lid", n >= 2 ? "1" : "0");
+        for (var j = 0; j < 6; j++) lopa(r, ".dtx" + j, n >= 2 ? "1" : "0");
+        for (var k = 0; k < 4; k++) {
+          var d = lq1(r, ".dp" + k);
+          if (d) d.classList.toggle("on", n === 3);
+        }
+      }
+    },
+    /* ---------- 5. 소리의 진동 ---------- */
+    {
+      id: "sound", emoji: "🥁", title: "소리의 진동", tag: "3학년 2학기 · 소리의 성질",
+      steps: [
+        { t: "북을 준비해요", d: "북 위에 가벼운 콩을 올려 두었어요." },
+        { t: "북을 두드리면 가죽이 떨려요", d: "북 가죽이 빠르게 오르내리며 떨려요. 이 떨림을 진동이라고 해요." },
+        { t: "떨림이 공기를 타고 귀까지", d: "북의 떨림이 공기를 흔들어 퍼져 나가고, 우리 귀가 그 떨림을 소리로 느껴요." },
+        { t: "세게 치면 크게, 약하게 치면 작게", d: "떨림이 크면 큰 소리, 떨림이 작으면 작은 소리가 나요." }
+      ],
+      principle: "소리는 <b>물체의 떨림(진동)</b>이 공기를 통해 우리 귀까지 전해져 들리는 것이에요. <b>떨림이 클수록 큰 소리</b>가 나요. 소리는 공기가 없는 곳에서는 잘 전해지지 않아요.",
+      quiz: [
+        { q: "소리는 무엇이 떨려서 생길까요?", choices: ["물체의 떨림(진동)", "빛", "바람의 색", "그림자"], a: 0, ex: "북을 칠 때 가죽이 떨리듯, 물체의 떨림이 소리를 만들어요." },
+        { q: "북을 세게 치면 소리는 어떻게 될까요?", choices: ["더 커져요", "더 작아져요", "들리지 않아요", "높아지기만 해요"], a: 0, ex: "떨림이 클수록 큰 소리가 나요." },
+        { q: "북 위의 콩이 위아래로 움직이는 까닭은?", choices: ["북 가죽이 떨려서", "콩이 가벼워서 저절로 움직여서", "바람이 불어서", "콩이 소리를 좋아해서"], a: 0, ex: "북 가죽의 떨림이 콩을 튀게 하는 거예요." }
+      ],
+      svg: function () {
+        var s = labSky("#fff7f0") + labTable(196, "#f7e8d8");
+        s += '<ellipse cx="140" cy="150" rx="66" ry="17" fill="#fff3e0" stroke="#d9b48b" stroke-width="3"/>';
+        s += '<path d="M74 150 v38 a66 17 0 0 0 132 0 v-38" fill="#e7b98d" stroke="#d9a878" stroke-width="3"/>';
+        s += '<ellipse cx="140" cy="188" rx="66" ry="15" fill="#d9a878" opacity=".35"/>';
+        s += '<g class="btop"><ellipse cx="140" cy="150" rx="66" ry="17" fill="#fffaf2" stroke="#d9b48b" stroke-width="3"/></g>';
+        var beans = [[112, 148], [132, 144], [152, 147], [172, 145], [122, 141], [162, 140]];
+        beans.forEach(function (b, i) {
+          s += '<ellipse class="bean bn' + i + '" cx="' + b[0] + '" cy="' + b[1] + '" rx="5.2" ry="4" fill="#8b5e3c" style="animation-delay:' + (i * .07) + 's"/>';
+        });
+        s += '<g class="stick fx" style="transform-box:view-box;transform-origin:196px 18px"><line x1="196" y1="18" x2="196" y2="150" stroke="#c58a52" stroke-width="9" stroke-linecap="round"/><line x1="196" y1="18" x2="196" y2="150" stroke="#d8a874" stroke-width="3" stroke-linecap="round"/></g>';
+        for (var i = 0; i < 3; i++) {
+          s += '<path class="wave wv' + i + '" d="M212 ' + (132 - i * 22) + ' a' + (34 + i * 20) + ' ' + (34 + i * 20) + ' 0 0 1 0 ' + (44 + i * 40) + '" fill="none" stroke="#59a8f5" stroke-width="4" stroke-linecap="round" style="animation-delay:' + (i * .3) + 's;transform-box:fill-box;transform-origin:left center"/>';
+        }
+        s += '<text x="292" y="164" text-anchor="middle" font-size="34">👂</text>';
+        s += '<text x="140" y="222" text-anchor="middle" font-size="12" font-weight="900" fill="#a1785a">북 · 콩</text>';
+        return '<svg class="lab-art" viewBox="0 0 360 240" role="img" aria-label="소리의 진동 실험 그림">' + s + "</svg>";
+      },
+      apply: function (r, n) {
+        for (var i = 0; i < 6; i++) {
+          var b = lq1(r, ".bn" + i);
+          if (b) b.classList.toggle("on", n >= 1);
+        }
+        for (var j = 0; j < 3; j++) {
+          var w = lq1(r, ".wv" + j);
+          if (w) w.classList.toggle("on", n >= 2);
+        }
+        var st = lq1(r, ".stick");
+        if (st) {
+          if (n === 0) st.style.transform = "rotate(-26deg)";
+          else st.style.transform = "rotate(-2deg)";
+        }
+      }
+    },
+    /* ---------- 6. 식물의 한살이 ---------- */
+    {
+      id: "plant", emoji: "🌱", title: "식물의 한살이", tag: "3학년 1학기 · 식물의 한살이",
+      steps: [
+        { t: "씨앗을 심어요", d: "흙 속에 작은 씨앗 한 알을 심었어요." },
+        { t: "싹이 틔어요", d: "물과 따뜻한 햇빛을 받아 씨앗에서 하얀 뿌리와 초록 싹이 나와요." },
+        { t: "줄기와 잎이 자라요", d: "잎이 많아지고 줄기가 길어져요. 잎은 햇빛을 받아 양분을 만들어요." },
+        { t: "꽃이 펴요", d: "자라던 식물에 꽃이 피어요. 꽃가루가 옮겨져 씨앗을 만들 준비를 해요." },
+        { t: "열매가 열리고 씨앗이 생겨요", d: "꽃이 지고 열매가 열려 그 안에 새 씨앗이 생겨요. 그 씨앗에서 다시 싹이 틔어요." }
+      ],
+      principle: "식물은 <b>씨앗 → 싹 → 줄기와 잎 → 꽃 → 열매(씨앗)</b> 순서로 자라요. 이렇게 한 살이를 마치고 다시 씨앗을 남겨 다음 세대로 이어져요.",
+      quiz: [
+        { q: "식물의 한살이 순서로 알맞은 것은?", choices: ["씨앗 → 싹 → 꽃 → 열매", "싹 → 씨앗 → 꽃 → 열매", "씨앗 → 꽃 → 싹 → 열매", "꽃 → 씨앗 → 싹 → 열매"], a: 0, ex: "씨앗에서 싹이 트고 자라서 꽃이 피고 열매를 맺어요." },
+        { q: "꽃이 지고 나면 무엇이 생길까요?", choices: ["열매와 씨앗", "뿌리", "흙", "이슬"], a: 0, ex: "꽃이 진 자리에 열매가 열리고 그 안에 씨앗이 생겨요." },
+        { q: "식물이 자라려면 무엇이 필요할까요?", choices: ["물과 햇빛", "물감", "소금", "전기"], a: 0, ex: "식물은 물, 햇빛, 흙의 양분으로 자라요." }
+      ],
+      svg: function () {
+        var s = labSky("#f0fbff");
+        s += '<circle class="glow" cx="310" cy="40" r="22" fill="#ffd166"/>';
+        s += '<rect x="0" y="178" width="360" height="62" fill="#c9a87c"/><rect x="0" y="178" width="360" height="8" fill="#b18e63"/>';
+        s += '<g class="g1 fx" style="opacity:1"><ellipse cx="180" cy="196" rx="11" ry="8" fill="#8b6b45"/><ellipse cx="178" cy="194" rx="3" ry="2" fill="#6f5335"/></g>';
+        s += '<g class="g2 fx" style="opacity:0;transform-box:view-box;transform-origin:180px 196px">' +
+          '<path d="M180 196 v-30" stroke="#5aa86a" stroke-width="5" stroke-linecap="round"/>' +
+          '<path d="M180 172 q-20 -10 -26 -2" stroke="#7fd18a" stroke-width="0" fill="#7fd18a"/>' +
+          '<ellipse cx="158" cy="170" rx="15" ry="8" fill="#7fd18a" transform="rotate(-20 158 170)"/>' +
+          '<ellipse cx="202" cy="170" rx="15" ry="8" fill="#7fd18a" transform="rotate(20 202 170)"/></g>';
+        s += '<g class="g3 fx" style="opacity:0;transform-box:view-box;transform-origin:180px 196px">' +
+          '<path d="M180 196 v-78" stroke="#4f9a5c" stroke-width="6" stroke-linecap="round"/>' +
+          '<ellipse cx="150" cy="152" rx="20" ry="10" fill="#6fc97d" transform="rotate(-18 150 152)"/>' +
+          '<ellipse cx="212" cy="146" rx="20" ry="10" fill="#6fc97d" transform="rotate(18 212 146)"/>' +
+          '<ellipse cx="156" cy="126" rx="17" ry="9" fill="#84d790" transform="rotate(-16 156 126)"/>' +
+          '<ellipse cx="206" cy="122" rx="17" ry="9" fill="#84d790" transform="rotate(16 206 122)"/></g>';
+        s += '<g class="g4 fx" style="opacity:0;transform-box:view-box;transform-origin:180px 130px">' +
+          '<circle cx="180" cy="108" r="13" fill="#ffcf5c"/><circle cx="180" cy="108" r="6" fill="#ff9f43"/>' +
+          '<ellipse cx="164" cy="98" rx="12" ry="8" fill="#ffb3d1" transform="rotate(-30 164 98)"/>' +
+          '<ellipse cx="196" cy="98" rx="12" ry="8" fill="#ffb3d1" transform="rotate(30 196 98)"/>' +
+          '<ellipse cx="180" cy="88" rx="8" ry="12" fill="#ffc0da"/></g>';
+        s += '<g class="g5 fx" style="opacity:0;transform-box:view-box;transform-origin:180px 150px">' +
+          '<circle cx="180" cy="118" r="17" fill="#ff8b6b"/><circle cx="174" cy="112" r="5" fill="#ffb38f" opacity=".8"/>' +
+          '<path d="M180 101 q7 -9 14 -6" stroke="#5aa86a" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+          '<circle cx="170" cy="126" r="2.4" fill="#ffd166"/><circle cx="188" cy="124" r="2.4" fill="#ffd166"/><circle cx="179" cy="131" r="2.4" fill="#ffd166"/></g>';
+        s += '<text class="fx plbl" x="180" y="228" text-anchor="middle" font-size="12" font-weight="900" fill="#7c5b3c" style="opacity:0">씨앗이 다시 흙으로!</text>';
+        return '<svg class="lab-art" viewBox="0 0 360 240" role="img" aria-label="식물의 한살이 실험 그림">' + s + "</svg>";
+      },
+      apply: function (r, n) {
+        var vis = [".g1", ".g2", ".g3", ".g4", ".g5"];
+        for (var i = 0; i < vis.length; i++) {
+          var el = lq1(r, vis[i]);
+          if (!el) continue;
+          var on = (i === 3) ? (n === 3) : (n >= i);
+          el.style.opacity = on ? "1" : "0";
+          if (i >= 1) el.style.transform = on ? "scale(1)" : "scale(.6)";
+        }
+        lopa(r, ".plbl", n >= 4 ? "1" : "0");
+      }
+    },
+    /* ---------- 7. 식물로 물이 올라가요 ---------- */
+    {
+      id: "stems", emoji: "🌸", title: "식물로 물이 올라가요", tag: "3학년 1학기 · 식물의 구조",
+      steps: [
+        { t: "물에 색소를 넣어요", d: "투명한 물에 빨간 색소를 넣고 저었어요. 물이 분홍색으로 변해요." },
+        { t: "줄기 속 물관을 따라 올라가요", d: "줄기 속 가느다란 관(물관)을 따라 색소 물이 위로 올라가요." },
+        { t: "꽃잎까지 닿아 색이 변해요", d: "물이 꽃잎까지 도착하면 흰 꽃잎이 분홍색으로 물들어요. 뿌리에서 마신 물이 잎·꽃까지 가는 거예요." }
+      ],
+      principle: "식물은 뿌리로 물을 마셔요. 물은 <b>줄기 속 물관</b>을 따라 위로 올라가 잎과 꽃까지 닿아요. 그래서 색소를 넣은 물을 마시면 꽃잎 색이 변해요.",
+      quiz: [
+        { q: "식물에서 물이 올라가는 길은?", choices: ["줄기 속 물관", "잎의 표면", "꽃잎", "뿌리의 끝"], a: 0, ex: "물은 줄기 속 물관을 따라 위로 올라가요." },
+        { q: "흰 꽃에 빨간 색소 물을 주면?", choices: ["꽃잎이 붉게 변해요", "꽃이 시들어요", "아무 변화가 없어요", "씨앗이 생겨요"], a: 0, ex: "색소가 물을 따라 꽃잎까지 가서 색이 변해요." },
+        { q: "식물이 뿌리로 하는 일은?", choices: ["물과 양분을 빨아들여요", "꽃을 피워요", "잎을 만들어요", "씨앗을 옮겨요"], a: 0, ex: "뿌리는 땅 속 물과 양분을 빨아들여 식물을 지탱해요." }
+      ],
+      svg: function () {
+        var s = labSky("#fff5fa") + labTable(200, "#f7e8d8");
+        s += '<path d="M138 140 h84 l-7 50 a9 9 0 0 1 -9 8 h-52 a9 9 0 0 1 -9 -8 z" fill="#fdf3f8" opacity=".9"/>';
+        s += '<rect class="liq fx" x="143" y="160" width="74" height="36" fill="#f3c6d8"/>';
+        s += '<path d="M138 140 h84 l-7 50 a9 9 0 0 1 -9 8 h-52 a9 9 0 0 1 -9 -8 z" fill="none" stroke="#e8c2d4" stroke-width="3"/>';
+        s += '<path d="M180 196 V62" stroke="#8cc47f" stroke-width="7" stroke-linecap="round"/>';
+        s += '<path class="up fx" d="M180 196 V62" stroke="#e8557f" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="134" stroke-dashoffset="134"/>';
+        s += '<g class="fl fx" style="transform-box:view-box;transform-origin:180px 62px">' +
+          '<g class="petals">' +
+          '<ellipse cx="163" cy="44" rx="15" ry="9" fill="#fff"/>' +
+          '<ellipse cx="197" cy="44" rx="15" ry="9" fill="#fff"/>' +
+          '<ellipse cx="180" cy="30" rx="9" ry="14" fill="#fff"/>' +
+          '<ellipse cx="167" cy="58" rx="13" ry="8" fill="#fff" transform="rotate(28 167 58)"/>' +
+          '<ellipse cx="193" cy="58" rx="13" ry="8" fill="#fff" transform="rotate(-28 193 58)"/>' +
+          "</g>" +
+          '<circle cx="180" cy="46" r="7.5" fill="#ffcf5c"/></g>';
+        s += '<g class="tube fx" style="opacity:0"><path d="M286 44 l6 22 h-12 z" fill="#e8557f"/><rect x="282" y="64" width="8" height="16" rx="4" fill="#e8d7e2"/><text x="266" y="100" font-size="11" font-weight="800" fill="#b5738f">색소</text></g>';
+        s += '<text x="180" y="230" text-anchor="middle" font-size="12" font-weight="900" fill="#b5738f">색소 물 · 흰 꽃</text>';
+        return '<svg class="lab-art" viewBox="0 0 360 240" role="img" aria-label="식물 물관 실험 그림">' + s + "</svg>";
+      },
+      apply: function (r, n) {
+        lfill(r, ".liq", n === 0 ? "#f3c6d8" : "#e8557f");
+        var up = lq1(r, ".up");
+        if (up) up.style.strokeDashoffset = n === 0 ? "134" : n === 1 ? "68" : "0";
+        var pet = r.querySelectorAll(".petals ellipse");
+        for (var i = 0; i < pet.length; i++) pet[i].setAttribute("fill", n >= 2 ? "#ff9ec4" : "#ffffff");
+        lopa(r, ".tube", n === 0 ? "1" : "0");
+      }
+    },
+    /* ---------- 8. 녹는 것과 안 녹는 것 ---------- */
+    {
+      id: "dissolve", emoji: "🧂", title: "녹는 것 · 안 녹는 것", tag: "3학년 1학기 물질의 성질 · 2학년 여름 '물놀이'",
+      steps: [
+        { t: "물에 소금을 넣어요", d: "투명한 물에 소금을 한 숟가락 넣었어요. 소금 알갱이가 아래로 가라앉아요." },
+        { t: "저으면 보이지 않게 녹아요 (용해)", d: "젓자 소금이 점점 작아지더니 눈에 보이지 않게 물속에 퍼졌어요. 이것을 용해라고 해요." },
+        { t: "기름을 넣어요", d: "기름을 넣으면 노란 방울이 물 위로 둥둥 떠요." },
+        { t: "기름은 녹지 않고 층이 생겨요", d: "기름은 물에 녹지 않아서 위쪽에 둥글게 모여 층을 만들어요. 섞이지 않는 물질도 있어요." }
+      ],
+      principle: "설탕·소금처럼 <b>물에 녹아 보이지 않게 퍼지는 것</b>도 있고, 기름처럼 <b>녹지 않고 따로 떠 있는 것</b>도 있어요. 녹아도 무게는 사라지지 않고 물속에 그대로 있어요.",
+      quiz: [
+        { q: "물에 넣었을 때 잘 녹는 것은?", choices: ["설탕", "기름", "모래", "돌멩이"], a: 0, ex: "설탕과 소금은 물에 잘 녹아요." },
+        { q: "기름을 물에 넣으면 어떻게 될까요?", choices: ["녹지 않고 위에 떠요", "물속에 완전히 녹아요", "아래로 가라앉아 굳어요", "물이 얼어요"], a: 0, ex: "기름은 물보다 가볍고 서로 섞이지 않아 위에 떠요." },
+        { q: "소금이 물에 녹으면 소금은 없어질까요?", choices: ["물속에 그대로 있어요", "완전히 사라져요", "돌이 돼요", "수증기가 돼요"], a: 0, ex: "눈에 보이지 않을 뿐 소금은 물속에 그대로 녹아 있어요." }
+      ],
+      svg: function () {
+        var s = labSky("#f3fbff") + labTable(184, "#f7e8d8");
+        s += '<path d="M118 96 h124 l-9 76 a10 10 0 0 1 -10 9 h-86 a10 10 0 0 1 -10 -9 z" fill="#eefaff" opacity=".9"/>';
+        s += '<rect class="wtr" x="123" y="126" width="114" height="54" fill="#8fd3f4" opacity=".75"/>';
+        s += '<path d="M118 96 h124 l-9 76 a10 10 0 0 1 -10 9 h-86 a10 10 0 0 1 -10 -9 z" fill="none" stroke="#a9d9ef" stroke-width="3"/>';
+        s += '<g class="salt fx" style="transform-box:view-box;transform-origin:180px 120px">' +
+          '<rect x="168" y="106" width="14" height="14" rx="3" fill="#ffffff" stroke="#d5e6f2" stroke-width="2"/>' +
+          '<rect x="182" y="112" width="11" height="11" rx="2" fill="#ffffff" stroke="#d5e6f2" stroke-width="2"/></g>';
+        var spk = [[168, 132], [188, 126], [178, 146], [196, 140], [162, 148]];
+        spk.forEach(function (p, i) {
+          s += '<circle class="spk sk' + i + '" cx="' + p[0] + '" cy="' + p[1] + '" r="3" fill="#ffffff" style="opacity:0"/>';
+        });
+        var oil = [[150, 112], [172, 108], [196, 111], [214, 108], [162, 106]];
+        oil.forEach(function (o, i) {
+          s += '<ellipse class="oil ol' + i + '" cx="' + o[0] + '" cy="' + o[1] + '" rx="10" ry="7" fill="#ffc94d" style="opacity:0"/>';
+        });
+        s += '<rect class="layer" x="126" y="118" width="108" height="11" rx="5.5" fill="#ffc94d" style="opacity:0"/>';
+        s += '<g class="spn fx" style="transform-box:view-box;transform-origin:250px 150px">' +
+          '<rect x="246" y="88" width="7" height="66" rx="3.5" fill="#c9a17a"/><ellipse cx="249.5" cy="86" rx="9" ry="6" fill="#d8b391"/></g>';
+        s += '<text x="180" y="212" text-anchor="middle" font-size="12" font-weight="900" fill="#5b8ba8">물 · 숟가락</text>';
+        return '<svg class="lab-art" viewBox="0 0 360 240" role="img" aria-label="녹는 것 실험 그림">' + s + "</svg>";
+      },
+      apply: function (r, n) {
+        var salt = lq1(r, ".salt");
+        if (salt) {
+          salt.style.opacity = n === 0 ? "1" : n === 1 ? ".15" : "0";
+          salt.style.transform = n === 0 ? "translate(0,14px)" : "translate(0,0) scale(.4)";
+        }
+        for (var i = 0; i < 5; i++) lopa(r, ".sk" + i, n === 1 ? "1" : "0");
+        for (var j = 0; j < 5; j++) lopa(r, ".ol" + j, n === 2 ? "1" : "0");
+        lopa(r, ".layer", n >= 3 ? "1" : "0");
+      }
+    }
+  ];
+
+  function labQuizHTML() {
+    var ex = SCI[labCur], rec = LAB.quiz[ex.id] || {};
+    var h = "";
+    ex.quiz.forEach(function (q, qi) {
+      var picked = rec[qi];
+      h += '<div class="lab-q" data-lq="' + qi + '"><span class="lq-n">Q' + (qi + 1) + "</span>" +
+        '<div class="lq-t">' + esc(q.q) + "</div>";
+      if (picked == null) {
+        h += '<div class="choices">';
+        q.choices.forEach(function (c, ci) {
+          h += '<button class="choice" data-act="lab-ans" data-q="' + qi + '" data-i="' + ci + '" type="button">' +
+            '<span class="num">' + CIRCLE[ci] + "</span><span>" + esc(c) + "</span></button>";
+        });
+        h += "</div>";
+      } else {
+        h += '<div class="choices">';
+        q.choices.forEach(function (c, ci) {
+          var cls = ci === q.a ? " is-correct" : (ci === picked ? " is-wrong" : "");
+          h += '<button class="choice' + cls + '" type="button" disabled>' +
+            '<span class="num">' + CIRCLE[ci] + "</span><span>" + esc(c) + "</span>" +
+            (ci === q.a ? '<span class="mark">✓</span>' : ci === picked ? '<span class="mark">✕</span>' : "") + "</button>";
+        });
+        h += "</div>";
+        h += '<div class="lq-ex' + (picked === q.a ? "" : " bad") + '">' + (picked === q.a ? "정답이에요! " : "정답은 " + CIRCLE[q.a] + "번이에요. ") + esc(q.ex) + "</div>";
+      }
+      h += "</div>";
+    });
+    return h;
+  }
+  function labQuizDone() {
+    var ex = SCI[labCur], rec = LAB.quiz[ex.id] || {};
+    return ex.quiz.every(function (q, i) { return rec[i] != null; });
+  }
+  function renderLabQuiz() {
+    var box = document.getElementById("labQuiz");
+    if (box) box.innerHTML = labQuizHTML();
+    var done = document.getElementById("labDone");
+    if (done) done.innerHTML = labDoneHTML();
+  }
+  function labDoneHTML() {
+    var ex = SCI[labCur];
+    if (!labQuizDone()) return "";
+    var okAll = ex.quiz.every(function (q, i) { return (LAB.quiz[ex.id] || {})[i] === q.a; });
+    return '<div class="lab-done" data-done="1"><b>' + (okAll ? "🏆 실험 완료! 퀴즈까지 모두 맞혔어요" : "✅ 실험 완료! 틀린 문제는 설명을 다시 읽어 봐요") + "</b>" +
+      "<small>" + esc(ex.title) + " · 완료한 실험 " + Object.keys(LAB.done).length + " / " + SCI.length + "</small></div>";
+  }
+
+  function labApply(n) {
+    var ex = SCI[labCur];
+    if (!ex) return;
+    if (n < 0) n = 0;
+    if (n >= ex.steps.length) n = ex.steps.length - 1;
+    labStep = n;
+    var root = document.getElementById("labSvg");
+    if (root) { try { ex.apply(root, n); } catch (e) {} }
+    var cap = document.getElementById("labCap");
+    if (cap) cap.innerHTML = "<b>" + (n + 1) + "단계 · " + esc(ex.steps[n].t) + "</b><span>" + esc(ex.steps[n].d) + "</span>";
+    var dots = document.querySelectorAll("#labDots button");
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].className = i < n ? "ok" : i === n ? "is-on" : "";
+    }
+  }
+  function labStopPlay() {
+    labTimers.forEach(function (t) { clearTimeout(t); });
+    labTimers = [];
+    labPlaying = false;
+  }
+  function labPlay(reset) {
+    labStopPlay();
+    if (reset) labApply(0);
+    var total = SCI[labCur].steps.length, n = labStep + 1;
+    labPlaying = true;
+    if (n >= total && reset) return;
+    function tick() {
+      if (!document.getElementById("labSvg")) { labStopPlay(); return; }
+      if (n >= total) { labPlaying = false; return; }
+      labApply(n); n++;
+      labTimers.push(setTimeout(tick, 2500));
+    }
+    labTimers.push(setTimeout(tick, 900));
+    sfxTap();
+  }
+  function labExplainToggle() {
+    labExplainOn = !labExplainOn;
+    var box = document.getElementById("labExplain");
+    if (!box) return;
+    if (!labExplainOn) { box.innerHTML = ""; return; }
+    var ex = SCI[labCur], h = '<div class="lab-cap" style="margin-top:10px"><b>📖 단계 설명</b>';
+    ex.steps.forEach(function (s, i) {
+      h += '<span style="margin-top:' + (i ? "7px" : "4px") + '"><b style="display:inline;color:#7c5cf0">' + (i + 1) + "단계</b> " + esc(s.t) + " — " + esc(s.d) + "</span>";
+    });
+    h += "</div>";
+    box.innerHTML = h;
+    labApply(labStep);
+  }
+
+  function labDetailHTML() {
+    var ex = SCI[labCur];
+    var h = '<div class="ena-top"><button class="iconbtn" data-act="lab-back" type="button" aria-label="실험 목록으로">←</button>' +
+      '<div class="ena-title"><b>' + ex.emoji + " " + esc(ex.title) + "</b><small>" + esc(ex.tag) + "</small></div>" +
+      '<span class="qcount">' + (labCur + 1) + " / " + SCI.length + "</span></div>";
+    h += '<div class="lab-wrap">';
+    h += '<div class="lab-stage" id="labStage">' + ex.svg("d").replace("<svg ", '<svg id="labSvg" ') + "</div>";
+    h += '<div class="lab-ctl">' +
+      '<button class="lab-btn play" data-act="lab-play" type="button">▶ 실험 시작</button>' +
+      '<button class="lab-btn re" data-act="lab-again" type="button">↺ 다시 보기</button>' +
+      '<button class="lab-btn ex" data-act="lab-explain" type="button">📖 단계 설명</button></div>';
+    h += '<div class="lab-cap" id="labCap"></div>';
+    h += '<div class="lab-dots" id="labDots">';
+    ex.steps.forEach(function (s, i) {
+      h += '<button data-act="lab-jump" data-i="' + i + '" type="button" aria-label="' + (i + 1) + '단계">' + (i + 1) + "</button>";
+    });
+    h += "</div>";
+    h += '<div id="labExplain"></div>';
+    h += '<div class="lab-principle"><h4>💡 실험 원리</h4><p>' + ex.principle + "</p></div>";
+    h += '<div class="lab-sect">✅ 확인 퀴즈 <small>' + ex.quiz.length + "문항 · 눌러서 답하기</small></div>";
+    h += '<div id="labQuiz">' + labQuizHTML() + "</div>";
+    h += '<div id="labDone">' + labDoneHTML() + "</div>";
+    h += '<div class="ena-ground"><button class="eg-sub" data-act="lab-back" type="button">실험 목록</button>' +
+      '<button class="eg-main" data-act="lab-next" type="button">다음 실험 →</button></div>';
+    h += "</div>";
+    return h;
+  }
+
+  function renderLab() {
+    document.body.classList.add("dash-wide");
+    var h = '<div class="lab-head"><h2>🔬 과학 실험실</h2><p>눌러서 움직이는 실험 ' + SCI.length + "가지 · 인터넷 없이 바로 · 2·3학년 과학</p></div>";
+    h += '<div class="lab-note"><span>🌱</span><span>영상 대신 직접 돌려 보는 실험이에요. <b>▶ 실험 시작</b>을 누르면 그림이 단계별로 움직여요. 설명을 읽고 확인 퀴즈까지 풀면 완료!</span></div>';
+    h += '<div class="lab-grid">';
+    SCI.forEach(function (ex, i) {
+      var done = !!LAB.done[ex.id];
+      h += '<button class="lab-card' + (done ? " is-done" : "") + '" data-act="lab-open" data-i="' + i + '" type="button">' +
+        (done ? '<span class="lab-badge">완료 ✓</span>' : "") +
+        '<span class="lab-thumb">' + ex.svg("t" + i) + "</span>" +
+        "<b>" + ex.emoji + " " + esc(ex.title) + "</b><small>" + esc(ex.tag) + "</small>" +
+        '<span class="lab-go">실험하기 →</span></button>';
+    });
+    h += "</div>";
+    h += '<div class="lab-note" style="margin-top:14px"><span>🎯</span><span>실험을 모두 마치면 <b>' + SCI.length + "가지 원리</b>를 직접 확인한 거예요. 과학 시간에 배운 낱말(증발·응결·진동·용해·물관)도 함께 익혀요.</span></div>";
+    main.innerHTML = h;
+    var thumbs = main.querySelectorAll(".lab-thumb svg");
+    for (var i = 0; i < thumbs.length; i++) { try { SCI[i].apply(thumbs[i], 0); } catch (e) {} }
+  }
+
+  function openLab(cur) {
+    labStopPlay();
+    labCur = (cur == null) ? labCur : cur;
+    labExplainOn = false;
+    setView("lab");
+    if (cur == null) { renderLab(); }
+    else {
+      labStep = 0;
+      main.innerHTML = labDetailHTML();
+      labApply(0);
+    }
+    window.scrollTo(0, 0);
+    sfxTap();
+  }
+
+  function labAnswer(qi, ci) {
+    var ex = SCI[labCur];
+    var rec = LAB.quiz[ex.id] || (LAB.quiz[ex.id] = {});
+    if (rec[qi] != null) return;
+    rec[qi] = ci;
+    labSave();
+    if (ci === ex.quiz[qi].a) { sfxCorrect(); addXP(state.grade, 4); addCoins(2); }
+    else sfxWrong();
+    renderLabQuiz();
+    if (labQuizDone() && !LAB.done[ex.id]) {
+      LAB.done[ex.id] = 1;
+      labSave();
+      addXP(state.grade, 12);
+      addCoins(8);
+      addDaily(state.grade, ex.quiz.length);
+      confetti(42);
+      sfxClear();
+      toast("🎉 실험 완료! +12 XP · +8🪙");
+      renderLabQuiz();
+    }
+  }
+
+  /* ============================================================
+     🎧 영어 6단계 아카데미
+     ============================================================ */
+  var ENA_KEY = "study23.ena.v1";
+  var ENA = { lv: "starter", step: "listen", scr: "home", p: {} };
+  (function () {
+    try {
+      var raw = localStorage.getItem(ENA_KEY);
+      if (!raw) return;
+      var o = JSON.parse(raw);
+      if (o && typeof o === "object") {
+        if (o.lv) ENA.lv = o.lv;
+        if (o.step) ENA.step = o.step;
+        if (o.p && typeof o.p === "object") ENA.p = o.p;
+      }
+    } catch (e) {}
+  })();
+  function enaSave() {
+    try { localStorage.setItem(ENA_KEY, JSON.stringify({ lv: ENA.lv, step: ENA.step, p: ENA.p })); } catch (e) {}
+  }
+
+  var EN_LV = [
+    { key: "starter", name: "Starter", ko: "인사 · 기초 낱말", emoji: "🌱" },
+    { key: "builder", name: "Builder", ko: "문장 · 일상 회화", emoji: "🚀" },
+    { key: "master", name: "Master", ko: "긴 글 · 자신 있게", emoji: "👑" }
+  ];
+  var EN_STEP = [
+    { key: "listen", no: "①", emoji: "🎧", name: "리스닝", sub: "듣고 뜻 고르기", desc: "원어민 발음을 듣고 알맞은 뜻·그림을 골라요. 몇 번이든 다시 들을 수 있어요." },
+    { key: "speak", no: "②", emoji: "🗣️", name: "스피킹", sub: "따라 말하기", desc: "원어민 발음을 듣고 따라 말해요. 마이크로 자동 판정하고, 내 목소리도 녹음해 들어 볼 수 있어요." },
+    { key: "read", no: "③", emoji: "📖", name: "리딩", sub: "짧은 글 읽기", desc: "짧은 영어 글을 읽고 내용을 묻는 문제를 풀어요. 해석과 듣기도 함께 볼 수 있어요." },
+    { key: "grammar", no: "④", emoji: "📐", name: "문법", sub: "패턴 익히기", desc: "초등 필수 문법 패턴을 빈칸 문제로 익혀요. 틀리면 바로 설명을 읽어요." },
+    { key: "word", no: "⑤", emoji: "🔤", name: "영단어", sub: "카드 · 스펠링", desc: "낱말 카드로 뜻을 익히고, 스펠링 문제로 정확히 쓰는 힘을 길러요." },
+    { key: "talk", no: "⑥", emoji: "💬", name: "회화", sub: "상황 역할극", desc: "인사 · 주문 · 길 묻기 · 학교 · 쇼핑 상황에서 알맞게 대답하고 빈칸을 채워요." }
+  ];
+  function enaStepOf(k) {
+    for (var i = 0; i < EN_STEP.length; i++) if (EN_STEP[i].key === k) return EN_STEP[i];
+    return EN_STEP[0];
+  }
+  function enaLvOf(k) {
+    for (var i = 0; i < EN_LV.length; i++) if (EN_LV[i].key === k) return EN_LV[i];
+    return EN_LV[0];
+  }
+
+  var ENA_FILL = ["name", "like", "want", "have", "please", "thank", "school", "apple", "happy", "come",
+    "help", "water", "today", "together", "sorry", "borrow", "order", "take", "time", "ready",
+    "sure", "book", "friend", "good", "much", "many", "here", "there", "morning", "happy"];
+
+  var EN_DATA = {
+    /* ================= STARTER ================= */
+    starter: {
+      listen: [
+        { en: "Hello! My name is Mina.", ko: "안녕! 내 이름은 미나야.", opts: [{ t: "안녕! 내 이름은 미나야.", e: "🙋‍♀️", ok: 1 }, { t: "안녕! 나는 아홉 살이야.", e: "9️⃣" }, { t: "안녕! 만나서 반가워.", e: "🤝" }], ex: "My name is ~ 는 내 이름을 말할 때 쓰는 표현이에요." },
+        { en: "I have two apples.", ko: "나는 사과가 두 개 있어요.", opts: [{ t: "사과가 두 개 있어요", e: "🍎🍎", ok: 1 }, { t: "사과가 한 개 있어요", e: "🍎" }, { t: "사과를 좋아하지 않아요", e: "🚫" }], ex: "two는 '둘'이라는 숫자예요." },
+        { en: "Open the door, please.", ko: "문을 열어 주세요.", opts: [{ t: "문을 열어 주세요", e: "🚪", ok: 1 }, { t: "창문을 닫아 주세요", e: "🪟" }, { t: "불을 켜 주세요", e: "💡" }], ex: "open은 '열다', door는 '문'이에요." },
+        { en: "It is raining today.", ko: "오늘은 비가 와요.", opts: [{ t: "오늘은 비가 와요", e: "🌧️", ok: 1 }, { t: "오늘은 눈이 와요", e: "❄️" }, { t: "오늘은 날씨가 맑아요", e: "☀️" }], ex: "raining은 '비가 오는'이라는 뜻이에요." },
+        { en: "I like dogs.", ko: "나는 개를 좋아해요.", opts: [{ t: "나는 개를 좋아해요", e: "🐶", ok: 1 }, { t: "나는 고양이를 좋아해요", e: "🐱" }, { t: "나는 토끼를 좋아해요", e: "🐰" }], ex: "like는 '좋아하다'예요. dogs는 개 여러 마리라는 뜻이에요." },
+        { en: "Sit down, please.", ko: "앉아 주세요.", opts: [{ t: "앉아 주세요", e: "🪑", ok: 1 }, { t: "일어나 주세요", e: "🧍" }, { t: "걸어 주세요", e: "🚶" }], ex: "sit down은 '앉다'예요." }
+      ],
+      speak: [
+        { en: "Hello, nice to meet you.", ko: "안녕, 만나서 반가워.", tip: "처음 만난 사람에게 하는 인사예요." },
+        { en: "My name is Jinu.", ko: "내 이름은 지누야.", tip: "이름을 말할 때 My name is를 써요." },
+        { en: "I am nine years old.", ko: "나는 아홉 살이야.", tip: "나이는 I am ~ years old로 말해요." },
+        { en: "This is my friend.", ko: "이쪽은 내 친구야.", tip: "사람을 소개할 때 This is ~를 써요." },
+        { en: "Thank you very much.", ko: "정말 고마워.", tip: "very much를 붙이면 더 정중해져요." },
+        { en: "See you tomorrow.", ko: "내일 봐.", tip: "헤어질 때 하는 인사예요." }
+      ],
+      read: [
+        {
+          title: "My Cat", titleKo: "나의 고양이",
+          text: "I have a cat. Her name is Bomi. She is white and small. She likes fish. She sleeps on my bed every night.",
+          ko: "나는 고양이가 있어요. 이름은 보미예요. 보미는 하얗고 작아요. 생선을 좋아해요. 매일 밤 내 침대 위에서 자요.",
+          q: [
+            { q: "What is the cat's name?", choices: ["Bomi", "Mina", "Coco"], a: 0, ex: "Her name is Bomi. 에서 이름이 보미임을 알 수 있어요." },
+            { q: "What does Bomi like?", choices: ["fish", "milk", "apples"], a: 0, ex: "She likes fish. 라고 했어요." }
+          ]
+        },
+        {
+          title: "My School Day", titleKo: "나의 학교생활",
+          text: "I go to school at eight. I study Korean and math. I eat lunch with my friends. I go home at three.",
+          ko: "나는 여덟 시에 학교에 가요. 국어와 수학을 공부해요. 친구들과 점심을 먹어요. 세 시에 집에 가요.",
+          q: [
+            { q: "When does the writer go to school?", choices: ["at eight", "at nine", "at three"], a: 0, ex: "I go to school at eight. 이라고 했어요." },
+            { q: "Who does the writer eat lunch with?", choices: ["friends", "the teacher", "mom"], a: 0, ex: "I eat lunch with my friends. 라고 했어요." }
+          ]
+        },
+        {
+          title: "Rainy Day", titleKo: "비 오는 날",
+          text: "Today is rainy. I have a yellow umbrella. I jump in the puddles. My shoes are wet, but I am happy.",
+          ko: "오늘은 비가 와요. 나는 노란 우산이 있어요. 물웅덩이에서 뛰어요. 신발은 젖었지만 기분은 좋아요.",
+          q: [
+            { q: "What color is the umbrella?", choices: ["yellow", "blue", "red"], a: 0, ex: "I have a yellow umbrella. 라고 했어요." },
+            { q: "How does the writer feel?", choices: ["happy", "sad", "angry"], a: 0, ex: "but I am happy 라고 했어요." }
+          ]
+        }
+      ],
+      grammar: [
+        { q: "I have ___ apple.", choices: ["a", "an", "the", "some"], a: 1, ex: "apple은 모음(a,e,i,o,u) 소리로 시작해서 an을 써요." },
+        { q: "She ___ my sister.", choices: ["am", "is", "are", "be"], a: 1, ex: "she(그녀)에는 is를 써요. I am, you are, he/she/it is." },
+        { q: "I have two ___.", choices: ["book", "books", "bookes", "book's"], a: 1, ex: "여러 개면 명사 뒤에 -s를 붙여요. book → books." },
+        { q: "___ is my bag. (가까이 있는 것)", choices: ["This", "These", "That", "Those"], a: 0, ex: "가까운 하나는 this, 가까운 여럿은 these예요." },
+        { q: "He ___ soccer every day.", choices: ["play", "plays", "playing", "played"], a: 1, ex: "he/she/it 뒤 동사에는 -s를 붙여요. play → plays." },
+        { q: "The cat is ___ the box. (상자 안에)", choices: ["in", "on", "under", "at"], a: 0, ex: "in은 '안에', on은 '위에', under는 '아래에'예요." },
+        { q: "___ you swim? — Yes, I can.", choices: ["Do", "Can", "Is", "Are"], a: 1, ex: "대답이 Yes, I can. 이므로 Can으로 물어요." },
+        { q: "They ___ happy.", choices: ["am", "is", "are", "be"], a: 2, ex: "they(그들)에는 are를 써요." }
+      ],
+      words: [
+        { en: "apple", ko: "사과", ex: "I like apples.", exKo: "나는 사과를 좋아해요." },
+        { en: "banana", ko: "바나나", ex: "This is a banana.", exKo: "이것은 바나나예요." },
+        { en: "cat", ko: "고양이", ex: "My cat is cute.", exKo: "내 고양이는 귀여워요." },
+        { en: "dog", ko: "개", ex: "The dog is big.", exKo: "그 개는 커요." },
+        { en: "book", ko: "책", ex: "This is my book.", exKo: "이것은 내 책이에요." },
+        { en: "pencil", ko: "연필", ex: "I have a pencil.", exKo: "나는 연필이 있어요." },
+        { en: "bag", ko: "가방", ex: "Is this your bag?", exKo: "이것은 네 가방이니?" },
+        { en: "water", ko: "물", ex: "I drink water.", exKo: "나는 물을 마셔요." },
+        { en: "milk", ko: "우유", ex: "I like milk.", exKo: "나는 우유를 좋아해요." },
+        { en: "bread", ko: "빵", ex: "I eat bread.", exKo: "나는 빵을 먹어요." },
+        { en: "red", ko: "빨간색", ex: "The apple is red.", exKo: "사과가 빨개요." },
+        { en: "blue", ko: "파란색", ex: "My bag is blue.", exKo: "내 가방은 파래요." },
+        { en: "run", ko: "달리다", ex: "I can run fast.", exKo: "나는 빨리 달릴 수 있어요." },
+        { en: "jump", ko: "뛰다", ex: "Jump high!", exKo: "높이 뛰어!" },
+        { en: "eat", ko: "먹다", ex: "I eat lunch.", exKo: "나는 점심을 먹어요." },
+        { en: "sleep", ko: "자다", ex: "I sleep at nine.", exKo: "나는 아홉 시에 자요." },
+        { en: "happy", ko: "행복한", ex: "I am happy today.", exKo: "오늘 나는 행복해요." },
+        { en: "school", ko: "학교", ex: "I go to school.", exKo: "나는 학교에 가요." },
+        { en: "friend", ko: "친구", ex: "She is my friend.", exKo: "그녀는 내 친구예요." },
+        { en: "rain", ko: "비", ex: "I like rain.", exKo: "나는 비를 좋아해요." }
+      ],
+      talk: [
+        {
+          id: "hello", emoji: "👋", title: "처음 만났어요", titleKo: "인사하기", turns: [
+            { npc: "Hello! What's your name?", npcKo: "안녕! 이름이 뭐야?", opts: [{ en: "My name is Jinu.", ko: "내 이름은 지누야.", ok: 1, bw: "name" }, { en: "I'm nine.", ko: "나는 아홉 살이야." }, { en: "It's sunny.", ko: "날씨가 맑아." }] },
+            { npc: "Nice to meet you. How old are you?", npcKo: "만나서 반가워. 몇 살이야?", opts: [{ en: "I'm nine years old.", ko: "나는 아홉 살이야.", ok: 1, bw: "nine" }, { en: "I'm fine.", ko: "나는 괜찮아." }, { en: "It's a pencil.", ko: "연필이야." }] },
+            { npc: "Goodbye! See you tomorrow.", npcKo: "잘 가! 내일 봐.", opts: [{ en: "See you tomorrow!", ko: "내일 봐!", ok: 1, bw: "tomorrow" }, { en: "Hello!", ko: "안녕!" }, { en: "I'm hungry.", ko: "배고파." }] }
+          ]
+        },
+        {
+          id: "fruit", emoji: "🍎", title: "과일 가게에서", titleKo: "물건 사기", turns: [
+            { npc: "Hello! Can I help you?", npcKo: "안녕하세요! 무엇을 도와드릴까요?", opts: [{ en: "I want two apples, please.", ko: "사과 두 개 주세요.", ok: 1, bw: "apples" }, { en: "I'm nine.", ko: "나는 아홉 살이야." }, { en: "It's rainy.", ko: "비가 와요." }] },
+            { npc: "Here you are. Anything else?", npcKo: "여기 있어요. 더 필요한 것 있나요?", opts: [{ en: "No, thank you.", ko: "아니요, 괜찮아요.", ok: 1, bw: "thank" }, { en: "Yes, I'm fine.", ko: "응, 나는 괜찮아." }, { en: "It's an apple.", ko: "사과예요." }] },
+            { npc: "That's three dollars.", npcKo: "3달러예요.", opts: [{ en: "Here you are.", ko: "여기요.", ok: 1, bw: "Here" }, { en: "I'm sorry.", ko: "미안해요." }, { en: "Good night.", ko: "잘 자요." }] }
+          ]
+        },
+        {
+          id: "class", emoji: "🏫", title: "교실에서", titleKo: "학교 생활", turns: [
+            { npc: "Good morning, everyone. How are you?", npcKo: "좋은 아침이에요. 다들 기분이 어때요?", opts: [{ en: "I'm happy, thank you.", ko: "기분이 좋아요, 고마워요.", ok: 1, bw: "happy" }, { en: "It's a desk.", ko: "책상이에요." }, { en: "My name is Bomi.", ko: "내 이름은 보미야." }] },
+            { npc: "Please open your book to page ten.", npcKo: "책 10쪽을 펴세요.", opts: [{ en: "Okay, page ten.", ko: "네, 10쪽이요.", ok: 1, bw: "page" }, { en: "I'm ten years old.", ko: "나는 열 살이에요." }, { en: "Yes, it's a book.", ko: "네, 책이에요." }] },
+            { npc: "Do you have any questions?", npcKo: "질문 있나요?", opts: [{ en: "Yes, I have a question.", ko: "네, 질문이 있어요.", ok: 1, bw: "question" }, { en: "No, I'm fine.", ko: "아니요, 괜찮아요." }, { en: "I like apples.", ko: "나는 사과를 좋아해요." }] }
+          ]
+        },
+        {
+          id: "way", emoji: "🗺️", title: "길을 물어요", titleKo: "길 묻기", turns: [
+            { npc: "Excuse me, where is the library?", npcKo: "실례합니다, 도서관이 어디예요?", opts: [{ en: "Go straight and turn left.", ko: "곧장 가서 왼쪽으로 도세요.", ok: 1, bw: "straight" }, { en: "I'm nine.", ko: "나는 아홉 살이에요." }, { en: "It's a cat.", ko: "고양이예요." }] },
+            { npc: "Is it far from here?", npcKo: "여기서 먼가요?", opts: [{ en: "No, it's very close.", ko: "아니요, 아주 가까워요.", ok: 1, bw: "close" }, { en: "Yes, I'm hungry.", ko: "응, 배고파." }, { en: "It's Monday.", ko: "월요일이야." }] },
+            { npc: "Thank you very much!", npcKo: "정말 고맙습니다!", opts: [{ en: "You're welcome.", ko: "천만에요.", ok: 1, bw: "welcome" }, { en: "Goodbye, I'm sorry.", ko: "안녕, 미안해." }, { en: "Yes, it is.", ko: "응, 그래." }] }
+          ]
+        }
+      ]
+    },
+    /* ================= BUILDER ================= */
+    builder: {
+      listen: [
+        { en: "I usually get up at seven.", ko: "나는 보통 일곱 시에 일어나요.", opts: [{ t: "일곱 시에 일어나요", e: "⏰", ok: 1 }, { t: "일곱 시에 잠을 자요", e: "🛏️" }, { t: "일곱 시에 학교에 가요", e: "🏫" }], ex: "get up은 '일어나다'예요." },
+        { en: "She is reading a book in her room.", ko: "그녀는 방에서 책을 읽고 있어요.", opts: [{ t: "방에서 책을 읽고 있어요", e: "📖", ok: 1 }, { t: "거실에서 TV를 보고 있어요", e: "📺" }, { t: "방에서 숙제를 하고 있어요", e: "✏️" }], ex: "is reading은 '읽고 있는 중'이라는 뜻이에요." },
+        { en: "Let's go to the park after lunch.", ko: "점심 먹고 공원에 가요.", opts: [{ t: "점심 후에 공원에 가요", e: "🌳", ok: 1 }, { t: "아침에 도서관에 가요", e: "📚" }, { t: "저녁에 운동장에 가요", e: "🏃" }], ex: "after lunch는 '점심 후에'라는 뜻이에요." },
+        { en: "My favorite color is green.", ko: "내가 가장 좋아하는 색은 초록색이에요.", opts: [{ t: "가장 좋아하는 색은 초록색", e: "💚", ok: 1 }, { t: "가장 좋아하는 색은 파란색", e: "💙" }, { t: "가장 좋아하는 색은 노란색", e: "💛" }], ex: "favorite는 '가장 좋아하는'이에요." },
+        { en: "Can you help me with this box?", ko: "이 상자 옮기는 것 좀 도와줄래?", opts: [{ t: "상자 옮기는 것을 도와줘", e: "📦", ok: 1 }, { t: "상자를 열어 줘", e: "🔓" }, { t: "상자를 버려 줘", e: "🗑️" }], ex: "help me with ~는 '~을 도와주다'예요." },
+        { en: "The bus leaves at nine thirty.", ko: "버스는 아홉 시 삼십 분에 출발해요.", opts: [{ t: "버스가 9시 30분에 출발해요", e: "🚌", ok: 1 }, { t: "버스가 9시에 도착해요", e: "🕘" }, { t: "기차가 9시 30분에 출발해요", e: "🚆" }], ex: "leaves는 '떠나다, 출발하다'예요." }
+      ],
+      speak: [
+        { en: "I usually go to school by bus.", ko: "나는 보통 버스로 학교에 가.", tip: "by bus는 '버스로'라는 뜻이에요." },
+        { en: "Can I have some water, please?", ko: "물 좀 주시겠어요?", tip: "Can I have ~는 정중하게 부탁하는 말이에요." },
+        { en: "I am sorry I am late.", ko: "늦어서 미안해요.", tip: "I am sorry 뒤에 이유를 붙여요." },
+        { en: "What did you do last weekend?", ko: "지난 주말에 뭐 했어?", tip: "과거에는 did you do를 써요." },
+        { en: "I would like to order a sandwich.", ko: "샌드위치를 주문하고 싶어요.", tip: "I would like to ~는 공손한 표현이에요." },
+        { en: "How long does it take?", ko: "얼마나 걸려요?", tip: "How long은 '얼마나 오래'를 물어요." }
+      ],
+      read: [
+        {
+          title: "The Science Fair", titleKo: "과학 축제",
+          text: "Our class had a science fair on Friday. I made a volcano with my friend Jun. We used baking soda and vinegar. When we mixed them, red foam came out of the volcano. Everyone clapped. I was very proud of our work.",
+          ko: "우리 반은 금요일에 과학 축제를 했어요. 나는 친구 준과 화산을 만들었어요. 베이킹소다와 식초를 사용했어요. 둘을 섞자 화산에서 빨간 거품이 나왔어요. 모두 박수를 쳤어요. 나는 우리 작품이 아주 자랑스러웠어요.",
+          q: [
+            { q: "What did they make?", choices: ["a volcano", "a robot", "a kite"], a: 0, ex: "I made a volcano with my friend Jun. 이라고 했어요." },
+            { q: "What came out of the volcano?", choices: ["red foam", "water", "smoke"], a: 0, ex: "red foam came out of the volcano 라고 했어요." }
+          ]
+        },
+        {
+          title: "A Trip to the Market", titleKo: "시장에 다녀왔어요",
+          text: "On Saturday, I went to the market with my mom. We bought apples, eggs, and fish. The fish seller gave me a small crab. I put it in a bucket of water. It waved its claws at me.",
+          ko: "토요일에 나는 엄마와 시장에 갔어요. 사과, 달걀, 생선을 샀어요. 생선 가게 주인은 나에게 작은 게 한 마리를 주셨어요. 나는 그것을 물통에 넣었어요. 게는 나에게 집게발을 흔들었어요.",
+          q: [
+            { q: "What did they buy?", choices: ["apples, eggs, and fish", "bread and milk", "rice and meat"], a: 0, ex: "We bought apples, eggs, and fish. 라고 했어요." },
+            { q: "What did the fish seller give the writer?", choices: ["a small crab", "a big fish", "an apple"], a: 0, ex: "The fish seller gave me a small crab. 라고 했어요." }
+          ]
+        },
+        {
+          title: "My New Bicycle", titleKo: "새 자전거",
+          text: "I got a new bicycle for my birthday. It is blue and has a basket. I practice riding every evening in the park. At first I fell down a lot. Now I can ride fast without falling.",
+          ko: "생일에 새 자전거를 받았어요. 파란색이고 바구니가 있어요. 매일 저녁 공원에서 타는 연습을 해요. 처음에는 많이 넘어졌어요. 지금은 넘어지지 않고 빠르게 탈 수 있어요.",
+          q: [
+            { q: "What color is the bicycle?", choices: ["blue", "red", "green"], a: 0, ex: "It is blue and has a basket. 라고 했어요." },
+            { q: "What is true now?", choices: ["The writer can ride fast.", "The writer still falls a lot.", "The writer sold the bicycle."], a: 0, ex: "Now I can ride fast without falling. 이라고 했어요." }
+          ]
+        }
+      ],
+      grammar: [
+        { q: "She ___ a book now.", choices: ["reads", "read", "is reading", "reading"], a: 2, ex: "지금 하고 있는 일은 be동사 + -ing로 말해요." },
+        { q: "I ___ to the zoo yesterday.", choices: ["go", "goes", "went", "going"], a: 2, ex: "yesterday가 있으니 과거형 went를 써요." },
+        { q: "This book is ___ than that one.", choices: ["easy", "easier", "easiest", "more easy"], a: 1, ex: "than이 있으면 비교급 easier를 써요." },
+        { q: "You ___ wear a helmet when you ride a bike.", choices: ["should", "shouldn't", "are", "do"], a: 0, ex: "안전을 위해 '~해야 해요'는 should예요." },
+        { q: "___ do you live? — In Seoul.", choices: ["What", "Where", "When", "Who"], a: 1, ex: "장소를 물을 때는 Where를 써요." },
+        { q: "There aren't ___ apples.", choices: ["some", "any", "a", "much"], a: 1, ex: "부정문에서는 any를 써요." },
+        { q: "We ___ visit Grandma next Sunday.", choices: ["go", "are going to", "goes to", "going"], a: 1, ex: "미래 계획은 be going to로 말해요." },
+        { q: "He ___ TV every evening.", choices: ["watch", "watches", "watching", "watched"], a: 1, ex: "he 뒤 동사에는 -es를 붙여 watches가 돼요." }
+      ],
+      words: [
+        { en: "breakfast", ko: "아침 식사", ex: "I eat breakfast at seven.", exKo: "나는 일곱 시에 아침을 먹어요." },
+        { en: "homework", ko: "숙제", ex: "I do my homework.", exKo: "나는 숙제를 해요." },
+        { en: "bicycle", ko: "자전거", ex: "My bicycle is blue.", exKo: "내 자전거는 파래요." },
+        { en: "umbrella", ko: "우산", ex: "Take your umbrella.", exKo: "우산을 챙겨." },
+        { en: "museum", ko: "박물관", ex: "We went to the museum.", exKo: "우리는 박물관에 갔어요." },
+        { en: "hospital", ko: "병원", ex: "The hospital is near.", exKo: "병원은 가까워요." },
+        { en: "question", ko: "질문", ex: "I have a question.", exKo: "질문이 있어요." },
+        { en: "answer", ko: "대답", ex: "That's a good answer.", exKo: "좋은 대답이에요." },
+        { en: "kitchen", ko: "부엌", ex: "Mom is in the kitchen.", exKo: "엄마는 부엌에 있어요." },
+        { en: "weather", ko: "날씨", ex: "How's the weather?", exKo: "날씨가 어때요?" },
+        { en: "famous", ko: "유명한", ex: "He is a famous singer.", exKo: "그는 유명한 가수예요." },
+        { en: "careful", ko: "조심하는", ex: "Be careful!", exKo: "조심해!" },
+        { en: "borrow", ko: "빌리다", ex: "Can I borrow your pen?", exKo: "네 펜 좀 빌려도 될까?" },
+        { en: "arrive", ko: "도착하다", ex: "We arrive at nine.", exKo: "우리는 아홉 시에 도착해요." },
+        { en: "practice", ko: "연습하다", ex: "I practice every day.", exKo: "나는 매일 연습해요." },
+        { en: "invite", ko: "초대하다", ex: "I will invite my friends.", exKo: "친구들을 초대할 거예요." },
+        { en: "surprise", ko: "놀라운 일", ex: "What a surprise!", exKo: "정말 놀랍다!" },
+        { en: "decide", ko: "결정하다", ex: "Let's decide now.", exKo: "지금 정해요." },
+        { en: "quiet", ko: "조용한", ex: "The library is quiet.", exKo: "도서관은 조용해요." },
+        { en: "heavy", ko: "무거운", ex: "This box is heavy.", exKo: "이 상자는 무거워요." }
+      ],
+      talk: [
+        {
+          id: "invite", emoji: "🎂", title: "생일 파티에 초대", titleKo: "초대하기", turns: [
+            { npc: "Hi, Jinu! What are you doing this Saturday?", npcKo: "안녕 지누! 이번 토요일에 뭐 해?", opts: [{ en: "I'm free. Why do you ask?", ko: "시간이 비어 있어. 왜 물어봐?", ok: 1, bw: "free" }, { en: "I'm ten years old.", ko: "나는 열 살이야." }, { en: "It's a birthday.", ko: "생일이야." }] },
+            { npc: "It's my birthday party. Can you come?", npcKo: "내 생일 파티야. 올 수 있어?", opts: [{ en: "Sure, I'd love to come.", ko: "물론이지, 꼭 갈게.", ok: 1, bw: "love" }, { en: "Yes, I have a pen.", ko: "응, 나 펜 있어." }, { en: "It's on the desk.", ko: "책상 위에 있어." }] },
+            { npc: "Great! It starts at two o'clock.", npcKo: "좋아! 두 시에 시작해.", opts: [{ en: "Okay, I'll be there at two.", ko: "좋아, 두 시에 갈게.", ok: 1, bw: "there" }, { en: "I'm sorry, I'm fine.", ko: "미안해, 나는 괜찮아." }, { en: "Yes, it's mine.", ko: "응, 내 거야." }] }
+          ]
+        },
+        {
+          id: "restaurant", emoji: "🍽️", title: "식당에서 주문", titleKo: "주문하기", turns: [
+            { npc: "Good evening. Are you ready to order?", npcKo: "안녕하세요. 주문하시겠어요?", opts: [{ en: "Yes, I'd like a chicken salad.", ko: "네, 치킨 샐러드로 주시겠어요.", ok: 1, bw: "salad" }, { en: "I'm nine years old.", ko: "나는 아홉 살이에요." }, { en: "It's raining.", ko: "비가 와요." }] },
+            { npc: "Would you like something to drink?", npcKo: "마실 것도 드릴까요?", opts: [{ en: "Some water, please.", ko: "물 좀 주세요.", ok: 1, bw: "water" }, { en: "Yes, I'm fine.", ko: "응, 나는 괜찮아." }, { en: "It's a table.", ko: "탁자예요." }] },
+            { npc: "Okay. Your food will be ready soon.", npcKo: "네, 음식이 곧 준비될 거예요.", opts: [{ en: "Thank you very much.", ko: "정말 고맙습니다.", ok: 1, bw: "Thank" }, { en: "Hello, nice to meet you.", ko: "안녕하세요, 반가워요." }, { en: "I don't have a book.", ko: "나는 책이 없어요." }] }
+          ]
+        },
+        {
+          id: "subway", emoji: "🚇", title: "지하철 타는 길", titleKo: "길 묻기", turns: [
+            { npc: "Excuse me, how do I get to the station?", npcKo: "실례합니다, 역에 어떻게 가나요?", opts: [{ en: "Go straight for two blocks.", ko: "두 블록 곧장 가세요.", ok: 1, bw: "blocks" }, { en: "I like the subway.", ko: "나는 지하철을 좋아해요." }, { en: "It's my bag.", ko: "내 가방이에요." }] },
+            { npc: "How long does it take?", npcKo: "얼마나 걸리나요?", opts: [{ en: "About five minutes on foot.", ko: "걸어서 오 분쯤 걸려요.", ok: 1, bw: "minutes" }, { en: "I'm five.", ko: "나는 다섯 살이에요." }, { en: "It's Monday.", ko: "월요일이에요." }] },
+            { npc: "Thank you for your help.", npcKo: "도와주셔서 고맙습니다.", opts: [{ en: "No problem. Have a nice day!", ko: "천만에요. 좋은 하루 보내세요!", ok: 1, bw: "problem" }, { en: "I'm sorry, too.", ko: "나도 미안해요." }, { en: "Yes, it's a train.", ko: "네, 기차예요." }] }
+          ]
+        },
+        {
+          id: "clothes", emoji: "👕", title: "옷 가게에서", titleKo: "쇼핑하기", turns: [
+            { npc: "Can I help you find something?", npcKo: "무엇을 찾으세요?", opts: [{ en: "I'm looking for a T-shirt.", ko: "티셔츠를 찾고 있어요.", ok: 1, bw: "looking" }, { en: "I'm nine.", ko: "나는 아홉 살이에요." }, { en: "It's sunny.", ko: "날씨가 맑아요." }] },
+            { npc: "What size do you need?", npcKo: "어떤 사이즈가 필요하세요?", opts: [{ en: "Medium, please.", ko: "미디엄으로 주세요.", ok: 1, bw: "Medium" }, { en: "I'm fine, thank you.", ko: "괜찮아요, 고마워요." }, { en: "Yes, it's red.", ko: "네, 빨간색이에요." }] },
+            { npc: "How about this blue one?", npcKo: "이 파란색은 어때요?", opts: [{ en: "That looks great. I'll take it.", ko: "좋아 보여요. 이걸로 살게요.", ok: 1, bw: "take" }, { en: "I'm hungry.", ko: "배고파요." }, { en: "It's a shirt's.", ko: "셔츠의 것이에요." }] }
+          ]
+        }
+      ]
+    },
+    /* ================= MASTER ================= */
+    master: {
+      listen: [
+        { en: "I have never been to Jeju Island before.", ko: "나는 전에 제주도에 가 본 적이 없어요.", opts: [{ t: "제주도에 가 본 적이 없어요", e: "🏝️", ok: 1 }, { t: "제주도에 자주 가요", e: "✈️" }, { t: "제주도에 살고 있어요", e: "🏠" }], ex: "have never been to ~는 '~에 가 본 적이 없다'예요." },
+        { en: "If it rains tomorrow, we will stay home.", ko: "내일 비가 오면 우리는 집에 있을 거예요.", opts: [{ t: "비가 오면 집에 있을 거예요", e: "🌧️🏠", ok: 1 }, { t: "비가 오면 소풍을 갈 거예요", e: "🧺" }, { t: "비가 그치면 집에 갈 거예요", e: "🌤️" }], ex: "If ~, ...는 '~하면 ...할 것이다'라는 조건문이에요." },
+        { en: "He was so tired that he went to bed early.", ko: "그는 너무 피곤해서 일찍 잤어요.", opts: [{ t: "너무 피곤해서 일찍 잤어요", e: "😴", ok: 1 }, { t: "너무 배고파서 많이 먹었어요", e: "🍚" }, { t: "너무 기뻐서 노래했어요", e: "🎵" }], ex: "so ~ that ...은 '너무 ~해서 ...하다'예요." },
+        { en: "Would you like to join us for dinner?", ko: "우리와 저녁 같이 할래요?", opts: [{ t: "저녁을 같이 하자고 초대해요", e: "🍽️", ok: 1 }, { t: "저녁을 이미 먹었다고 해요", e: "✅" }, { t: "저녁을 사 달라고 해요", e: "💳" }], ex: "Would you like to ~?는 정중한 초대 표현이에요." },
+        { en: "The book which I borrowed from the library is interesting.", ko: "내가 도서관에서 빌린 책은 재미있어요.", opts: [{ t: "도서관에서 빌린 책이 재미있어요", e: "📚", ok: 1 }, { t: "도서관에 책을 반납했어요", e: "↩️" }, { t: "도서관에서 책을 샀어요", e: "🛒" }], ex: "which는 사물을 꾸며 주는 관계대명사예요." },
+        { en: "I think learning English is fun and useful.", ko: "나는 영어 배우는 것이 재미있고 유용하다고 생각해요.", opts: [{ t: "영어 배우기가 재미있고 유용하다고 생각해요", e: "🌎", ok: 1 }, { t: "영어는 어렵고 지루하다고 생각해요", e: "😑" }, { t: "영어를 가르치고 싶다고 말해요", e: "🧑‍🏫" }], ex: "I think (that) ~는 '~라고 생각한다'예요." }
+      ],
+      speak: [
+        { en: "I have been learning English for three years.", ko: "나는 3년째 영어를 배우고 있어요.", tip: "have been -ing는 지금까지 계속해 온 일을 말해요." },
+        { en: "If I have time, I will join you.", ko: "시간이 있으면 같이할게요.", tip: "If 절에는 현재형, 뒤에는 미래형을 써요." },
+        { en: "Could you tell me how to get to the station?", ko: "역에 어떻게 가는지 알려 주시겠어요?", tip: "Could you ~?는 더 정중한 부탁이에요." },
+        { en: "I am looking forward to the trip.", ko: "여행이 기대돼요.", tip: "look forward to ~는 '~을 기대하다'예요." },
+        { en: "That sounds like a great idea.", ko: "정말 좋은 생각이에요.", tip: "That sounds like ~는 '~인 것 같다'는 반응이에요." },
+        { en: "I disagree with that opinion because it is not fair.", ko: "그 의견은 공평하지 않아서 반대해요.", tip: "I disagree with ~ because ~로 이유를 붙여요." }
+      ],
+      read: [
+        {
+          title: "The Little Gardener", titleKo: "꼬마 정원사",
+          text: "Mina planted a sunflower seed in a small pot. Every morning she watered it and wrote down how tall it was. After two weeks, a tiny green shoot appeared. She was so excited that she told everyone in her class. By summer, the sunflower was taller than her father.",
+          ko: "미나는 작은 화분에 해바라기 씨앗을 심었어요. 매일 아침 물을 주고 얼마나 자랐는지 적었어요. 2주 뒤 작은 초록 싹이 나왔어요. 미나는 너무 신이 나서 반 친구들에게 모두 말했어요. 여름이 되자 해바라기는 아버지보다 더 컸어요.",
+          q: [
+            { q: "What did Mina plant?", choices: ["a sunflower seed", "a bean", "an apple tree"], a: 0, ex: "Mina planted a sunflower seed. 라고 했어요." },
+            { q: "How tall was the sunflower by summer?", choices: ["taller than her father", "as tall as a cup", "shorter than Mina"], a: 0, ex: "the sunflower was taller than her father. 라고 했어요." }
+          ]
+        },
+        {
+          title: "Why We Need Sleep", titleKo: "우리에게 잠이 필요한 까닭",
+          text: "Sleep is not just resting. While we sleep, our brain organizes what we learned during the day. Children need about nine to eleven hours of sleep. Without enough sleep, we feel grumpy and cannot focus. That is why going to bed on time is important.",
+          ko: "잠은 그저 쉬는 것이 아니에요. 잠자는 동안 우리 뇌는 낮에 배운 것을 정리해요. 어린이는 하루 9~11시간의 잠이 필요해요. 잠이 부족하면 짜증이 나고 집중을 못 해요. 그래서 제시간에 자는 것이 중요해요.",
+          q: [
+            { q: "What does our brain do while we sleep?", choices: ["It organizes what we learned.", "It makes us taller.", "It stops working."], a: 0, ex: "our brain organizes what we learned during the day 라고 했어요." },
+            { q: "How many hours of sleep do children need?", choices: ["about nine to eleven hours", "about four to five hours", "about twelve to fifteen hours"], a: 0, ex: "Children need about nine to eleven hours of sleep. 라고 했어요." }
+          ]
+        },
+        {
+          title: "A Letter from Grandma", titleKu: "", titleKo: "할머니의 편지",
+          text: "Dear Jinu, Thank you for the drawing you sent me. I put it on my refrigerator, so I can see it every morning. The garden is full of red flowers now. When you visit next month, we will pick some and make jam together. Love, Grandma.",
+          ko: "지누에게. 보내 준 그림 고마워. 매일 아침 볼 수 있게 냉장고에 붙여 두었단다. 지금 정원에는 빨간 꽃이 가득하구나. 다음 달에 놀러 오면 함께 꽃을 따서 잼을 만들자. 사랑해. 할머니가.",
+          q: [
+            { q: "What did Jinu send to Grandma?", choices: ["a drawing", "a book", "a photo"], a: 0, ex: "Thank you for the drawing you sent me. 라고 했어요." },
+            { q: "What will they do next month?", choices: ["pick flowers and make jam", "go to the beach", "bake a cake"], a: 0, ex: "we will pick some and make jam together. 라고 했어요." }
+          ]
+        }
+      ],
+      grammar: [
+        { q: "I ___ my homework already.", choices: ["finish", "finished", "have finished", "finishing"], a: 2, ex: "already와 함께 지금까지 끝낸 일은 현재완료 have finished로 말해요." },
+        { q: "This is the boy ___ won the contest.", choices: ["who", "which", "whose", "where"], a: 0, ex: "사람을 꾸며 줄 때는 who를 써요." },
+        { q: "If it ___ tomorrow, we will cancel the game.", choices: ["snow", "snows", "will snow", "snowed"], a: 1, ex: "If 절 안에서는 미래 일이라도 현재형을 써요." },
+        { q: "This is the ___ movie I have ever seen.", choices: ["good", "better", "best", "most good"], a: 2, ex: "가장 좋은 것은 최상급 best예요." },
+        { q: "The room ___ every morning.", choices: ["cleans", "cleaned", "is cleaned", "cleaning"], a: 2, ex: "방이 '청소되는' 것이므로 수동태 is cleaned를 써요." },
+        { q: "I want ___ a doctor.", choices: ["be", "being", "to be", "been"], a: 2, ex: "want 뒤에는 to부정사를 써요. want to be ~." },
+        { q: "___ books is fun.", choices: ["Read", "Reads", "Reading", "To reading"], a: 2, ex: "동명사 Reading이 문장의 주어가 될 수 있어요." },
+        { q: "___ it was raining, we went out.", choices: ["Although", "Because", "So", "If"], a: 0, ex: "비가 왔지만 나갔으므로 '비록 ~이지만' Although를 써요." }
+      ],
+      words: [
+        { en: "environment", ko: "환경", ex: "We must protect the environment.", exKo: "우리는 환경을 보호해야 해요." },
+        { en: "experiment", ko: "실험", ex: "The experiment was exciting.", exKo: "그 실험은 흥미진진했어요." },
+        { en: "opinion", ko: "의견", ex: "I respect your opinion.", exKo: "나는 네 의견을 존중해요." },
+        { en: "celebrate", ko: "축하하다", ex: "We celebrate her birthday.", exKo: "우리는 그녀의 생일을 축하해요." },
+        { en: "describe", ko: "묘사하다", ex: "Describe the picture.", exKo: "그림을 묘사해 보세요." },
+        { en: "imagine", ko: "상상하다", ex: "Imagine a big city.", exKo: "큰 도시를 상상해 보세요." },
+        { en: "discover", ko: "발견하다", ex: "They discovered a new star.", exKo: "그들은 새로운 별을 발견했어요." },
+        { en: "protect", ko: "보호하다", ex: "We protect wild animals.", exKo: "우리는 야생 동물을 보호해요." },
+        { en: "comfortable", ko: "편안한", ex: "This chair is comfortable.", exKo: "이 의자는 편안해요." },
+        { en: "delicious", ko: "맛있는", ex: "The soup is delicious.", exKo: "그 수프는 맛있어요." },
+        { en: "dangerous", ko: "위험한", ex: "It is dangerous to run here.", exKo: "여기서 뛰는 것은 위험해요." },
+        { en: "ordinary", ko: "평범한", ex: "It was an ordinary day.", exKo: "평범한 하루였어요." },
+        { en: "pollution", ko: "오염", ex: "Air pollution is a big problem.", exKo: "대기 오염은 큰 문제예요." },
+        { en: "volunteer", ko: "자원봉사하다", ex: "I volunteer at the shelter.", exKo: "나는 보호소에서 봉사해요." },
+        { en: "graduation", ko: "졸업", ex: "Her graduation is in February.", exKo: "그녀의 졸업은 2월이에요." },
+        { en: "adventure", ko: "모험", ex: "The trip was a great adventure.", exKo: "그 여행은 멋진 모험이었어요." },
+        { en: "medicine", ko: "약", ex: "Take this medicine.", exKo: "이 약을 드세요." },
+        { en: "schedule", ko: "일정", ex: "Check the schedule.", exKo: "일정을 확인하세요." },
+        { en: "curious", ko: "호기심이 많은", ex: "She is curious about space.", exKo: "그녀는 우주에 호기심이 많아요." },
+        { en: "generous", ko: "너그러운", ex: "He is a generous person.", exKo: "그는 너그러운 사람이에요." }
+      ],
+      talk: [
+        {
+          id: "airport", emoji: "✈️", title: "공항에서", titleKo: "여행", turns: [
+            { npc: "May I see your passport, please?", npcKo: "여권을 보여 주시겠어요?", opts: [{ en: "Here is my passport.", ko: "여기 제 여권입니다.", ok: 1, bw: "passport" }, { en: "I'm nine.", ko: "나는 아홉 살이에요." }, { en: "It's a window.", ko: "창문이에요." }] },
+            { npc: "How many bags are you checking in?", npcKo: "부칠 가방이 몇 개인가요?", opts: [{ en: "Just one, please.", ko: "한 개만 부탁드려요.", ok: 1, bw: "one" }, { en: "I have a passport.", ko: "여권이 있어요." }, { en: "It's very sunny.", ko: "날씨가 아주 맑아요." }] },
+            { npc: "Your flight leaves from gate twelve.", npcKo: "비행기는 12번 게이트에서 출발합니다.", opts: [{ en: "Thank you. Where is gate twelve?", ko: "감사합니다. 12번 게이트가 어디예요?", ok: 1, bw: "gate" }, { en: "I'm fine, thanks.", ko: "괜찮아요, 고마워요." }, { en: "Yes, it's mine.", ko: "네, 제 거예요." }] }
+          ]
+        },
+        {
+          id: "sorry", emoji: "😢", title: "친구에게 사과", titleKo: "사과하기", turns: [
+            { npc: "You broke my pencil case!", npcKo: "네가 내 필통을 망가뜨렸어!", opts: [{ en: "I'm really sorry. It was an accident.", ko: "정말 미안해. 실수였어.", ok: 1, bw: "accident" }, { en: "It's a pencil.", ko: "연필이야." }, { en: "I'm ten.", ko: "나는 열 살이야." }] },
+            { npc: "It was my favorite one.", npcKo: "내가 제일 좋아하는 거였어.", opts: [{ en: "I'll buy you a new one.", ko: "새 걸 사 줄게.", ok: 1, bw: "buy" }, { en: "Yes, it's very big.", ko: "응, 아주 커." }, { en: "I like apples.", ko: "나는 사과를 좋아해." }] },
+            { npc: "Okay. Thanks for saying sorry.", npcKo: "알았어. 미안하다고 해 줘서 고마워.", opts: [{ en: "Thank you for understanding.", ko: "이해해 줘서 고마워.", ok: 1, bw: "understanding" }, { en: "I'm sorry, too.", ko: "나도 미안해." }, { en: "It's Monday.", ko: "월요일이야." }] }
+          ]
+        },
+        {
+          id: "library", emoji: "📚", title: "도서관에서", titleKo: "도서관", turns: [
+            { npc: "How can I help you?", npcKo: "무엇을 도와드릴까요?", opts: [{ en: "I'd like to borrow this book.", ko: "이 책을 빌리고 싶어요.", ok: 1, bw: "borrow" }, { en: "I'm nine years old.", ko: "나는 아홉 살이에요." }, { en: "It's a desk.", ko: "책상이에요." }] },
+            { npc: "Do you have a library card?", npcKo: "도서관 카드가 있나요?", opts: [{ en: "Yes, here it is.", ko: "네, 여기 있어요.", ok: 1, bw: "card" }, { en: "Yes, I'm fine.", ko: "응, 나는 괜찮아." }, { en: "It's raining outside.", ko: "밖에 비가 와요." }] },
+            { npc: "You can keep it for two weeks.", npcKo: "2주 동안 빌릴 수 있어요.", opts: [{ en: "I'll return it on time.", ko: "제때 돌려드릴게요.", ok: 1, bw: "return" }, { en: "I'm sorry.", ko: "미안해요." }, { en: "It's my book.", ko: "내 책이에요." }] }
+          ]
+        },
+        {
+          id: "dream", emoji: "🌟", title: "무엇이 되고 싶어?", titleKo: "장래 희망", turns: [
+            { npc: "What do you want to be when you grow up?", npcKo: "크면 뭐가 되고 싶어?", opts: [{ en: "I want to be a scientist.", ko: "과학자가 되고 싶어.", ok: 1, bw: "scientist" }, { en: "I'm nine.", ko: "나는 아홉 살이야." }, { en: "It's a dream.", ko: "꿈이야." }] },
+            { npc: "Why do you want to be a scientist?", npcKo: "왜 과학자가 되고 싶어?", opts: [{ en: "Because I like experiments.", ko: "실험을 좋아하니까.", ok: 1, bw: "experiments" }, { en: "Yes, I do.", ko: "응, 그래." }, { en: "It's a pen.", ko: "펜이야." }] },
+            { npc: "That's a wonderful dream. Keep trying!", npcKo: "멋진 꿈이야. 계속 노력해!", opts: [{ en: "Thank you. I will do my best.", ko: "고마워. 최선을 다할게.", ok: 1, bw: "best" }, { en: "I'm sorry.", ko: "미안해." }, { en: "It's a book.", ko: "책이야." }] }
+          ]
+        }
+      ]
+    }
+  };
+
+  function enaData() { return EN_DATA[ENA.lv]; }
+  function enaKeyOf(step) { return ENA.lv + "|" + (step || ENA.step); }
+  function enaProgOf(step) { return ENA.p[enaKeyOf(step)] || {}; }
+  function enaMark(step, id) {
+    var k = enaKeyOf(step);
+    if (!ENA.p[k]) ENA.p[k] = {};
+    ENA.p[k][id] = 1;
+    enaSave();
+  }
+  function enaDoneOf(step) { return Object.keys(enaProgOf(step)).length; }
+  function enaTotalOf(step) {
+    var d = enaData();
+    if (step === "word") return d.words.length;
+    return (d[step] || []).length;
+  }
+
+  var ENA_S = null;
+  var enaVoiceCache = null;
+  function enaVoice() {
+    if (!window.speechSynthesis) return null;
+    try {
+      if (!enaVoiceCache) {
+        var vs = window.speechSynthesis.getVoices() || [];
+        var en = vs.filter(function (v) { return /^en(-|_)?/i.test(v.lang || ""); });
+        var us = en.filter(function (v) { return /US|United States/i.test(v.lang + " " + v.name); });
+        enaVoiceCache = us[0] || en[0] || null;
+      }
+      return enaVoiceCache;
+    } catch (e) { return null; }
+  }
+  function enaSay(text, rate) {
+    if (!text) return;
+    if (!window.speechSynthesis || typeof window.SpeechSynthesisUtterance === "undefined") {
+      toast("이 기기에서는 영어 듣기를 쓸 수 없어요"); return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new window.SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate || 0.92;
+      u.pitch = 1.02;
+      var v = enaVoice();
+      if (v) u.voice = v;
+      window.speechSynthesis.speak(u);
+    } catch (e) { toast("영어 듣기를 재생할 수 없어요"); }
+  }
+  function enaShuffle(a) {
+    var b = a.slice(), i, j, t;
+    for (i = b.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = b[i]; b[i] = b[j]; b[j] = t; }
+    return b;
+  }
+  function enaPct(n, t) { return t ? Math.round(n / t * 100) : 0; }
+
+  /* ---------- 공통 UI 조각 ---------- */
+  function enaTop(title, sub, count) {
+    return '<div class="ena-top"><button class="iconbtn" data-act="ena-back" type="button" aria-label="뒤로">←</button>' +
+      '<div class="ena-title"><b>' + title + "</b><small>" + sub + "</small></div>" +
+      (count ? '<span class="qcount">' + count + "</span>" : "") + "</div>";
+  }
+  function enaDots(n, total, cur) {
+    var h = '<div class="dots">';
+    for (var i = 0; i < total; i++) h += '<i class="' + (i < n ? "ok" : i === cur ? "is-on" : "") + '"></i>';
+    return h + "</div>";
+  }
+  function enaSndRow(text) {
+    var t = esc(text);
+    return '<div class="ena-soundrow">' +
+      '<button class="ena-snd" data-act="ena-say" data-t="' + t + '" data-r="0.92" type="button"><span class="sp-e">🔊</span> 듣기</button>' +
+      '<button class="ena-snd green" data-act="ena-say" data-t="' + t + '" data-r="0.68" type="button"><span class="sp-e">🐢</span> 천천히</button>' +
+      "</div>";
+  }
+
+  /* ---------- 홈 ---------- */
+  function enaPathHTML() {
+    var h = '<div class="ena-path">';
+    EN_STEP.forEach(function (s) {
+      var done = enaDoneOf(s.key), total = enaTotalOf(s.key);
+      var full = total && done >= total;
+      h += '<button class="ena-stone' + (ENA.step === s.key ? " is-on" : "") + (full ? " is-full" : "") + '" data-act="ena-step" data-k="' + s.key + '" type="button">' +
+        '<span class="st-no">' + s.no + '</span><span class="st-e">' + s.emoji + "</span><b>" + s.name + "</b><small>" + s.sub + "</small>" +
+        '<span class="st-badge">' + done + "/" + total + "</span></button>";
+    });
+    return h + "</div>";
+  }
+  function enaPanelHTML() {
+    var s = enaStepOf(ENA.step), d = enaData();
+    var total = enaTotalOf(ENA.step), done = enaDoneOf(ENA.step);
+    var h = '<div class="ena-panel"><div class="ep-top"><span class="ep-e">' + s.emoji + "</span><div>" +
+      "<h3>" + s.no + " " + s.name + "</h3>" +
+      '<div class="ep-sub">' + esc(s.sub) + " · " + enaLvOf(ENA.lv).name + "</div></div></div>";
+    h += '<p class="ep-desc">' + esc(s.desc) + "</p>";
+    h += '<div class="ep-bar"><i style="width:' + enaPct(done, total) + '%"></i></div>';
+    h += '<div class="ep-meta"><span>이 단계 기록</span><span>' + done + " / " + total + "</span></div>";
+
+    if (ENA.step === "read") {
+      h += '<div class="ena-acts">';
+      d.read.forEach(function (p, i) {
+        var ok = !!enaProgOf("read")["r" + i];
+        h += '<button class="ena-talkrow' + (ok ? " done" : "") + '" data-act="ena-read" data-i="' + i + '" type="button">' +
+          '<span class="tem">📖</span><span><b>' + esc(p.title) + "</b><small>" + esc(p.titleKo) + " · " + p.q.length + "문제" + (ok ? " · 완료" : "") + "</small></span>" +
+          (ok ? '<span class="tcheck">✓</span>' : "") + "</button>";
+      });
+      h += "</div>";
+    } else if (ENA.step === "word") {
+      h += '<div class="ena-tiles">' +
+        '<button class="ena-tile" data-act="ena-cards" type="button"><b>🃏 낱말 카드</b><small>' + d.words.length + "개 · 뒤집어 뜻 보기</small></button>" +
+        '<button class="ena-tile blue" data-act="ena-spell" type="button"><b>✏️ 스펠링 퀴즈</b><small>듣고 정확히 쓰기</small></button>' +
+        "</div>";
+    } else if (ENA.step === "talk") {
+      h += '<div class="ena-acts">';
+      d.talk.forEach(function (c, i) {
+        var ok = !!enaProgOf("talk")[c.id];
+        h += '<button class="ena-talkrow' + (ok ? " done" : "") + '" data-act="ena-talk" data-i="' + i + '" type="button">' +
+          '<span class="tem">' + c.emoji + "</span><span><b>" + esc(c.title) + "</b><small>" + esc(c.titleKo) + " · " + c.turns.length + "대사" + (ok ? " · 완료" : "") + "</small></span>" +
+          (ok ? '<span class="tcheck">✓</span>' : "") + "</button>";
+      });
+      h += "</div>";
+    } else {
+      var label = ENA.step === "listen" ? "듣기 시작" : ENA.step === "speak" ? "따라 말하기 시작" : "문법 문제 풀기";
+      h += '<button class="ena-start" data-act="ena-start" type="button">▶ ' + label + "<small>" + total + "개 · " + enaLvOf(ENA.lv).name + "</small></button>";
+    }
+    return h + "</div>";
+  }
+  function enaLvProgress(key) {
+    var d = EN_DATA[key], done = 0, tot = 0;
+    ["listen", "speak", "read", "grammar", "word", "talk"].forEach(function (st) {
+      done += Object.keys(ENA.p[key + "|" + st] || {}).length;
+      tot += (st === "word" ? d.words.length : d[st].length);
+    });
+    return done + "/" + tot;
+  }
+  function enaHomeRender() {
+    document.body.classList.add("dash-wide");
+    var h = '<div class="ena-wrap"><div class="ena-head"><h2>🎧 영어 6단계 아카데미</h2><p>듣고 · 말하고 · 읽고 · 문법 · 낱말 · 회화를 차례대로 · 레벨 3단계</p></div>';
+    h += '<div class="ena-lv">';
+    EN_LV.forEach(function (l) {
+      h += '<button class="ena-lvbtn lv-' + l.key + (ENA.lv === l.key ? " is-on" : "") + '" data-act="ena-lv" data-k="' + l.key + '" type="button">' +
+        '<span class="ev-n">' + enaLvProgress(l.key) + "</span>" +
+        '<span class="ev-e">' + l.emoji + "</span><b>" + l.name + "</b><small>" + esc(l.ko) + "</small></button>";
+    });
+    h += "</div>";
+    h += enaPathHTML();
+    h += enaPanelHTML();
+    h += '<div class="ena-guide">' +
+      '<div class="egu"><b>1</b><span>레벨을 골라요<small>Starter → Builder → Master</small></span></div>' +
+      '<div class="egu"><b>2</b><span>①부터 ⑥까지<small>듣기부터 회화까지 차례대로</small></span></div>' +
+      '<div class="egu"><b>3</b><span>하루 한 단계면 충분해요<small>한 단계만 해도 쌓여요</small></span></div>' +
+      "</div>";
+    var doneAll = 0, totAll = 0;
+    EN_STEP.forEach(function (s) { doneAll += enaDoneOf(s.key); totAll += enaTotalOf(s.key); });
+    h += '<div class="lab-note" style="margin-top:14px"><span>💡</span><span>레벨을 바꾸면 같은 6단계를 더 어려운 내용으로 다시 할 수 있어요. 지금 ' + enaLvOf(ENA.lv).name + ' 단계 <b>' + doneAll + " / " + totAll + "</b> 완료.</span></div>";
+    h += "</div>";
+    main.innerHTML = h;
+  }
+
+  /* ---------- 리스닝 ---------- */
+  function enaListenStart() {
+    ENA_S = { scr: "listen", i: 0, pick: null, ok: 0, n: 0 };
+    ENA.scr = "listen";
+    enaPaint();
+    setTimeout(function () { var it = enaData().listen[0]; if (it) enaSay(it.en, 0.9); }, 320);
+  }
+  function enaListenRender() {
+    var d = enaData().listen, s = ENA_S;
+    var it = d[s.i];
+    if (!it) { ENA.scr = "home"; return enaHomeRender(); }
+    var h = '<div class="ena-wrap">' + enaTop("🎧 리스닝", "듣고 뜻 고르기 · " + enaLvOf(ENA.lv).name, (s.i + 1) + " / " + d.length);
+    h += enaDots(s.i, d.length, s.i);
+    h += '<div class="ena-card">';
+    h += '<div class="ena-big sm">🔊 문장을 듣고 알맞은 뜻을 골라요</div>';
+    h += '<div class="ena-soundrow">' +
+      '<button class="ena-snd" data-act="ena-play" type="button"><span class="sp-e">🔊</span> 다시 듣기</button>' +
+      '<button class="ena-snd green" data-act="ena-play" data-slow="1" type="button"><span class="sp-e">🐢</span> 천천히</button>' +
+      "</div>";
+    h += '<div class="choices">';
+    it.opts.forEach(function (o, i) {
+      var cls = "";
+      if (s.pick != null) cls = o.ok ? " is-correct" : (i === s.pick ? " is-wrong" : "");
+      h += '<button class="choice' + cls + '" data-act="ena-lpick" data-i="' + i + '" type="button"' + (s.pick != null ? " disabled" : "") + ">" +
+        '<span class="num">' + CIRCLE[i] + '</span><span style="font-size:21px;line-height:1.2">' + o.e + "</span>" +
+        "<span>" + esc(o.t) + "</span></button>";
+    });
+    h += "</div>";
+    if (s.pick != null) {
+      var ok = it.opts[s.pick] && it.opts[s.pick].ok;
+      h += '<div class="feedback ' + (ok ? "good" : "bad") + '" style="margin-top:12px">' +
+        '<div class="fb-head"><b>' + (ok ? "정답이에요! ✨" : "다시 들어 볼까요?") + "</b></div>" +
+        '<div class="fb-body">' + esc(it.en) + "<br>→ " + esc(it.ko) + "<br><br>" + esc(it.ex) + "</div>" +
+        '<div style="margin-top:8px">' + enaSndRow(it.en) + "</div></div>";
+      h += '<div class="ena-ground"><button class="eg-main" data-act="ena-next" type="button">' + (s.i >= d.length - 1 ? "결과 보기 →" : "다음 문장 →") + "</button></div>";
+    }
+    h += "</div></div>";
+    main.innerHTML = h;
+  }
+  function enaListenPick(i) {
+    var s = ENA_S, it = enaData().listen[s.i];
+    if (!it || s.pick != null) return;
+    s.pick = i;
+    if (it.opts[i].ok) { s.ok++; sfxCorrect(); enaSay(it.en, 0.9); enaMark("listen", "l" + s.i); }
+    else sfxWrong();
+    enaPaint();
+  }
+  function enaListenNext() {
+    var s = ENA_S, d = enaData().listen;
+    if (s.i >= d.length - 1) { enaFinish("listen", s.ok, d.length); return; }
+    s.i++; s.pick = null;
+    enaPaint();
+    var it = enaData().listen[s.i];
+    if (it) setTimeout(function () { enaSay(it.en, 0.9); }, 300);
+  }
+
+  /* ---------- 스피킹 ---------- */
+  function enaSpeakStart() {
+    ENA_S = { scr: "speak", i: 0, micMsg: "", micOk: null, recording: false, url: "" };
+    ENA.scr = "speak";
+    enaPaint();
+    var it = enaData().speak[0];
+    if (it) setTimeout(function () { enaSay(it.en, 0.85); }, 320);
+  }
+  function enaSpeakRender() {
+    var d = enaData().speak, s = ENA_S;
+    var it = d[s.i];
+    if (!it) { ENA.scr = "home"; return enaHomeRender(); }
+    var h = '<div class="ena-wrap">' + enaTop("🗣️ 스피킹", "듣고 따라 말하기 · " + enaLvOf(ENA.lv).name, (s.i + 1) + " / " + d.length);
+    h += enaDots(s.i, d.length, s.i);
+    h += '<div class="ena-card">';
+    h += '<div class="ena-big">' + esc(it.en) + "</div>";
+    h += '<div class="ena-ko">' + esc(it.ko) + "</div>";
+    h += enaSndRow(it.en);
+    h += '<div class="ena-hint">💡 ' + esc(it.tip) + "</div>";
+    h += '<button class="ena-mic' + (s.recording ? " rec" : "") + '" data-act="ena-mic" type="button">' + (s.recording ? "● 녹음 중… (눌러서 멈추기)" : "🎤 따라 말하고 판정 받기") + "</button>";
+    h += '<div class="ena-soundrow" style="margin-top:8px">' +
+      '<button class="ena-snd pink" data-act="ena-record" type="button"><span class="sp-e">🎙️</span> ' + (s.recording ? "녹음 멈추기" : "내 목소리 녹음") + "</button>" +
+      (s.url ? '<audio id="enaRecAudio" src="' + s.url + '" controls style="height:44px;max-width:210px"></audio>' : "") +
+      "</div>";
+    if (s.micMsg) h += '<div class="ena-hint' + (s.micOk === true ? " ok" : "") + '" style="margin-top:10px">' + esc(s.micMsg) + "</div>";
+    h += '<div class="ena-ground">' +
+      '<button class="eg-sub" data-act="ena-self" data-ok="0" type="button">🔁 다시 연습</button>' +
+      '<button class="eg-main" data-act="ena-self" data-ok="1" type="button">✅ 잘 말했어요</button>' +
+      "</div></div></div>";
+    main.innerHTML = h;
+  }
+  function enaSpeakNext(ok) {
+    var s = ENA_S, d = enaData().speak;
+    if (ok) enaMark("speak", "s" + s.i);
+    if (s.url) { try { URL.revokeObjectURL(s.url); } catch (e) {} }
+    if (s.i >= d.length - 1) {
+      var n = enaDoneOf("speak");
+      enaFinish("speak", Math.min(n, d.length), d.length, true);
+      return;
+    }
+    s.i++; s.micMsg = ""; s.micOk = null; s.url = ""; s.recording = false;
+    enaPaint();
+    var it = enaData().speak[s.i];
+    if (it) setTimeout(function () { enaSay(it.en, 0.85); }, 300);
+  }
+  function enaMic() {
+    var s = ENA_S, it = enaData().speak[s.i];
+    if (!it) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      s.micMsg = "이 브라우저는 마이크 자동 판정을 지원하지 않아요. 먼저 듣고 크게 따라 말한 뒤 ‘잘 말했어요’를 눌러 주세요.";
+      s.micOk = null;
+      enaPaint();
+      return;
+    }
+    try {
+      var r = new SR();
+      r.lang = "en-US";
+      r.interimResults = false;
+      r.maxAlternatives = 3;
+      s.micMsg = "🎤 듣고 있어요… 영어로 또박또박 말해 보세요!";
+      s.micOk = null;
+      enaPaint();
+      var done = false;
+      r.onresult = function (e) {
+        done = true;
+        var heard = (e.results[0] && e.results[0][0] && e.results[0][0].transcript) || "";
+        var ok = similar(heard, it.en);
+        s.micOk = ok;
+        s.micMsg = ok
+          ? "잘했어요! 들린 말: “" + heard + "”"
+          : "들린 말: “" + heard + "” — 조금 다르게 들렸어요. 천천히 다시 말해 보거나 ‘잘 말했어요’를 눌러도 돼요.";
+        if (ok) { sfxCorrect(); enaMark("speak", "s" + s.i); }
+        enaPaint();
+      };
+      r.onerror = function (e) {
+        s.micOk = null;
+        s.micMsg = "마이크를 쓸 수 없어요(" + ((e && e.error) || "오류") + "). 듣고 따라 말한 뒤 ‘잘 말했어요’를 눌러 주세요.";
+        enaPaint();
+      };
+      r.onend = function () {
+        if (!done && !s.micMsg) { s.micMsg = "소리가 들리지 않았어요. 다시 시도해 보세요."; enaPaint(); }
+      };
+      r.start();
+      setTimeout(function () {
+        if (done || !s || s.scr !== "speak") return;
+        if (!s.micOk && /듣고 있어요/.test(s.micMsg || "")) {
+          s.micMsg = "소리가 잘 전달되지 않았어요. 크게 다시 말해 보거나 ‘잘 말했어요’를 눌러 주세요.";
+          enaPaint();
+        }
+        try { r.stop(); } catch (e) {}
+      }, 9000);
+    } catch (e) {
+      s.micMsg = "마이크 자동 판정을 시작할 수 없어요. 듣고 따라 말한 뒤 ‘잘 말했어요’를 눌러 주세요.";
+      enaPaint();
+    }
+  }
+  function enaRecord() {
+    var s = ENA_S;
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !window.MediaRecorder) {
+      toast("이 브라우저에서는 녹음을 쓸 수 없어요"); return;
+    }
+    if (s.recorder && s.recorder.state === "recording") {
+      try { s.recorder.stop(); } catch (e) {}
+      s.recording = false;
+      enaPaint();
+      return;
+    }
+    navigator.mediaDevices.getUserMedia({ audio: true }).then(function (stream) {
+      var chunks = [];
+      var mr = new MediaRecorder(stream);
+      mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+      mr.onstop = function () {
+        try { stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+        var blob = new Blob(chunks, { type: (chunks[0] && chunks[0].type) || "audio/webm" });
+        if (s.url) { try { URL.revokeObjectURL(s.url); } catch (e) {} }
+        s.url = URL.createObjectURL(blob);
+        s.recording = false;
+        enaPaint();
+      };
+      s.recorder = mr;
+      s.recording = true;
+      enaPaint();
+      mr.start();
+    }).catch(function () {
+      s.micMsg = "마이크 권한을 허용하면 내 목소리를 녹음해 들을 수 있어요.";
+      s.recording = false;
+      enaPaint();
+    });
+  }
+
+  /* ---------- 리딩 ---------- */
+  function enaReadOpen(i) {
+    var d = enaData().read;
+    ENA_S = { scr: "read", i: i, picks: {}, showKo: false };
+    ENA.scr = "read";
+    enaPaint();
+  }
+  function enaReadRender() {
+    var d = enaData().read, s = ENA_S;
+    var pass = d[s.i];
+    if (!pass) { ENA.scr = "home"; return enaHomeRender(); }
+    var h = '<div class="ena-wrap">' + enaTop("📖 리딩", esc(pass.titleKo) + " · " + enaLvOf(ENA.lv).name, (s.i + 1) + " / " + d.length);
+    h += '<div class="ena-card">';
+    h += '<div class="ena-big sm">' + esc(pass.title) + "</div>";
+    h += '<div class="ena-passage" style="margin-top:10px">' + esc(pass.text) + "</div>";
+    h += enaSndRow(pass.text);
+    h += '<button class="ena-snd pink" data-act="ena-ko" type="button" style="margin-top:8px"><span class="sp-e">' + (s.showKo ? "🙈" : "📘") + "</span> " + (s.showKo ? "해석 숨기기" : "해석 보기") + "</button>";
+    if (s.showKo) h += '<div class="ena-trans">' + esc(pass.ko) + "</div>";
+    h += "</div>";
+    pass.q.forEach(function (q, qi) {
+      var picked = s.picks[qi];
+      h += '<div class="lab-q" style="margin-top:12px"><span class="lq-n">Q' + (qi + 1) + "</span>" +
+        '<div class="lq-t">' + esc(q.q) + "</div>";
+      h += '<div class="choices">';
+      q.choices.forEach(function (c, ci) {
+        var cls = "";
+        if (picked != null) cls = ci === q.a ? " is-correct" : (ci === picked ? " is-wrong" : "");
+        h += '<button class="choice' + cls + '" data-act="ena-rpick" data-q="' + qi + '" data-i="' + ci + '" type="button"' + (picked != null ? " disabled" : "") + ">" +
+          '<span class="num">' + CIRCLE[ci] + "</span><span>" + esc(c) + "</span></button>";
+      });
+      h += "</div>";
+      if (picked != null) h += '<div class="lq-ex' + (picked === q.a ? "" : " bad") + '">' + (picked === q.a ? "정답이에요! " : "정답은 " + CIRCLE[q.a] + "번이에요. ") + esc(q.ex) + "</div>";
+      h += "</div>";
+    });
+    var allDone = pass.q.every(function (q, qi) { return s.picks[qi] != null; });
+    if (allDone) {
+      h += '<div class="ena-ground">' +
+        (s.i < d.length - 1 ? '<button class="eg-sub" data-act="ena-read" data-i="' + (s.i + 1) + '" type="button">다음 글 →</button>' : "") +
+        '<button class="eg-main" data-act="ena-back" type="button">리딩 목록</button></div>';
+    }
+    main.innerHTML = h;
+  }
+  function enaReadPick(qi, ci) {
+    var s = ENA_S, pass = enaData().read[s.i];
+    if (!pass || s.picks[qi] != null) return;
+    s.picks[qi] = ci;
+    if (pass.q[qi].a === ci) { sfxCorrect(); addXP(state.grade, 3); }
+    else sfxWrong();
+    var all = pass.q.every(function (q, i) { return s.picks[i] != null; });
+    if (all) {
+      enaMark("read", "r" + s.i);
+      var right = pass.q.filter(function (q, i) { return s.picks[i] === q.a; }).length;
+      if (right === pass.q.length) { addCoins(4); confetti(24); toast("📖 지문 완독! +" + (right * 3 + 4) + " XP"); }
+    }
+    enaPaint();
+  }
+
+  /* ---------- 문법 ---------- */
+  function enaGrammarStart() {
+    ENA_S = { scr: "grammar", i: 0, pick: null, ok: 0 };
+    ENA.scr = "grammar";
+    enaPaint();
+  }
+  function enaGrammarRender() {
+    var d = enaData().grammar, s = ENA_S;
+    var q = d[s.i];
+    if (!q) { ENA.scr = "home"; return enaHomeRender(); }
+    var h = '<div class="ena-wrap">' + enaTop("📐 문법", "패턴 익히기 · " + enaLvOf(ENA.lv).name, (s.i + 1) + " / " + d.length);
+    h += enaDots(s.i, d.length, s.i);
+    h += '<div class="ena-card"><div class="ena-big sm">' + esc(q.q) + "</div>";
+    h += '<div class="choices" style="margin-top:14px">';
+    q.choices.forEach(function (c, i) {
+      var cls = "";
+      if (s.pick != null) cls = i === q.a ? " is-correct" : (i === s.pick ? " is-wrong" : "");
+      h += '<button class="choice' + cls + '" data-act="ena-gpick" data-i="' + i + '" type="button"' + (s.pick != null ? " disabled" : "") + ">" +
+        '<span class="num">' + CIRCLE[i] + "</span><span>" + esc(c) + "</span></button>";
+    });
+    h += "</div>";
+    if (s.pick != null) {
+      h += '<div class="lq-ex' + (s.pick === q.a ? "" : " bad") + '" style="margin-top:12px">' +
+        (s.pick === q.a ? "정답이에요! " : "정답은 " + CIRCLE[q.a] + "번이에요. ") + esc(q.ex) + "</div>";
+      h += '<div class="ena-ground"><button class="eg-main" data-act="ena-gnext" type="button">' + (s.i >= d.length - 1 ? "결과 보기 →" : "다음 문제 →") + "</button></div>";
+    }
+    h += "</div></div>";
+    main.innerHTML = h;
+  }
+  function enaGrammarPick(i) {
+    var s = ENA_S, q = enaData().grammar[s.i];
+    if (!q || s.pick != null) return;
+    s.pick = i;
+    if (i === q.a) { s.ok++; sfxCorrect(); enaMark("grammar", "g" + s.i); }
+    else sfxWrong();
+    enaPaint();
+  }
+  function enaGrammarNext() {
+    var s = ENA_S, d = enaData().grammar;
+    if (s.i >= d.length - 1) { enaFinish("grammar", s.ok, d.length); return; }
+    s.i++; s.pick = null;
+    enaPaint();
+  }
+
+  /* ---------- 영단어 : 카드 ---------- */
+  function enaCardsStart() {
+    var list = enaData().words.map(function (w, i) { return i; });
+    ENA_S = { scr: "cards", order: enaShuffle(list), i: 0, flip: false, n: 0 };
+    ENA.scr = "cards";
+    enaPaint();
+  }
+  function enaCardsRender() {
+    var d = enaData().words, s = ENA_S;
+    var w = d[s.order[s.i]];
+    if (!w) { ENA.scr = "home"; return enaHomeRender(); }
+    var h = '<div class="ena-wrap">' + enaTop("🔤 낱말 카드", "뒤집어서 뜻 보기 · " + enaLvOf(ENA.lv).name, (s.i + 1) + " / " + s.order.length);
+    h += '<div class="ena-panel" style="margin-top:0;padding:12px 14px"><div class="ep-bar"><i style="width:' + enaPct(enaDoneOf("word"), d.length) + '%"></i></div>' +
+      '<div class="ep-meta"><span>외운 낱말</span><span>' + enaDoneOf("word") + " / " + d.length + "</span></div></div>";
+    h += '<div class="ena-flip' + (s.flip ? " flip" : "") + '" data-act="ena-flip" style="margin-top:12px">' +
+      '<div class="ena-face front"><span class="ef-e">🃏</span><span class="ena-wordbig" style="font-size:32px">' + esc(w.en) + '</span><span class="ef-t">눌러서 뜻 보기</span></div>' +
+      '<div class="ena-face back"><span class="ena-wordko">' + esc(w.ko) + '</span><span class="ef-ex"><b>' + esc(w.ex) + "</b><br>" + esc(w.exKo) + "</span></div></div>";
+    h += '<div class="ena-soundrow" style="justify-content:center">' +
+      '<button class="ena-snd" data-act="ena-say" data-t="' + esc(w.en) + '" data-r="0.9" type="button">🔊 낱말</button>' +
+      '<button class="ena-snd green" data-act="ena-say" data-t="' + esc(w.ex) + '" data-r="0.9" type="button">📢 예문</button>' +
+      "</div>";
+    h += '<div class="ena-ground">' +
+      '<button class="eg-sub" data-act="ena-card-next" type="button">다음에 다시</button>' +
+      '<button class="eg-main" data-act="ena-card-known" type="button">✅ 외웠어요</button></div>';
+    h += "</div>";
+    main.innerHTML = h;
+  }
+  function enaCardStep(known) {
+    var s = ENA_S, d = enaData().words;
+    var w = d[s.order[s.i]];
+    if (w && known) { enaMark("word", w.en); addXP(state.grade, 2); addCoins(1); sfxCorrect(); }
+    else if (w) s.order.push(s.order[s.i]);
+    s.i++; s.flip = false;
+    if (s.i >= s.order.length) { enaFinish("word", enaDoneOf("word"), d.length, true); return; }
+    enaPaint();
+    var nw = d[s.order[s.i]];
+    if (nw && known) setTimeout(function () { enaSay(nw.en, 0.9); }, 200);
+  }
+
+  /* ---------- 영단어 : 스펠링 ---------- */
+  function enaSpellStart() {
+    var d = enaData().words;
+    var idx = enaShuffle(d.map(function (w, i) { return i; })).slice(0, Math.min(10, d.length));
+    ENA_S = { scr: "spell", order: idx, i: 0, typed: "", res: null, ok: 0, hint: false };
+    ENA.scr = "spell";
+    enaPaint();
+    setTimeout(function () { var w = d[idx[0]]; if (w) enaSay(w.en, 0.82); }, 320);
+  }
+  function enaSpellRender() {
+    var d = enaData().words, s = ENA_S;
+    var w = d[s.order[s.i]];
+    if (!w) { ENA.scr = "home"; return enaHomeRender(); }
+    var h = '<div class="ena-wrap">' + enaTop("✏️ 스펠링 퀴즈", "듣고 정확히 쓰기 · " + enaLvOf(ENA.lv).name, (s.i + 1) + " / " + s.order.length);
+    h += enaDots(s.i, s.order.length, s.i);
+    h += '<div class="ena-card"><div class="ena-wordko" style="font-size:30px;margin-top:4px">' + esc(w.ko) + "</div>";
+    h += '<div class="ena-hint">🔊 듣고 영어로 써 보세요. 첫 글자와 길이를 알려 주는 힌트도 있어요.</div>';
+    h += '<div class="ena-soundrow" style="justify-content:center">' +
+      '<button class="ena-snd" data-act="ena-say" data-t="' + esc(w.en) + '" data-r="0.82" type="button">🔊 다시 듣기</button>' +
+      '<button class="ena-snd green" data-act="ena-spellhint" type="button">💡 힌트</button></div>';
+    h += '<div class="ena-inrow"><input id="enaSpell" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="영어로 입력" value="' + esc(s.typed) + '"' + (s.res != null ? " disabled" : "") + ">" +
+      '<button data-act="ena-spellcheck" type="button">확인</button></div>';
+    if (s.hint && s.res == null) h += '<div class="ena-hint">' + esc(w.en.charAt(0)) + " · " + w.en.length + "글자</div>";
+    if (s.res != null) {
+      h += '<div class="lq-ex' + (s.res ? "" : " bad") + '" style="margin-top:12px">' +
+        (s.res ? "정답이에요! " : "정답은 ") + "<b>" + esc(w.en) + "</b>" + (s.res ? "" : " 이에요.") + "<br>" + esc(w.ex) + " — " + esc(w.exKo) + "</div>";
+      h += '<div class="ena-ground"><button class="eg-main" data-act="ena-spellnext" type="button">' + (s.i >= s.order.length - 1 ? "결과 보기 →" : "다음 낱말 →") + "</button></div>";
+    }
+    h += "</div></div>";
+    main.innerHTML = h;
+  }
+  function enaSpellCheck() {
+    var s = ENA_S, d = enaData().words;
+    var w = d[s.order[s.i]];
+    if (!w || s.res != null) return;
+    var typed = (s.typed || "").trim().toLowerCase().replace(/\s+/g, " ");
+    if (!typed) { toast("영어 낱말을 입력해 주세요"); return; }
+    s.res = typed === w.en.toLowerCase();
+    if (s.res) { s.ok++; sfxCorrect(); enaMark("word", w.en); addXP(state.grade, 3); addCoins(2); }
+    else sfxWrong();
+    enaPaint();
+  }
+  function enaSpellNext() {
+    var s = ENA_S;
+    if (s.i >= s.order.length - 1) { enaFinish("spell", s.ok, s.order.length, true); return; }
+    s.i++; s.typed = ""; s.res = null; s.hint = false;
+    enaPaint();
+    var w = enaData().words[s.order[s.i]];
+    if (w) setTimeout(function () { enaSay(w.en, 0.82); }, 260);
+  }
+
+  /* ---------- 회화 ---------- */
+  function enaTalkStart(i) {
+    var d = enaData().talk;
+    var conv = d[i];
+    if (!conv) return;
+    ENA_S = { scr: "talkplay", i: i, t: 0, ans: {}, pick: null, bw: null, bpick: null, ok: 0, spoke: false };
+    ENA.scr = "talkplay";
+    enaPaint();
+    setTimeout(function () { enaSay(conv.turns[0].npc, 0.88); }, 340);
+  }
+  function enaTalkRender() {
+    var d = enaData().talk, s = ENA_S;
+    var conv = d[s.i];
+    if (!conv) { ENA.scr = "home"; return enaHomeRender(); }
+    var turn = conv.turns[s.t];
+    var last = s.t >= conv.turns.length - 1;
+    var good = turn.opts.filter(function (o) { return o.ok; })[0];
+    var h = '<div class="ena-wrap">' + enaTop(conv.emoji + " " + esc(conv.title), esc(conv.titleKo) + " · " + (s.t + 1) + " / " + conv.turns.length, enaLvOf(ENA.lv).name);
+    h += '<div class="ena-chat">';
+    for (var ti = 0; ti <= s.t; ti++) {
+      var tt = conv.turns[ti];
+      if (!tt) continue;
+      h += '<div class="ena-msg npc"><div class="em-en">' + esc(tt.npc) + '</div><div class="em-ko">' + esc(tt.npcKo) + "</div>" +
+        (ti === s.t ? enaSndRow(tt.npc) : "") + "</div>";
+      var my = s.ans && s.ans[ti];
+      if (my) h += '<div class="ena-msg me"><div class="em-en">' + esc(my.en) + '</div><div class="em-ko">' + esc(my.ko) + "</div></div>";
+    }
+    h += "</div>";
+
+    if (s.pick == null) {
+      h += '<div class="talk-q" style="font-size:13px;font-weight:900;color:var(--ink-2);margin:8px 2px 6px">뭐라고 대답할까요?</div>';
+      h += '<div class="choices">';
+      turn.opts.forEach(function (o, i) {
+        h += '<button class="choice" data-act="ena-tpick" data-i="' + i + '" type="button">' +
+          '<span class="num">' + CIRCLE[i] + '</span><span>' + esc(o.en) + '<br><small class="ko">' + esc(o.ko) + "</small></span></button>";
+      });
+      h += "</div>";
+    } else {
+      var picked = turn.opts[s.pick];
+      h += '<div class="feedback ' + (picked.ok ? "good" : "bad") + '">' +
+        '<div class="fb-head"><b>' + (picked.ok ? "Great! 아주 좋아요 ✨" : "이런, 다시 들어 볼까요? 💪") + "</b></div>" +
+        '<div class="fb-body">' + esc(good.en) + "<br>→ " + esc(good.ko) + "</div>" +
+        '<div style="margin-top:8px">' + enaSndRow(good.en) + "</div></div>";
+      if (picked.ok && good.bw) {
+        if (!s.bw) {
+          var pool = ENA_FILL.filter(function (w) { return w.toLowerCase() !== good.bw.toLowerCase(); });
+          var two = enaShuffle(pool).slice(0, 2);
+          s.bw = enaShuffle([good.bw].concat(two));
+        }
+        var shown = good.en.replace(new RegExp("\\b" + good.bw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i"), "_____");
+        h += '<div class="ena-blank">' + esc(shown) + "</div>";
+        h += '<div class="talk-q" style="font-size:13px;font-weight:900;color:var(--ink-2);margin:9px 2px 5px">빈칸에 알맞은 낱말은?</div>';
+        h += '<div class="choices">';
+        s.bw.forEach(function (w, wi) {
+          var cls = "";
+          if (s.bpick != null) cls = w === good.bw ? " is-correct" : (wi === s.bpick ? " is-wrong" : "");
+          h += '<button class="choice' + cls + '" data-act="ena-bpick" data-i="' + wi + '" type="button"' + (s.bpick != null ? " disabled" : "") + ">" +
+            '<span class="num">' + CIRCLE[wi] + "</span><span>" + esc(w) + "</span></button>";
+        });
+        h += "</div>";
+      }
+      var ready = !good.bw || s.bpick != null;
+      if (ready) h += '<div class="ena-ground"><button class="eg-main" data-act="ena-tnext" type="button">' + (last ? "대화 마치기 🎉" : "다음 대사 →") + "</button></div>";
+      if (!picked.ok) h += '<div class="ena-ground"><button class="eg-sub" data-act="ena-tretry" type="button">↺ 다시 고르기</button></div>';
+    }
+    h += "</div>";
+    main.innerHTML = h;
+    if (!s.spoke) { s.spoke = true; setTimeout(function () { enaSay(turn.npc, 0.88); }, 300); }
+  }
+  function enaTalkPick(i) {
+    var s = ENA_S, turn = enaData().talk[s.i].turns[s.t];
+    if (!turn || s.pick != null) return;
+    var o = turn.opts[i];
+    if (!o) return;
+    s.pick = i;
+    if (o.ok) {
+      s.ok++;
+      if (!s.ans) s.ans = {};
+      s.ans[s.t] = { en: o.en, ko: o.ko };
+      sfxCorrect();
+      addXP(state.grade, 3);
+    } else sfxWrong();
+    enaPaint();
+  }
+  function enaBlankPick(i) {
+    var s = ENA_S, turn = enaData().talk[s.i].turns[s.t];
+    var good = turn.opts.filter(function (o) { return o.ok; })[0];
+    if (s.bpick != null) return;
+    s.bpick = i;
+    if (s.bw[i] === good.bw) { sfxCorrect(); addXP(state.grade, 2); }
+    else sfxWrong();
+    enaPaint();
+  }
+  function enaTalkNext() {
+    var s = ENA_S, conv = enaData().talk[s.i];
+    if (s.t >= conv.turns.length - 1) {
+      enaMark("talk", conv.id);
+      var right = s.ok, total = conv.turns.length;
+      addXP(state.grade, 6);
+      addCoins(3);
+      confetti(30);
+      sfxClear();
+      enaResult("talk", right, total, conv.emoji + " " + conv.title);
+      return;
+    }
+    s.t++; s.pick = null; s.bw = null; s.bpick = null; s.spoke = false;
+    enaPaint();
+    window.scrollTo(0, 0);
+  }
+
+  /* ---------- 결과 ---------- */
+  function enaFinish(step, ok, total, noResult) {
+    var s = enaStepOf(step);
+    addXP(state.grade, 8 + ok * 2);
+    addCoins(3 + ok);
+    addDaily(state.grade, ok);
+    if (ok === total) { confetti(46); sfxClear(); }
+    enaResult(step, ok, total, s.emoji + " " + s.name);
+  }
+  function enaResult(step, ok, total, label) {
+    ENA.res = { step: step, ok: ok, total: total, label: label };
+    ENA_S = { scr: "result" };
+    ENA.scr = "result";
+    enaPaint();
+    window.scrollTo(0, 0);
+  }
+  function enaResultRender() {
+    var r = ENA.res || { ok: 0, total: 0, label: "영어 아카데미", step: ENA.step };
+    var pct = enaPct(r.ok, r.total);
+    var h = '<div class="ena-wrap">' + enaTop("🎉 오늘의 영어 완료", esc(r.label) + " · " + enaLvOf(ENA.lv).name, "");
+    h += '<div class="ena-res"><div class="er-n">' + pct + "%</div>" +
+      "<p>" + r.ok + " / " + r.total + " · " + (pct >= 80 ? "아주 잘했어요!" : pct >= 50 ? "좋아요, 조금만 더!" : "다시 천천히 해 봐요") + "</p>" +
+      '<div class="result-stats" style="margin-top:12px"><div class="rstat"><b>+' + (8 + r.ok * 2) + " XP</b>획득</div>" +
+      '<div class="rstat"><b>' + enaDoneOf(r.step) + "</b>/" + enaTotalOf(r.step) + " 단계 완료</div></div></div>";
+    h += '<div class="ena-ground"><button class="eg-sub" data-act="ena-back" type="button">6단계 트랙으로</button>' +
+      '<button class="eg-main" data-act="ena-again" type="button">한 번 더 →</button></div></div>';
+    main.innerHTML = h;
+  }
+
+  /* ---------- 화면 라우팅 ---------- */
+  function enaPaint() {
+    var y = window.scrollY;
+    if (view !== "ena") setView("ena");
+    document.body.classList.add("dash-wide");
+    var scr = ENA.scr;
+    if (scr === "listen") enaListenRender();
+    else if (scr === "speak") enaSpeakRender();
+    else if (scr === "read") enaReadRender();
+    else if (scr === "grammar") enaGrammarRender();
+    else if (scr === "cards") enaCardsRender();
+    else if (scr === "spell") enaSpellRender();
+    else if (scr === "talkplay") enaTalkRender();
+    else if (scr === "result") enaResultRender();
+    else enaHomeRender();
+    window.scrollTo(0, y);
+  }
+  function openEna() {
+    ENA.scr = "home";
+    setView("ena");
+    enaHomeRender();
+    window.scrollTo(0, 0);
+    sfxTap();
+  }
+
+  function enaAct(act, el) {
+    if (act === "ena-lv") {
+      ENA.lv = el.getAttribute("data-k") || "starter";
+      enaSave();
+      ENA.scr = "home";
+      enaPaint();
+      sfxTap();
+      return true;
+    }
+    if (act === "ena-step") {
+      ENA.step = el.getAttribute("data-k") || "listen";
+      enaSave();
+      ENA.scr = "home";
+      enaPaint();
+      sfxTap();
+      return true;
+    }
+    if (act === "ena-back") {
+      if (ENA.scr === "home") return true;
+      ENA.scr = "home";
+      ENA_S = null;
+      enaPaint();
+      window.scrollTo(0, 0);
+      sfxTap();
+      return true;
+    }
+    if (act === "ena-start") {
+      if (ENA.step === "listen") enaListenStart();
+      else if (ENA.step === "speak") enaSpeakStart();
+      else if (ENA.step === "grammar") enaGrammarStart();
+      else if (ENA.step === "read") enaReadOpen(0);
+      else if (ENA.step === "word") enaCardsStart();
+      else if (ENA.step === "talk") enaTalkStart(0);
+      window.scrollTo(0, 0);
+      return true;
+    }
+    if (act === "ena-say") { enaSay(el.getAttribute("data-t") || "", parseFloat(el.getAttribute("data-r")) || 0.92); return true; }
+    if (act === "ena-play") {
+      var li = enaData().listen[ENA_S ? ENA_S.i : 0];
+      if (li) enaSay(li.en, el.getAttribute("data-slow") === "1" ? 0.62 : 0.9);
+      return true;
+    }
+    if (act === "ena-lpick") { enaListenPick(parseInt(el.getAttribute("data-i"), 10)); return true; }
+    if (act === "ena-next") { enaListenNext(); return true; }
+    if (act === "ena-mic") { enaMic(); return true; }
+    if (act === "ena-record") { enaRecord(); return true; }
+    if (act === "ena-self") { enaSpeakNext(el.getAttribute("data-ok") === "1"); return true; }
+    if (act === "ena-read") { enaReadOpen(parseInt(el.getAttribute("data-i"), 10) || 0); window.scrollTo(0, 0); return true; }
+    if (act === "ena-rpick") { enaReadPick(parseInt(el.getAttribute("data-q"), 10), parseInt(el.getAttribute("data-i"), 10)); return true; }
+    if (act === "ena-ko") { if (ENA_S) { ENA_S.showKo = !ENA_S.showKo; enaPaint(); } return true; }
+    if (act === "ena-gpick") { enaGrammarPick(parseInt(el.getAttribute("data-i"), 10)); return true; }
+    if (act === "ena-gnext") { enaGrammarNext(); return true; }
+    if (act === "ena-cards") { enaCardsStart(); window.scrollTo(0, 0); return true; }
+    if (act === "ena-flip") { if (ENA_S) { ENA_S.flip = !ENA_S.flip; enaPaint(); } return true; }
+    if (act === "ena-card-known") { enaCardStep(true); return true; }
+    if (act === "ena-card-next") { enaCardStep(false); return true; }
+    if (act === "ena-spell") { enaSpellStart(); window.scrollTo(0, 0); return true; }
+    if (act === "ena-spellcheck") { enaSpellCheck(); return true; }
+    if (act === "ena-spellnext") { enaSpellNext(); return true; }
+    if (act === "ena-spellhint") { if (ENA_S) { ENA_S.hint = true; enaPaint(); } return true; }
+    if (act === "ena-talk") { enaTalkStart(parseInt(el.getAttribute("data-i"), 10) || 0); window.scrollTo(0, 0); return true; }
+    if (act === "ena-tpick") { enaTalkPick(parseInt(el.getAttribute("data-i"), 10)); return true; }
+    if (act === "ena-bpick") { enaBlankPick(parseInt(el.getAttribute("data-i"), 10)); return true; }
+    if (act === "ena-tnext") { enaTalkNext(); return true; }
+    if (act === "ena-tretry") { if (ENA_S) { ENA_S.pick = null; ENA_S.bw = null; ENA_S.bpick = null; enaPaint(); } return true; }
+    if (act === "ena-again") {
+      var st = (ENA.res && ENA.res.step) || ENA.step;
+      ENA.step = st;
+      if (st === "listen") enaListenStart();
+      else if (st === "speak") enaSpeakStart();
+      else if (st === "grammar") enaGrammarStart();
+      else if (st === "word") enaCardsStart();
+      else if (st === "spell") enaSpellStart();
+      else if (st === "talk") enaTalkStart(0);
+      else if (st === "read") enaReadOpen(0);
+      return true;
+    }
+    return false;
+  }
+
+  /* ============================================================
+     🔬🎧 진입 경로 · 화면 연결 · 검증용 훅
+     ============================================================ */
+  var _labSetView = setView;
+  setView = function (v) {
+    _labSetView(v);
+    document.body.classList.toggle("dash-wide", v === "home" || v === "library" || v === "calendar" || v === "break" || v === "lab" || v === "ena");
+    if (v !== "lab") labStopPlay();
+    dashSyncNav();
+    dPlaceGrade();
+  };
+
+  var _labSyncNav = dashSyncNav;
+  dashSyncNav = function () {
+    _labSyncNav();
+    var nav = document.getElementById("dashNav");
+    if (!nav) return;
+    Array.prototype.forEach.call(nav.querySelectorAll(".dnav-tabs [data-dnav]"), function (b) {
+      var k = b.getAttribute("data-dnav");
+      if (k === "lab" || k === "ena") b.classList.toggle("is-on", view === k);
+    });
+  };
+
+  function labQuickInsert() {
+    var q = main.querySelector(".dquick");
+    if (!q || q.querySelector('[data-act="lab"]')) return;
+    q.insertAdjacentHTML("beforeend",
+      '<button class="q-sci" data-act="lab" type="button"><span class="dq-e">🔬</span><span class="dq-t">과학 실험실</span><span class="dq-n">' + SCI.length + '실험</span></button>' +
+      '<button class="q-ena" data-act="ena" type="button"><span class="dq-e">🎧</span><span class="dq-t">영어 아카데미</span><span class="dq-n">6단계</span></button>');
+  }
+  var _labRenderDash = renderDash;
+  renderDash = function () {
+    _labRenderDash();
+    labQuickInsert();
+  };
+  setTimeout(labQuickInsert, 0);
+
+  var _labRenderBreak = renderBreak;
+  renderBreak = function () {
+    _labRenderBreak();
+    var g = main.querySelector(".dbreak");
+    if (g && !g.querySelector('[data-act="lab"]')) {
+      g.insertAdjacentHTML("beforeend",
+        '<button class="dbk dbk-sci" data-act="lab" type="button">' +
+        '<span class="dbk-e">🔬</span><b>과학 실험실</b>' +
+        '<small>영상 없이 바로 도는 실험 ' + SCI.length + '가지<br>자석 · 그림자 · 증발 · 소리 · 식물 · 용해</small>' +
+        '<span class="dbk-go">실험하기 →</span></button>' +
+        '<button class="dbk dbk-ena" data-act="ena" type="button">' +
+        '<span class="dbk-e">🎧</span><b>영어 6단계 아카데미</b>' +
+        '<small>리스닝 · 스피킹 · 리딩 · 문법 · 영단어 · 회화<br>Starter · Builder · Master</small>' +
+        '<span class="dbk-go">시작하기 →</span></button>');
+    }
+  };
+
+  document.addEventListener("click", function (e) {
+    if (!e.target || !e.target.closest) return;
+    var dn = e.target.closest("[data-dnav]");
+    if (dn) {
+      var dk = dn.getAttribute("data-dnav");
+      if (dk === "lab") { openLab(null); return; }
+      if (dk === "ena") { openEna(); return; }
+    }
+    var el = e.target.closest("[data-act]");
+    if (!el) return;
+    var act = el.getAttribute("data-act");
+    if (act === "lab") { openLab(null); return; }
+    if (act === "ena") { openEna(); return; }
+    if (act.indexOf("lab-") === 0) {
+      if (act === "lab-open") { openLab(parseInt(el.getAttribute("data-i"), 10) || 0); return; }
+      if (act === "lab-back") { openLab(null); return; }
+      if (act === "lab-next") { openLab((labCur + 1) % SCI.length); return; }
+      if (act === "lab-play") { labPlay(false); return; }
+      if (act === "lab-again") { labStopPlay(); labExplainOn = false; var exb = document.getElementById("labExplain"); if (exb) exb.innerHTML = ""; labApply(0); labPlay(false); return; }
+      if (act === "lab-explain") { labExplainToggle(); return; }
+      if (act === "lab-jump") { labStopPlay(); labApply(parseInt(el.getAttribute("data-i"), 10) || 0); return; }
+      if (act === "lab-ans") { labAnswer(parseInt(el.getAttribute("data-q"), 10), parseInt(el.getAttribute("data-i"), 10)); return; }
+      return;
+    }
+    if (act.indexOf("ena-") === 0) { enaAct(act, el); return; }
+  });
+
+  main.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "enaSpell" && ENA_S) ENA_S.typed = e.target.value;
+  });
+  main.addEventListener("keydown", function (e) {
+    if (e.target && e.target.id === "enaSpell" && e.key === "Enter") {
+      e.preventDefault();
+      if (ENA_S) ENA_S.typed = e.target.value;
+      enaSpellCheck();
+    }
+  });
+
+  window.__SCI__ = {
+    list: function () {
+      return SCI.map(function (e, i) { return { i: i, id: e.id, title: e.title, tag: e.tag, steps: e.steps.length, quiz: e.quiz.length, svg: !!e.svg("x").match(/<svg/) }; });
+    },
+    open: openLab,
+    play: labPlay,
+    step: function (n) { labApply(n); },
+    cur: function () { return { i: labCur, step: labStep, playing: labPlaying }; },
+    answers: function (i) { return (SCI[i == null ? labCur : i].quiz || []).map(function (q) { return q.a; }); },
+    done: function () { return Object.keys(LAB.done); },
+    answer: labAnswer,
+    quizState: function () { return LAB.quiz[SCI[labCur].id] || {}; },
+    reset: function () { LAB.done = {}; LAB.quiz = {}; labSave(); if (view === "lab") openLab(null); }
+  };
+  window.__ENA__ = {
+    lv: function () { return ENA.lv; },
+    step: function () { return ENA.step; },
+    scr: function () { return ENA.scr; },
+    data: function (lv, step) { return EN_DATA[lv || ENA.lv][step || ENA.step]; },
+    setLv: function (k) { ENA.lv = k; enaSave(); },
+    open: openEna,
+    count: function () {
+      var out = {};
+      Object.keys(EN_DATA).forEach(function (lv) {
+        out[lv] = {};
+        Object.keys(EN_DATA[lv]).forEach(function (k) { out[lv][k] = EN_DATA[lv][k].length; });
+      });
+      return out;
+    },
+    audit: function () {
+      var bad = [];
+      Object.keys(EN_DATA).forEach(function (lv) {
+        var d = EN_DATA[lv];
+        d.listen.forEach(function (it, i) {
+          var okn = it.opts.filter(function (o) { return o.ok; }).length;
+          if (okn !== 1) bad.push(lv + " listen#" + i + " okCount=" + okn);
+          if (!it.en || !it.ko) bad.push(lv + " listen#" + i + " text");
+        });
+        d.grammar.forEach(function (q, i) {
+          if (!(q.a >= 0 && q.a < q.choices.length)) bad.push(lv + " grammar#" + i + " aIdx");
+          if (!/\b___\b/.test(q.q)) bad.push(lv + " grammar#" + i + " noBlank");
+        });
+        d.read.forEach(function (p, i) {
+          p.q.forEach(function (q, qi) {
+            if (!(q.a >= 0 && q.a < q.choices.length)) bad.push(lv + " read#" + i + "-" + qi + " aIdx");
+          });
+          if (!p.text || !p.ko) bad.push(lv + " read#" + i + " text");
+        });
+        d.words.forEach(function (w, i) {
+          if (!w.en || !w.ko || !w.ex) bad.push(lv + " word#" + i);
+        });
+        d.talk.forEach(function (c, i) {
+          c.turns.forEach(function (t, ti) {
+            var okn = t.opts.filter(function (o) { return o.ok; }).length;
+            if (okn !== 1) bad.push(lv + " talk:" + c.id + "#" + ti + " okCount=" + okn);
+            var good = t.opts.filter(function (o) { return o.ok; })[0];
+            if (!good.bw) bad.push(lv + " talk:" + c.id + "#" + ti + " noBw");
+            else if (!new RegExp("\\b" + good.bw + "\\b", "i").test(good.en)) bad.push(lv + " talk:" + c.id + "#" + ti + " bwNotIn=" + good.bw + " / " + good.en);
+            if (t.opts.length !== 3) bad.push(lv + " talk:" + c.id + "#" + ti + " opts=" + t.opts.length);
+          });
+        });
+        d.speak.forEach(function (sp, i) { if (!sp.en || !sp.ko) bad.push(lv + " speak#" + i); });
+      });
+      return bad;
+    },
+    progress: function () { return ENA.p; },
+    session: function () {
+      return ENA_S ? { scr: ENA_S.scr, i: ENA_S.i, order: ENA_S.order, typed: ENA_S.typed } : null;
+    },
+    curWord: function () { return enaData().words[ENA_S.order[ENA_S.i]].en; },
+    reset: function () { ENA.p = {}; enaSave(); }
+  };
+
 })();
 
 </script>
