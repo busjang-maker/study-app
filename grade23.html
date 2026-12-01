@@ -11757,7 +11757,7 @@ Array.prototype.push.apply(DATA.g3.bank,
     });
     h += "</div>";
     h += '<div class="usetrow"><span class="usetlab">한 번에 풀 문제 수</span><div class="useg" id="unitCountSeg">';
-    [5, 10, 20].forEach(function (n) {
+    [5, 10, 20, 25].forEach(function (n) {
       h += '<button data-act="unit-count" data-n="' + n + '" class="' + (want === n ? "is-on" : "") + '" type="button">' + n + "문제</button>";
     });
     h += "</div></div>";
@@ -19716,7 +19716,7 @@ Array.prototype.push.apply(DATA.g3.bank,
     if (act === "unit-print") { printUnitQuestions(el.getAttribute("data-g"), el.getAttribute("data-s"), el.getAttribute("data-c")); return; }
     if (act === "unit-count") {
       var ucN = parseInt(el.getAttribute("data-n"), 10);
-      state.unitCount = (ucN === 5 || ucN === 10 || ucN === 20) ? ucN : 5;
+      state.unitCount = (ucN === 5 || ucN === 10 || ucN === 20 || ucN === 25) ? ucN : 5;
       save(); unitPick.open = null; renderUnits(); sfxTap(); return;
     }
     if (act === "unit-go") {
