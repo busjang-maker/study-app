@@ -23644,7 +23644,8 @@ function wpToBank(list, g) {
 
   function renderLab() {
     document.body.classList.add("dash-wide");
-    var h = '<div class="lab-head"><h2>🔬 과학 실험실</h2><p>눌러서 움직이는 실험 ' + SCI.length + "가지 · 인터넷 없이 바로 · 2·3학년 과학</p></div>";
+    var doneN = Object.keys(LAB.done).length;
+    var h = '<div class="lab-head"><h2>🔬 과학 실험실</h2><p>눌러서 움직이는 실험 ' + SCI.length + "가지 · 인터넷 없이 바로 · 완료 " + doneN + " / " + SCI.length + "</p></div>";
     h += '<div class="lab-note"><span>🌱</span><span>영상 대신 직접 돌려 보는 실험이에요. <b>▶ 실험 시작</b>을 누르면 그림이 단계별로 움직여요. 설명을 읽고 확인 퀴즈까지 풀면 완료!</span></div>';
     h += '<div class="lab-grid">';
     SCI.forEach(function (ex, i) {
@@ -24747,7 +24748,12 @@ function wpToBank(list, g) {
       '<div class="result-stats" style="margin-top:12px"><div class="rstat"><b>+' + (8 + r.ok * 2) + " XP</b>획득</div>" +
       '<div class="rstat"><b>' + enaDoneOf(r.step) + "</b>/" + enaTotalOf(r.step) + " 단계 완료</div></div></div>";
     h += '<div class="ena-ground"><button class="eg-sub" data-act="ena-back" type="button">6단계 트랙으로</button>' +
-      '<button class="eg-main" data-act="ena-again" type="button">한 번 더 →</button></div></div>';
+      '<button class="eg-sub" data-act="ena-again" type="button">↺ 한 번 더</button></div>';
+    var sIdx = -1;
+    for (var i = 0; i < EN_STEP.length; i++) if (EN_STEP[i].key === r.step) sIdx = i;
+    var nx = (sIdx >= 0 && sIdx < EN_STEP.length - 1) ? EN_STEP[sIdx + 1] : null;
+    h += '<div class="ena-ground"><button class="eg-main" data-act="ena-go" data-k="' + (nx ? nx.key : "listen") + '" type="button">' +
+      (nx ? "다음: " + nx.no + " " + nx.name + " →" : "① 리스닝부터 다시 →") + "</button></div></div>";
     main.innerHTML = h;
   }
 
@@ -24841,6 +24847,20 @@ function wpToBank(list, g) {
     if (act === "ena-bpick") { enaBlankPick(parseInt(el.getAttribute("data-i"), 10)); return true; }
     if (act === "ena-tnext") { enaTalkNext(); return true; }
     if (act === "ena-tretry") { if (ENA_S) { ENA_S.pick = null; ENA_S.bw = null; ENA_S.bpick = null; enaPaint(); } return true; }
+    if (act === "ena-go") {
+      var gk = el.getAttribute("data-k") || "listen";
+      ENA.step = gk;
+      enaSave();
+      ENA.scr = "home";
+      if (gk === "listen") enaListenStart();
+      else if (gk === "speak") enaSpeakStart();
+      else if (gk === "grammar") enaGrammarStart();
+      else if (gk === "read") enaReadOpen(0);
+      else if (gk === "word") enaCardsStart();
+      else if (gk === "talk") enaTalkStart(0);
+      window.scrollTo(0, 0);
+      return true;
+    }
     if (act === "ena-again") {
       var st = (ENA.res && ENA.res.step) || ENA.step;
       ENA.step = st;
