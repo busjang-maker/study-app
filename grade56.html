@@ -2646,6 +2646,328 @@ body{
   @media (prefers-reduced-motion:reduce){
     .bar span::after{animation:none}
   }
+/* ================= 📖 문해력 마스터 · 🧮 문장제 · 📝 WSAT (2026-12-01) ================= */
+.lm-wide #view-lit,.lm-wide #view-litread,.lm-wide #view-litquiz,
+.lm-wide #view-wordp,.lm-wide #view-wsat,.lm-wide #view-wsatresult{max-width:980px;margin:0 auto}
+.lm-wide #view-wsatexam{max-width:1120px;margin:0 auto}
+
+/* --- 공통 상단 바 --- */
+.lm-topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:9px;
+  margin:-2px 0 12px;padding:9px 2px 9px;background:rgba(255,251,245,.96);
+  border-bottom:1.5px solid #f2e7db;backdrop-filter:blur(6px)}
+.lm-topbar-t{flex:1;min-width:0}
+.lm-topbar-t b{display:block;font-size:16px;letter-spacing:-.5px;color:#2b3245;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-topbar-t small{display:block;font-size:11.5px;color:#8b93ad;font-weight:800;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-badge{flex:0 0 auto;font-size:11.5px;font-weight:900;color:#8a6a52;background:#fff;
+  border:1.5px solid #ecdfd2;border-radius:99px;padding:5px 10px;white-space:nowrap}
+.lm-head{margin:0 0 12px}
+.lm-sub{margin:0 0 8px;font-size:12.5px;font-weight:800;color:#7b849c;line-height:1.6;letter-spacing:-.2px}
+.lm-sub b{color:#3d63b8}
+.lm-prog{position:relative;height:9px;border-radius:99px;background:#f3e7da;overflow:hidden}
+.lm-prog i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#ffb066,#ff8a3d);
+  border-radius:99px;transition:width .3s}
+
+/* --- 영역 탭 --- */
+.lm-doms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:0 0 12px}
+.lm-dom{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;
+  padding:10px 10px 9px;border-radius:16px;border:2px solid var(--dline);background:linear-gradient(160deg,var(--dc1),var(--dc2));
+  box-shadow:0 3px 0 rgba(150,120,90,.08);transition:transform .1s,box-shadow .15s;font:inherit}
+.lm-dom-e{font-size:17px;line-height:1}
+.lm-dom b{font-size:14px;color:var(--dink);letter-spacing:-.4px}
+.lm-dom small{font-size:9.5px;color:var(--dink);opacity:.75;font-weight:800;line-height:1.3;letter-spacing:-.2px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lm-dom-n{font-size:10px;font-weight:900;color:var(--dink);opacity:.75;margin-top:2px}
+.lm-dom.is-on{box-shadow:0 0 0 3px rgba(255,138,61,.45),0 4px 0 rgba(150,120,90,.12);transform:translateY(-1px)}
+.lm-dom:active{transform:scale(.98)}
+@media (max-width:560px){ .lm-doms{grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* --- 파스텔 카드 --- */
+.lm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(196px,1fr));gap:10px;margin:0 0 12px}
+.lm-card{display:flex;flex-direction:column;gap:3px;text-align:left;min-height:152px;font:inherit;
+  padding:14px 14px 12px;border-radius:20px;border:1.5px solid var(--dline);
+  background:linear-gradient(165deg,var(--dc1),var(--dc2));box-shadow:0 6px 16px rgba(146,99,63,.07);
+  transition:transform .1s,box-shadow .15s}
+.lm-card:active{transform:scale(.985)}
+.lm-card.is-done{border-color:#a9e5c9}
+.lm-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.lm-genre{font-size:10.5px;font-weight:900;color:#fff;background:rgba(60,70,90,.42);border-radius:99px;padding:3px 8px}
+.lm-card-no{font-size:10.5px;font-weight:900;color:var(--dink);opacity:.7}
+.lm-card-t{font-size:16.5px;line-height:1.35;color:#2f3a4a;letter-spacing:-.5px;margin:6px 0 0;word-break:keep-all}
+.lm-card-topic{font-size:11.5px;font-weight:800;color:var(--dink);opacity:.9}
+.lm-card-meta{font-size:11px;color:#5d6675;opacity:.85;font-weight:800;margin-top:auto}
+.lm-card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;font-weight:900;color:#fff;
+  background:rgba(60,70,90,.40);border-radius:11px;padding:6px 9px;margin-top:8px}
+.lm-card-foot em{font-style:normal;font-size:13px}
+.lm-note{font-size:11.5px;color:#7b849c;background:#fff;border:1.5px dashed #ecdfd2;border-radius:14px;
+  padding:10px 12px;line-height:1.7;margin:8px 0 8px;letter-spacing:-.2px}
+.lm-note b{color:#a2591c}
+
+/* --- 단계 표시 --- */
+.lm-steps{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:900;color:#8b93ad;margin:0 0 9px;flex-wrap:wrap}
+.lm-steps span{background:#fff;border:1.5px solid #ecdfd2;border-radius:99px;padding:4px 9px}
+.lm-steps .on{background:linear-gradient(150deg,#ffd9b3,#ffb877);border-color:#ffb877;color:#8a4b0c}
+.lm-steps .off{opacity:.55}
+.lm-guide{display:flex;align-items:center;gap:8px;background:#f2f6ff;border:1.5px solid #d8e3fa;border-radius:14px;
+  padding:10px 12px;font-size:12.5px;font-weight:700;color:#39507a;line-height:1.55;margin:0 0 8px}
+.lm-guide-chip{flex:0 0 auto;font-size:10.5px;font-weight:900;color:#fff;background:#4f7bd6;border-radius:99px;padding:3px 8px}
+.lm-guide b{color:#2c4f96}
+.lm-strategy{font-size:11.5px;color:#7a5a3a;background:#fffaf0;border:1.5px solid #f4e2c4;border-radius:13px;
+  padding:9px 11px;line-height:1.65;margin:0 0 10px;letter-spacing:-.2px}
+.lm-strategy b{color:#a26a1c}
+
+/* --- 지문 --- */
+.lm-pass{position:relative;background:#f7f9fc;border:1.5px solid #dde6f2;border-radius:18px;
+  padding:16px 15px 14px;margin:0 0 10px;max-height:58vh;overflow:auto;-webkit-overflow-scrolling:touch}
+.lm-pass.re{max-height:42vh;background:#f8fafd}
+.lm-pass-head{display:flex;justify-content:flex-end;align-items:center;margin:0 0 9px}
+.lm-pass-tag{display:inline-block;font-size:10.5px;font-weight:900;color:#4a6a9a;
+  background:#eaf0fa;border:1px solid #d3e0f2;border-radius:99px;padding:4px 9px}
+.lm-para{display:flex;gap:9px;margin:0 0 12px}
+.lm-para:last-child{margin-bottom:0}
+.lm-mark{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#3c4a63;color:#fff;
+  display:grid;place-items:center;font-size:13px;font-weight:900;margin-top:3px}
+.lm-para p{flex:1;min-width:0;margin:0;font-size:17.5px;line-height:2;letter-spacing:-.1px;color:#33404f;
+  white-space:pre-wrap;word-break:keep-all}
+.lm-words{background:#fff;border:1.5px solid #ecdfd2;border-radius:14px;padding:10px 12px;margin:0 0 10px}
+.lm-words>b{font-size:12px;color:#8a6a52;letter-spacing:-.2px}
+.lm-word-list{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
+.lm-word{font-size:11.5px;color:#6d5b50;background:#fdf4ea;border:1px dashed #efd9c2;border-radius:11px;
+  padding:5px 9px;line-height:1.45}
+.lm-word b{color:#a2591c}
+.lm-readbar{display:flex;align-items:center;gap:8px;position:sticky;bottom:10px;background:#fffdf8;
+  border:1.5px solid #ecdfd2;border-radius:16px;padding:8px 10px;box-shadow:0 -4px 16px rgba(146,99,63,.08);margin:8px 0 4px}
+.lm-len{font-size:11px;font-weight:800;color:#8b93ad;flex:1;letter-spacing:-.2px}
+.lm-rbtn{flex:0 0 auto;min-height:40px;padding:0 12px;border-radius:12px;background:#fff;
+  border:1.5px solid #ecdfd2;font:inherit;font-size:12px;font-weight:900;color:#5b6478;white-space:nowrap}
+.lm-go{flex:0 0 auto;min-height:44px;padding:0 18px;border-radius:14px;border:0;color:#fff;
+  font:inherit;font-size:14px;font-weight:900;letter-spacing:-.4px;cursor:pointer;
+  background:linear-gradient(150deg,#4f7bd6,#3d63b8);box-shadow:0 4px 0 #33539b;white-space:nowrap}
+.lm-go:active{transform:translateY(2px);box-shadow:0 2px 0 #33539b}
+.lm-go.danger{background:linear-gradient(150deg,#ef7575,#d94747);box-shadow:0 4px 0 #b53838}
+.lm-passrow{display:flex;align-items:center;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.lm-passbtn{min-height:40px;padding:0 13px;border-radius:12px;background:#fff;border:1.5px solid #d8e3fa;
+  color:#3a5f9e;font:inherit;font-size:12.5px;font-weight:900;box-shadow:0 3px 0 #e2e9f7}
+.lm-passbtn.is-on{background:#eaf1ff;border-color:#a9c4f0}
+.lm-passhint{font-size:11.5px;font-weight:800;color:#8b93ad}
+
+/* --- 문제 카드 --- */
+.lm-qcard{background:#fff;border:1.5px solid #e9eef7;border-radius:20px;padding:15px 14px;margin:0 0 10px;
+  box-shadow:0 8px 20px -16px rgba(30,40,80,.4)}
+.lm-qnum{display:inline-block;font-size:11.5px;font-weight:900;color:#c07a2a;background:#fff3e2;
+  border:1px solid #ffd9ab;border-radius:99px;padding:3px 9px;margin-bottom:8px}
+.lm-qtext{font-size:16px;font-weight:900;line-height:1.55;letter-spacing:-.3px;color:#2b3245;margin:0 0 11px;word-break:keep-all}
+.lm-choices{display:grid;gap:7px}
+.lm-choice{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;
+  font-size:14px;font-weight:700;line-height:1.5;color:#38405a;background:#fbfcff;
+  border:1.5px solid #e4eaf6;border-radius:14px;padding:11px 12px;min-height:50px;
+  transition:background .12s,border-color .12s,transform .1s}
+.lm-choice:active{transform:scale(.995)}
+.lm-choice .lm-cnum{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#eaeff9;
+  color:#4a5a7a;display:grid;place-items:center;font-size:12px;font-weight:900}
+.lm-choice.is-correct{background:#f0fdf7;border-color:#9fe0c2}
+.lm-choice.is-correct .lm-cnum{background:#5ec99b;color:#fff}
+.lm-choice.is-wrong{background:#fff5f6;border-color:#ffc9d0}
+.lm-choice.is-wrong .lm-cnum{background:#f08a97;color:#fff}
+.lm-choice.is-picked{background:#eef3ff;border-color:#9db9ef}
+.lm-choice.is-picked .lm-cnum{background:#4f7bd6;color:#fff}
+.lm-mark2{margin-left:auto;font-size:14px}
+.lm-fb{margin-top:9px;padding:10px 12px;border-radius:13px;font-size:12.5px;line-height:1.65;letter-spacing:-.2px}
+.lm-fb b{display:block;margin-bottom:2px;font-size:12.5px}
+.lm-fb.good{background:#f2fdf8;border:1.5px solid #b9eeda;color:#1c7a5a}
+.lm-fb.bad{background:#fff6f6;border:1.5px solid #ffd6d6;color:#b4492f}
+.lm-fb.good b{color:#15805c}
+.lm-sum{margin:14px 0 6px;padding:18px 16px;border-radius:20px;text-align:center;
+  background:linear-gradient(160deg,#fffdf6,#fff3e2);border:1.5px solid #f6e0c1;box-shadow:0 10px 22px -18px rgba(160,110,40,.5)}
+.lm-sum-e{font-size:34px;line-height:1}
+.lm-sum b{display:block;font-size:16px;margin:6px 0 2px;letter-spacing:-.5px}
+.lm-sum p{margin:0;font-size:12.5px;color:#7b849c;line-height:1.6}
+.lm-sum-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.lm-foot{display:flex;gap:8px;margin:8px 0 4px}
+.lm-foot .btn{flex:1}
+
+/* --- 문장제 --- */
+.wp-units{display:flex;gap:6px;overflow-x:auto;padding:2px 0 9px;-webkit-overflow-scrolling:touch}
+.wp-units::-webkit-scrollbar{display:none}
+.wp-unit{flex:0 0 auto;padding:8px 12px;border-radius:12px;background:#fff;border:1.5px solid #ecdfd2;
+  font:inherit;font-size:12px;font-weight:900;color:#5b6478;white-space:nowrap}
+.wp-unit em{font-style:normal;color:#b48a63;font-size:10.5px}
+.wp-unit.is-on{background:linear-gradient(150deg,#ffb066,#ff8a3d);color:#fff;border-color:transparent}
+.wp-unit.is-on em{color:#fff8ef}
+.wp-start{display:flex;align-items:center;gap:9px;margin:0 0 12px;flex-wrap:wrap}
+.wp-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.wp-badge{font-size:10.5px;font-weight:900;color:#1f5fd0;background:#eaf1ff;border:1px solid #cfe0fb;border-radius:99px;padding:3px 9px}
+.wp-no{font-size:11px;font-weight:800;color:#b09a86}
+.wp-story{background:linear-gradient(180deg,#fbfdff,#f2f7ff);border:1.5px solid #dbe7f8;border-radius:14px;
+  padding:12px 13px;font-size:15.5px;line-height:1.85;color:#33475f;letter-spacing:-.1px;margin:0 0 11px;word-break:keep-all}
+.wp-steps-btn{margin:0 0 6px;font:inherit;font-size:12px;font-weight:900;color:#3d63b8;background:#fff;
+  border:1.5px dashed #bcd0ee;border-radius:11px;padding:7px 11px}
+.wp-steps-btn.is-on{background:#eef4ff;border-style:solid}
+.wp-steps{list-style:none;margin:8px 0 10px;padding:12px 13px;background:#fffaf2;border:1.5px solid #f3e2c8;
+  border-radius:14px;display:grid;gap:9px;counter-reset:wps}
+.wp-steps li{display:flex;gap:9px;font-size:13px;line-height:1.6;color:#6b5545;counter-increment:wps}
+.wp-steps li::before{content:counter(wps);flex:0 0 20px;width:20px;height:20px;border-radius:50%;
+  background:#ff9a4d;color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.wp-steps li b{flex:0 0 68px;color:#a2591c;font-size:12px}
+.wp-steps li span{flex:1;min-width:0;letter-spacing:-.2px}
+
+/* --- WSAT 인트로 --- */
+.ws-grades{display:flex;gap:6px;margin:0 0 12px}
+.ws-grade{flex:1;min-height:44px;border-radius:14px;background:#fff;border:1.5px solid #ecdfd2;
+  font:inherit;font-size:13px;font-weight:900;color:#5b6478}
+.ws-grade.is-on{background:linear-gradient(150deg,#5b7ac4,#3f5aa6);color:#fff;border-color:transparent;box-shadow:0 3px 0 #2f4682}
+.ws-hero{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,#3b4f8f,#2f3f78);border-radius:20px;padding:16px;color:#fff;margin:0 0 12px;
+  box-shadow:0 10px 24px -18px rgba(47,63,120,.9)}
+.ws-hero-t b{display:block;font-size:17px;letter-spacing:-.5px}
+.ws-hero-t span{display:block;font-size:12px;opacity:.88;margin-top:3px;line-height:1.5}
+.ws-hero-pills{display:flex;flex-wrap:wrap;gap:5px}
+.ws-hero-pills span{font-size:10.5px;font-weight:900;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.28);border-radius:99px;padding:4px 9px}
+.ws-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:10px;margin:0 0 14px}
+.ws-card{background:#fff;border:1.5px solid #e9eef7;border-radius:18px;padding:14px;
+  box-shadow:0 8px 20px -18px rgba(30,40,80,.5);display:flex;flex-direction:column;gap:6px}
+.ws-card-top{display:flex;align-items:center;gap:7px}
+.ws-emoji{font-size:18px}
+.ws-card-top b{font-size:16px;letter-spacing:-.4px}
+.ws-tag{margin-left:auto;font-size:10px;font-weight:900;color:#5b6b8f;background:#eff3fb;border-radius:99px;padding:3px 7px}
+.ws-clock{font-size:12px;color:#4a5a7a;font-weight:800}
+.ws-clock b{color:#2f3f78}
+.ws-last{font-size:11.5px;color:#8b93ad;font-weight:800}
+.ws-last b{color:#2f3f78;font-size:13px}
+.ws-last.none{color:#b7a798;font-weight:700}
+.ws-start{margin-top:auto;min-height:42px;border-radius:13px;border:0;color:#fff;font:inherit;
+  font-size:13.5px;font-weight:900;background:linear-gradient(150deg,#5b7ac4,#3f5aa6);box-shadow:0 3px 0 #2f4682}
+.ws-start:active{transform:translateY(2px);box-shadow:0 1px 0 #2f4682}
+.ws-report{background:#fff;border:1.5px solid #e9eef7;border-radius:18px;padding:14px;margin:0 0 10px}
+.ws-report-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ws-report-h b{font-size:13.5px;letter-spacing:-.3px}
+.ws-report-h span{font-size:11px;font-weight:800;color:#8b93ad}
+.ws-rrow{display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"n bar p" "s s s";gap:3px 9px;align-items:center;
+  padding:9px 0;border-top:1px solid #f6efe6}
+.ws-rrow:first-of-type{border-top:0}
+.ws-rname{grid-area:n;font-size:12.5px;font-weight:900;color:#4a5a7a;white-space:nowrap}
+.ws-rbar{grid-area:bar;height:9px;border-radius:99px;background:#f1e7dc;overflow:hidden}
+.ws-rbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#7f9ee0,#3f5aa6)}
+.ws-rpct{grid-area:p;font-size:12.5px;font-weight:900;color:#3f5aa6}
+.ws-rsub{grid-area:s;font-size:10.5px;font-weight:800;color:#8b93ad;padding-left:2px}
+.ws-empty{font-size:12px;color:#8b93ad;line-height:1.7;background:#fdf7f1;border-radius:12px;padding:12px;text-align:center}
+
+/* --- 모달 --- */
+.wx-modal{position:fixed;inset:0;z-index:120;display:grid;place-items:center;padding:16px}
+.wx-modal[hidden]{display:none}
+.wx-modal-bg{position:absolute;inset:0;background:rgba(38,28,22,.45)}
+.wx-modal-card{position:relative;width:min(520px,100%);max-height:86vh;overflow:auto;background:#fff;
+  border-radius:22px;padding:20px 18px;box-shadow:0 18px 50px rgba(40,25,10,.3)}
+.wx-notice-h{font-size:18px;font-weight:900;letter-spacing:-.5px}
+.wx-notice-sub{font-size:12px;color:#8b93ad;font-weight:800;margin:3px 0 10px}
+.wx-notice-list{margin:0 0 14px;padding-left:18px;font-size:12.5px;line-height:1.85;color:#5b483d}
+.wx-notice-list b{color:#a2591c}
+.wx-notice-btns{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+
+/* --- 평가 화면 --- */
+body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
+.wx-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;
+  margin:0 0 12px;padding:9px 12px;border-radius:0 0 16px 16px;
+  background:linear-gradient(135deg,#3b4f8f,#2f3f78);color:#fff;box-shadow:0 4px 14px rgba(40,50,90,.25)}
+.wx-x{flex:0 0 34px;width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,.16);
+  color:#fff;font-size:15px;font-weight:900;border:0}
+.wx-tag{font-size:11.5px;font-weight:900;background:#fff;color:#c0392f;border-radius:8px;padding:5px 9px;white-space:nowrap}
+.wx-sub{font-size:12px;font-weight:800;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+.wx-clock{font-size:13px;font-weight:900;background:rgba(255,255,255,.16);
+  border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 10px;
+  font-variant-numeric:tabular-nums;white-space:nowrap}
+.wx-clock.is-low{background:#ffdede;color:#b3322a;border-color:#ffb8b8}
+.wx-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start}
+@media (min-width:820px){
+  .wx-wrap.has-pass{grid-template-columns:minmax(0,.95fr) minmax(0,1fr)}
+  .wx-pass{position:sticky;top:74px;max-height:calc(100vh - 200px);overflow:auto}
+}
+.wx-pass{background:#f7f9fc;border:1.5px solid #dde6f2;border-radius:16px;padding:14px 14px 12px}
+.wx-pass-h{font-size:11px;font-weight:900;color:#3f5aa6;background:#eaf0fa;border-radius:99px;
+  padding:3px 9px;display:inline-block;margin-bottom:8px}
+.wx-pass-t{font-size:16.5px;line-height:1.95;color:#33404f;white-space:pre-wrap;word-break:keep-all;letter-spacing:-.1px}
+.wx-qcard{background:#fff;border:1.5px solid #e9eef7;border-radius:20px;padding:16px 15px;
+  box-shadow:0 10px 24px -20px rgba(30,40,80,.55)}
+.wx-qhead{display:flex;align-items:baseline;gap:5px;margin-bottom:9px}
+.wx-qnum{width:30px;height:30px;border-radius:50%;background:#3f5aa6;color:#fff;display:grid;place-items:center;
+  font-size:14px;font-weight:900}
+.wx-qof{font-size:11.5px;font-weight:800;color:#8b93ad}
+.wx-qtext{font-size:18px;font-weight:900;line-height:1.55;letter-spacing:-.4px;color:#2b3245;margin:0 0 12px;word-break:keep-all}
+.wx-choices{display:grid;gap:8px}
+.wx-choice{display:flex;align-items:center;gap:9px;width:100%;text-align:left;font:inherit;
+  font-size:15px;font-weight:700;line-height:1.5;color:#38405a;background:#fbfcff;
+  border:1.5px solid #e4eaf6;border-radius:14px;padding:12px 13px;min-height:54px}
+.wx-choice .lm-cnum{flex:0 0 24px;width:24px;height:24px;border-radius:50%;background:#eaeff9;
+  color:#4a5a7a;display:grid;place-items:center;font-size:12px;font-weight:900}
+.wx-choice.is-picked{background:#eef3ff;border-color:#8fb0ea;box-shadow:0 0 0 2px rgba(79,123,214,.18)}
+.wx-choice.is-picked .lm-cnum{background:#4f7bd6;color:#fff}
+.wx-nav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.wx-nav .btn{flex:1}
+.wx-nav .lm-go{flex:1.2}
+.wx-bar{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;gap:4px;overflow-x:auto;
+  padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,#3b4f8f,#2f3f78);box-shadow:0 -3px 14px rgba(40,50,90,.25);
+  -webkit-overflow-scrolling:touch}
+.wx-bar::-webkit-scrollbar{display:none}
+.wx-num{flex:0 0 auto;min-width:30px;height:30px;padding:0 6px;border-radius:9px;
+  background:rgba(255,255,255,.14);color:#dfe6f7;font-size:12px;font-weight:900;
+  border:1px solid rgba(255,255,255,.18);font:inherit}
+.wx-num.is-done{background:#fff;color:#2f3f78;border-color:#fff}
+.wx-num.is-cur{background:#ff8a3d;color:#fff;border-color:#ffb877;box-shadow:0 0 0 2px rgba(255,138,61,.35)}
+.wx-padbtn{position:fixed;left:12px;bottom:calc(58px + env(safe-area-inset-bottom,0px));z-index:55;
+  display:flex;flex-direction:column;align-items:center;gap:1px;width:56px;padding:7px 4px;border-radius:14px;
+  background:#fff;border:1.5px solid #dfe4ef;box-shadow:0 6px 16px rgba(40,50,90,.16);
+  font:inherit;font-size:10px;font-weight:900;color:#3f5aa6}
+.wx-padbtn span{font-size:17px;line-height:1}
+.wx-padbtn.is-on{background:#fff3e2;border-color:#ffc794;color:#a2591c}
+.wx-pad{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;
+  border-top-left-radius:20px;border-top-right-radius:20px;
+  box-shadow:0 -8px 30px rgba(40,40,60,.24);padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  max-height:62vh;display:flex;flex-direction:column;gap:7px}
+.wx-pad[hidden]{display:none}
+.wx-pad-head{display:flex;align-items:center;gap:8px}
+.wx-pad-head b{font-size:13px;letter-spacing:-.3px}
+.wx-pad-head span{font-size:11px;color:#8b93ad;font-weight:700;flex:1}
+.wx-pad-x{width:30px;height:30px;border-radius:9px;background:#f6f0ea;color:#8a6a52;font-weight:900;border:0}
+.wx-pad-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.wx-tool{min-height:32px;padding:0 10px;border-radius:10px;background:#f7f4ff;border:1.5px solid #e3dcf7;
+  font:inherit;font-size:11.5px;font-weight:900;color:#5b4a9c}
+.wx-tool.is-on{background:#fff0e2;border-color:#ffc794;color:#a2591c}
+.wx-pad-hint{font-size:10.5px;color:#8b93ad;font-weight:700}
+.wx-pad-cv{flex:1;min-height:200px;border:1.5px dashed #e3d9cf;border-radius:14px;background:
+  linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(180deg,transparent 0 27px,#eef2f8 27px 28px);overflow:hidden}
+.wx-pad-cv canvas{width:100%;height:100%;display:block;touch-action:none;cursor:crosshair}
+
+/* --- 결과 --- */
+.ws-res{background:linear-gradient(160deg,#f6f9ff,#e9f0fd);border:1.5px solid #d9e4f8;border-radius:22px;
+  padding:20px 16px;text-align:center;margin:0 0 12px}
+.ws-res-e{font-size:38px;line-height:1}
+.ws-res-n{display:flex;align-items:baseline;justify-content:center;gap:3px;margin:4px 0 2px}
+.ws-res-n b{font-size:44px;line-height:1;color:#2f3f78;letter-spacing:-2px}
+.ws-res-n span{font-size:15px;font-weight:900;color:#5b6b8f}
+.ws-res-grade{font-size:13px;font-weight:900;color:#3f5aa6}
+.ws-res-time{font-size:11.5px;color:#8b93ad;font-weight:800;margin-top:4px}
+.ws-res-btns{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.ws-res-sec{background:#fff;border:1.5px solid #e9eef7;border-radius:18px;padding:14px;margin:0 0 10px}
+.ws-res-sec.allright{border-color:#b9eeda;background:#f6fefb}
+.ws-allright{font-size:13.5px;font-weight:900;color:#1c7a5a;text-align:center;padding:6px}
+.ws-weak{display:grid;gap:6px;margin-bottom:10px}
+.ws-weak-t{font-size:11.5px;color:#a2591c}
+.ws-weakrow{display:flex;align-items:center;gap:8px;padding:9px 11px;border-radius:12px;background:#fff8f0;
+  border:1.5px solid #f5e2cb;text-align:left;font:inherit}
+.ws-weakrow b{font-size:12.5px;color:#5b483d;flex:1;letter-spacing:-.2px}
+.ws-weak-n{font-size:10.5px;font-weight:900;color:#fff;background:#ef8b4a;border-radius:99px;padding:3px 7px}
+.ws-weak-go{font-size:11px;font-weight:900;color:#3d63b8;white-space:nowrap}
+.ws-lists{display:grid;gap:8px;max-height:56vh;overflow:auto}
+.ws-wrong{background:#fffafa;border:1.5px solid #f7ded8;border-radius:14px;padding:11px 12px}
+.ws-wrong-h{font-size:10.5px;font-weight:900;color:#b4492f;margin-bottom:5px}
+.ws-wrong-pass{font-size:11.5px;color:#6b5545;background:#f7f9fc;border:1px solid #e2eaf5;
+  border-radius:10px;padding:7px 9px;margin-bottom:6px;line-height:1.6;white-space:pre-wrap}
+.ws-wrong-q{font-size:13.5px;font-weight:800;color:#4a3a30;line-height:1.6;margin:0 0 6px;letter-spacing:-.2px}
+.ws-wrong-a{font-size:12px;color:#2f7a5b;font-weight:900;margin-bottom:4px}
+.ws-wrong-ex{font-size:11.5px;color:#6b5545;line-height:1.7;letter-spacing:-.2px}
 </style>
 </head>
 <body>
@@ -2765,6 +3087,9 @@ body{
         <button type="button" class="jump-chip" data-jump="warmup">🔄 웜업</button>
         <button type="button" class="jump-chip" data-jump="leveltest">🏆 레벨테스트</button>
         <button type="button" class="jump-chip" data-jump="weak">🎯 약점</button>
+        <button type="button" class="jump-chip" data-jump="litm">📖 문해력 마스터</button>
+        <button type="button" class="jump-chip" data-jump="wordp">🧮 문장제</button>
+        <button type="button" class="jump-chip" data-jump="wsat">📝 모의평가</button>
       </div>
     </nav>
 
@@ -3036,6 +3361,18 @@ body{
         <button class="quick quick-hanja" id="hanjaBtn" type="button">
           <span class="quick-icon" aria-hidden="true">🀄</span>
           <span class="quick-text"><b>한자 학습장</b><small id="hanjaMeta">오늘 0 / 5자 외움</small></span>
+        </button>
+        <button class="quick" data-act="lit" type="button">
+          <span class="quick-icon" aria-hidden="true">📖</span>
+          <span class="quick-text"><b>문해력 마스터</b><small>과학·융합·문학·사회 긴 지문</small></span>
+        </button>
+        <button class="quick" data-act="wordp" type="button">
+          <span class="quick-icon" aria-hidden="true">🧮</span>
+          <span class="quick-text"><b>실생활 문장제</b><small>이야기로 식 세우기 · 단계별 풀이</small></span>
+        </button>
+        <button class="quick" data-act="wsat" type="button">
+          <span class="quick-icon" aria-hidden="true">📝</span>
+          <span class="quick-text"><b>실전 모의평가</b><small>40분 · 자동 채점</small></span>
         </button>
       </section>
 
@@ -3873,6 +4210,20 @@ body{
       </section>
     </div>
   </section>
+
+
+  <!-- ================= 📖 문해력 마스터 (긴 지문 · 4대 영역) ================= -->
+  <section class="view" id="view-lit" hidden><div id="lmHome"></div></section>
+  <section class="view" id="view-litread" hidden><div id="lmRead"></div></section>
+  <section class="view" id="view-litquiz" hidden><div id="lmQuiz"></div></section>
+
+  <!-- ================= 🧮 실생활 문장제 ================= -->
+  <section class="view" id="view-wordp" hidden><div id="wpRoot"></div></section>
+
+  <!-- ================= 📝 WSAT 실전 모의평가 ================= -->
+  <section class="view" id="view-wsat" hidden><div id="wsRoot"></div></section>
+  <section class="view" id="view-wsatexam" hidden><div id="wxRoot"></div></section>
+  <section class="view" id="view-wsatresult" hidden><div id="wsRes"></div></section>
 
   <!-- ================= CREATIVE (창의력 워크숍) ================= -->
   <section class="view" id="view-creative" hidden>
@@ -7556,7 +7907,8 @@ body{
 
   /* ---------------- views ---------------- */
   var VIEWS = ['home', 'brief', 'quiz', 'result', 'notebook', 'bookmarks', 'words', 'roleplay',
-    'essay', 'hanneung', 'reading', 'current', 'creative', 'leveltest'];
+    'essay', 'hanneung', 'reading', 'current', 'creative', 'leveltest',
+    'lit', 'litread', 'litquiz', 'wordp', 'wsat', 'wsatexam', 'wsatresult'];
 
   function stopConfetti() {
     if (confettiRAF) { cancelAnimationFrame(confettiRAF); confettiRAF = 0; }
@@ -8548,6 +8900,9 @@ body{
       else if (k === 'warmup') startWarmup(state.activeGrade);
       else if (k === 'leveltest') openLevelTest();
       else if (k === 'weak') mwJumpWeak();
+      else if (k === 'litm') lmOpen();
+      else if (k === 'wordp') wpOpen();
+      else if (k === 'wsat') wsOpen();
     });
 
     /* ---- 주간 루틴 · 복습 웜업 ---- */
@@ -15633,6 +15988,9 @@ body{
       '<button type="button" data-tb-att="1"><i aria-hidden="true">📅</i><span>출석</span></button>' +
       '<button type="button" data-tb-report="1"><i aria-hidden="true">📊</i><span>학습기록</span></button>' +
       '<button type="button" data-tb-note="1"><i aria-hidden="true">📒</i><span>오답노트</span></button>' +
+      '<button type="button" data-tb-break="litm"><i aria-hidden="true">📖</i><span>문해력</span></button>' +
+      '<button type="button" data-tb-break="wordp"><i aria-hidden="true">🧮</i><span>문장제</span></button>' +
+      '<button type="button" data-tb-break="wsat"><i aria-hidden="true">📝</i><span>모의평가</span></button>' +
       '</section>';
 
     box.innerHTML = strip +
@@ -15779,7 +16137,10 @@ body{
       { act: 'comic', ico: '🎨', t: '만화책 만들기', d: '4컷 만화를 이어 붙여 내 만화책으로 저장해요', bg: 'linear-gradient(150deg,#fff8fb,#ffe1ef)' },
       { act: 'reading', ico: '📖', t: '문해력 지문', d: '짧은 지문을 읽고·듣고 문제로 확인해요', bg: 'linear-gradient(150deg,#f6fcff,#d9f0ff)' },
       { act: 'current', ico: '📰', t: '시사 상식', d: '요즘 뉴스를 우리 눈높이로 읽는 연습', bg: 'linear-gradient(150deg,#f4fdf8,#d6f5e6)' },
-      { act: 'leveltest', ico: '🏆', t: '종합 레벨테스트', d: '내 실력을 한 번에 확인하고 다음 목표를 잡아요', bg: 'linear-gradient(150deg,#fffdf3,#ffe9b8)' }
+      { act: 'leveltest', ico: '🏆', t: '종합 레벨테스트', d: '내 실력을 한 번에 확인하고 다음 목표를 잡아요', bg: 'linear-gradient(150deg,#fffdf3,#ffe9b8)' },
+      { act: 'litm', ico: '📖', t: '문해력 마스터', d: '과학·융합·문학·사회 300~450자 긴 지문과 읽기 전략', bg: 'linear-gradient(150deg,#f7fbff,#e2eefc)' },
+      { act: 'wordp', ico: '🧮', t: '실생활 문장제', d: '이야기 속 조건으로 식을 세우는 문제 · 단계별 풀이', bg: 'linear-gradient(150deg,#fffaf3,#ffeccd)' },
+      { act: 'wsat', ico: '📝', t: '실전 모의평가', d: '40분 타이머 · 번호 이동 · 연습장 · 자동 채점', bg: 'linear-gradient(150deg,#f6f8ff,#dfe6fb)' }
     ];
     box.innerHTML =
       '<div class="tb-viewhead"><div><h2>🎨 즐거운 쉬는 시간</h2>' +
@@ -15953,9 +16314,2013 @@ body{
         else if (act === 'reading') openReading();
         else if (act === 'current') openCurrent();
         else if (act === 'leveltest') openLevelTest();
+        else if (act === 'litm') lmOpen();
+        else if (act === 'wordp') wpOpen();
+        else if (act === 'wsat') wsOpen();
       }
     });
   }
+
+
+  /* ============================================================
+     📖 문해력 마스터 · 🧮 실생활 문장제 · 📝 WSAT 실전 모의평가
+     (2026-12-01 추가 · 웅진 스마트올 스타일 참고)
+     ============================================================ */
+
+/* ===== 📖 문해력 마스터 · 🧮 실생활 문장제 데이터 (2026-12-01) ===== */
+var LITM = { "5": [], "6": [] };
+var WORDP = { "5": [], "6": [] };
+/* ===== 📖 문해력 마스터 · 5학년 (과학·융합·문학·사회) ===== */
+LITM["5"] = [
+  { id: "lm5-sci-1", dom: "science", topic: "동물과 식물", title: "나무의 나이테가 말해 주는 것", genre: "설명문",
+    strategy: "설명문은 ‘무엇을 알려 주는 글인지’ 첫 문단에서 찾고, 두 번째 문단에서 그 까닭이나 쓰임을 확인하며 읽어요.",
+    words: [["나이테", "나무의 줄기를 가로로 자른 면에 보이는 동그란 테"], ["가뭄", "오랫동안 비가 오지 않아 땅과 물이 마르는 일"]],
+    parts: [
+      { l: "가", t: "나무의 줄기를 가로로 자르면 동그란 테가 여러 겹으로 겹쳐 있습니다. 이것을 나이테라고 합니다. 나이테는 나무가 한 해 동안 자란 두께를 그대로 보여 줍니다. 봄과 여름에는 물과 양분이 넉넉해서 나무가 빠르게 자라므로 테의 색이 연하고 폭이 넓습니다. 반대로 가을과 겨울에는 자람이 느려져 테가 진하고 좁게 남습니다. 이렇게 한 해에 한 겹씩 만들어진 테를 세면 나무의 나이를 알 수 있습니다." },
+      { l: "나", t: "나이테는 나이뿐 아니라 그해의 날씨도 알려 줍니다. 비가 많이 오고 따뜻했던 해에는 나이테가 넓게 자라고, 가뭄이 심하거나 몹시 추웠던 해에는 아주 좁게 남습니다. 그래서 나이테의 폭을 죽 비교하면 수백 년 전의 날씨까지 짐작할 수 있습니다. 큰 산불이나 화산이 터진 해에는 검은 자국이 남기도 합니다. 나무 한 그루의 나이테는 그 지역의 오랜 역사를 적어 둔 일기장과 같습니다." }
+    ],
+    questions: [
+      { q: "나이테의 폭이 넓게 남는 때로 알맞은 것은 무엇인가요?",
+        choices: ["겨울에 눈이 많이 내린 해", "물과 양분이 넉넉하고 따뜻했던 해", "산불이 크게 났던 해", "가뭄이 오래 이어진 해"], a: 1,
+        ex: "글에 ‘비가 많이 오고 따뜻했던 해에는 나이테가 넓게 자라고’라고 나옵니다.", type: "세부 사실" },
+      { q: "이 글에서 나이테를 ‘일기장과 같다’고 한 까닭은 무엇인가요?",
+        choices: ["나무가 사람의 글씨를 배워 적어 두기 때문", "나무의 잎에 날짜가 차례로 적히기 때문", "나이와 그해의 날씨를 오래 남겨 두기 때문", "나무를 베면 종이를 만들 수 있기 때문"], a: 2,
+        ex: "나이테는 나무의 나이와 그해의 날씨를 남겨 두어, 그 지역의 역사를 적어 둔 일기장과 같다고 했습니다.", type: "어휘·비유" },
+      { q: "이 글의 중심 생각으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["나무는 봄에만 자라므로 겨울에는 나이테가 생기지 않는다.", "나이테를 보면 나무의 나이와 그해의 날씨를 짐작할 수 있다.", "산불이 난 숲에서는 나무가 자라지 못한다.", "나무를 자르면 나이테의 수가 줄어든다."], a: 1,
+        ex: "글 전체가 나이테로 나이와 날씨라는 정보를 알아내는 방법을 설명하고 있습니다.", type: "중심 생각" },
+      { q: "이 글의 짜임에 대한 설명으로 알맞은 것은 무엇인가요?",
+        choices: ["(가)에 나이테의 특징을, (나)에 나이테로 날씨를 짐작하는 방법을 설명했다.", "(가)에 나무의 종류를, (나)에 나무를 심는 방법을 소개했다.", "(가)에 나이테를 세는 까닭을, (나)에 나무의 이름을 정리했다.", "(가)에 산불이 난 이야기를, (나)에 나무의 나이를 세는 방법을 담았다."], a: 0,
+        ex: "(가)는 나이테가 무엇인지와 생기는 원리를, (나)는 나이테로 날씨를 짐작하는 방법을 설명합니다.", type: "글의 짜임" }
+    ] },
+
+  { id: "lm5-sci-2", dom: "science", topic: "과학과 생활", title: "곰팡이에서 태어난 약", genre: "설명문",
+    strategy: "인물과 사건이 나오는 설명문은 ‘누가 · 무엇을 발견했는지’를 표시하며 읽으면 내용이 또렷해져요.",
+    words: [["페니실린", "푸른곰팡이에서 나온, 세균을 죽이는 물질"], ["항생제", "세균이 몸속에서 번식하지 못하도록 막는 약"]],
+    parts: [
+      { l: "가", t: "1928년 영국의 과학자 플레밍은 세균을 기르던 접시를 살펴보다가 이상한 점을 발견했습니다. 접시 한쪽에 푸른곰팡이가 자란 자리 둘레에는 세균이 거의 없었습니다. 그는 곰팡이가 세균을 막는 무언가를 내보낸다고 짐작했습니다. 여러 번 다시 실험한 끝에 곰팡이에서 세균을 죽이는 물질을 얻었고, 이 물질을 페니실린이라고 이름 붙였습니다." },
+      { l: "나", t: "그전에는 작은 상처에 세균이 들어와도 막을 방법이 없어 목숨을 잃는 사람이 많았습니다. 페니실린이 약으로 만들어지면서 이런 병을 고칠 수 있게 되었고, 사람들은 그런 약을 항생제라고 부르게 되었습니다. 항생제가 생긴 뒤로 폐렴처럼 위험한 병도 훨씬 두려운 병이 아니게 되었습니다. 그러나 항생제를 아무 때나 함부로 먹으면 세균이 약에 견디는 힘을 기르게 됩니다. 그래서 지금은 의사가 꼭 필요하다고 판단할 때만 쓰고, 먹는 기간도 끝까지 지키도록 정해 두고 있습니다." }
+    ],
+    questions: [
+      { q: "플레밍이 실험 접시에서 발견한 것은 무엇인가요?",
+        choices: ["푸른곰팡이가 자란 자리 둘레에 세균이 거의 없었다.", "세균이 곰팡이를 모두 잡아먹고 자라 있었다.", "접시 안의 세균이 갑자기 두 배로 늘어나 있었다.", "곰팡이가 세균보다 훨씬 늦게 자라고 있었다."], a: 0,
+        ex: "글에 ‘푸른곰팡이가 자란 자리 둘레에는 세균이 거의 없었습니다’라고 나옵니다.", type: "세부 사실" },
+      { q: "항생제를 함부로 먹지 않아야 하는 까닭은 무엇인가요?",
+        choices: ["약을 먹으면 상처가 더 크게 벌어지기 때문", "세균이 약에 견디는 힘을 기르게 되기 때문", "약값이 너무 비싸지기 때문", "곰팡이가 몸속에서 계속 자라기 때문"], a: 1,
+        ex: "글에 ‘세균이 약에 견디는 힘을 기르게 됩니다’라고 하며 함부로 먹지 말라고 했습니다.", type: "인과 관계" },
+      { q: "이 글에서 알 수 있는 내용으로 알맞지 않은 것은 무엇인가요?",
+        choices: ["페니실린은 푸른곰팡이에서 얻은 물질이다.", "항생제가 생기기 전에는 작은 상처로 목숨을 잃기도 했다.", "플레밍은 한 번의 실험으로 페니실린을 완성했다.", "항생제는 의사가 필요하다고 판단할 때 쓴다."], a: 2,
+        ex: "글에는 ‘여러 번 다시 실험한 끝에’라고 나오므로 한 번에 완성했다는 설명은 틀렸습니다.", type: "세부 사실" },
+      { q: "이 글을 읽고 제목을 새로 붙인다면 가장 알맞은 것은 무엇인가요?",
+        choices: ["우연한 발견이 사람들을 살린 약", "영국 과학자의 하루 일과", "접시를 깨끗이 씻는 방법", "곰팡이를 키우는 재미"], a: 0,
+        ex: "우연한 발견이 페니실린이라는 약이 되어 많은 사람을 살린 이야기입니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm5-sci-3", dom: "science", topic: "환경", title: "도시가 더워지는 까닭", genre: "설명문",
+    strategy: "원인과 해결 방법이 함께 나오는 글은 ‘왜 생기는지 → 어떻게 줄일 수 있는지’ 두 갈래로 나누어 읽어요.",
+    words: [["열섬", "도시의 기온이 주변 시골보다 높아지는 현상"], ["녹지", "나무와 풀이 자라는 땅"]],
+    parts: [
+      { l: "가", t: "한여름에 도시의 기온이 도시를 둘러싼 시골보다 몇 도씩 높은 일이 자주 있습니다. 이 현상을 열섬이라고 합니다. 도시에는 아스팔트와 콘크리트처럼 열을 잘 빨아들이는 재료가 많습니다. 낮 동안 이 재료들이 열을 가득 저장했다가 밤이 되어도 좀처럼 식지 않습니다. 게다가 자동차와 냉방 기계가 내뿜는 뜨거운 공기까지 더해집니다. 물과 흙 대신 건물이 빽빽하게 들어선 곳에서는 비가 온 물이 땅으로 스며들지 못해 마르기만 합니다." },
+      { l: "나", t: "열섬을 줄이려면 도시에 그늘과 물과 바람을 되돌려 주어야 합니다. 먼저 길가와 건물 사이에 나무를 심어 그늘을 만듭니다. 나무는 잎으로 햇빛을 가리고, 뿌리에서 빨아올린 물을 잎에서 내보내며 주변을 시원하게 합니다. 건물 옥상을 식물로 덮는 방법도 좋고, 지붕을 밝은 색으로 칠해 햇빛을 되비치게 하는 방법도 있습니다. 하지만 가장 큰 힘은 사람들의 작은 실천입니다. 가까운 곳은 걸어가고, 대중교통을 이용하면 뜨거운 공기가 덜 나옵니다." }
+    ],
+    questions: [
+      { q: "열섬 현상이 일어나는 까닭으로 글에 나오지 않은 것은 무엇인가요?",
+        choices: ["아스팔트가 낮의 열을 저장했다가 천천히 내보내기 때문", "자동차와 냉방 기계가 뜨거운 공기를 내보내기 때문", "건물이 빽빽해 비 온 물이 땅으로 스며들지 못하기 때문", "도시의 나무가 시골의 나무보다 크게 자라기 때문"], a: 3,
+        ex: "글에서는 도시의 재료·자동차·냉방 기계·건물 밀집을 원인으로 들었고, 나무가 크다는 내용은 없습니다.", type: "세부 사실" },
+      { q: "나무를 심으면 도시가 시원해지는 까닭으로 알맞은 것은 무엇인가요?",
+        choices: ["잎으로 햇빛을 가리고 물을 내보내 주변을 식혀 주기 때문", "뿌리가 지하의 찬 공기를 끌어올리기 때문", "나무가 자동차의 열을 모두 빨아들이기 때문", "나무가 비를 오게 만들어 날씨를 바꾸기 때문"], a: 0,
+        ex: "글에 ‘잎으로 햇빛을 가리고, 뿌리에서 빨아올린 물을 잎에서 내보내며 주변을 시원하게 합니다’라고 나옵니다.", type: "인과 관계" },
+      { q: "이 글에 이어질 내용으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["도시에 사는 새의 종류를 소개하는 글", "우리 동네에서 열섬을 줄이는 실천을 정리한 글", "여름철에 먹으면 좋은 음식 목록", "옛날 사람들이 집을 지은 방법을 정리한 글"], a: 1,
+        ex: "마지막 문단이 사람들의 실천을 강조하므로 우리 동네에서 할 수 있는 실천으로 이어지는 것이 자연스럽습니다.", type: "짐작하기" },
+      { q: "‘열섬’이라는 말이 생긴 까닭으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["도시의 열기를 섬처럼 둘러싸고 있는 모습과 비슷해서", "바다 위의 섬에서만 나타나는 현상이어서", "여름에 섬으로 여행을 가는 일이 많아서", "섬처럼 물에 잠긴 도시가 생겨서"], a: 0,
+        ex: "도시의 기온이 주변보다 높아 섬처럼 열이 솟는 모습에 빗대어 붙인 이름입니다.", type: "어휘·비유" }
+    ] },
+
+  { id: "lm5-fus-1", dom: "fusion", topic: "생활 실용", title: "영수증에 숨은 세금", genre: "설명문",
+    strategy: "생활 속 제도나 물건을 설명하는 글은 ‘무엇인지 → 어디에 쓰이는지’를 짝지어 읽으면 이해가 쉬워요.",
+    words: [["부가가치세", "물건을 사거나 서비스를 받을 때 값에 붙는 세금"], ["영수증", "물건을 사고 치렀다는 내용을 적어 주는 종이"]],
+    parts: [
+      { l: "가", t: "가게에서 물건을 사면 영수증을 받습니다. 영수증을 자세히 보면 물건값 옆에 부가세라는 글씨와 금액이 따로 적혀 있습니다. 부가가치세는 물건이 만들어지고 팔리는 과정에서 새로 더해진 값에 매기는 세금입니다. 우리나라는 이 세금을 10퍼센트로 맞추어 두었습니다. 그래서 만 원짜리 물건을 사면 그 가운데 약 909원이 세금이고, 나머지가 가게의 몫이 됩니다." },
+      { l: "나", t: "세금은 국민과 나라가 함께 쓰는 돈입니다. 우리가 낸 세금은 도로를 깔고 다리를 놓는 데 쓰이고, 학교와 도서관을 세우고 운영하는 데 쓰입니다. 119 구조대와 소방차가 언제든 달려올 수 있는 것도 세금 덕분입니다. 그래서 세금을 내면 내 돈이 사라진다기보다 내가 쓰는 길과 물을 마련해 둔 것이라고 할 수 있습니다. 영수증은 내가 낸 세금을 확인하는 다채로운 기록입니다." }
+    ],
+    questions: [
+      { q: "부가가치세에 대한 설명으로 알맞은 것은 무엇인가요?",
+        choices: ["물건이 팔릴 때 새로 더해진 값에 매기는 세금", "가게가 남긴 이익을 모두 가져가는 돈", "영수증을 만들고 보관하는 데 드는 비용", "물건값과 상관없이 나라에 내는 벌금"], a: 0,
+        ex: "글에 ‘물건이 만들어지고 팔리는 과정에서 새로 더해진 값에 매기는 세금’이라고 나옵니다.", type: "세부 사실" },
+      { q: "우리가 낸 세금이 쓰이는 곳으로 글에 나오지 않은 것은 무엇인가요?",
+        choices: ["도로를 깔고 다리를 놓는 일", "소방차와 119 구조대 운영", "학교와 도서관을 세우는 일", "물건을 만드는 공장의 설비"], a: 3,
+        ex: "글에는 도로·다리, 학교·도서관, 소방차를 들었고 공장 설비는 나오지 않습니다.", type: "세부 사실" },
+      { q: "‘세금을 내면 내 돈이 사라진다기보다 길과 물을 마련해 둔 것’이라고 한 뜻으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["세금은 내가 이익을 보지 못하는 돈이다.", "세금은 내가 함께 쓰는 시설을 마련해 두는 돈이다.", "세금은 길을 만든 사람에게만 돌려받는 돈이다.", "세금은 나중에 두 배로 돌려받는 돈이다."], a: 1,
+        ex: "내가 낸 세금이 내가 함께 쓰는 길과 시설을 마련해 둔다는 뜻입니다.", type: "어휘·비유" },
+      { q: "이 글의 제목이 ‘영수증에 숨은 세금’인 까닭으로 알맞은 것은 무엇인가요?",
+        choices: ["영수증을 비추면 세금이 보이기 때문", "영수증 안에 작은 동전이 들어 있기 때문", "영수증에 이미 물건값에 포함된 세금이 적혀 있기 때문", "영수증을 모으면 세금을 내지 않아도 되기 때문"], a: 2,
+        ex: "영수증에는 물건값과 함께 부가세가 따로 적혀 있어 숨은 세금을 확인할 수 있습니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm5-fus-2", dom: "fusion", topic: "신체 건강", title: "잠이 쌓아 주는 성장", genre: "설명문",
+    strategy: "몸이나 생활을 다루는 글은 ‘무슨 일이 생기는지 → 그래서 무엇을 지켜야 하는지’로 정리하며 읽어요.",
+    words: [["성장 호르몬", "뼈와 근육을 자라게 하는 몸속 물질"], ["수면", "몸과 뇌가 쉬도록 눈을 감고 자는 상태"]],
+    parts: [
+      { l: "가", t: "우리는 하루의 삼분의 일쯤을 잠으로 보냅니다. 잠든 사이 몸은 쉬기만 하는 것 같지만, 사실은 아주 바쁩니다. 뇌는 낮에 배운 것을 정리해 오래 기억할 수 있게 보관하고, 필요 없는 것은 지웁니다. 뼈와 근육을 자라게 하는 성장 호르몬도 잠든 지 한두 시간이 지날 때 가장 많이 나옵니다. 그래서 잠이 부족한 날에는 문제를 풀거나 글을 읽을 때 머리가 더 무겁게 느껴집니다." },
+      { l: "나", t: "잘 자려면 먼저 잠자는 시간을 규칙적으로 정해야 합니다. 주말에 몰아서 자는 것보다 평일에도 같은 시간에 자고 깨는 편이 몸에 훨씬 좋습니다. 또 잠들기 직전에 휴대 전화나 태블릿의 밝은 화면을 오래 보면 뇌가 낮이라고 착각해 잠이 늦어집니다. 저녁 늦게 단 음료나 카페인이 든 음료를 마시는 것도 잠을 방해합니다. 대신 잠들기 전에 방을 어둡게 하고 책을 조금 읽는 습관은 깊은 잠을 돕습니다." }
+    ],
+    questions: [
+      { q: "잠든 사이 몸에서 일어나는 일로 글에 나오지 않은 것은 무엇인가요?",
+        choices: ["뇌가 낮에 배운 것을 정리하고 보관한다.", "성장 호르몬이 많이 나온다.", "쓸데없는 기억을 지운다.", "뼈가 저절로 더 단단해진다."], a: 3,
+        ex: "글에는 기억 정리, 성장 호르몬, 필요 없는 것 지우기가 나오지만 뼈가 저절로 단단해진다는 내용은 없습니다.", type: "세부 사실" },
+      { q: "잠들기 전에 밝은 화면을 오래 보면 잠이 늦어지는 까닭은 무엇인가요?",
+        choices: ["화면의 빛이 뇌가 낮이라고 착각하게 하기 때문", "화면을 보면 목이 아파서 잠을 못 자기 때문", "화면 속 글자가 기억을 모두 지우기 때문", "화면이 소리를 내어 몸을 깨우기 때문"], a: 0,
+        ex: "글에 ‘뇌가 낮이라고 착각해 잠이 늦어집니다’라고 나옵니다.", type: "인과 관계" },
+      { q: "이 글에서 말하는 좋은 잠 습관으로 알맞은 것은 무엇인가요?",
+        choices: ["주말에 몰아서 오래 자기", "잠들기 전에 방을 어둡게 하고 책을 조금 읽기", "저녁마다 단 음료를 마시기", "자기 전에 휴대 전화로 영상을 오래 보기"], a: 1,
+        ex: "마지막에 ‘잠들기 전에 방을 어둡게 하고 책을 조금 읽는 습관은 깊은 잠을 돕습니다’라고 했습니다.", type: "세부 사실" },
+      { q: "이 글의 중심 생각으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["잠은 하루의 삼분의 일을 차지하는 규칙이다.", "잠은 기억과 성장을 돕기 때문에 잘 자야 한다.", "잠이 부족하면 문제를 더 빨리 풀게 된다.", "성장 호르몬은 낮에 가장 많이 나온다."], a: 1,
+        ex: "글 전체가 잠이 기억과 성장에 하는 일과 바른 잠 습관을 함께 이야기합니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm5-fus-3", dom: "fusion", topic: "인물", title: "손끝으로 궁전을 세운 사람", genre: "이야기형 설명문",
+    strategy: "인물을 다룬 글은 ‘어려움 → 무엇을 했는지 → 그 일이 남긴 것’ 순서로 읽으면 인물의 마음이 잘 보여요.",
+    words: [["천민", "옛날에 신분이 가장 낮았던 사람"], ["앙부일구", "해의 그림자로 시각을 재던 조선의 해시계"]],
+    parts: [
+      { l: "가", t: "장영실은 조선 전기에 살았습니다. 그는 신분이 가장 낮은 천민이었지만 손으로 물건을 만드는 재주가 매우 뛰어났습니다. 세종은 신분이 아니라 재주를 보았습니다. 그래서 장영실을 궁궐로 불러 들여 마음껏 실험하고 만들 수 있도록 관청을 붙여 주었습니다. 당시에는 신분이 낮은 사람이 중요한 일을 맡기 어려웠으니, 이 결정은 아주 드문 일이었습니다." },
+      { l: "나", t: "장영실은 그 기대에 잇따라 답했습니다. 혼자서 물시계를 만들어 사람 손 대신 물이 자동으로 시각을 알리게 했고, 해의 그림자로 시간을 재는 해시계도 만들었습니다. 이런 장치를 만들려면 쇠를 다루고 물의 양을 맞추는 정밀한 계산이 필요했습니다. 그는 밤낮으로 재료를 맞추고 고쳐 실패를 거듭했습니다. 지금도 사람들은 장영실을 두고 재주보다 끈기를 먼저 떠올립니다. 그가 남긴 것은 기계가 아니라 묵묵히 해 보는 태도였습니다." }
+    ],
+    questions: [
+      { q: "세종이 장영실을 궁궐로 부른 까닭으로 알맞은 것은 무엇인가요?",
+        choices: ["장영실이 높은 벼슬을 이미 갖고 있었기 때문", "장영실이 물건을 만드는 재주가 뛰어났기 때문", "장영실이 글을 아주 많이 읽었기 때문", "장영실이 궁궐에서 태어났기 때문"], a: 1,
+        ex: "글에 ‘세종은 신분이 아니라 재주를 보았습니다’라고 하며 그를 불러들였다고 했습니다.", type: "세부 사실" },
+      { q: "장영실이 만든 물시계의 특징은 무엇인가요?",
+        choices: ["사람이 손으로 시각을 알리는 물건", "해의 그림자로 시간을 재는 물건", "물이 자동으로 시각을 알리는 물건", "바람의 힘으로 바퀴를 돌리는 물건"], a: 2,
+        ex: "글에 ‘사람 손 대신 물이 자동으로 시각을 알리게 했고’라고 나옵니다.", type: "세부 사실" },
+      { q: "‘재주보다 끈기를 먼저 떠올린다’는 말의 뜻으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["장영실은 재주가 없이 끈기만 있었다.", "장영실은 실패하지 않아 재주를 자랑했다.", "장영실은 실패를 거듭하면서도 끝까지 해 낸 사람이다.", "장영실은 사람들에게 잊힌 인물이다."], a: 2,
+        ex: "그는 ‘밤낮으로 재료를 맞추고 고쳐 실패를 거듭’하며 끝내 물건을 완성했습니다.", type: "어휘·비유" },
+      { q: "이 글을 읽고 느낄 수 있는 점으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["신분이 낮으면 좋은 기계를 만들 수 없다.", "재주와 끈기가 있으면 기회를 얻을 수 있다.", "어려운 일은 한 번에 끝내야 한다.", "선비가 기계를 만드는 것이 가장 즐거운 일이다."], a: 1,
+        ex: "재주를 인정받아 기회를 얻고, 끈기로 끝까지 해 낸 인물의 이야기입니다.", type: "짐작하기" }
+    ] },
+
+  { id: "lm5-lit-1", dom: "literature", topic: "창작 동화", title: "장독대의 여름", genre: "창작 동화",
+    strategy: "이야기는 인물의 말과 행동을 살펴보며 ‘그때 기분이 어땠을까’를 짚어 읽으면 마음이 보여요.",
+    words: [["장독대", "간장이나 고추장 같은 장을 담근 항아리를 놓아두는 넓은 돌마루"], ["항아리", "입구가 넓은, 흙으로 빚어 구운 그릇"]],
+    parts: [
+      { l: "가", t: "여름 방학이 되면 가끔 할머니 댁 마당의 장독대가 생각난다. 차양 아래 항아리들이 키 순서대로 서 있고, 뚜껑에는 검은 천이 둘둘 말려 있었다. 할머니는 날마다 장독대 뚜껑을 열어 장맛을 보고는 햇빛이 좋은 날엔 하루 종일 열어 두셨다. “장맛은 해 님 손길에 달렸어.” 할머니는 그렇게 말하며 마당에 넓은 자리를 만들었다. 햇빛이 항아리 위에 또르르 쏟아지면 마당은 달콤하고 짭짤한 냄새로 가득했다." },
+      { l: "나", t: "지난여름, 우리 집이 이사를 하게 되었다. 아파트에는 넓은 마당도 장독대도 없다. 할머니는 항아리 하나를 차에 실어 주셨다. 엄마가 베란다 끝에 놓아 주었지만 항아리는 작은 발코니에서 조금 쑥스러운 얼굴을 하고 있었다. 나는 아침마다 항아리 뚜껑을 열어 보았다. 짭짤한 냄새가 코를 간지럽혔다. 그때마다 할머니가 뚜껑을 열던 손과, 햇빛을 고르던 눈매가 떠올랐다. 장맛을 지키는 일은 결국 햇빛을 기다리는 인내라는 걸 나는 그해 여름에 알았다." }
+    ],
+    questions: [
+      { q: "할머니가 장독대 뚜껑을 열어 두는 때는 언제인가요?",
+        choices: ["비가 오는 날", "햇빛이 좋은 날", "손님이 오는 날", "바람이 부는 밤"], a: 1,
+        ex: "글에 ‘햇빛이 좋은 날엔 하루 종일 열어 두셨다’고 나옵니다.", type: "세부 사실" },
+      { q: "베란다에 놓인 항아리가 ‘쑥스러운 얼굴’을 하고 있다고 한 까닭은 무엇인가요?",
+        choices: ["항아리가 아직 장맛이 들지 않아서", "항아리가 주인에게 버림받아서", "넓은 마당이 아니라 좁은 곳에 홀로 놓여서", "항아리의 뚜껑이 깨져서"], a: 2,
+        ex: "넓은 마당의 장독대와 달리 좁은 발코니 끝에 홀로 놓인 항아리의 모습을 그렇게 표현했습니다.", type: "짐작하기" },
+      { q: "‘나’가 그해 여름에 알게 된 것은 무엇인가요?",
+        choices: ["장맛은 비싼 그릇에 담아야 좋아진다.", "장맛을 지키는 일은 햇빛을 기다리는 인내라는 것", "아파트에서는 아무것도 기를 수 없다는 것", "할머니가 장을 담그는 것은 돈을 벌기 위해서라는 것"], a: 1,
+        ex: "마지막 문장에 ‘장맛을 지키는 일은 결국 햇빛을 기다리는 인내라는 걸 알았다’고 나옵니다.", type: "중심 생각" },
+      { q: "이 이야기의 배경이 바뀌는 부분은 어디인가요?",
+        choices: ["할머니 댁 마당에서 아파트 베란다로 옮겨 간다.", "여름 방학에서 겨울 방학으로 넘어간다.", "시골에서 바닷가로 여행을 떠난다.", "할머니 댁이 길을 새로 낸다."], a: 0,
+        ex: "이사를 하면서 장독대가 있는 마당에서 아파트 베란다로 배경이 바뀝니다.", type: "글의 짜임" }
+    ] },
+
+  { id: "lm5-lit-2", dom: "literature", topic: "옛이야기", title: "소금 장수와 호랑이", genre: "옛이야기",
+    strategy: "옛이야기는 인물이 꾀를 내는 장면과 그 꾀가 어떻게 풀리는지에 주목하며 읽어요.",
+    words: [["족제비", "몸이 가늘고 재빠른 작은 짐승"], ["꾀", "어려운 일을 슬기롭게 빠져나가려는 지혜"]],
+    parts: [
+      { l: "가", t: "옛날 어느 고갯길에 소금을 지고 가던 장수가 있었습니다. 해가 저물자 소금 자루를 내려놓고 나무 아래서 잠이 들었습니다. 그런데 자다 깨어 보니 눈앞에 커다란 호랑이가 앉아 있었습니다. 호랑이가 어흥 하고 소리를 쳤습니다. 소금 장수는 다리가 후들거렸지만 이내 마음을 다잡았습니다. 그리고 호랑이에게 조금도 무섭지 않은 척 말했습니다. “너는 밤에만 돌아다니는 놈이구나. 나는 이 소금으로 이 세상 모든 짐승의 이를 빠지게 할 수 있어.”" },
+      { l: "나", t: "호랑이는 그 말에 눈을 동그랗게 떴습니다. 소금 장수가 주머니에서 소금을 한 줌 꺼내 호랑이 앞에 흩뿌리자 하얀 가루가 사방으로 날렸습니다. 호랑이는 그 가루를 피해 뒤로 물러섰습니다. 장수는 이때다 싶어 소리쳤습니다. “입을 벌리면 이 가루가 모두 네 이로 들어가니 멀리 가라!” 호랑이는 황급히 숲으로 달아났습니다. 장수는 소금 자루를 다시 지고 밤길을 걸었습니다. 힘보다 꾀가 앞설 때 어려움을 이길 수 있다는 이야기가 이렇게 남았습니다." }
+    ],
+    questions: [
+      { q: "소금 장수가 호랑이에게 한 말은 무엇인가요?",
+        choices: ["소금으로 모든 짐승의 이를 빠지게 할 수 있다고 했다.", "소금을 나누어 주면 같이 살겠다고 했다.", "호랑이에게 소금 자루를 모두 주겠다고 했다.", "호랑이에게 길을 가르쳐 달라고 했다."], a: 0,
+        ex: "글에 ‘이 소금으로 이 세상을 모든 짐승의 이를 빠지게 할 수 있어’라고 했습니다.", type: "세부 사실" },
+      { q: "호랑이가 숲으로 달아난 까닭은 무엇인가요?",
+        choices: ["소금 장수가 돌을 던져서", "소금 가루가 자기 이로 들어갈까 봐", "어둠이 내려 앞이 안 보여서", "다른 호랑이가 부르는 소리를 듣고서"], a: 1,
+        ex: "장수가 ‘입을 벌리면 이 가루가 모두 네 이로 들어간다’고 하자 호랑이가 달아났습니다.", type: "세부 사실" },
+      { q: "이 이야기에서 소금 장수를 이끈 힘은 무엇인가요?",
+        choices: ["큰 몸집과 힘", "돈과 재물", "재빠른 발", "차분한 꾀"], a: 3,
+        ex: "글 끝에 ‘힘보다 꾀가 앞설 때 어려움을 이길 수 있다’고 했습니다.", type: "중심 생각" },
+      { q: "이야기 속 소금 장수의 마음이 바뀌는 모습으로 알맞은 것은 무엇인가요?",
+        choices: ["다리가 후들거렸지만 이내 마음을 다잡았다.", "처음부터 끝까지 아무 두려움도 없었다.", "호랑이를 보자 소금을 버리고 도망갔다.", "호랑이와 친구가 되어 함께 밤길을 갔다."], a: 0,
+        ex: "글에 ‘다리가 후들거렸지만 이내 마음을 다잡았습니다’라고 나옵니다.", type: "짐작하기" }
+    ] },
+
+  { id: "lm5-lit-3", dom: "literature", topic: "동시", title: "겨울 아침 골목", genre: "동시",
+    strategy: "시는 소리가 좋은 부분을 소리 내어 읽고, 눈에 보이는 장면을 머릿속에 그리며 읽어요.",
+    words: [["군불", "아궁이에 불을 때는 일"], ["김이 서다", "따뜻한 것이 찬 공기를 만나 뿌옇게 피어오르다"]],
+    parts: [
+      { l: "가", t: "눈 그친 아침 / 골목이 길게 하품을 한다\n지붕마다 하얀 이불 / 아직 따뜻한가 봐\n굴뚝에서 연기 한 줄 / 하늘로 손을 뻗는다\n\n할머니 댁 문간에서 / 군불 냄새가 흘러나와\n나는 그 냄새를 / 두 손에 담아 본다\n손끝이 벌겋게 / 따뜻해진다" },
+      { l: "나", t: "아이 하나가 / 빨간 장갑을 껴 보고\n또 벗어서 / 주머니에 넣는다\n장갑보다 제 손이 / 더 따뜻한가 보다\n\n나는 천천히 걷는다 / 발자국을 아끼며\n골목 끝에서 / 하얀 김이 서는 우유 배달\n병이 부딪는 소리가 / 작게 또르르 굴러온다\n\n골목 끝 담벼락에 / 눈이 소복이 쌓였다\n누가 먼저 지나갈까 / 나는 잠시 멈춰 선다\n우체통 위에도 / 어제의 눈이 수북하다\n나는 그 위에 / 손가락으로 이름을 쓴다\n\n학교 종이 울리기 전 / 골목은 아직 잠에서 덜 깼다\n나는 문간에 서서 / 두 손을 불어 본다\n오늘 아침 골목은 / 아주 작은 숨소리로 가득하다" }
+    ],
+    questions: [
+      { q: "‘골목이 길게 하품을 한다’는 표현에서 느낄 수 있는 것은 무엇인가요?",
+        choices: ["골목이 아침부터 몹시 시끄럽다.", "이른 아침 골목이 조용하고 느긋하다.", "골목에 사람이 아주 많이 지나간다.", "골목이 무섭게 어둡고 조용하다."], a: 1,
+        ex: "하품하는 모습에 빗대어 이른 아침 골목의 조용하고 느긋한 분위기를 나타냈습니다.", type: "어휘·비유" },
+      { q: "‘나는 그 냄새를 두 손에 담아 본다’에 담긴 마음으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["따뜻함을 붙잡아 두고 싶은 마음", "냄새가 싫어 코를 막으려는 마음", "할머니께 장난을 치려는 마음", "냄새를 다른 사람에게 팔려는 마음"], a: 0,
+        ex: "군불 냄새를 두 손에 담아 손끝이 따뜻해지는 장면에서 따뜻함을 간직하려는 마음이 느껴집니다.", type: "짐작하기" },
+      { q: "이 시의 분위기로 가장 알맞은 것은 무엇인가요?",
+        choices: ["차갑고 무서운 분위기", "따뜻하고 잔잔한 분위기", "시끄럽고 급한 분위기", "슬프고 어두운 분위기"], a: 1,
+        ex: "군불 냄새, 우유 배달, 작은 숨소리 같은 표현이 따뜻하고 잔잔한 분위기를 만듭니다.", type: "중심 생각" },
+      { q: "‘발자국을 아끼며’ 걷는 까닭으로 짐작할 수 있는 것은 무엇인가요?",
+        choices: ["눈길이 미끄러워 넘어질까 봐", "아침의 고요함을 깨뜨리고 싶지 않아서", "발자국을 모아 친구와 비교하려고", "골목을 빨리 벗어나고 싶어서"], a: 1,
+        ex: "조용한 아침 골목의 분위기를 아끼는 마음이 ‘아끼며’라는 말에 담겨 있습니다.", type: "짐작하기" }
+    ] },
+
+  { id: "lm5-soc-1", dom: "social", topic: "우리나라", title: "동쪽 끝 바다를 지키는 사람들", genre: "설명문",
+    strategy: "우리나라의 땅과 바다를 다룬 글은 ‘어디에 있는지 → 누가 무엇을 하는지’를 함께 정리하며 읽어요.",
+    words: [["영해", "한 나라가 자기 땅처럼 지키고 관리하는 바다의 범위"], ["등대", "밤에 불을 비추어 배가 길을 찾도록 돕는 시설"]],
+    parts: [
+      { l: "가", t: "우리나라에서 가장 동쪽에 있는 섬은 독도입니다. 울릉도에서 배로 두 시간 남짓 걸리는 먼 바다에 있습니다. 독도는 작은 바위섬이지만 그 둘레의 바다는 물고기가 많고, 땅속에는 쓸모 있는 자원이 숨 쉬고 있습니다. 그래서 옛날부터 이 섬을 살피고 지키는 사람들이 있었습니다. 지금도 독도에는 경비대원과 등대를 지키는 사람들이 머물며 바다를 살핍니다. 아주 작은 섬이지만 우리 땅이 어디까지인지를 알려 주는 중요한 자리입니다." },
+      { l: "나", t: "독도를 지키는 일은 대단한 일만이 아닙니다. 어부들은 조업을 하며 이 바다의 물때와 물고기 길을 기록합니다. 연구자들은 섬에 사는 새와 풀이 어떻게 살아가는지 오래 관찰합니다. 지도나 달력, 우표에 독도를 바르게 그리는 일도 우리 땅을 알리는 일입니다. 우리가 독도에 대해 정확히 알고, 함부로 남의 땅이라고 말하는 사람에게 근거를 들어 설명할 수 있다면 그것도 지키는 힘이 됩니다. 지키는 일은 결국 아는 일에서 시작됩니다." }
+    ],
+    questions: [
+      { q: "독도에 대한 설명으로 알맞지 않은 것은 무엇인가요?",
+        choices: ["우리나라에서 가장 동쪽에 있는 섬이다.", "울릉도에서 배로 두 시간 남짓 걸린다.", "넓은 들판이 있어 농사를 짓는다.", "둘레의 바다에 물고기가 많다."], a: 2,
+        ex: "독도는 작은 바위섬이라고 했으므로 넓은 들판이 있다는 설명은 틀렸습니다.", type: "세부 사실" },
+      { q: "독도를 지키는 일로 글에 나오지 않은 것은 무엇인가요?",
+        choices: ["어부가 물때와 물고기 길을 기록하는 일", "연구자가 새와 풀을 관찰하는 일", "지도에 독도를 바르게 그리는 일", "섬에 큰 공장을 세우는 일"], a: 3,
+        ex: "글에는 기록·관찰·지도에 그리기·정확히 알기가 나오고 공장은 나오지 않습니다.", type: "세부 사실" },
+      { q: "‘지키는 일은 결국 아는 일에서 시작됩니다’의 뜻으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["많이 알수록 독도에서 멀리 살게 된다.", "정확히 아는 것이 독도를 지키는 힘이 된다.", "아는 사람만 배를 타고 갈 수 있다.", "모르는 것이 더 좋은 때도 있다."], a: 1,
+        ex: "독도에 대해 정확히 알고 근거를 들어 설명하는 것이 지키는 힘이 된다고 했습니다.", type: "어휘·비유" },
+      { q: "이 글의 짜임으로 알맞은 것은 무엇인가요?",
+        choices: ["(가) 독도의 위치와 지키는 사람들, (나) 우리가 할 수 있는 지키는 일", "(가) 독도에 사는 새의 종류와 수, (나) 울릉도 여행지와 맛집 소개", "(가) 독도에 가는 배의 시간표, (나) 바다의 날씨와 물때 안내", "(가) 어부의 하루 일과, (나) 등대의 구조와 불빛의 원리"], a: 0,
+        ex: "(가)는 독도의 위치와 그곳을 지키는 사람들을, (나)는 우리가 할 수 있는 일을 설명합니다.", type: "글의 짜임" }
+    ] },
+
+  { id: "lm5-soc-2", dom: "social", topic: "학교 생활", title: "학급 회의가 잘 되는 법", genre: "설명문",
+    strategy: "규칙이나 방법을 알려 주는 글은 ‘무엇을 지켜야 하는지’를 번호로 표시하며 읽으면 기억에 남아요.",
+    words: [["안건", "회의에서 이야기할 주제"], ["합의", "여러 사람이 서로 뜻을 모아 정하는 일"]],
+    parts: [
+      { l: "가", t: "학급 회의는 우리 반의 일을 함께 정하는 자리입니다. 회의가 잘 되려면 먼저 안건을 분명히 정해야 합니다. ‘친구들과 더 친해지려면 어떻게 할까’처럼 한 가지 주제로 좁히면 이야기가 흩어지지 않습니다. 다음으로 순서를 지켜야 합니다. 손을 들고, 지명을 받은 사람만 말합니다. 그리고 친구의 의견을 끊지 않고 끝까지 듣습니다. 반대 의견이 나와도 ‘그렇게 생각할 수 있구나’ 하고 받아 주는 태도가 필요합니다." },
+      { l: "나", t: "의견이 둘로 갈리면 어떻게 할까요. 이때는 각 의견이 왜 좋은지 근거를 들어 말해 봅니다. ‘우리 반은 쉬는 시간이 짧아서’처럼 이유를 붙이면 이야기가 훨씬 또렷해집니다. 그래도 정해지지 않으면 투표로 합의합니다. 정해진 뒤에는 결정한 사람만 지키는 것이 아니라 모두가 함께 지켜야 합니다. 회의가 끝나면 누가 무엇을 하기로 했는지 적어 두고, 다음 회의에서 잘 되었는지 확인합니다. 이렇게 하면 회의가 말만 하고 끝나는 일이 줄어듭니다." }
+    ],
+    questions: [
+      { q: "학급 회의에서 안건을 좁혀야 하는 까닭은 무엇인가요?",
+        choices: ["이야기가 여러 갈래로 흩어지지 않게 하려고", "회의 시간을 더 길게 늘리기 위해서", "선생님께서 좋아하시는 말만 하려고", "투표하는 시간을 아끼려고"], a: 0,
+        ex: "글에 ‘한 가지 주제로 좁히면 이야기가 흩어지지 않습니다’라고 나옵니다.", type: "인과 관계" },
+      { q: "의견이 둘로 갈릴 때 글에서 말한 방법은 무엇인가요?",
+        choices: ["목소리가 큰 사람의 의견을 따른다.", "각 의견의 근거를 말해 보고 투표로 정한다.", "회의를 바로 끝낸다.", "선생님께서 혼자 정한다."], a: 1,
+        ex: "근거를 들어 말해 보고, 그래도 정해지지 않으면 투표로 합의한다고 했습니다.", type: "세부 사실" },
+      { q: "회의 뒤에 할 일로 알맞은 것은 무엇인가요?",
+        choices: ["누가 무엇을 하기로 했는지 적어 두고 다음에 확인한다.", "정한 내용을 잊고 바로 새 안건을 낸다.", "회의에서 나온 의견을 모두 지우고 새로 시작한다.", "결정한 사람에게만 조용히 알리고 끝낸다."], a: 0,
+        ex: "마지막에 ‘누가 무엇을 하기로 했는지 적어 두고, 다음 회의에서 잘 되었는지 확인합니다’라고 했습니다.", type: "세부 사실" },
+      { q: "이 글에서 말하는 회의 예절로 알맞지 않은 것은 무엇인가요?",
+        choices: ["손을 들고 지명을 받은 뒤 말한다.", "친구의 의견을 끝까지 듣는다.", "반대 의견도 받아 주는 태도를 지닌다.", "친구가 말하는 중간에 끼어들어 고친다."], a: 3,
+        ex: "글에서는 ‘친구의 의견을 끊지 않고 끝까지 듣습니다’라고 했습니다.", type: "세부 사실" }
+    ] },
+
+  { id: "lm5-soc-3", dom: "social", topic: "경제", title: "용돈 기입장 한 권의 힘", genre: "설명문",
+    strategy: "생활 속 습관을 권하는 글은 ‘무엇을 하면 어떤 점이 좋아지는지’를 짝으로 찾으며 읽어요.",
+    words: [["기입장", "들어오고 나간 돈을 적는 공책"], ["충동 구매", "필요한지 따져 보지 않고 갑자기 사 버리는 일"]],
+    parts: [
+      { l: "가", t: "용돈을 받으면 며칠 만에 다 쓰고 다음 달을 기다리는 친구가 있습니다. 이런 때 도움이 되는 것이 용돈 기입장입니다. 기입장에는 날짜, 쓴 곳, 쓴 돈, 남은 돈을 적습니다. 처음 며칠은 적는 일이 귀찮게 느껴집니다. 그러나 일주일만 적어 보면 내가 어디에 돈을 많이 쓰는지 보이기 시작합니다. 어떤 친구는 과자에, 어떤 친구는 문구에, 또 어떤 친구는 게임에 돈이 몰려 있다는 것을 알게 됩니다." },
+      { l: "나", t: "기입장을 쓰면 계획도 세울 수 있습니다. 사고 싶은 물건이 있다면 값을 적고, 지금부터 모으면 몇 주가 걸릴지 계산해 봅니다. 그동안 참아야 할 지출이 보이면 충동 구매도 줄어듭니다. 또 남은 돈이 얼마인지 알면 친구에게 빌린 돈을 언제 갚을지도 정할 수 있습니다. 무엇보다 기입장은 나를 나쁘게 만드는 도구가 아니라 나를 알아 가는 도구입니다. 돈을 쓰는 내 습관을 들여다보는 일은 내 생활을 스스로 다스리는 첫걸음입니다." }
+    ],
+    questions: [
+      { q: "용돈 기입장에 적는 내용으로 글에 나오지 않은 것은 무엇인가요?",
+        choices: ["날짜", "쓴 곳", "쓴 돈", "친구의 이름"], a: 3,
+        ex: "글에는 날짜, 쓴 곳, 쓴 돈, 남은 돈을 적는다고 했습니다.", type: "세부 사실" },
+      { q: "기입장을 쓰면 충동 구매가 줄어드는 까닭은 무엇인가요?",
+        choices: ["기가 없어서 가게에 가지 못하기 때문", "참아야 할 지출이 보이기 때문", "용돈이 저절로 늘어나기 때문", "부모님이 대신 사 주시기 때문"], a: 1,
+        ex: "글에 ‘참아야 할 지출이 보이면 충동 구매도 줄어듭니다’라고 나옵니다.", type: "인과 관계" },
+      { q: "‘기입장은 나를 알아 가는 도구’라는 말의 뜻으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["내가 돈을 쓰는 습관을 살펴볼 수 있다.", "내 친구가 누구인지 알 수 있다.", "내가 번 돈의 양을 늘려 준다.", "내 용돈을 대신 계산해 준다."], a: 0,
+        ex: "돈을 쓰는 내 습관을 들여다보는 일이라는 설명에서 그 뜻을 알 수 있습니다.", type: "어휘·비유" },
+      { q: "이 글을 쓴 사람의 생각으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["용돈은 받는 즉시 다 쓰는 것이 좋다.", "용돈을 적어 보면 계획을 세우는 힘이 자란다.", "기입장은 어른이 되어야 쓸 수 있다.", "돈을 모으는 일은 아무 의미가 없다."], a: 1,
+        ex: "글 전체가 기입장을 통해 계획과 절제를 배운다는 내용입니다.", type: "중심 생각" }
+    ] }
+];
+
+/* ===== 📖 문해력 마스터 · 6학년 (과학·융합·문학·사회) ===== */
+LITM["6"] = [
+  { id: "lm6-sci-1", dom: "science", topic: "환경과 기후", title: "지구가 열을 붙잡는 까닭", genre: "설명문",
+    strategy: "원인과 결과가 여러 단계로 이어지는 글은 ‘왜 → 그래서 어떻게’ 화살표를 그리며 읽으면 흐름이 잡혀요.",
+    words: [["온실 기체", "열을 붙잡아 두는 기체. 이산화 탄소, 메테인 등"], ["탄소 순환", "탄소가 공기·땅·바다·생물 사이를 도는 일"]],
+    parts: [
+      { l: "가", t: "지구는 태양에서 오는 빛을 받아 따뜻해집니다. 지표에 닿은 열은 우주로 다시 나가려 합니다. 그런데 공기 중의 이산화 탄소, 메테인 같은 기체가 이 열의 일부를 붙잡습니다. 유리 온실이 열을 가두어 실내를 따뜻하게 하듯이 이 기체들이 열을 가두기 때문에, 이런 기체를 온실 기체라고 부릅니다. 온실 기체가 전혀 없다면 지구의 평균 기온은 영하로 내려가 생물이 살기 어려워집니다. 문제는 그 양이 사람들의 활동 때문에 빠르게 늘어난 점입니다." },
+      { l: "나", t: "석탄과 석유를 태우면 땅속에 있던 탄소가 이산화 탄소로 바뀌어 공기로 나옵니다. 숲을 태우거나 베어 버려도 나무가 간직하던 탄소가 함께 나옵니다. 이렇게 늘어난 온실 기체는 열을 더 많이 붙잡고, 그 결과 지구의 평균 기온이 조금씩 오릅니다. 기온이 오르면 북쪽의 얼음이 녹아 바닷물이 늘고, 가뭄과 큰비가 번갈아 나타납니다. 그래서 지금은 탄소를 덜 내보내는 방법과, 이미 나온 탄소를 되돌려 놓는 방법을 함께 찾고 있습니다." }
+    ],
+    questions: [
+      { q: "온실 기체가 없다면 지구는 어떻게 될까요?",
+        choices: ["평균 기온이 영하로 내려가 생물이 살기 어려워진다.", "평균 기온이 지금보다 훨씬 높아져 덥다.", "태양 빛이 지구까지 닿지 못하게 된다.", "계절이 사라지고 일 년 내내 여름이 된다."], a: 0,
+        ex: "글에 ‘온실 기체가 전혀 없다면 지구의 평균 기온은 영하로 내려가’라고 나옵니다.", type: "세부 사실" },
+      { q: "공기 중의 탄소가 늘어나는 까닭으로 글에 나오지 않은 것은 무엇인가요?",
+        choices: ["석탄과 석유를 태우는 일", "숲을 태우는 일", "나무를 베어 버리는 일", "바닷물이 증발하는 일"], a: 3,
+        ex: "석탄·석유 사용, 숲을 태우기, 나무 베기가 나오고 바닷물 증발은 나오지 않습니다.", type: "세부 사실" },
+      { q: "기온이 오를 때 나타나는 일로 글에서 말한 것은 무엇인가요?",
+        choices: ["북쪽의 얼음이 녹아 바닷물이 늘고 가뭄과 큰비가 번갈아 나타난다.", "모든 사막이 울창한 숲으로 바뀌어 사람이 살기 좋아진다.", "바닷물의 양이 줄어 섬의 땅이 넓어지고 사는 사람이 늘어난다.", "계절이 사라지고 해마다 한 달씩 짧아져 봄과 가을이 없어진다."], a: 0,
+        ex: "‘기온이 오르면 북쪽의 얼음이 녹아 바닷물이 늘고, 가뭄과 큰비가 번갈아 나타납니다’라고 했습니다.", type: "인과 관계" },
+      { q: "이 글의 중심 생각으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["온실 기체는 우리 생활과 관계가 없는 기체이다.", "온실 기체가 늘어난 결과를 알고 줄이는 노력이 필요하다.", "지구의 기온은 앞으로도 변하지 않을 것이다.", "석유를 더 많이 태워야 기온이 내려간다."], a: 1,
+        ex: "글은 온실 기체의 역할과 사람들 활동으로 늘어난 결과, 그리고 줄이는 노력을 설명합니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm6-sci-2", dom: "science", topic: "지구와 달", title: "달의 뒷면은 왜 보이지 않을까", genre: "설명문",
+    strategy: "설명문에서 ‘왜 그런지’를 묻는 문장을 찾으면, 그다음 문장이 답이 되는 경우가 많아요.",
+    words: [["자전", "천체가 자기 중심으로 한 바퀴 도는 운동"], ["공전", "한 천체가 다른 천체 둘레를 도는 운동"]],
+    parts: [
+      { l: "가", t: "밤하늘에서 달을 보면 늘 같은 무늬가 보입니다. 사람들은 ‘달의 뒷면은 영원히 볼 수 없다’고 말합니다. 그 까닭은 달이 자전하는 시간과 지구 둘레를 도는 공전 시간이 똑같기 때문입니다. 달이 지구를 한 바퀴 도는 동안 스스로도 꼭 한 번 돌기 때문에, 지구에서는 언제나 달의 같은 면만 보입니다. 만약 달이 자전을 하지 않는다면 우리는 달의 모든 면을 차례로 볼 수 있었을 것입니다." },
+      { l: "나", t: "그렇다면 달의 뒷면은 어떤 모습일까요. 1959년에 우주선이 처음으로 뒷면 사진을 보내 왔습니다. 뒷면에는 앞면의 커다란 어두운 바다처럼 넓고 평평한 지형이 거의 없고, 대신 충돌로 생긴 둥근 구덩이가 많았습니다. 앞면에는 두꺼운 지각이 화산 활동을 막아 바다가 생겼지만, 뒷면은 지각이 얇아 그런 바다가 만들어지지 못했다고 설명합니다. 같은 달이지만 보이는 면과 보이지 않는 면이 이렇게 다릅니다." }
+    ],
+    questions: [
+      { q: "지구에서 달의 같은 면만 보이는 까닭은 무엇인가요?",
+        choices: ["달이 자전하지 않기 때문", "달의 자전 시간과 공전 시간이 같기 때문", "지구가 너무 빠르게 자전하기 때문", "달이 스스로 빛을 내지 않기 때문"], a: 1,
+        ex: "글에 ‘달이 자전하는 시간과 지구 둘레를 도는 공전 시간이 똑같기 때문’이라고 나옵니다.", type: "인과 관계" },
+      { q: "달의 뒷면 모습으로 글에서 설명한 것은 무엇인가요?",
+        choices: ["넓고 평평한 바다가 앞면보다 더 많다.", "충돌로 생긴 둥근 구덩이가 많다.", "앞면과 똑같은 무늬가 있다.", "물이 흐르는 강이 있다."], a: 1,
+        ex: "‘대신 충돌로 생긴 둥근 구덩이가 많았습니다’라고 했습니다.", type: "세부 사실" },
+      { q: "앞면에만 큰 바다가 생긴 까닭으로 설명한 것은 무엇인가요?",
+        choices: ["앞면의 지각이 두꺼워 화산 활동이 막혔기 때문", "앞면에만 비가 많이 내렸기 때문", "뒷면이 앞면보다 뜨거웠기 때문", "앞면이 지구와 가까워 중력이 셌기 때문"], a: 0,
+        ex: "‘앞면에는 두꺼운 지각이 화산 활동을 막아 바다가 생겼지만’이라고 설명합니다.", type: "인과 관계" },
+      { q: "이 글에 이어질 내용으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["달 탐사선이 보내 온 사진을 살펴보는 이야기", "지구에서 달까지 걸리는 시간", "달의 바다에서 낚시를 하는 이야기", "밤하늘 별자리를 세는 방법"], a: 0,
+        ex: "1959년에 처음 사진을 받았다는 내용 뒤에는 탐사로 밝혀진 사실을 이어 가는 것이 자연스럽습니다.", type: "짐작하기" }
+    ] },
+
+  { id: "lm6-sci-3", dom: "science", topic: "전기와 자기", title: "보이지 않는 힘, 전자석", genre: "설명문",
+    strategy: "과학 원리를 다룬 글은 ‘조건이 바뀌면 결과가 어떻게 달라지는지’를 표시하며 읽어요.",
+    words: [["전자석", "전기가 흐를 때만 자석처럼 되는 물체"], ["코일", "전선을 둥글게 여러 번 감은 것"]],
+    parts: [
+      { l: "가", t: "전선을 둥글게 여러 번 감고 전지를 연결하면 그 안에 자석과 같은 힘이 생깁니다. 이렇게 만든 것을 전자석이라고 합니다. 전자석은 보통 자석과 다릅니다. 전기가 흐르는 동안에만 힘이 생기고, 전기를 끊으면 힘이 사라집니다. 또 전지의 방향을 바꾸면 끌어당기던 것이 밀어내기도 합니다. 감은 횟수를 늘리거나 전류를 세게 하면 힘이 더 강해집니다. 이 원리로 큰 쇠붙이를 들어 옮기는 기중기도 만들고, 종이에 붙은 못을 골라내는 일에도 씁니다." },
+      { l: "나", t: "전자석은 우리 생활 곳곳에 숨어 있습니다. 냉장고 문을 닫으면 철컥 하고 붙는 힘, 이어폰에서 소리가 나는 원리, 기차 바퀴를 띄워 달리는 자기 부상 열차까지 모두 전기와 자기의 관계를 이용합니다. 다만 전자석은 전기를 많이 쓰면 열이 나므로 오래 쓰면 식혀 주어야 합니다. 또 전자석 가까이에 신용 카드나 시계를 두면 기록이 흐트러질 수 있습니다. 보이지 않는 힘이라도 그 쓰임과 한계를 알면 더 안전하게 쓸 수 있습니다." }
+    ],
+    questions: [
+      { q: "전자석이 보통 자석과 다른 점으로 알맞은 것은 무엇인가요?",
+        choices: ["전기가 흐르는 동안에만 자석처럼 된다.", "전지가 없어도 항상 같은 힘을 낸다.", "쇠붙이를 전혀 끌어당기지 못한다.", "전기를 끊으면 오히려 더 강해진다."], a: 0,
+        ex: "‘전기가 흐르는 동안에만 힘이 생기고, 전기를 끊으면 힘이 사라집니다’라고 했습니다.", type: "세부 사실" },
+      { q: "전자석의 힘을 세게 하는 방법으로 글에 나온 것은 무엇인가요?",
+        choices: ["전선을 감는 횟수를 늘리거나 전류를 세게 한다.", "전선을 아주 짧게 잘라서 연결한다.", "전지를 반대 방향으로 바꾸어 끼운다.", "코일을 물속에 담가 두고 돌린다."], a: 0,
+        ex: "‘감은 횟수를 늘리거나 전류를 세게 하면 힘이 더 강해집니다’라고 나옵니다.", type: "세부 사실" },
+      { q: "전자석 가까이에 신용 카드를 두면 안 되는 까닭은 무엇인가요?",
+        choices: ["카드가 뜨거워져 녹기 때문", "카드의 기록이 흐트러질 수 있기 때문", "카드가 자석으로 변하기 때문", "전기가 모두 사라지기 때문"], a: 1,
+        ex: "글에 ‘신용 카드나 시계를 두면 기록이 흐트러질 수 있습니다’라고 했습니다.", type: "인과 관계" },
+      { q: "이 글에서 전자석의 쓰임으로 나오지 않은 것은 무엇인가요?",
+        choices: ["큰 쇠붙이를 들어 옮기는 기중기", "이어폰에서 소리가 나는 원리", "자기 부상 열차", "물을 끓여 증기를 만드는 기계"], a: 3,
+        ex: "기중기, 이어폰, 자기 부상 열차는 나오지만 증기 기관은 나오지 않습니다.", type: "세부 사실" }
+    ] },
+
+  { id: "lm6-fus-1", dom: "fusion", topic: "생활 실용", title: "고지서를 읽으면 보이는 것", genre: "설명문",
+    strategy: "표나 숫자가 나오는 글은 숫자마다 ‘무엇을 뜻하는지’ 이름표를 붙이며 읽어요.",
+    words: [["누진제", "많이 쓸수록 더 높은 요금을 매기는 제도"], ["기본료", "쓰는 양과 상관없이 늘 내는 요금"]],
+    parts: [
+      { l: "가", t: "여름이면 전기 요금 고지서를 보고 깜짝 놀라는 집이 많습니다. 고지서에는 사용량, 기본료, 사용 요금, 세금 등이 따로 적혀 있습니다. 기본료는 전기를 적게 쓰든 많이 쓰든 늘 내는 돈입니다. 사용 요금은 실제로 쓴 양에 따라 달라집니다. 우리나라는 전기를 많이 쓸수록 1킬로와트시당 요금이 비싸지는 누진제를 쓰고 있습니다. 그래서 사용량이 두 배로 늘어도 요금은 두 배보다 훨씬 크게 늘 수 있습니다." },
+      { l: "나", t: "고지서를 읽는 습관은 돈을 아끼는 첫걸음입니다. 먼저 지난달 사용량과 이번 달 사용량을 나란히 놓고 비교해 봅니다. 갑자기 늘었다면 에어컨을 오래 켰는지, 오래된 냉장고가 힘들게 돌고 있는지 살펴봅니다. 같은 사용량이라도 낮 시간대에 몰아 쓰면 더 비싼 경우가 있으므로 시간대도 확인합니다. 선풍기와 에어컨을 함께 쓰면 더 시원하면서 전기를 덜 쓰는 경우도 있습니다. 숫자를 하나씩 읽어 보는 일이 결국 집안 살림을 지키는 힘이 됩니다." }
+    ],
+    questions: [
+      { q: "전기 요금의 누진제에 대한 설명으로 알맞은 것은 무엇인가요?",
+        choices: ["전기를 많이 쓸수록 1킬로와트시당 요금이 비싸진다.", "전기를 적게 쓸수록 오히려 요금이 비싸진다.", "쓰는 양과 상관없이 요금이 늘 같다.", "기본료가 아예 사라지는 제도이다."], a: 0,
+        ex: "글에 ‘전기를 많이 쓸수록 1킬로와트시당 요금이 비싸지는 누진제’라고 나옵니다.", type: "세부 사실" },
+      { q: "사용량이 두 배가 되면 요금은 어떻게 되나요?",
+        choices: ["사용한 양에 딱 맞추어 정확히 두 배가 될 뿐이다.", "두 배보다 훨씬 크게 늘 수 있다.", "오히려 절반 가까이 줄어든다.", "기본료만 내면 그만이다."], a: 1,
+        ex: "‘사용량이 두 배로 늘어도 요금은 두 배보다 훨씬 크게 늘 수 있습니다’라고 했습니다.", type: "인과 관계" },
+      { q: "고지서를 읽을 때 확인할 내용으로 글에 나오지 않은 것은 무엇인가요?",
+        choices: ["지난달과 이번 달 사용량 비교", "전기를 많이 쓰는 시간대", "오래된 가전제품이 힘들게 도는지", "이웃집의 사용량"], a: 3,
+        ex: "글에는 지난달 비교, 시간대, 가전제품 점검이 나오고 이웃집 사용량은 나오지 않습니다.", type: "세부 사실" },
+      { q: "이 글의 제목이 ‘고지서를 읽으면 보이는 것’인 까닭으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["고지서의 숫자를 읽으면 전기를 줄일 방법이 보이기 때문", "고지서를 불빛에 비추면 그림이 나타나기 때문", "고지서 뒷면에 가족 사진이 인쇄되기 때문", "고지서를 열 장 모으면 상품을 받기 때문"], a: 0,
+        ex: "숫자를 하나씩 읽으며 사용량과 원인을 살피면 절약할 방법이 보인다는 내용입니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm6-fus-2", dom: "fusion", topic: "신체 건강", title: "근육은 어떻게 강해질까", genre: "설명문",
+    strategy: "몸의 원리를 다룬 글은 ‘자극 → 회복 → 성장’처럼 시간 순서를 표시하며 읽으면 이해가 깊어져요.",
+    words: [["근섬유", "근육을 이루는 가느다란 실 모양의 섬유"], ["회복", "지친 몸이 다시 건강한 상태로 돌아오는 일"]],
+    parts: [
+      { l: "가", t: "줄넘기를 오래 하면 다음 날 다리가 뻐근합니다. 이 뻐근함은 근육이 망가진 것이 아니라 단련되는 과정입니다. 힘든 운동을 하면 근육을 이루는 가느다란 근섬유에 아주 작은 손상이 생깁니다. 몸은 이를 고치려고 영양분을 보내고, 그 과정에서 근섬유가 조금 더 튼튼해집니다. 그래서 운동 다음 날은 근육이 쉬도록 해 주어야 합니다. 같은 근육을 매일 몹시 쓰면 고쳐질 틈이 없어 오히려 힘이 줄어듭니다." },
+      { l: "나", t: "근육이 강해지려면 세 가지가 함께 필요합니다. 첫째는 조금씩 힘든 자극입니다. 오늘 할 수 있는 양보다 아주 조금 더 하는 것이 핵심입니다. 둘째는 충분한 영양입니다. 근육을 고치는 데는 단백질이 쓰이므로 달걀, 두부, 생선 같은 음식을 골고루 먹습니다. 셋째는 잠입니다. 잠든 사이 성장 호르몬이 나와 근육을 고칩니다. 이 세 가지가 맞물릴 때 몸은 조금씩 튼튼해집니다. 급하게 늘리려 하지 않고 매일의 작은 기록을 남기는 편이 훨씬 오래갑니다." }
+    ],
+    questions: [
+      { q: "운동한 다음 날 근육이 뻐근한 까닭은 무엇인가요?",
+        choices: ["근섬유에 작은 손상이 생겨 고쳐지는 과정이기 때문", "근육이 완전히 망가져서 다시 못 쓰기 때문", "뼈가 부러져서 근육이 아픈 것과 같기 때문", "운동 뒤에 물을 마시지 않았기 때문"], a: 0,
+        ex: "‘근섬유에 아주 작은 손상이 생깁니다. 몸은 이를 고치려고 영양분을 보내고’라고 설명합니다.", type: "인과 관계" },
+      { q: "근육이 강해지는 데 필요한 세 가지로 글에서 말한 것은 무엇인가요?",
+        choices: ["자극, 영양, 잠", "물, 바람, 햇빛", "웃음, 노래, 산책", "약, 주사, 휴식"], a: 0,
+        ex: "글에 첫째 조금씩 힘든 자극, 둘째 충분한 영양, 셋째 잠이라고 정리했습니다.", type: "세부 사실" },
+      { q: "같은 근육을 매일 몹시 쓰면 힘이 줄어드는 까닭은 무엇인가요?",
+        choices: ["고쳐질 틈이 없기 때문", "근육이 물을 너무 많이 먹기 때문", "몸이 근육을 잊어버리기 때문", "운동을 하면 근육이 사라지기 때문"], a: 0,
+        ex: "‘고쳐질 틈이 없어 오히려 힘이 줄어듭니다’라고 했습니다.", type: "인과 관계" },
+      { q: "이 글에서 말하는 운동 태도로 가장 알맞은 것은 무엇인가요?",
+        choices: ["하루에 몰아서 아주 세게 한다.", "매일 조금씩 늘리며 기록을 남긴다.", "운동을 하고 나서 잠을 줄인다.", "근육이 아프면 계속 더 세게 한다."], a: 1,
+        ex: "‘급하게 늘리려 하지 않고 매일의 작은 기록을 남기는 편이 훨씬 오래갑니다’라고 했습니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm6-fus-3", dom: "fusion", topic: "인물", title: "거중기를 만든 생각", genre: "이야기형 설명문",
+    strategy: "인물이 문제를 해결한 글은 ‘어떤 문제가 있었는지 → 어떤 방법을 찾았는지’를 짝지어 읽어요.",
+    words: [["거중기", "무거운 물건을 들어 올리는 조선의 기계"], ["도르래", "줄을 걸어 물건을 쉽게 들어 올리는 바퀴"]],
+    parts: [
+      { l: "가", t: "정약용은 조선 후기에 살았던 학자입니다. 그는 책만 읽는 사람이 아니었습니다. 물레방아와 배, 성곽을 살피고 어떻게 하면 사람이 덜 힘들게 일할 수 있을지 늘 생각했습니다. 당시 수원에 큰 성을 쌓는 공사가 있었습니다. 돌을 옮기는 일은 사람 수십 명이 매달려야 했고, 무거운 돌이 떨어져 다치는 일도 잦았습니다. 그는 이 문제를 기계로 풀어 보려 했습니다." },
+      { l: "나", t: "정약용은 중국의 책에서 도르래와 도르래를 엮는 방법을 찾아냈습니다. 그리고 조선의 공사장에 맞게 크기와 재료를 고쳤습니다. 여러 개의 도르래를 엮으면 작은 힘으로도 무거운 돌을 들어 올릴 수 있습니다. 이 기계가 거중기입니다. 거중기가 쓰이자 돌을 옮기는 사람이 크게 줄었고, 공사 기간도 짧아졌습니다. 그는 기계를 만들고 끝내지 않고 사용법을 그림으로 그려 남겼습니다. 좋은 생각은 나 혼자 쓰고 끝내지 않고 다른 사람도 쓸 수 있게 남겨야 한다는 것을 그는 몸으로 보여 주었습니다." }
+    ],
+    questions: [
+      { q: "성을 쌓는 공사에서 겪던 어려움으로 글에 나온 것은 무엇인가요?",
+        choices: ["돌을 옮기는 데 사람이 많이 필요하고 다치는 일이 잦았다.", "돌이 너무 가벼워서 공사가 너무 빨리 끝났다.", "배로 돌을 실어 나를 방법이 아예 없었다.", "기계를 만드는 데 쓸 재료가 부족했다."], a: 0,
+        ex: "‘사람 수십 명이 매달려야 했고, 무거운 돌이 떨어져 다치는 일도 잦았습니다’라고 했습니다.", type: "세부 사실" },
+      { q: "거중기에 쓰인 원리는 무엇인가요?",
+        choices: ["여러 개의 도르래를 엮어 작은 힘으로 무거운 것을 든다.", "바람의 힘으로 큰 바퀴를 돌려 돌을 옮긴다.", "물의 힘으로 돌을 물 위에 띄워 옮긴다.", "증기의 힘으로 줄을 감아 돌을 당긴다."], a: 0,
+        ex: "‘여러 개의 도르래를 엮으면 작은 힘으로도 무거운 돌을 들어 올릴 수 있습니다’라고 했습니다.", type: "세부 사실" },
+      { q: "정약용이 사용법을 그림으로 그려 남긴 까닭으로 짐작할 수 있는 것은 무엇인가요?",
+        choices: ["다른 사람도 그 기계를 쓸 수 있게 하려고", "자신의 이름을 세상에 널리 알리려고", "그림을 책으로 만들어 팔려고", "기계를 창고에 감추어 두려고"], a: 0,
+        ex: "‘좋은 생각은 나 혼자 쓰고 끝내지 않고 다른 사람도 쓸 수 있게 남겨야 한다’는 부분에서 알 수 있습니다.", type: "짐작하기" },
+      { q: "이 글에서 정약용의 모습으로 알맞지 않은 것은 무엇인가요?",
+        choices: ["책에서 찾은 방법을 현장에 맞게 고쳤다.", "사람이 덜 힘들게 일할 방법을 고민했다.", "기계를 만들고 사용법을 남겼다.", "공사장에 가 보지 않고 책만 읽었다."], a: 3,
+        ex: "글에 ‘책만 읽는 사람이 아니었습니다’라고 했으므로 책만 읽었다는 설명은 틀렸습니다.", type: "세부 사실" }
+    ] },
+
+  { id: "lm6-lit-1", dom: "literature", topic: "창작 동화", title: "이사 가는 날의 상자", genre: "창작 동화",
+    strategy: "이야기에서 물건은 인물의 마음을 대신 말해 주기도 해요. 물건에 담긴 뜻을 생각하며 읽어 보세요.",
+    words: [["이삿짐", "이사할 때 옮기는 짐"], ["서먹서먹", "익숙하지 않아 어색한 모양"]],
+    parts: [
+      { l: "가", t: "이사 가는 날, 나는 방 한가운데에 놓인 종이 상자를 오래 바라보았다. 상자에는 장난감, 공책, 낡은 인형이 차곡차곡 들어 있었다. 어머니는 안 쓰는 물건은 버리자고 하셨지만, 나는 아무것도 버릴 수 없었다. 인형의 한쪽 귀가 뜯어진 자리는 다섯 살 때 동생이 물어뜯은 자리다. 그 자리를 손가락으로 문지르면 그날의 웃음소리가 들리는 것 같았다. 이삿짐센터 아저씨가 상자를 들고 나가자 방이 갑자기 넓어 보였다." },
+      { l: "나", t: "새 집에 도착했을 때 창문에는 커튼이 없어서 햇빛이 마룻바닥에 길게 누웠다. 나는 상자를 열어 인형을 꺼내 창가에 앉혔다. 동생이 다가와 인형의 귀를 만지며 말했다. “여기서는 누가 물어뜯을 거야?” 나는 웃음이 터졌다. 그날 밤 나는 낯선 방에서 처음으로 잠이 들었다. 이사는 물건을 옮기는 일이 아니라, 물건에 담긴 시간을 새 방에 다시 놓는 일이었다. 상자 하나가 그렇게 오래된 우리 집을 데리고 왔다." }
+    ],
+    questions: [
+      { q: "‘나’가 인형을 버릴 수 없었던 까닭은 무엇인가요?",
+        choices: ["인형이 아주 비싼 물건이어서", "인형에 오래된 추억이 담겨 있어서", "동생이 인형을 좋아해서", "새 집에 인형이 없어서"], a: 1,
+        ex: "인형의 뜯어진 귀에서 다섯 살 때의 웃음소리가 들리는 것 같다고 했습니다.", type: "짐작하기" },
+      { q: "이삿짐센터 아저씨가 상자를 들고 나간 뒤 방이 ‘넓어 보였다’고 한 것은 무엇을 나타내나요?",
+        choices: ["방의 벽이 실제로 넓어졌다.", "물건이 빠져 나가 방이 비었다는 것", "방이 점점 좁아지고 있다는 것", "새 집으로 갈 준비가 끝났다는 것"], a: 1,
+        ex: "상자를 들고 나간 뒤라 방이 비어 보인다는 뜻입니다.", type: "어휘·비유" },
+      { q: "동생의 말에 ‘나’가 웃음이 터진 까닭으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["동생이 장난감을 망가뜨려서 화가 나서", "낯선 곳에서도 가족의 장난이 그대로여서", "새 집이 마음에 들지 않아서", "인형이 없어져서"], a: 1,
+        ex: "새 집에서도 동생이 같은 장난을 하자 낯설음이 조금 풀린 것입니다.", type: "짐작하기" },
+      { q: "이 글의 중심 생각으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["이사는 물건에 담긴 시간을 새 방에 옮기는 일이다.", "이사할 때는 안 쓰는 물건을 모두 버려야 한다.", "새 집에는 커튼을 먼저 달아야 한다.", "동생과 함께 살면 방이 좁아진다."], a: 0,
+        ex: "마지막 부분에 이사에 대한 ‘나’의 생각이 그대로 나옵니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm6-lit-2", dom: "literature", topic: "옛이야기", title: "나무꾼과 까치밥", genre: "옛이야기",
+    strategy: "옛이야기에서 인물이 어려운 이웃을 돕는 장면은 뒤에 어떤 일로 이어지는지 살펴 읽어요.",
+    words: [["까치밥", "겨울에 새가 먹을 수 있도록 나무에 남겨 두는 감"], ["은혜", "남이 베푼 도움"]],
+    parts: [
+      { l: "가", t: "옛날 산 아래 마을에 욕심 많은 나무꾼이 살았습니다. 가을이 끝나자 그는 감나무의 감을 하나도 남기지 않고 모두 따 버렸습니다. 겨울이 와서 먹이를 찾지 못한 까치들이 굶주려 떨었습니다. 마을의 다른 노인은 그 모습을 보고 가지 끝에 감을 몇 개 남겨 두고 까치밥이라 불렀습니다. 까치들은 그 감을 먹고 겨울을 났습니다. 나무꾼은 노인을 보며 속으로 웃었습니다. 저렇게 남겨 봐야 자기가 먹을 것만 줄어든다고 생각했기 때문입니다." },
+      { l: "나", t: "이듬해 봄, 나무꾼의 감나무에는 벌레가 가득 붙었습니다. 노인의 나무는 까치들이 벌레를 쪼아 먹어 잎이 싱그러웠습니다. 나무꾼은 그제야 무릎을 쳤습니다. 겨울에 남긴 감 몇 개가 봄에 벌레를 막는 벗이 된 것입니다. 그는 이듬해 가을부터 가지 끝마다 감을 남겼습니다. 그해 겨울 마을 사람들이 함께 감을 나누어 먹는 자리에서 노인이 말했습니다. “남에게 남겨 둔 몫이 결국 내 몫으로 돌아오는 법이지.” 나무꾼은 그 말을 오래 마음에 새겼습니다." }
+    ],
+    questions: [
+      { q: "‘까치밥’의 뜻으로 알맞은 것은 무엇인가요?",
+        choices: ["겨울에 새가 먹도록 나무에 남겨 두는 감", "까치가 물어다 주는 먹이", "나무꾼이 점심으로 먹는 밥", "마을 사람들이 모여 먹는 잔치 음식"], a: 0,
+        ex: "글에 ‘가지 끝에 감을 몇 개 남겨 두고 까치밥이라 불렀습니다’라고 나옵니다.", type: "어휘" },
+      { q: "노인의 감나무에 벌레가 적었던 까닭은 무엇인가요?",
+        choices: ["농약을 아주 많이 뿌렸기 때문", "까치들이 벌레를 쪼아 먹었기 때문", "나무가 어려서 벌레가 붙지 않았기 때문", "비가 많이 내려 벌레가 씻겨 갔기 때문"], a: 1,
+        ex: "‘노인의 나무는 까치들이 벌레를 쪼아 먹어 잎이 싱그러웠습니다’라고 했습니다.", type: "세부 사실" },
+      { q: "나무꾼의 생각이 바뀐 까닭으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["노인에게서 감을 얼마큼 빌렸기 때문", "남겨 둔 것이 다른 생물을 도와 자기에게도 이로웠음을 알았기 때문", "마을 사람들이 그를 심하게 나무라서 부끄러웠기 때문", "까치가 나무꾼의 지붕에 둥지를 틀어 준 덕분이기 때문"], a: 1,
+        ex: "겨울에 남긴 감이 봄에 벌레를 막는 벗이 된 것을 보고 무릎을 쳤습니다.", type: "인과 관계" },
+      { q: "이 이야기가 전하는 교훈으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["남에게 남겨 둔 몫이 결국 나에게 돌아온다.", "욕심을 부려야 많이 가질 수 있다.", "겨울에는 새를 돌보지 말아야 한다.", "감은 모두 따서 저장해야 한다."], a: 0,
+        ex: "노인의 말 ‘남에게 남겨 둔 몫이 결국 내 몫으로 돌아오는 법’에 담겨 있습니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm6-lit-3", dom: "literature", topic: "시", title: "아버지의 자전거", genre: "시",
+    strategy: "시에서는 같은 말이 반복되거나 소리가 비슷한 부분을 찾아보세요. 시인의 마음이 그곳에 숨어 있어요.",
+    words: [["체인", "자전거 바퀴에 힘을 전하는 쇠사슬"], ["골목", "좁은 길"]],
+    parts: [
+      { l: "가", t: "새벽 다섯 시 / 자전거 체인 소리가 골목을 깨운다\n아버지가 페달을 밟는다 / 나는 그 소리에 눈을 뜬다\n\n뒷자리에 앉으면 / 아버지 등이 산처럼 보인다\n오르막에서 아버지의 숨이 / 등 뒤로 굵게 끊긴다\n나는 그 숨을 / 세지 않고 센다" },
+      { l: "나", t: "지금은 아버지가 / 버스를 타고 다니신다\n그 자전거는 창고 구석에 / 바퀴를 잃고 서 있다\n\n창고 문을 열면 / 먼지 냄새가 먼저 나온다\n그 냄새 속에 / 새벽 다섯 시가 앉아 있다\n\n나는 가끔 체인을 만진다 / 기름이 마른 쇠가 차갑다\n페달을 돌려 보면 / 헛바퀴만 조용히 돈다\n그 차가운 쇠에도 / 새벽의 숨이 남아 있다\n\n골목 어귀에서 / 버스가 서는 소리가 들린다\n나는 문을 열고 나가 / 아버지의 가방을 받는다\n가방은 생각보다 / 조금 더 가볍다\n\n나는 그 가방을 / 들고 골목을 걷는다\n지금은 내가 / 아버지의 자전거가 된다\n오르막이 보이면 / 나는 아직 / 아버지의 숨을 센다" }
+    ],
+    questions: [
+      { q: "‘아버지 등이 산처럼 보인다’는 표현의 뜻으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["아버지가 큰 산을 지고 다니기 때문", "아버지의 등이 크고 든든하게 느껴지기 때문", "아버지가 산에 오르기를 좋아하기 때문", "아버지의 옷이 산처럼 생겼기 때문"], a: 1,
+        ex: "뒷자리에 앉아 아버지의 등을 보며 느끼는 든든함을 산에 빗대었습니다.", type: "어휘·비유" },
+      { q: "‘나는 그 숨을 세지 않고 센다’의 뜻으로 알맞은 것은 무엇인가요?",
+        choices: ["숫자를 세지 않고는 견딜 수 없어서", "숨을 몰래 세면서도 아무것도 모른 척했기 때문", "숨소리는 세는 것이 아니지만 마음은 이미 헤아리고 있기 때문", "아버지께 들킬까 봐 소리 내어 세지 못했기 때문"], a: 2,
+        ex: "입으로 세지 않아도 마음으로 아버지의 힘겨움을 헤아리고 있다는 뜻입니다.", type: "어휘·비유" },
+      { q: "지금 아버지가 버스를 타고 다니신다는 내용에서 알 수 있는 것은 무엇인가요?",
+        choices: ["자전거를 어디선가 잃어버렸다.", "아버지의 생활이 달라지고 세월이 흘렀다.", "아버지가 자동차 운전을 새로 배웠다.", "골목이 새 길로 바뀌어 없어졌다."], a: 1,
+        ex: "자전거가 창고에 서 있고 버스를 타신다는 대비에서 세월이 흘렀음을 알 수 있습니다.", type: "짐작하기" },
+      { q: "이 시의 정서로 가장 알맞은 것은 무엇인가요?",
+        choices: ["아버지에 대한 그리움과 고마움", "자전거를 타지 못하는 억울함", "아침 일찍 깨는 것에 대한 불만", "골목이 좁다는 것에 대한 걱정"], a: 0,
+        ex: "새벽의 기억과 창고 속 자전거, 아직도 숨을 세는 마음이 그리움과 고마움을 담고 있습니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm6-soc-1", dom: "social", topic: "법과 인권", title: "헌법이 건네는 약속", genre: "설명문",
+    strategy: "제도나 법을 설명한 글은 ‘무엇을 정했는지 → 왜 그것을 정했는지’를 차례로 정리하며 읽어요.",
+    words: [["헌법", "한 나라의 가장 기본이 되는 법"], ["인권", "사람이 사람이기에 누리는 기본적인 권리"]],
+    parts: [
+      { l: "가", t: "한 나라에는 많은 법이 있습니다. 그 법들의 맨 위에 서 있는 법이 헌법입니다. 헌법은 다른 법이 지켜야 할 기본 약속을 정해 둡니다. 예를 들어 헌법은 사람은 누구나 존엄하고 행복을 추구할 권리를 가진다고 밝힙니다. 또 법률에 따라 자유를 제한할 때에도 절차를 지켜야 하며, 같은 일에는 같은 기준으로 대해야 한다고 정합니다. 이렇게 헌법은 나라가 국민에게 무엇을 해 주어야 하는지와, 무엇을 함부로 하면 안 되는지를 적어 둔 문서입니다." },
+      { l: "나", t: "헌법의 약속은 어른에게만 해당하지 않습니다. 학생도 학교에서 의견을 말할 권리와 차별받지 않을 권리를 가집니다. 반에서 한 친구만 놀림을 받는다면 ‘내가 기분이 나쁘다’는 말에 그치지 않고, 왜 그 일이 공정하지 않은지 설명해 볼 수 있습니다. 이때 근거가 되는 것이 헌법과 학교 규칙입니다. 다만 권리만큼 책임도 함께 있습니다. 다른 친구가 말할 권리를 존중하고, 내가 한 약속을 지키는 일이 그 책임입니다. 약속이 서로 지켜질 때 사람 사이의 신뢰가 자랍니다." }
+    ],
+    questions: [
+      { q: "헌법에 대한 설명으로 알맞지 않은 것은 무엇인가요?",
+        choices: ["다른 법들이 지켜야 할 기본 약속을 정해 둔다.", "한 나라 법 가운데 맨 위에 서 있는 법이다.", "같은 일에는 같은 기준으로 대하도록 정한다.", "학교 시험 문제를 정하는 법이다."], a: 3,
+        ex: "헌법은 기본 권리와 절차, 공정한 대우를 정하며 시험 문제는 다루지 않습니다.", type: "세부 사실" },
+      { q: "헌법이 어떤 때 절차를 지켜야 한다고 정하는 것은 무엇인가요?",
+        choices: ["법률에 따라 자유를 제한할 때", "학생이 시험을 볼 때", "가게에서 물건을 살 때", "친구와 인사를 나눌 때"], a: 0,
+        ex: "글에 ‘법률에 따라 자유를 제한할 때에도 절차를 지켜야 하며’라고 나옵니다.", type: "세부 사실" },
+      { q: "권리에 따르는 책임의 예로 글에서 말한 것은 무엇인가요?",
+        choices: ["다른 친구가 말할 권리를 존중하고 약속을 지키는 일", "되도록 의견을 말하지 않고 조용히 있는 일", "학교 규칙을 모두 없애 버리는 일", "모든 결정을 선생님께 맡겨 버리는 일"], a: 0,
+        ex: "‘다른 친구가 말할 권리를 존중하고, 내가 한 약속을 지키는 일이 그 책임’이라고 했습니다.", type: "세부 사실" },
+      { q: "이 글의 중심 생각으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["헌법은 어른들만 지키면 되는 규칙이다.", "헌법은 권리와 책임이라는 약속을 담고 있다.", "법이 많을수록 나라가 좋아진다.", "학교 규칙은 헌법과 관계가 없다."], a: 1,
+        ex: "글은 헌법이 권리와 책임의 기본 약속을 담고 있음을 설명합니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm6-soc-2", dom: "social", topic: "경제", title: "점심 한 그릇이 오기까지", genre: "설명문",
+    strategy: "여러 사람이 관계된 글은 등장하는 일을 시간 순서대로 놓고 ‘누가 무엇을 했는지’를 정리해요.",
+    words: [["식자재", "음식을 만드는 데 필요한 재료"], ["검수", "물건이 바르게 왔는지 확인하는 일"]],
+    parts: [
+      { l: "가", t: "우리가 먹는 급식 한 그릇에는 많은 사람의 손이 닿습니다. 먼저 영양 교사가 학생에게 필요한 영양과 그날의 식단을 정합니다. 이어서 농가와 식자재 업체가 채소와 고기를 보내고, 배달된 재료는 검수를 거쳐 창고에 들어갑니다. 조리사들은 정해진 시각에 맞추어 재료를 씻고 익힙니다. 온도와 위생을 기록하는 일도 빠뜨릴 수 없습니다. 이 과정은 몇 시간 안에 끝나야 하므로 조리실의 시계는 늘 급하게 돌아갑니다." },
+      { l: "나", t: "급식의 어려움은 가격과 양이 맞는 것만이 아닙니다. 남기지 않고 먹게 하는 일도 큰 숙제입니다. 남은 음식은 쓰레기가 되고, 그만큼 다음 급식의 재료비도 줄어듭니다. 그래서 최근에는 먹을 만큼 덜어 가는 방식을 쓰는 학교가 늘었습니다. 학생이 배식대에서 덜어 가면 남기는 양이 줄고, 어떤 음식이 인기 있는지도 알 수 있습니다. 우리가 먹는 한 그릇 뒤에는 정하는 사람, 만드는 사람, 확인하는 사람이 함께 있습니다. 그래서 남기지 않는 작은 행동도 급식 전체를 돕는 일이 됩니다." }
+    ],
+    questions: [
+      { q: "급식이 오는 과정의 첫 단계로 글에서 말한 것은 무엇인가요?",
+        choices: ["영양 교사가 식단을 정한다.", "농가가 채소를 보낸다.", "조리사가 재료를 씻는다.", "학생이 급식을 먹는다."], a: 0,
+        ex: "‘먼저 영양 교사가 학생에게 필요한 영양과 그날의 식단을 정합니다’로 시작합니다.", type: "세부 사실" },
+      { q: "급식 과정에 나오지 않는 사람은 누구인가요?",
+        choices: ["영양 교사", "조리사", "식자재를 보내는 사람", "버스 운전 기사"], a: 3,
+        ex: "영양 교사, 식자재 업체, 조리사, 검수하는 사람은 나오지만 버스 운전 기사는 나오지 않습니다.", type: "세부 사실" },
+      { q: "덜어 가는 방식을 쓰면 좋은 점으로 글에서 말한 것은 무엇인가요?",
+        choices: ["남기는 양이 줄고 인기 있는 음식을 알 수 있다.", "조리사가 일을 아주 빨리 끝낼 수 있다.", "급식 가격이 지금의 두 배가 된다.", "급식 메뉴가 부쩍 늘어난다."], a: 0,
+        ex: "‘남기는 양이 줄고, 어떤 음식이 인기 있는지도 알 수 있습니다’라고 했습니다.", type: "세부 사실" },
+      { q: "이 글에서 말하는 남기지 않는 행동의 의미는 무엇인가요?",
+        choices: ["나만의 편식을 고치는 일", "급식 전체를 돕는 일", "조리사의 실수를 감추는 일", "가격을 낮추는 유일한 방법"], a: 1,
+        ex: "‘남기지 않는 작은 행동도 급식 전체를 돕는 일이 됩니다’라고 했습니다.", type: "중심 생각" }
+    ] },
+
+  { id: "lm6-soc-3", dom: "social", topic: "우리나라와 세계", title: "바다를 건너는 손가락만 한 나라", genre: "설명문",
+    strategy: "나라 사이의 관계를 다룬 설명문은 ‘우리는 무엇을 만들고, 무엇을 사 오는지’를 나누어 읽어요.",
+    words: [["수출", "다른 나라에 물건을 팔아 보내는 일"], ["무역", "나라 사이에 물건을 사고파는 일"]],
+    parts: [
+      { l: "가", t: "우리나라는 바다를 사이에 둔 여러 나라와 물건을 사고팝니다. 이렇게 나라 사이에 물건을 사고파는 일을 무역이라고 하고, 다른 나라에 물건을 파는 일을 수출이라고 합니다. 수출하는 물건 가운데에는 아주 작은 것도 많습니다. 머리카락보다 가는 반도체 소자나 손가락만 한 배터리 부품은 우리 눈에 잘 띄지 않지만, 이 부품이 없으면 큰 기계가 움직이지 못합니다. 그래서 작은 부품이 훨씬 큰 물건의 몸값을 만들어 내기도 합니다." },
+      { l: "나", t: "무역은 공장에서 끝나지 않습니다. 부품을 만든 공장에서 항구까지 트럭이 옮기고, 배가 바다를 건너고, 다른 나라 항구에서 다시 기차와 트럭이 물건을 나릅니다. 그 과정에서 날씨가 나빠지면 배가 늦어지고, 그러면 이웃 나라의 공장이 멈추기도 합니다. 그래서 한 나라의 사정만으로는 무역이 해결되지 않습니다. 바다를 건너는 손가락만 한 부품은 서로 다른 나라의 사람들이 함께 지키는 약속 위에서 움직입니다. 약속이 깨지면 큰 기계가 함께 멈춘다는 것도 이 때문입니다." }
+    ],
+    questions: [
+      { q: "무역과 수출에 대한 설명으로 알맞은 것은 무엇인가요?",
+        choices: ["무역은 나라 사이의 물건 거래이고, 수출은 다른 나라에 물건을 파는 일이다.", "무역은 수출의 한 종류일 뿐이라고 잘못 설명한다.", "수출은 다른 나라에서 물건을 사 오는 일을 가리키는 말이다.", "무역은 한 나라 안에서만 이루어지는 일이라고 한다."], a: 0,
+        ex: "글에서 무역은 나라 사이의 물건 거래, 수출은 다른 나라에 파는 일이라고 설명합니다.", type: "어휘" },
+      { q: "작은 부품의 가치가 큰 까닭은 무엇인가요?",
+        choices: ["부품이 없으면 큰 기계가 움직이지 못하기 때문", "부품이 큰 물건보다 무겁기 때문", "부품을 아주 많이 만들 수 있기 때문", "부품은 세금을 내지 않기 때문"], a: 0,
+        ex: "‘이 부품이 없으면 큰 기계가 움직이지 못합니다’라고 했습니다.", type: "인과 관계" },
+      { q: "무역이 한 나라의 사정만으로 해결되지 않는 까닭으로 가장 알맞은 것은 무엇인가요?",
+        choices: ["여러 사람이 여러 단계를 거쳐 함께 움직이기 때문", "바다를 건너는 배가 아주 없어서", "물건의 가격이 나라마다 정해져 있지 않아서", "공장 안에서만 일이 일어나기 때문"], a: 0,
+        ex: "운반과 환적 과정에 날씨 등 다른 나라의 사정이 영향을 준다고 했습니다.", type: "인과 관계" },
+      { q: "이 글의 제목에 비유된 ‘손가락만 한’ 물건이 가리키는 것으로 알맞은 것은 무엇인가요?",
+        choices: ["아주 작은 반도체 소자나 부품", "아이들의 장난감", "남은 음식을 담는 그릇", "바다를 건너는 작은 배"], a: 0,
+        ex: "머리카락보다 가는 반도체 소자, 손가락만 한 배터리 부품을 뜻합니다.", type: "어휘·비유" }
+    ] }
+];
+
+/* ===== 🧮 실생활 문장제 · 5학년 (25문항) =====
+   단계별 풀이: ① 구하려는 것 → ② 식 세우기 → ③ 답 */
+WORDP["5"] = [
+  { id: "wp5-01", u: "혼합 계산", level: "단원평가",
+    story: "마트에서 3,200원짜리 우유 4개와 5,400원짜리 과자 2봉지를 샀어요. 30,000원을 냈습니다.",
+    q: "받을 거스름돈은 얼마일까요?",
+    want: "낸 돈에서 물건값을 뺀 거스름돈", expr: "30,000 - (3,200 × 4 + 5,400 × 2)", calc: "12,800 + 10,800 = 23,600 → 30,000 - 23,600 = 6,400",
+    ans: "6,400원", choices: ["6,400원", "6,600원", "7,400원", "5,400원"], a: 0,
+    hint: "물건값을 먼저 모두 더한 뒤 낸 돈에서 빼요.",
+    ex: "우유값 12,800원과 과자값 10,800원을 더하면 23,600원이에요. 30,000원에서 빼면 거스름돈은 6,400원입니다." },
+
+  { id: "wp5-02", u: "혼합 계산", level: "단원평가",
+    story: "사과가 한 상자에 12개씩 5상자 있었어요. 그중 7개가 상해서 버렸습니다.",
+    q: "남은 사과는 몇 개일까요?",
+    want: "버리고 남은 사과의 수", expr: "12 × 5 - 7", calc: "60 - 7 = 53",
+    ans: "53개", choices: ["53개", "58개", "60개", "47개"], a: 0,
+    hint: "곱셈을 먼저 하고 뺄셈을 해요.",
+    ex: "12×5=60개에서 버린 7개를 빼면 53개가 남습니다." },
+
+  { id: "wp5-03", u: "분수와 소수", level: "단원평가",
+    story: "길이가 4분의 3 m인 리본이 있어요. 이 리본의 3분의 2만큼을 잘라 머리끈을 만들었습니다.",
+    q: "머리끈을 만드는 데 쓴 리본은 몇 m일까요?",
+    want: "4분의 3 m의 3분의 2에 해당하는 길이", expr: "3/4 × 2/3", calc: "(3 × 2) / (4 × 3) = 6/12 = 1/2",
+    ans: "2분의 1 m", choices: ["2분의 1 m", "4분의 3 m", "3분의 2 m", "9분의 8 m"], a: 0,
+    hint: "‘의 몇 분의 몇’은 곱셈으로 나타내요.",
+    ex: "3/4 × 2/3 = 6/12이고, 약분하면 1/2 m입니다." },
+
+  { id: "wp5-04", u: "분수와 소수", level: "단원평가",
+    story: "무게가 1.8 kg인 수박이 3통 있었어요. 그중 0.7 kg을 먹었습니다.",
+    q: "남은 수박의 무게는 몇 kg일까요?",
+    want: "사 온 수박의 전체 무게에서 먹은 무게를 뺀 값", expr: "1.8 × 3 - 0.7", calc: "5.4 - 0.7 = 4.7",
+    ans: "4.7 kg", choices: ["4.7 kg", "5.4 kg", "4.1 kg", "5.1 kg"], a: 0,
+    hint: "소수 곱셈을 먼저 하고 소수 뺄셈을 해요.",
+    ex: "1.8×3=5.4 kg이고, 먹은 0.7 kg을 빼면 4.7 kg이에요." },
+
+  { id: "wp5-05", u: "약수와 배수", level: "단원평가",
+    story: "사탕 18개와 초콜릿 24개를 똑같이 나누어 여러 봉지에 담으려고 해요. 봉지마다 사탕과 초콜릿의 수가 같게 하려면 봉지를 될 가능한 한 많이 만들어야 합니다.",
+    q: "봉지는 모두 몇 개일까요?",
+    want: "18과 24의 최대공약수", expr: "GCD(18, 24)", calc: "18 = 2×3×3, 24 = 2×2×2×3 → 2×3 = 6",
+    ans: "6봉지", choices: ["6봉지", "3봉지", "9봉지", "12봉지"], a: 0,
+    hint: "두 수를 나머지 없이 나누는 가장 큰 수를 찾아요.",
+    ex: "최대공약수는 6이라 봉지 6개를 만들 수 있고, 한 봉지에 사탕 3개와 초콜릿 4개가 들어갑니다." },
+
+  { id: "wp5-06", u: "약수와 배수", level: "단원평가",
+    story: "정류장에 A버스는 4분마다, B버스는 6분마다 옵니다. 두 버스가 오전 9시에 함께 왔습니다.",
+    q: "다음에 두 버스가 함께 오는 때는 몇 분 뒤일까요?",
+    want: "4와 6의 최소공배수", expr: "LCM(4, 6)", calc: "4와 6의 공배수 12, 24, 36 … → 가장 작은 12",
+    ans: "12분 뒤", choices: ["12분 뒤", "10분 뒤", "24분 뒤", "8분 뒤"], a: 0,
+    hint: "두 수에 모두 들어 있는 가장 작은 수를 찾아요.",
+    ex: "최소공배수가 12이므로 오전 9시 12분에 다시 함께 도착합니다." },
+
+  { id: "wp5-07", u: "도형 응용", level: "단원평가",
+    story: "둘레가 30 cm인 직사각형 모양 꽃밭이 있어요. 가로는 9 cm입니다.",
+    q: "이 꽃밭의 세로는 몇 cm일까요?",
+    want: "가로와 세로를 합한 길이에서 가로를 뺀 값", expr: "30 ÷ 2 - 9", calc: "15 - 9 = 6",
+    ans: "6 cm", choices: ["6 cm", "7 cm", "12 cm", "21 cm"], a: 0,
+    hint: "직사각형의 둘레는 (가로 + 세로) × 2예요.",
+    ex: "둘레 30 cm를 2로 나누면 가로와 세로의 합이 15 cm이므로 세로는 6 cm입니다." },
+
+  { id: "wp5-08", u: "도형 응용", level: "단원평가",
+    story: "밑변이 12 cm, 높이가 7 cm인 평행사변형 모양의 화단이 있어요.",
+    q: "이 화단의 넓이는 몇 cm²일까요?",
+    want: "평행사변형의 넓이", expr: "12 × 7", calc: "12 × 7 = 84",
+    ans: "84 cm²", choices: ["84 cm²", "42 cm²", "19 cm²", "76 cm²"], a: 0,
+    hint: "평행사변형의 넓이는 밑변 × 높이예요.",
+    ex: "12×7=84이므로 넓이는 84 cm²입니다." },
+
+  { id: "wp5-09", u: "도형 응용", level: "심화",
+    story: "넓이가 15 cm²인 삼각형이 있어요. 밑변은 6 cm입니다.",
+    q: "이 삼각형의 높이는 몇 cm일까요?",
+    want: "넓이와 밑변을 알 때의 높이", expr: "15 × 2 ÷ 6", calc: "30 ÷ 6 = 5",
+    ans: "5 cm", choices: ["5 cm", "2.5 cm", "9 cm", "10 cm"], a: 0,
+    hint: "삼각형의 넓이는 밑변 × 높이 ÷ 2예요. 거꾸로 계산해요.",
+    ex: "밑변×높이÷2=15이므로 밑변×높이=30, 높이는 30÷6=5 cm입니다." },
+
+  { id: "wp5-10", u: "평균과 가능성", level: "단원평가",
+    story: "국어, 수학, 과학 점수가 90점, 85점, 88점이에요. 영어까지 네 과목의 평균이 88점이 되기를 바랍니다.",
+    q: "영어 점수는 몇 점이어야 할까요?",
+    want: "네 과목 평균이 88점이 되게 하는 영어 점수", expr: "88 × 4 - (90 + 85 + 88)", calc: "352 - 263 = 89",
+    ans: "89점", choices: ["89점", "88점", "91점", "87점"], a: 0,
+    hint: "평균 × 과목 수 = 점수의 합이에요.",
+    ex: "필요한 합은 88×4=352점이고 지금까지 합은 263점이므로 352-263=89점입니다." },
+
+  { id: "wp5-11", u: "평균과 가능성", level: "단원평가",
+    story: "주머니에 빨간 공 4개와 파란 공 3개가 들어 있어요. 눈을 감고 한 개를 꺼냅니다.",
+    q: "빨간 공이 나올 가능성은 얼마일까요?",
+    want: "전체 공 중 빨간 공의 비율", expr: "4 ÷ (4 + 3)", calc: "4 ÷ 7 = 4/7",
+    ans: "7분의 4", choices: ["7분의 4", "4분의 7", "7분의 3", "4분의 3"], a: 0,
+    hint: "가능성은 (그 일이 일어나는 경우) ÷ (전체 경우)예요.",
+    ex: "전체 공은 7개이고 빨간 공이 4개이므로 가능성은 4/7입니다." },
+
+  { id: "wp5-12", u: "어림하기", level: "단원평가",
+    story: "도서관에 4,870권의 책이 있었고 오늘 3,190권을 더 받았습니다. 선생님은 백의 자리에서 어림한 값을 먼저 알고 싶어 합니다.",
+    q: "백의 자리에서 어림하여 구한 책의 수는 몇 권일까요?",
+    want: "두 수를 백의 자리에서 어림해 더한 값", expr: "4,900 + 3,200", calc: "4,900 + 3,200 = 8,100",
+    ans: "8,100권", choices: ["8,100권", "8,000권", "8,060권", "7,900권"], a: 0,
+    hint: "백의 자리에서 어림하려면 십의 자리를 보고 올림해요.",
+    ex: "4,870은 4,900, 3,190은 3,200으로 어림하므로 8,100권입니다." },
+
+  { id: "wp5-13", u: "혼합 계산", level: "단원평가",
+    story: "저금통에 1,000원짜리 5장, 500원짜리 3개, 100원짜리 4개가 들어 있어요.",
+    q: "모두 얼마일까요?",
+    want: "동전과 지폐의 금액을 모두 더한 값", expr: "1,000 × 5 + 500 × 3 + 100 × 4", calc: "5,000 + 1,500 + 400 = 6,900",
+    ans: "6,900원", choices: ["6,900원", "6,500원", "7,900원", "5,900원"], a: 0,
+    hint: "같은 단위끼리 곱해서 더해요.",
+    ex: "5,000+1,500+400=6,900원입니다." },
+
+  { id: "wp5-14", u: "분수와 소수", level: "단원평가",
+    story: "준기가 문제집을 3분의 2만큼 풀었고, 그다음 날 4분의 1을 더 풀었습니다.",
+    q: "지금까지 푼 양은 문제집 전체의 얼마일까요?",
+    want: "두 분수의 합", expr: "2/3 + 1/4", calc: "8/12 + 3/12 = 11/12",
+    ans: "12분의 11", choices: ["12분의 11", "12분의 7", "7분의 12", "6분의 5"], a: 0,
+    hint: "분모를 같게 만든 뒤 분자끼리 더해요.",
+    ex: "통분하면 8/12와 3/12가 되므로 합은 11/12입니다." },
+
+  { id: "wp5-15", u: "분수와 소수", level: "단원평가",
+    story: "책이 40쪽이고 지금까지 전체의 8분의 5를 읽었습니다.",
+    q: "남은 쪽수는 몇 쪽일까요?",
+    want: "남은 분량에 해당하는 쪽수", expr: "40 × (1 - 5/8)", calc: "1 - 5/8 = 3/8 → 40 × 3/8 = 15",
+    ans: "15쪽", choices: ["15쪽", "25쪽", "5쪽", "20쪽"], a: 0,
+    hint: "남은 분량은 전체에서 읽은 만큼을 뺀 8분의 3이에요.",
+    ex: "40의 3/8은 40×3÷8=15쪽입니다." },
+
+  { id: "wp5-16", u: "분수와 소수", level: "심화",
+    story: "우유가 2.4 L 있어요. 한 병에 0.6 L씩 담으려고 합니다.",
+    q: "몇 개의 병에 담을 수 있을까요?",
+    want: "전체 양을 한 병의 양으로 나눈 병의 수", expr: "2.4 ÷ 0.6", calc: "24 ÷ 6 = 4",
+    ans: "4개", choices: ["4개", "3개", "6개", "5개"], a: 0,
+    hint: "소수의 나눗셈은 두 수에 같은 수를 곱해 자연수로 바꾸어요.",
+    ex: "2.4와 0.6에 10을 곱하면 24÷6=4이므로 4병입니다." },
+
+  { id: "wp5-17", u: "도형 응용", level: "단원평가",
+    story: "넓이가 49 cm²인 정사각형 모양의 색종이가 있어요.",
+    q: "이 색종이의 둘레는 몇 cm일까요?",
+    want: "한 변을 구한 뒤 구하는 둘레", expr: "7 × 4", calc: "넓이 49 = 7 × 7 → 7 × 4 = 28",
+    ans: "28 cm", choices: ["28 cm", "14 cm", "49 cm", "21 cm"], a: 0,
+    hint: "넓이가 49 cm²인 정사각형의 한 변은 7 cm예요.",
+    ex: "한 변이 7 cm이므로 둘레는 7×4=28 cm입니다." },
+
+  { id: "wp5-18", u: "도형 응용", level: "단원평가",
+    story: "가로 4 cm, 세로 3 cm, 높이 2 cm인 직육면체 모양의 상자가 있어요.",
+    q: "이 상자의 겉넓이는 몇 cm²일까요?",
+    want: "여섯 면의 넓이를 모두 더한 값", expr: "(4×3 + 3×2 + 4×2) × 2", calc: "(12 + 6 + 8) × 2 = 26 × 2 = 52",
+    ans: "52 cm²", choices: ["52 cm²", "26 cm²", "24 cm²", "48 cm²"], a: 0,
+    hint: "서로 마주 보는 면이 두 개씩 있어요.",
+    ex: "세 면의 넓이 합이 26 cm²이므로 겉넓이는 그 두 배인 52 cm²입니다." },
+
+  { id: "wp5-19", u: "도형 응용", level: "단원평가",
+    story: "가로 4 cm, 세로 3 cm, 높이 2 cm인 직육면체 모양의 상자에 물을 가득 채우려고 합니다.",
+    q: "이 상자에 들어가는 물의 양은 몇 cm³일까요?",
+    want: "직육면체의 부피", expr: "4 × 3 × 2", calc: "12 × 2 = 24",
+    ans: "24 cm³", choices: ["24 cm³", "9 cm³", "12 cm³", "52 cm³"], a: 0,
+    hint: "직육면체의 부피는 가로 × 세로 × 높이예요.",
+    ex: "4×3×2=24이므로 부피는 24 cm³입니다." },
+
+  { id: "wp5-20", u: "혼합 계산", level: "단원평가",
+    story: "문구점에서 공책 한 권이 2,500원이에요. 지우개는 공책 값의 1.5배입니다.",
+    q: "지우개 한 개와 공책 한 권을 사면 얼마일까요?",
+    want: "두 물건 값을 더한 금액", expr: "2,500 + 2,500 × 1.5", calc: "2,500 × 1.5 = 3,750 → 2,500 + 3,750 = 6,250",
+    ans: "6,250원", choices: ["6,250원", "5,000원", "3,750원", "7,250원"], a: 0,
+    hint: "‘몇 배’는 곱셈으로 나타내요.",
+    ex: "지우개는 3,750원이므로 공책 2,500원과 더하면 6,250원입니다." },
+
+  { id: "wp5-21", u: "평균과 가능성", level: "단원평가",
+    story: "사흘 동안 줄넘기를 각각 12분, 18분, 오늘까지 세 번 했어요. 세 날의 평균이 15분이 되려고 합니다.",
+    q: "오늘은 몇 분을 해야 할까요?",
+    want: "평균 15분을 만족하는 오늘의 운동 시간", expr: "15 × 3 - (12 + 18)", calc: "45 - 30 = 15",
+    ans: "15분", choices: ["15분", "18분", "12분", "21분"], a: 0,
+    hint: "평균 × 날수 = 전체 시간이에요.",
+    ex: "필요한 전체 시간은 45분, 지금까지 30분이므로 오늘은 15분입니다." },
+
+  { id: "wp5-22", u: "평균과 가능성", level: "단원평가",
+    story: "주사위를 한 번 던져 3 이상의 눈이 나오면 준기가 이기는 놀이를 합니다.",
+    q: "준기가 이길 가능성은 얼마일까요?",
+    want: "3 이상의 눈이 나오는 경우의 비율", expr: "4 ÷ 6", calc: "3, 4, 5, 6 → 4/6 = 2/3",
+    ans: "3분의 2", choices: ["3분의 2", "2분의 1", "3분의 1", "6분의 1"], a: 0,
+    hint: "3 이상의 눈은 3, 4, 5, 6으로 모두 4가지예요.",
+    ex: "전체 6가지 중 4가지이므로 4/6, 약분하면 2/3입니다." },
+
+  { id: "wp5-23", u: "규칙과 대응", level: "심화",
+    story: "막대를 이어 붙여 수를 놓습니다. 1개는 2개, 2개는 5개, 3개는 8개의 막대기가 필요합니다. 같은 규칙으로 20개를 놓으려고 합니다.",
+    q: "필요한 막대기는 모두 몇 개일까요?",
+    want: "규칙을 찾아 20번째 값을 구하는 것", expr: "3 × 20 - 1", calc: "3씩 늘어나는 규칙 → 3×20-1 = 59",
+    ans: "59개", choices: ["59개", "60개", "62개", "57개"], a: 0,
+    hint: "값이 3씩 커지는 까닭을 먼저 확인해요.",
+    ex: "2, 5, 8은 3씩 커지므로 20개일 때는 2+3×19=59개입니다." },
+
+  { id: "wp5-24", u: "혼합 계산", level: "단원평가",
+    story: "두 길의 길이를 더하려고 합니다. 한 길은 2 m 30 cm이고 다른 길은 1 m 80 cm입니다.",
+    q: "두 길의 길이를 더하면 몇 m 몇 cm일까요?",
+    want: "두 길이를 cm로 바꾸어 더한 값", expr: "230 cm + 180 cm", calc: "410 cm = 4 m 10 cm",
+    ans: "4 m 10 cm", choices: ["4 m 10 cm", "3 m 110 cm", "4 m 20 cm", "3 m 10 cm"], a: 0,
+    hint: "1 m는 100 cm예요. 모두 cm로 바꾸어 계산해요.",
+    ex: "230+180=410 cm이고, 410 cm는 4 m 10 cm입니다." },
+
+  { id: "wp5-25", u: "혼합 계산", level: "심화",
+    story: "한 개에 4,800원인 필통 3개와 200원짜리 봉투 값으로 14,600원을 냈습니다. 봉투는 1장 샀어요.",
+    q: "받을 거스름돈은 얼마일까요?",
+    want: "낸 돈에서 필통값과 봉투값을 뺀 거스름돈", expr: "14,600 - (4,800 × 3 + 200)", calc: "14,400 + 200 = 14,600 → 0",
+    ans: "0원 (거스름돈 없음)", choices: ["0원 (정가)", "200원", "600원", "1,400원"], a: 0,
+    hint: "필통값을 먼저 구하고 봉투값을 더해요.",
+    ex: "4,800×3=14,400원에 봉투 200원을 더하면 14,600원이라 거스름돈이 없습니다." }
+];
+
+/* ===== 🧮 실생활 문장제 · 6학년 (25문항) =====
+   단계별 풀이: ① 구하려는 것 → ② 식 세우기 → ③ 답 */
+WORDP["6"] = [
+  { id: "wp6-01", u: "분수와 소수", level: "단원평가",
+    story: "주스가 4분의 3 L 있어요. 한 컵에 8분의 1 L씩 나누어 담으려고 합니다.",
+    q: "몇 컵에 담을 수 있을까요?",
+    want: "전체 양을 한 컵의 양으로 나눈 컵의 수", expr: "3/4 ÷ 1/8", calc: "3/4 × 8/1 = 24/4 = 6",
+    ans: "6컵", choices: ["6컵", "3컵", "8컵", "4컵"], a: 0,
+    hint: "분수로 나누는 것은 그 분수의 역수를 곱하는 것과 같아요.",
+    ex: "3/4 ÷ 1/8 = 3/4 × 8 = 6이라 6컵에 담을 수 있습니다." },
+
+  { id: "wp6-02", u: "분수와 소수", level: "단원평가",
+    story: "우유가 3분의 2 L 있어요. 한 사람에게 6분의 1 L씩 나누어 주려고 합니다.",
+    q: "몇 명에게 나누어 줄 수 있을까요?",
+    want: "전체 양을 한 사람의 양으로 나눈 사람 수", expr: "2/3 ÷ 1/6", calc: "2/3 × 6/1 = 12/3 = 4",
+    ans: "4명", choices: ["4명", "3명", "6명", "2명"], a: 0,
+    hint: "나누는 수의 분모와 분자를 바꾸어 곱해요.",
+    ex: "2/3 × 6 = 4이므로 4명에게 나누어 줄 수 있습니다." },
+
+  { id: "wp6-03", u: "분수와 소수", level: "단원평가",
+    story: "무게가 7.2 kg인 상자를 0.9 kg씩 작은 봉지에 나누어 담으려고 합니다.",
+    q: "필요한 봉지는 몇 장일까요?",
+    want: "전체 무게를 한 봉지 무게로 나눈 봉지 수", expr: "7.2 ÷ 0.9", calc: "72 ÷ 9 = 8",
+    ans: "8장", choices: ["8장", "9장", "7장", "6장"], a: 0,
+    hint: "두 소수에 똑같이 10을 곱해 자연수로 바꾸어요.",
+    ex: "7.2와 0.9에 10을 곱하면 72÷9=8이라 8장이 필요합니다." },
+
+  { id: "wp6-04", u: "비와 비율", level: "단원평가",
+    story: "우리 반 40명 중 16명이 안경을 씁니다.",
+    q: "안경을 쓴 학생의 비율은 몇 %일까요?",
+    want: "전체에 대한 안경 쓴 학생의 비율", expr: "16 ÷ 40 × 100", calc: "0.4 × 100 = 40",
+    ans: "40%", choices: ["40%", "25%", "16%", "64%"], a: 0,
+    hint: "비율에 100을 곱하면 백분율이 돼요.",
+    ex: "16÷40=0.4이고 100을 곱하면 40%입니다." },
+
+  { id: "wp6-05", u: "비와 비율", level: "단원평가",
+    story: "12,000원짜리 운동화를 25% 할인해서 샀어요.",
+    q: "실제로 낸 금액은 얼마일까요?",
+    want: "정가에서 할인 금액을 뺀 값", expr: "12,000 × (1 - 0.25)", calc: "12,000 × 0.75 = 9,000",
+    ans: "9,000원", choices: ["9,000원", "3,000원", "10,800원", "8,000원"], a: 0,
+    hint: "25% 할인하면 정가의 75%만 내요.",
+    ex: "12,000×0.75=9,000원입니다." },
+
+  { id: "wp6-06", u: "비례식", level: "단원평가",
+    story: "색도화지 3장으로 팔찌 5개를 만들 수 있어요. 같은 방법으로 12장을 준비했습니다.",
+    q: "만들 수 있는 팔찌는 몇 개일까요?",
+    want: "비례식을 풀어 구한 팔찌의 수", expr: "3 : 5 = 12 : □", calc: "12 ÷ 3 = 4 → 5 × 4 = 20",
+    ans: "20개", choices: ["20개", "18개", "15개", "24개"], a: 0,
+    hint: "한쪽이 몇 배가 되었는지 먼저 찾아요.",
+    ex: "도화지가 4배가 되었으므로 팔찌도 4배인 20개를 만들 수 있습니다." },
+
+  { id: "wp6-07", u: "비례배분", level: "단원평가",
+    story: "8,000원을 형과 동생이 3 대 5로 나누어 갖기로 했어요.",
+    q: "동생이 받는 금액은 얼마일까요?",
+    want: "전체를 3:5로 나눌 때 5에 해당하는 금액", expr: "8,000 ÷ (3 + 5) × 5", calc: "1,000 × 5 = 5,000",
+    ans: "5,000원", choices: ["5,000원", "3,000원", "4,000원", "6,000원"], a: 0,
+    hint: "비의 두 수를 더한 만큼으로 전체를 나누어요.",
+    ex: "한 몫이 1,000원이므로 동생은 5몫인 5,000원을 받습니다." },
+
+  { id: "wp6-08", u: "원의 넓이", level: "단원평가",
+    story: "반지름이 6 cm인 원 모양의 쿠션이 있어요.",
+    q: "이 쿠션의 넓이는 몇 cm²일까요? (원주율 3.14)",
+    want: "반지름을 알 때의 원의 넓이", expr: "3.14 × 6 × 6", calc: "3.14 × 36 = 113.04",
+    ans: "113.04 cm²", choices: ["113.04 cm²", "37.68 cm²", "18.84 cm²", "226.08 cm²"], a: 0,
+    hint: "원의 넓이는 반지름 × 반지름 × 원주율이에요.",
+    ex: "3.14×36=113.04이므로 113.04 cm²입니다." },
+
+  { id: "wp6-09", u: "원의 넓이", level: "단원평가",
+    story: "지름이 10 cm인 원 모양의 냄비 뚜껑이 있어요. 이 뚜껑의 가장자리에 테이프를 붙이려고 합니다.",
+    q: "붙여야 하는 테이프의 길이는 몇 cm일까요? (원주율 3.14)",
+    want: "원의 둘레(원주)의 길이", expr: "3.14 × 10", calc: "3.14 × 10 = 31.4",
+    ans: "31.4 cm", choices: ["31.4 cm", "15.7 cm", "62.8 cm", "78.5 cm"], a: 0,
+    hint: "원주는 지름 × 원주율이에요.",
+    ex: "3.14×10=31.4이므로 31.4 cm입니다." },
+
+  { id: "wp6-10", u: "원의 넓이", level: "심화",
+    story: "지름이 20 m인 원 모양의 화단이 있어요.",
+    q: "이 화단의 넓이는 몇 m²일까요? (원주율 3.14)",
+    want: "지름에서 반지름을 구한 뒤의 원의 넓이", expr: "3.14 × 10 × 10", calc: "반지름 10 m → 3.14 × 100 = 314",
+    ans: "314 m²", choices: ["314 m²", "1,256 m²", "628 m²", "3,140 m²"], a: 0,
+    hint: "지름의 절반이 반지름이에요.",
+    ex: "반지름은 10 m이므로 3.14×10×10=314 m²입니다." },
+
+  { id: "wp6-11", u: "입체 도형", level: "단원평가",
+    story: "반지름이 3 cm, 높이가 10 cm인 원기둥 모양의 통이 있어요.",
+    q: "이 통의 부피는 몇 cm³일까요? (원주율 3.14)",
+    want: "원기둥의 부피", expr: "3.14 × 3 × 3 × 10", calc: "3.14 × 9 × 10 = 282.6",
+    ans: "282.6 cm³", choices: ["282.6 cm³", "94.2 cm³", "28.26 cm³", "942 cm³"], a: 0,
+    hint: "원기둥의 부피는 밑면의 넓이 × 높이예요.",
+    ex: "밑면 넓이 3.14×9=28.26 cm²에 높이 10 cm를 곱하면 282.6 cm³입니다." },
+
+  { id: "wp6-12", u: "입체 도형", level: "단원평가",
+    story: "반지름이 2 cm, 높이가 5 cm인 원기둥 모양의 통이 있어요. 옆면만 색종이로 감싸려고 합니다.",
+    q: "필요한 색종이의 넓이는 몇 cm²일까요? (원주율 3.14)",
+    want: "원기둥의 옆면의 넓이", expr: "2 × 3.14 × 2 × 5", calc: "12.56 × 5 = 62.8",
+    ans: "62.8 cm²", choices: ["62.8 cm²", "31.4 cm²", "125.6 cm²", "20 cm²"], a: 0,
+    hint: "옆면의 넓이는 밑면의 원주 × 높이예요.",
+    ex: "밑면의 원주가 2×3.14×2=12.56 cm이므로 12.56×5=62.8 cm²입니다." },
+
+  { id: "wp6-13", u: "입체 도형", level: "심화",
+    story: "반지름이 3 cm, 높이가 4 cm인 원뿔 모양의 모자가 있어요.",
+    q: "이 모자의 부피는 몇 cm³일까요? (원주율 3.14)",
+    want: "원뿔의 부피", expr: "1/3 × 3.14 × 3 × 3 × 4", calc: "1/3 × 113.04 = 37.68",
+    ans: "37.68 cm³", choices: ["37.68 cm³", "113.04 cm³", "12.56 cm³", "28.26 cm³"], a: 0,
+    hint: "원뿔의 부피는 원기둥 부피의 3분의 1이에요.",
+    ex: "같은 밑면과 높이의 원기둥 부피 113.04 cm³를 3으로 나누면 37.68 cm³입니다." },
+
+  { id: "wp6-14", u: "입체 도형", level: "단원평가",
+    story: "반지름이 3 cm인 공 모양의 장식품이 있어요.",
+    q: "이 공의 겉넓이는 몇 cm²일까요? (원주율 3.14)",
+    want: "구의 겉넓이", expr: "4 × 3.14 × 3 × 3", calc: "4 × 3.14 × 9 = 113.04",
+    ans: "113.04 cm²", choices: ["113.04 cm²", "28.26 cm²", "37.68 cm²", "150.72 cm²"], a: 0,
+    hint: "구의 겉넓이는 4 × 원주율 × 반지름 × 반지름이에요.",
+    ex: "4×3.14×9=113.04이므로 113.04 cm²입니다." },
+
+  { id: "wp6-15", u: "입체 도형", level: "단원평가",
+    story: "가로 5 cm, 세로 4 cm, 높이 2 cm인 직육면체 모양의 초콜릿 상자가 있어요.",
+    q: "이 상자의 부피는 몇 cm³일까요?",
+    want: "직육면체의 부피", expr: "5 × 4 × 2", calc: "20 × 2 = 40",
+    ans: "40 cm³", choices: ["40 cm³", "76 cm³", "20 cm³", "11 cm³"], a: 0,
+    hint: "부피는 가로 × 세로 × 높이예요.",
+    ex: "5×4×2=40이므로 40 cm³입니다." },
+
+  { id: "wp6-16", u: "입체 도형", level: "심화",
+    story: "밑면이 넓이 12 cm²인 삼각형이고 높이가 8 cm인 삼각기둥 모양의 초가 있어요.",
+    q: "이 초의 부피는 몇 cm³일까요?",
+    want: "각기둥의 부피", expr: "12 × 8", calc: "12 × 8 = 96",
+    ans: "96 cm³", choices: ["96 cm³", "48 cm³", "20 cm³", "32 cm³"], a: 0,
+    hint: "각기둥의 부피는 밑면의 넓이 × 높이예요.",
+    ex: "밑면의 넓이 12 cm²에 높이 8 cm를 곱하면 96 cm³입니다." },
+
+  { id: "wp6-17", u: "비와 비율", level: "단원평가",
+    story: "우리 학교 독서 동아리에 남학생 15명과 여학생 25명이 있어요.",
+    q: "남학생 수에 대한 여학생 수의 비를 가장 간단한 자연수의 비로 나타내면 무엇인가요?",
+    want: "두 수의 비를 간단히 한 비", expr: "15 : 25", calc: "최대공약수 5로 나누기 → 3 : 5",
+    ans: "3 : 5", choices: ["3 : 5", "5 : 3", "15 : 25", "1 : 2"], a: 0,
+    hint: "두 수를 같은 수로 나누어 더 이상 나눌 수 없게 해요.",
+    ex: "15와 25를 5로 나누면 3:5입니다." },
+
+  { id: "wp6-18", u: "여러 가지 그래프", level: "단원평가",
+    story: "우리 반이 좋아하는 운동을 띠그래프로 나타내었더니 축구가 전체의 30%였어요.",
+    q: "원그래프로 나타낼 때 축구가 차지하는 중심각은 몇 도일까요?",
+    want: "백분율을 중심각으로 바꾼 값", expr: "360 × 0.3", calc: "360 × 0.3 = 108",
+    ans: "108도", choices: ["108도", "30도", "180도", "126도"], a: 0,
+    hint: "전체 원의 중심각은 360도예요.",
+    ex: "360도의 30%는 360×0.3=108도입니다." },
+
+  { id: "wp6-19", u: "평균", level: "심화",
+    story: "지난 네 번의 수학 시험 평균이 82점이었어요. 다섯 번째 시험까지의 평균을 84점으로 올리고 싶습니다.",
+    q: "다섯 번째 시험에서 몇 점을 받아야 할까요?",
+    want: "평균을 84점으로 올리는 데 필요한 다섯 번째 점수", expr: "84 × 5 - 82 × 4", calc: "420 - 328 = 92",
+    ans: "92점", choices: ["92점", "86점", "90점", "94점"], a: 0,
+    hint: "필요한 전체 합과 지금까지의 합을 비교해요.",
+    ex: "다섯 번 합이 420점이어야 하고 지금까지 합은 328점이므로 92점이 필요합니다." },
+
+  { id: "wp6-20", u: "경우의 수", level: "단원평가",
+    story: "친구 5명 중에서 청소 당번 2명을 뽑으려고 합니다.",
+    q: "뽑을 수 있는 경우는 모두 몇 가지일까요?",
+    want: "5명 중 2명을 고르는 경우의 수", expr: "5 × 4 ÷ 2", calc: "20 ÷ 2 = 10",
+    ans: "10가지", choices: ["10가지", "20가지", "25가지", "5가지"], a: 0,
+    hint: "A와 B를 뽑는 것과 B와 A를 뽑는 것은 같은 경우예요.",
+    ex: "차례로 뽑는 경우 20가지에서 순서가 같은 경우를 빼면 10가지입니다." },
+
+  { id: "wp6-21", u: "경우의 수", level: "단원평가",
+    story: "옷장에 상의 3벌과 하의 4벌이 있어요.",
+    q: "상의와 하의를 짝지어 입을 수 있는 경우는 모두 몇 가지일까요?",
+    want: "상의와 하의를 짝짓는 경우의 수", expr: "3 × 4", calc: "3 × 4 = 12",
+    ans: "12가지", choices: ["12가지", "7가지", "9가지", "16가지"], a: 0,
+    hint: "한 가지 상의에 하의를 4가지씩 맞출 수 있어요.",
+    ex: "3×4=12가지입니다." },
+
+  { id: "wp6-22", u: "비와 비율", level: "단원평가",
+    story: "주스 500 mL에 설탕이 40 g 들어 있어요.",
+    q: "주스에 대한 설탕의 비율은 몇 %일까요?",
+    want: "주스 양에 대한 설탕 양의 백분율", expr: "40 ÷ 500 × 100", calc: "0.08 × 100 = 8",
+    ans: "8%", choices: ["8%", "12.5%", "4%", "20%"], a: 0,
+    hint: "단위를 같게 맞춘 뒤 비율을 구해요.",
+    ex: "40÷500=0.08이므로 8%입니다." },
+
+  { id: "wp6-23", u: "비례식", level: "단원평가",
+    story: "자동차가 2시간 동안 120 km를 달렸어요. 같은 빠르기로 5시간을 달리면 몇 km를 갈 수 있을까요?",
+    want: "시간과 거리의 비례 관계로 구한 거리", expr: "2 : 120 = 5 : □", calc: "120 ÷ 2 = 60 → 60 × 5 = 300",
+    ans: "300 km", choices: ["300 km", "240 km", "360 km", "180 km"], a: 0,
+    hint: "한 시간에 가는 거리를 먼저 구해요.",
+    ex: "한 시간에 60 km를 가므로 5시간이면 300 km입니다." },
+
+  { id: "wp6-24", u: "입체 도형", level: "단원평가",
+    story: "물 3.5 L를 한 변이 1 cm인 정육면체 블록으로 바꾸어 생각하려고 합니다.",
+    q: "3.5 L는 몇 cm³일까요?",
+    want: "들이를 부피의 단위로 바꾼 값", expr: "3.5 × 1,000", calc: "3.5 × 1,000 = 3,500",
+    ans: "3,500 cm³", choices: ["3,500 cm³", "350 cm³", "35,000 cm³", "3.5 cm³"], a: 0,
+    hint: "1 L는 한 변이 10 cm인 정육면체의 부피예요.",
+    ex: "1 L = 1,000 cm³이므로 3.5 L는 3,500 cm³입니다." },
+
+  { id: "wp6-25", u: "비례배분", level: "심화",
+    story: "학급 문고 책 120권을 2 대 3 대 5로 세 모둠에 나누어 주려고 합니다.",
+    q: "가장 많이 받는 모둠이 받는 책은 몇 권일까요?",
+    want: "비의 각 몫 가운데 가장 큰 값", expr: "120 ÷ (2 + 3 + 5) × 5", calc: "12 × 5 = 60",
+    ans: "60권", choices: ["60권", "36권", "24권", "48권"], a: 0,
+    hint: "비의 수를 모두 더한 값으로 전체를 나누어요.",
+    ex: "한 몫이 12권이므로 5몫인 모둠은 60권을 받습니다." }
+];
+
+/* ============================================================
+   📖 문해력 마스터 · 🧮 실생활 문장제 · 📝 WSAT 실전 모의평가
+   (2026-12-01 추가)
+   ============================================================ */
+var LM_DOM = [
+  { key: "science", name: "과학", emoji: "🔬", themes: "동물과 식물 · 과학과 생활 · 환경", c1: "#e9f2fc", c2: "#d8e8fa", ink: "#2c5c9c", line: "#c3dbf5" },
+  { key: "fusion", name: "융합", emoji: "🧩", themes: "생활 실용 · 신체 건강 · 인물", c1: "#eaf8f0", c2: "#d9f1e4", ink: "#25734f", line: "#c2e8d4" },
+  { key: "literature", name: "문학", emoji: "📚", themes: "창작 그림책 · 옛이야기 · 동시", c1: "#f3edfc", c2: "#e8ddfa", ink: "#65409e", line: "#dcccf7" },
+  { key: "social", name: "사회", emoji: "🏛️", themes: "우리나라 · 학교 생활 · 경제", c1: "#fdf4e4", c2: "#fbe8cd", ink: "#9a6418", line: "#f4dcb7" }
+];
+var LSK_LM = "homeschool.grade56.litm.v1";
+var LSK_WS = "homeschool.grade56.wsat.v1";
+var LM = { dom: "science", pid: null, showPass: false, picks: {}, done: {}, wpUnit: "all", wpPicks: {}, wpOpen: {} };
+(function () {
+  try {
+    var o = JSON.parse(storeGet(LSK_LM) || "{}");
+    if (o && typeof o === "object") {
+      if (o.done && typeof o.done === "object") LM.done = o.done;
+      if (o.wpPicks && typeof o.wpPicks === "object") LM.wpPicks = o.wpPicks;
+    }
+  } catch (e) { /* 무시 */ }
+})();
+function lmSave() {
+  storeSet(LSK_LM, JSON.stringify({ done: LM.done, wpPicks: LM.wpPicks }));
+}
+/* 보기 순서 섞기 — 정답이 늘 ①에 몰리지 않게 문제마다 한 번씩 섞어요 */
+function lmMixChoices(q) {
+  if (!q || !q.choices || q.choices.length !== 4) return;
+  if (typeof q.a !== "number" || q.a < 0 || q.a > 3) return;
+  var seed = 0, str = String(q.id || q.q || "").slice(0, 60);
+  for (var i = 0; i < str.length; i++) { seed ^= str.charCodeAt(i); seed = Math.imul(seed, 16777619); }
+  var s = seed >>> 0;
+  function rnd() { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }
+  var idx = [0, 1, 2, 3];
+  for (var k = 3; k > 0; k--) { var j = Math.floor(rnd() * (k + 1)); var t = idx[k]; idx[k] = idx[j]; idx[j] = t; }
+  var ch = [], na = q.a;
+  for (var m = 0; m < 4; m++) { ch.push(q.choices[idx[m]]); if (idx[m] === q.a) na = m; }
+  q.choices = ch; q.a = na;
+}
+(function () {
+  ["5", "6"].forEach(function (g) {
+    (LITM[g] || []).forEach(function (p, pi) {
+      (p.questions || []).forEach(function (q, qi) { q.id = p.id + "-q" + (qi + 1) + "-" + pi; lmMixChoices(q); });
+    });
+    (WORDP[g] || []).forEach(function (w) { lmMixChoices(w); });
+  });
+})();
+
+function lmAll(g) { return LITM[g] || []; }
+function lmById(g, id) {
+  var a = LITM[g] || [];
+  for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i];
+  return null;
+}
+function lmIdxOf(g, id) {
+  var a = LITM[g] || [];
+  for (var i = 0; i < a.length; i++) if (a[i].id === id) return i;
+  return -1;
+}
+function lmChars(p) {
+  var n = 0;
+  (p.parts || []).forEach(function (x) { n += String(x.t || "").replace(/\s/g, "").length; });
+  return n;
+}
+function lmDoneCount(g, dom) {
+  var n = 0;
+  lmAll(g).forEach(function (p) {
+    if (dom && p.dom !== dom) return;
+    var d = LM.done[p.id];
+    if (d && d.c >= p.questions.length) n++;
+  });
+  return n;
+}
+
+/* ---------- 📖 문해력 마스터 홈 ---------- */
+function lmOpen() {
+  showView("lit");
+  lmRenderHome();
+  beep("tap");
+}
+function lmRenderHome() {
+  var g = state.activeGrade;
+  var list = lmAll(g);
+  var dom = LM.dom || "science";
+  var domMeta = LM_DOM.filter(function (d) { return d.key === dom; })[0] || LM_DOM[0];
+  var cards = list.filter(function (p) { return p.dom === dom; });
+  var doneAll = lmDoneCount(g);
+  var h = "";
+  h += '<div class="lm-topbar"><button class="icon-btn" data-act="lm-home-back" type="button" aria-label="홈으로">←</button>';
+  h += '<div class="lm-topbar-t"><b>📖 문해력 마스터</b><small>' + escHtml(GRADES[g].label) + " · 긴 지문 " + list.length + "편 · 4대 영역</small></div>";
+  h += '<span class="lm-badge">' + doneAll + " / " + list.length + "편</span></div>";
+
+  h += '<div class="lm-head"><p class="lm-sub">300~450자 긴 글을 읽고 <b>읽기 전략 → 문제 풀기</b> 순서로 훈련해요.</p>';
+  h += '<div class="lm-prog"><i style="width:' + Math.round((doneAll / Math.max(1, list.length)) * 100) + '%"></i></div></div>';
+
+  h += '<div class="lm-doms" role="tablist">';
+  LM_DOM.forEach(function (d) {
+    var n = list.filter(function (p) { return p.dom === d.key; }).length;
+    var dn = lmDoneCount(g, d.key);
+    h += '<button class="lm-dom' + (d.key === dom ? " is-on" : "") + '" data-act="lm-dom" data-k="' + d.key + '" type="button" role="tab" style="--dc1:' + d.c1 + ";--dc2:" + d.c2 + ";--dink:" + d.ink + ";--dline:" + d.line + '">';
+    h += '<span class="lm-dom-e">' + d.emoji + "</span><b>" + d.name + "</b>";
+    h += "<small>" + escHtml(d.themes) + "</small>";
+    h += '<span class="lm-dom-n">' + dn + " / " + n + "</span>";
+    h += "</button>";
+  });
+  h += "</div>";
+
+  h += '<div class="lm-cards" style="--dc1:' + domMeta.c1 + ";--dc2:" + domMeta.c2 + ";--dink:" + domMeta.ink + ";--dline:" + domMeta.line + '">';
+  cards.forEach(function (p) {
+    var idx = lmIdxOf(g, p.id);
+    var d = LM.done[p.id] || null;
+    var full = d && d.c >= p.questions.length;
+    h += '<button class="lm-card' + (full ? " is-done" : "") + '" data-act="lm-open" data-id="' + p.id + '" type="button">';
+    h += '<span class="lm-card-top"><span class="lm-genre">' + escHtml(p.genre) + '</span><span class="lm-card-no">' + (idx + 1) + "차시</span></span>";
+    h += '<b class="lm-card-t">' + escHtml(p.title) + "</b>";
+    h += '<span class="lm-card-topic">' + escHtml(p.topic) + "</span>";
+    h += '<span class="lm-card-meta">' + lmChars(p) + "자 · 문항 " + p.questions.length + "개</span>";
+    h += '<span class="lm-card-foot">' + (full ? "✅ 완료 " + d.c + "/" + d.t : d ? "이어서 풀기 " + d.c + "/" + d.t : "읽고 문제 풀기") + " <em>→</em></span>";
+    h += "</button>";
+  });
+  h += "</div>";
+  h += '<div class="lm-note">💡 지문을 다 읽은 뒤 <b>다 읽었어요!</b>를 누르면 문제가 열려요. 문제를 푸는 동안에도 <b>지문 다시 보기</b>로 돌아갈 수 있어요.</div>';
+  $("lmHome").innerHTML = h;
+}
+
+/* ---------- 📖 지문 읽기 ---------- */
+function lmOpenRead(id) {
+  var g = state.activeGrade;
+  var p = lmById(g, id);
+  if (!p) { toast("지문을 찾을 수 없어요"); return; }
+  LM.pid = p.id;
+  LM.showPass = false;
+  LM.picks = {};
+  showView("litread");
+  lmRenderRead();
+  beep("tap");
+}
+function lmRenderRead() {
+  var g = state.activeGrade;
+  var p = lmById(g, LM.pid);
+  if (!p) { lmOpen(); return; }
+  var idx = lmIdxOf(g, p.id);
+  var total = lmAll(g).length;
+  var dm = LM_DOM.filter(function (d) { return d.key === p.dom; })[0] || LM_DOM[0];
+  var h = "";
+  h += '<div class="lm-topbar"><button class="icon-btn" data-act="lm-quit" type="button" aria-label="목록으로">←</button>';
+  h += '<div class="lm-topbar-t"><b>' + (idx + 1) + "차시 | " + escHtml(p.title) + "</b><small>" + dm.emoji + " " + dm.name + " · " + escHtml(p.topic) + "</small></div>";
+  h += '<span class="lm-badge">' + (idx + 1) + " / " + total + "</span></div>";
+
+  h += '<div class="lm-steps"><span class="on">① 지문 읽기</span><span>▸ ② 다 읽었어요!</span><span>▸ ③ 문제 풀기</span></div>';
+  h += '<div class="lm-guide"><span class="lm-guide-chip">전략 길잡</span><span>다음 글을 읽어 보세요. 다 읽고 난 후 <b>다 읽었어요!</b>를 누르세요.</span></div>';
+  h += '<div class="lm-strategy">💡 <b>읽기 전략</b> ' + escHtml(p.strategy) + "</div>";
+
+  h += '<div class="lm-pass"><div class="lm-pass-head"><span class="lm-pass-tag">' + escHtml(p.genre) + " ▸ " + escHtml(p.topic) + "</span></div>";
+  p.parts.forEach(function (pt) {
+    h += '<div class="lm-para"><span class="lm-mark">' + escHtml(pt.l) + "</span><p>" + escHtml(pt.t) + "</p></div>";
+  });
+  h += "</div>";
+
+  h += '<div class="lm-words"><b>🔎 어휘 미리 보기</b><div class="lm-word-list">';
+  (p.words || []).forEach(function (w) {
+    h += '<span class="lm-word"><b>' + escHtml(w[0]) + "</b> " + escHtml(w[1]) + "</span>";
+  });
+  h += "</div></div>";
+
+  h += '<div class="lm-readbar"><span class="lm-len">' + lmChars(p) + "자 · 문항 " + p.questions.length + "개</span>";
+  h += '<button class="lm-rbtn" data-act="lm-readaloud" type="button">🔊 읽어 주기</button>';
+  h += '<button class="lm-go" data-act="lm-done" type="button">다 읽었어요!</button></div>';
+  $("lmRead").innerHTML = h;
+}
+
+/* ---------- 📖 문제 풀기 ---------- */
+function lmOpenQuiz(id) {
+  var g = state.activeGrade;
+  var p = lmById(g, id || LM.pid);
+  if (!p) { lmOpen(); return; }
+  LM.pid = p.id;
+  showView("litquiz");
+  lmRenderQuiz();
+}
+function lmPickKey(pid, qi) { return pid + ":" + qi; }
+function lmRenderQuiz() {
+  var g = state.activeGrade;
+  var p = lmById(g, LM.pid);
+  if (!p) { lmOpen(); return; }
+  var idx = lmIdxOf(g, p.id);
+  var total = lmAll(g).length;
+  var dm = LM_DOM.filter(function (d) { return d.key === p.dom; })[0] || LM_DOM[0];
+  var answered = 0, correct = 0;
+  p.questions.forEach(function (q, qi) {
+    var pk = LM.picks[lmPickKey(p.id, qi)];
+    if (pk != null) { answered++; if (pk === q.a) correct++; }
+  });
+  var allDone = answered === p.questions.length;
+  var h = "";
+  h += '<div class="lm-topbar"><button class="icon-btn" data-act="lm-quit" type="button" aria-label="목록으로">←</button>';
+  h += '<div class="lm-topbar-t"><b>' + (idx + 1) + "차시 | " + escHtml(p.title) + "</b><small>" + dm.emoji + " " + dm.name + " · 문제 " + p.questions.length + "개</small></div>";
+  h += '<span class="lm-badge">' + (idx + 1) + " / " + total + "</span></div>";
+
+  h += '<div class="lm-steps"><span class="off">① 지문 읽기</span><span class="on">② 문제 풀기</span><span>▸ ③ 결과</span></div>';
+  h += '<div class="lm-passrow"><button class="lm-passbtn' + (LM.showPass ? " is-on" : "") + '" data-act="lm-pass" type="button">' + (LM.showPass ? "📖 지문 접기" : "📖 지문 다시 보기") + "</button>";
+  h += '<span class="lm-passhint">' + answered + " / " + p.questions.length + "문항 완료" + (allDone ? " · " + correct + "개 정답" : "") + "</span></div>";
+
+  if (LM.showPass) {
+    h += '<div class="lm-pass re"><div class="lm-pass-head"><span class="lm-pass-tag">' + escHtml(p.genre) + " ▸ " + escHtml(p.topic) + "</span></div>";
+    p.parts.forEach(function (pt) {
+      h += '<div class="lm-para"><span class="lm-mark">' + escHtml(pt.l) + "</span><p>" + escHtml(pt.t) + "</p></div>";
+    });
+    h += "</div>";
+  }
+
+  p.questions.forEach(function (q, qi) {
+    var pk = LM.picks[lmPickKey(p.id, qi)];
+    h += '<div class="lm-qcard"><div class="lm-qnum">문제 ' + (qi + 1) + "</div>";
+    h += '<p class="lm-qtext">' + escHtml(q.q) + '</p><div class="lm-choices">';
+    q.choices.forEach(function (c, ci) {
+      var cls = "lm-choice";
+      if (pk != null) {
+        if (ci === q.a) cls += " is-correct";
+        else if (pk === ci) cls += " is-wrong";
+      }
+      h += '<button class="' + cls + '" data-act="lm-pick" data-q="' + qi + '" data-i="' + ci + '" type="button"' + (pk != null ? " disabled" : "") + ">";
+      h += '<span class="lm-cnum">' + KEYS[ci] + "</span><span>" + escHtml(c) + "</span>";
+      if (pk != null && ci === q.a) h += '<span class="lm-mark2">✅</span>';
+      else if (pk === ci) h += '<span class="lm-mark2">❌</span>';
+      h += "</button>";
+    });
+    h += "</div>";
+    if (pk != null) {
+      var ok = pk === q.a;
+      h += '<div class="lm-fb ' + (ok ? "good" : "bad") + '">' + (ok ? "<b>정답이에요! ✨</b> " : "<b>정답은 " + KEYS[q.a] + " " + escHtml(q.choices[q.a]) + " 💪</b> ") + escHtml(q.ex) + "</div>";
+    }
+    h += "</div>";
+  });
+
+  if (allDone) {
+    var pct = Math.round((correct / p.questions.length) * 100);
+    h += '<div class="lm-sum"><div class="lm-sum-e">' + (pct === 100 ? "🏆" : pct >= 67 ? "🌟" : "💪") + "</div>";
+    h += "<b>" + p.questions.length + "문항 중 " + correct + "개 정답 (" + pct + "%)</b>";
+    h += "<p>" + (pct === 100 ? "완벽해요! 지문을 아주 꼼꼼히 읽었어요." : pct >= 67 ? "잘했어요. 틀린 문제의 풀이를 한 번 더 읽어 보세요." : "지문을 다시 읽으며 정답을 찾아보면 실력이 쑥쑥 늘어요.") + "</p>";
+    h += '<div class="lm-sum-btns">';
+    var nextId = (lmAll(g)[idx + 1] || {}).id;
+    if (nextId) h += '<button class="lm-go" data-act="lm-open" data-id="' + nextId + '" type="button">다음 지문 읽기 →</button>';
+    h += '<button class="btn ghost" data-act="lm-again" type="button">다시 풀기</button>';
+    h += '<button class="btn ghost" data-act="lm-quit" type="button">목록으로</button>';
+    h += "</div></div>";
+  }
+
+  h += '<div class="lm-foot"><button class="btn ghost" data-act="lm-backread" type="button">← 지문 다시 읽기</button>';
+  h += '<button class="btn ghost" data-act="lm-next" type="button">다음 지문 →</button></div>';
+  $("lmQuiz").innerHTML = h;
+}
+
+/* ---------- 🧮 실생활 문장제 ---------- */
+function wpList(g) { return WORDP[g] || []; }
+function wpById(g, id) {
+  var a = wpList(g);
+  for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i];
+  return null;
+}
+function wpUnits(g) {
+  var out = [], seen = {};
+  wpList(g).forEach(function (w) { if (!seen[w.u]) { seen[w.u] = 1; out.push(w.u); } });
+  return out;
+}
+function wpOpen() { showView("wordp"); wpRender(); beep("tap"); }
+function wpRender() {
+  var g = state.activeGrade;
+  var list = wpList(g);
+  var units = wpUnits(g);
+  var unit = LM.wpUnit || "all";
+  var rows = list.filter(function (w) { return unit === "all" || w.u === unit; });
+  var solved = rows.filter(function (w) {
+    var pk = LM.wpPicks[w.id];
+    return pk != null && pk === w.a;
+  }).length;
+  var h = "";
+  h += '<div class="lm-topbar"><button class="icon-btn" data-act="lm-home-back" type="button" aria-label="홈으로">←</button>';
+  h += '<div class="lm-topbar-t"><b>🧮 실생활 문장제</b><small>' + escHtml(GRADES[g].label) + " · " + list.length + "문항 · 이야기로 식 세우기</small></div>";
+  h += '<span class="lm-badge">' + solved + " / " + rows.length + " 맞힘</span></div>";
+  h += '<p class="lm-sub">이야기와 조건을 읽고 <b>① 구하려는 것 → ② 식 세우기 → ③ 답</b> 순서로 풀어요.</p>';
+
+  h += '<div class="wp-units">';
+  h += '<button class="wp-unit' + (unit === "all" ? " is-on" : "") + '" data-act="wp-unit" data-k="all" type="button">전체 <em>' + list.length + "</em></button>";
+  units.forEach(function (u) {
+    var n = list.filter(function (w) { return w.u === u; }).length;
+    h += '<button class="wp-unit' + (unit === u ? " is-on" : "") + '" data-act="wp-unit" data-k="' + escHtml(u) + '" type="button">' + escHtml(u) + " <em>" + n + "</em></button>";
+  });
+  h += "</div>";
+  h += '<div class="wp-start"><button class="lm-go" data-act="wp-solve" type="button">✏️ 단원평가 방식으로 10문제 풀기</button><span class="lm-passhint">문제 은행 ‘실생활 문장제’ 단원으로 이어져요</span></div>';
+
+  rows.forEach(function (w, i) {
+    var pk = LM.wpPicks[w.id];
+    var openSteps = !!LM.wpOpen[w.id];
+    h += '<div class="lm-qcard wpcard">';
+    h += '<div class="wp-top"><span class="wp-badge">' + escHtml(w.u) + '</span><span class="wp-no">문제 ' + (i + 1) + "</span></div>";
+    h += '<div class="wp-story">' + escHtml(w.story) + "</div>";
+    h += '<p class="lm-qtext">' + escHtml(w.q) + "</p>";
+    h += '<button class="wp-steps-btn' + (openSteps ? " is-on" : "") + '" data-act="wp-steps" data-id="' + w.id + '" type="button">' + (openSteps ? "▼ 단계별 풀이 접기" : "▼ 단계별 풀이 보기") + "</button>";
+    if (openSteps) {
+      h += '<ol class="wp-steps"><li><b>구하려는 것</b><span>' + escHtml(w.want) + "</span></li>";
+      h += "<li><b>식 세우기</b><span>" + escHtml(w.expr) + " → " + escHtml(w.calc) + "</span></li>";
+      h += "<li><b>답</b><span>" + escHtml(w.ans) + "</span></li></ol>";
+    }
+    h += '<div class="lm-choices">';
+    w.choices.forEach(function (c, ci) {
+      var cls = "lm-choice";
+      if (pk != null) {
+        if (ci === w.a) cls += " is-correct";
+        else if (pk === ci) cls += " is-wrong";
+      }
+      h += '<button class="' + cls + '" data-act="wp-pick" data-id="' + w.id + '" data-i="' + ci + '" type="button"' + (pk != null ? " disabled" : "") + ">";
+      h += '<span class="lm-cnum">' + KEYS[ci] + "</span><span>" + escHtml(c) + "</span>";
+      if (pk != null && ci === w.a) h += '<span class="lm-mark2">✅</span>';
+      else if (pk === ci) h += '<span class="lm-mark2">❌</span>';
+      h += "</button>";
+    });
+    h += "</div>";
+    if (pk != null) {
+      var ok = pk === w.a;
+      h += '<div class="lm-fb ' + (ok ? "good" : "bad") + '">' + (ok ? "<b>정답이에요! ✨</b> " : "<b>정답은 " + KEYS[w.a] + " " + escHtml(w.choices[w.a]) + " 💪</b> ") + escHtml(w.ex) + "</div>";
+    }
+    h += "</div>";
+  });
+  h += '<div class="lm-note">💡 답이 틀렸다면 <b>단계별 풀이</b>를 열어 ①②③ 순서를 다시 읽어 보세요. 같은 문제도 스스로 식을 세우면 오래 기억에 남아요.</div>';
+  $("wpRoot").innerHTML = h;
+}
+/* 문제 은행에도 같은 문제를 넣어 단원평가·약점 훈련에서 만날 수 있게 해요 */
+(function () {
+  ["5", "6"].forEach(function (g) {
+    var bank = (WORDP[g] || []).map(function (w) {
+      return {
+        id: w.id, subject: "math", unit: "실생활 문장제", concept: "실생활 문장제",
+        level: w.level || "단원평가", passage: w.story, question: w.q,
+        options: w.choices.slice(), answer: w.a,
+        explain: "[" + w.expr + " → " + w.ans + "] " + w.ex,
+        steps: ["① 구하려는 것: " + w.want, "② 식 세우기: " + w.expr + " → " + w.calc, "③ 답: " + w.ans]
+      };
+    });
+    if (!bank.length || !GRADES[g]) return;
+    bank.forEach(function (q) {
+      if (!QMAP[g][q.id]) { GRADES[g].questions.push(q); QMAP[g][q.id] = q; }
+    });
+    GRADES[g].total = GRADES[g].questions.length;
+    if (UCMAP[g] && UCMAP[g].math) {
+      UCMAP[g].math["실생활 문장제"] = {
+        unit: "실생활 문장제",
+        core: "수학은 문제집 속 계산만이 아니라 생활 속 문제를 푸는 도구예요. 이야기 속에서 무엇을 구해야 하는지 찾고, 그 관계를 식으로 옮기면 누구나 답을 찾을 수 있어요.",
+        keys: ["① 구하려는 것을 먼저 한 문장으로 적어요.", "② 아는 수와 구할 것을 식으로 나타내요.", "③ 계산하고, 답에 알맞은 단위를 붙여요."],
+        examples: ["우유 3,200원짜리 4개와 5,400원짜리 2봉지를 사고 30,000원을 냈어요 → 30,000-(3,200×4+5,400×2)=6,400원", "길이 4분의 3 m의 3분의 2를 잘랐어요 → 3/4 × 2/3 = 2분의 1 m"],
+        miss: "답은 맞는데 단위를 빠뜨리는 실수가 많아요. ‘몇 개’, ‘몇 cm’, ‘몇 원’까지 꼭 붙여 쓰세요.",
+        tip: "식을 세우기 전에 ‘구하려는 것’을 동그라미 쳐 보면 문제가 절반은 풀린 거예요."
+      };
+    }
+  });
+})();
+
+/* ---------- 📝 WSAT 실전 모의평가 ---------- */
+var WSAT_SPEC = {
+  "5": [
+    { key: "korean", name: "국어", emoji: "📖", n: 25 },
+    { key: "math", name: "수학", emoji: "🔢", n: 25 },
+    { key: "social", name: "사회", emoji: "🏛️", n: 20 },
+    { key: "science", name: "과학", emoji: "🔬", n: 25 },
+    { key: "english", name: "영어", emoji: "🌎", n: 20 }
+  ],
+  "6": [
+    { key: "korean", name: "국어", emoji: "📖", n: 25 },
+    { key: "math", name: "수학", emoji: "🔢", n: 25 },
+    { key: "social", name: "사회", emoji: "🏛️", n: 20 },
+    { key: "science", name: "과학", emoji: "🔬", n: 25 },
+    { key: "english", name: "영어", emoji: "🌎", n: 20 }
+  ]
+};
+var WSR = (function () {
+  try {
+    var o = JSON.parse(storeGet(LSK_WS) || "{}");
+    if (o && o["5"] && o["6"]) return o;
+  } catch (e) { /* 무시 */ }
+  return { "5": {}, "6": {} };
+})();
+function wsrSave() { storeSet(LSK_WS, JSON.stringify(WSR)); }
+function wsSpec(g) { return WSAT_SPEC[g] || WSAT_SPEC["5"]; }
+function wsSubj(g, key) {
+  var a = wsSpec(g);
+  for (var i = 0; i < a.length; i++) if (a[i].key === key) return a[i];
+  return null;
+}
+function wsRec(g, key) { WSR[g] = WSR[g] || {}; return WSR[g][key] || null; }
+function wsPickQuestions(g, spec) {
+  var pool = [], seen = {};
+  GRADES[g].questions.forEach(function (q) {
+    if (q.subject !== spec.key) return;
+    if (!q.options || q.options.length !== 4) return;
+    if (!q.question || String(q.question).length < 6) return;
+    var tx = String(q.question).slice(0, 40);
+    if (seen[tx]) return;
+    seen[tx] = 1;
+    pool.push(q);
+  });
+  pool = shuffle(pool);
+  var byU = {}, order = [];
+  pool.forEach(function (q) {
+    var k = q.unit || "기타";
+    if (!byU[k]) { byU[k] = []; order.push(k); }
+    byU[k].push(q);
+  });
+  order = shuffle(order);
+  var out = [], guard = 0;
+  while (out.length < spec.n && guard++ < 400) {
+    var added = false;
+    for (var i = 0; i < order.length && out.length < spec.n; i++) {
+      var arr = byU[order[i]];
+      if (arr && arr.length) { out.push(arr.shift()); added = true; }
+    }
+    if (!added) break;
+  }
+  return out;
+}
+var WX = null;
+var WXP = { ctx: null, drawing: false, eraser: false };
+function fmtClock(s) {
+  s = Math.max(0, Math.floor(s));
+  var m = Math.floor(s / 60), r = s % 60;
+  return (m < 10 ? "0" + m : m) + ":" + (r < 10 ? "0" + r : r);
+}
+function wsStopTimer() {
+  if (WX && WX.timer) { clearInterval(WX.timer); WX.timer = null; }
+}
+function wsOpen() { showView("wsat"); wsRender(); beep("tap"); }
+function wsRender() {
+  var g = state.activeGrade;
+  var spec = wsSpec(g);
+  var h = "";
+  h += '<div class="lm-topbar"><button class="icon-btn" data-act="lm-home-back" type="button" aria-label="홈으로">←</button>';
+  h += '<div class="lm-topbar-t"><b>📝 실전 모의평가 (WSAT)</b><small>' + escHtml(GRADES[g].label) + " · 과목별 20~25문항 · 40분</small></div>";
+  h += '<span class="lm-badge">40분</span></div>';
+  h += '<div class="ws-grades">';
+  ["5", "6"].forEach(function (k) {
+    h += '<button class="ws-grade' + (g === k ? " is-on" : "") + '" data-act="ws-grade" data-g="' + k + '" type="button">' + escHtml(GRADES[k].label) + "</button>";
+  });
+  h += "</div>";
+  h += '<div class="ws-hero"><div class="ws-hero-t"><b>실전처럼 한 번에 풀어 봐요</b><span>40분 타이머 · 번호 이동 · 연습장 · 자동 채점까지 실제 시험처럼.</span></div>';
+  h += '<div class="ws-hero-pills"><span>⏱ 40분</span><span>🔢 번호 이동</span><span>✏️ 연습장</span><span>📊 자동 채점</span></div></div>';
+
+  h += '<div class="ws-cards">';
+  spec.forEach(function (s) {
+    var rec = wsRec(g, s.key);
+    var last = rec && rec.last ? rec.last : null;
+    h += '<div class="ws-card"><div class="ws-card-top"><span class="ws-emoji">' + s.emoji + "</span><b>" + escHtml(s.name) + "</b><span class=\"ws-tag\">" + s.n + "문항</span></div>";
+    h += '<div class="ws-clock">🕐 <b>' + s.n + "문항</b> · 40분</div>";
+    if (last) {
+      h += '<div class="ws-last">최근 <b>' + last.c + " / " + last.n + "</b> (" + Math.round((last.c / last.n) * 100) + "%)";
+      if (rec.best != null) h += " · 최고 " + rec.best + "%";
+      h += "</div>";
+    } else {
+      h += '<div class="ws-last none">아직 응시하지 않았어요</div>';
+    }
+    h += '<button class="ws-start" data-act="ws-notice" data-k="' + s.key + '" type="button">시험 시작하기</button>';
+    h += "</div>";
+  });
+  h += "</div>";
+
+  var rows = [], any = false;
+  spec.forEach(function (s) {
+    var rec = wsRec(g, s.key);
+    if (!rec || !rec.last) return;
+    any = true;
+    rows.push({ name: s.name, emoji: s.emoji, last: rec.last, best: rec.best, tries: rec.tries || 1 });
+  });
+  h += '<div class="ws-report"><div class="ws-report-h"><b>📊 과목별 결과 요약</b><span>' + (any ? rows.length + "과목 응시" : "응시 기록 없음") + "</span></div>";
+  if (any) {
+    rows.forEach(function (r) {
+      var pct = Math.round((r.last.c / r.last.n) * 100);
+      h += '<div class="ws-rrow"><span class="ws-rname">' + r.emoji + " " + escHtml(r.name) + "</span>";
+      h += '<span class="ws-rbar"><i style="width:' + pct + '%"></i></span>';
+      h += '<span class="ws-rpct">' + pct + "%</span>";
+      h += '<span class="ws-rsub">' + r.last.c + "/" + r.last.n + " · 최고 " + (r.best || pct) + "% · " + r.tries + "회</span></div>";
+    });
+  } else {
+    h += '<div class="ws-empty">과목 카드의 <b>시험 시작하기</b>를 눌러 첫 모의평가를 시작해 보세요.</div>';
+  }
+  h += "</div>";
+  h += '<div class="lm-note">💡 모의평가는 실제 시험처럼 <b>고른 답을 바로 알려 주지 않아요.</b> 끝까지 풀고 채점하면 점수와 틀린 유형을 정리해 드려요.</div>';
+  $("wsRoot").innerHTML = h;
+}
+
+/* ---------- 유의사항 모달 ---------- */
+function wxModal(html) {
+  var box = $("wxModal");
+  if (!box) {
+    box = document.createElement("div");
+    box.id = "wxModal";
+    box.className = "wx-modal";
+    document.body.appendChild(box);
+  }
+  box.innerHTML = '<div class="wx-modal-bg" data-act="wx-close"></div><div class="wx-modal-card" role="dialog" aria-modal="true">' + html + "</div>";
+  box.hidden = false;
+}
+function wxModalClose() {
+  var b = $("wxModal");
+  if (b) { b.hidden = true; b.innerHTML = ""; }
+}
+function wsNotice(key) {
+  var g = state.activeGrade;
+  var s = wsSubj(g, key);
+  if (!s) return;
+  var h = "";
+  h += '<div class="wx-notice-h">📝 ' + escHtml(s.name) + " 실전 모의평가</div>";
+  h += '<div class="wx-notice-sub">' + escHtml(GRADES[g].label) + " · " + s.n + "문항 · 40분</div>";
+  h += '<ul class="wx-notice-list">';
+  h += "<li>제한 시간은 <b>40분</b>이에요. 시간이 끝나면 자동으로 채점돼요.</li>";
+  h += "<li>답을 고르면 <b>맞았는지 바로 알려 주지 않아요.</b> 끝까지 풀고 채점해요.</li>";
+  h += "<li>아래 번호를 누르면 <b>안 푼 문제로 바로 이동</b>할 수 있어요.</li>";
+  h += "<li>왼쪽 아래 <b>✏️ 연습장</b>을 열면 손가락·펜으로 계산을 쓸 수 있어요.</li>";
+  h += "<li>지문이 있는 문제는 <b>왼쪽에 지문</b>, 오른쪽에 문제가 함께 나와요.</li>";
+  h += "</ul>";
+  h += '<div class="wx-notice-btns"><button class="btn ghost" data-act="wx-close" type="button">조금 있다가</button>';
+  h += '<button class="lm-go" data-act="ws-begin" data-k="' + s.key + '" type="button">평가 시작하기</button></div>';
+  wxModal(h);
+  beep("tap");
+}
+
+/* ---------- 평가 화면 ---------- */
+function wsBegin(key) {
+  wxModalClose();
+  var g = state.activeGrade;
+  var spec = wsSubj(g, key);
+  if (!spec) return;
+  var qs = wsPickQuestions(g, spec);
+  if (!qs.length) { toast("문제를 준비하지 못했어요"); return; }
+  WX = { g: g, key: key, subjName: spec.name, qs: qs, ans: {}, idx: 0, left: 40 * 60, timer: null, startedAt: Date.now(), padOpen: false };
+  showView("wsatexam");
+  document.body.classList.add("wx-mode");
+  wsBuildShell();
+  wsRenderQ();
+  wsTickStart();
+  beep("tap");
+}
+function wsBuildShell() {
+  ["wxBar", "wxPadSheet", "wxPadBtn"].forEach(function (id) {
+    var old = $(id);
+    if (old && old.parentNode) old.parentNode.removeChild(old);
+  });
+  var bar = document.createElement("div");
+  bar.id = "wxBar";
+  bar.className = "wx-bar";
+  document.body.appendChild(bar);
+  var pad = document.createElement("div");
+  pad.id = "wxPadSheet";
+  pad.className = "wx-pad";
+  pad.hidden = true;
+  pad.innerHTML = '<div class="wx-pad-head"><b>✏️ 연습장</b><span>손가락·펜으로 계산해 보세요</span>' +
+    '<button class="wx-pad-x" data-act="ws-pad-close" type="button" aria-label="연습장 닫기">✕</button></div>' +
+    '<div class="wx-pad-tools"><button class="wx-tool" data-act="ws-pad-clear" type="button">🗑 전체 지우기</button>' +
+    '<button class="wx-tool" data-act="ws-pad-eraser" type="button">🧽 지우개</button>' +
+    '<span class="wx-pad-hint">지우개를 다시 누르면 펜으로 돌아와요</span></div>' +
+    '<div class="wx-pad-cv"><canvas id="wxPad"></canvas></div>';
+  document.body.appendChild(pad);
+  var btn = document.createElement("button");
+  btn.id = "wxPadBtn";
+  btn.className = "wx-padbtn";
+  btn.type = "button";
+  btn.setAttribute("data-act", "ws-pad");
+  btn.innerHTML = "<span>✏️</span>연습장";
+  document.body.appendChild(btn);
+}
+function wsSyncBar() {
+  var bar = $("wxBar");
+  if (!bar || !WX) return;
+  var h = "";
+  for (var i = 0; i < WX.qs.length; i++) {
+    var cls = "wx-num";
+    if (WX.ans[i] != null) cls += " is-done";
+    if (i === WX.idx) cls += " is-cur";
+    h += '<button class="' + cls + '" data-act="ws-jump" data-i="' + i + '" type="button" aria-label="' + (i + 1) + '번 문제">' + (i + 1) + "</button>";
+  }
+  bar.innerHTML = h;
+}
+function wsSyncClock() {
+  var el = $("wxClock");
+  if (!el || !WX) return;
+  el.innerHTML = "⏰ " + fmtClock(WX.left);
+  el.classList.toggle("is-low", WX.left <= 300);
+}
+function wsRenderQ() {
+  if (!WX) return;
+  var q = WX.qs[WX.idx];
+  var picked = WX.ans[WX.idx];
+  var h = "";
+  h += '<div class="wx-top">';
+  h += '<button class="wx-x" data-act="ws-quit" type="button" aria-label="평가 그만두기">✕</button>';
+  h += '<span class="wx-tag">WSAT · ' + escHtml(GRADES[WX.g].label) + "</span>";
+  h += '<span class="wx-sub">' + escHtml(WX.subjName) + " · " + WX.qs.length + "문항</span>";
+  h += '<span class="wx-clock" id="wxClock">⏰ ' + fmtClock(WX.left) + "</span>";
+  h += "</div>";
+  h += '<div class="wx-wrap' + (q.passage ? " has-pass" : "") + '">';
+  if (q.passage) {
+    h += '<div class="wx-pass"><div class="wx-pass-h">📖 지문</div><div class="wx-pass-t">' + escHtml(q.passage) + "</div></div>";
+  }
+  h += '<div class="wx-qcard">';
+  h += '<div class="wx-qhead"><span class="wx-qnum">' + (WX.idx + 1) + '</span><span class="wx-qof">/ ' + WX.qs.length + "</span></div>";
+  if (q.visualSvg) h += '<div class="q-visual">' + q.visualSvg + "</div>";
+  h += '<p class="wx-qtext">' + escHtml(q.question) + "</p>";
+  h += '<div class="wx-choices">';
+  q.options.forEach(function (c, ci) {
+    h += '<button class="wx-choice' + (picked === ci ? " is-picked" : "") + '" data-act="ws-pick" data-i="' + ci + '" type="button">';
+    h += '<span class="lm-cnum">' + KEYS[ci] + "</span><span>" + escHtml(c) + "</span></button>";
+  });
+  h += "</div>";
+  h += '<div class="wx-nav">';
+  h += '<button class="btn ghost" data-act="ws-prev" type="button"' + (WX.idx === 0 ? " disabled" : "") + ">← 이전</button>";
+  if (WX.idx === WX.qs.length - 1) {
+    h += '<button class="lm-go" data-act="ws-submit" type="button">채점하기 🎉</button>';
+  } else {
+    h += '<button class="lm-go" data-act="ws-next" type="button">다음 →</button>';
+  }
+  h += "</div></div></div>";
+  $("wxRoot").innerHTML = h;
+  wsSyncBar();
+  wsSyncClock();
+  wsSyncPadBtn();
+}
+function wsSyncPadBtn() {
+  var btn = $("wxPadBtn");
+  if (btn) btn.classList.toggle("is-on", !!(WX && WX.padOpen));
+}
+function wsTickStart() {
+  wsStopTimer();
+  if (!WX) return;
+  WX.timer = setInterval(function () {
+    if (!WX) { wsStopTimer(); return; }
+    WX.left--;
+    wsSyncClock();
+    if (WX.left <= 0) {
+      wsStopTimer();
+      toast("⏰ 시간이 끝났어요. 자동으로 채점할게요.");
+      wsSubmit(true);
+    }
+  }, 1000);
+}
+
+/* ---------- 연습장 캔버스 ---------- */
+function wxPadResize() {
+  var cv = $("wxPad");
+  if (!cv) return;
+  var dpr = Math.min(2, window.devicePixelRatio || 1);
+  var w = Math.max(1, cv.clientWidth), h = Math.max(1, cv.clientHeight);
+  cv.width = Math.round(w * dpr);
+  cv.height = Math.round(h * dpr);
+  var ctx = cv.getContext("2d");
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.scale(dpr, dpr);
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.lineWidth = WXP.eraser ? 16 : 3;
+  ctx.strokeStyle = WXP.eraser ? "#ffffff" : "#2b2b2b";
+  WXP.ctx = ctx;
+  WXP.w = w; WXP.h = h;
+  WXP.drawing = false;
+  if (WXP.shot && WXP.shotW === w && WXP.shotH === h) {
+    try { var img = new Image(); img.onload = function () { ctx.drawImage(img, 0, 0, w, h); }; img.src = WXP.shot; } catch (e) { /* 무시 */ }
+  }
+}
+function wxPadPoint(e, cv) {
+  var r = cv.getBoundingClientRect();
+  var x = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+  var y = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+  return { x: x, y: y };
+}
+function wxPadBind() {
+  var cv = $("wxPad");
+  if (!cv || cv.__bound) return;
+  cv.__bound = 1;
+  function down(e) {
+    if (!WXP.ctx) return;
+    e.preventDefault();
+    WXP.drawing = true;
+    var p = wxPadPoint(e, cv);
+    WXP.ctx.beginPath();
+    WXP.ctx.moveTo(p.x, p.y);
+    WXP.ctx.lineTo(p.x + 0.1, p.y + 0.1);
+    WXP.ctx.stroke();
+  }
+  function move(e) {
+    if (!WXP.drawing || !WXP.ctx) return;
+    e.preventDefault();
+    var p = wxPadPoint(e, cv);
+    WXP.ctx.lineTo(p.x, p.y);
+    WXP.ctx.stroke();
+  }
+  function up() {
+    if (!WXP.drawing) return;
+    WXP.drawing = false;
+    try { WXP.shot = cv.toDataURL("image/png"); WXP.shotW = WXP.w; WXP.shotH = WXP.h; } catch (e) { /* 무시 */ }
+  }
+  cv.addEventListener("pointerdown", down);
+  cv.addEventListener("pointermove", move);
+  window.addEventListener("pointerup", up);
+  cv.addEventListener("pointercancel", up);
+}
+function wsPadToggle() {
+  var pad = $("wxPadSheet");
+  if (!pad || !WX) return;
+  WX.padOpen = !WX.padOpen;
+  pad.hidden = !WX.padOpen;
+  wsSyncPadBtn();
+  if (WX.padOpen) {
+    setTimeout(function () { wxPadResize(); wxPadBind(); }, 30);
+    beep("tap");
+  }
+}
+
+/* ---------- 채점 ---------- */
+function wsSubmit(auto) {
+  if (!WX) return;
+  wsStopTimer();
+  var g = WX.g, key = WX.key, qs = WX.qs, ans = WX.ans;
+  var c = 0;
+  var rows = qs.map(function (q, i) {
+    var ok = ans[i] === q.answer;
+    if (ok) c++;
+    return { q: q, i: i, picked: ans[i], ok: ok };
+  });
+  var total = qs.length;
+  var pct = Math.round((c / total) * 100);
+  var used = Math.min(40 * 60, Math.round((Date.now() - WX.startedAt) / 1000));
+  var rec = WSR[g][key] || {};
+  rec.last = { c: c, n: total, pct: pct, date: todayKey(), sec: used };
+  rec.best = Math.max(rec.best || 0, pct);
+  rec.tries = (rec.tries || 0) + 1;
+  WSR[g][key] = rec;
+  wsrSave();
+  var res = { g: g, key: key, subjName: WX.subjName, rows: rows, c: c, n: total, pct: pct, used: used, auto: !!auto };
+  WX = null;
+  document.body.classList.remove("wx-mode");
+  ["wxBar", "wxPadSheet", "wxPadBtn"].forEach(function (id) {
+    var el = $(id);
+    if (el && el.parentNode) el.parentNode.removeChild(el);
+  });
+  WXP.shot = null;
+  showView("wsatresult");
+  wsRenderResult(res);
+  if (pct >= 80) { confettiSoon(); beep("master"); } else beep("ok");
+  addXp(g, pct >= 80 ? 40 : 20);
+}
+function wsGradeWord(pct) {
+  if (pct >= 90) return { t: "최우수", e: "🏆" };
+  if (pct >= 80) return { t: "우수", e: "🌟" };
+  if (pct >= 70) return { t: "보통", e: "🙂" };
+  if (pct >= 60) return { t: "노력 필요", e: "💪" };
+  return { t: "다시 도전", e: "🌱" };
+}
+function wsRenderResult(res) {
+  var gw = wsGradeWord(res.pct);
+  var weak = {}, wkOrder = [];
+  res.rows.forEach(function (r) {
+    if (r.ok) return;
+    var k = r.q.concept || r.q.unit || "기타";
+    if (!weak[k]) { weak[k] = { n: 0, s: r.q.subject, unit: r.q.unit, items: [] }; wkOrder.push(k); }
+    weak[k].n++;
+    weak[k].items.push(r.i + 1);
+  });
+  var h = "";
+  h += '<div class="lm-topbar"><button class="icon-btn" data-act="ws-home" type="button" aria-label="나가기">←</button>';
+  h += '<div class="lm-topbar-t"><b>📝 채점 결과</b><small>' + escHtml(res.subjName) + " · " + escHtml(GRADES[res.g].label) + "</small></div>";
+  h += '<span class="lm-badge">' + res.c + " / " + res.n + "</span></div>";
+
+  h += '<div class="ws-res"><div class="ws-res-e">' + gw.e + "</div>";
+  h += '<div class="ws-res-n"><b>' + res.pct + "</b><span>점</span></div>";
+  h += '<div class="ws-res-grade">' + gw.t + " · " + res.c + " / " + res.n + "문항</div>";
+  h += '<div class="ws-res-time">' + (res.auto ? "⏰ 시간이 끝나 자동 채점했어요 · " : "⏱ 푼 시간 ") + fmtClock(res.used) + "</div>";
+  h += '<div class="ws-res-btns"><button class="lm-go" data-act="ws-again" data-k="' + res.key + '" type="button">다시 응시하기</button>';
+  h += '<button class="btn ghost" data-act="ws-home" type="button">과목 고르기</button></div></div>';
+
+  h += '<div class="ws-res-sec"><div class="ws-report-h"><b>📊 과목별 결과 요약</b><span>누적 기록</span></div>';
+  wsSpec(res.g).forEach(function (s) {
+    var rec = WSR[res.g][s.key];
+    if (!rec || !rec.last) return;
+    var pct = rec.last.pct != null ? rec.last.pct : Math.round((rec.last.c / rec.last.n) * 100);
+    h += '<div class="ws-rrow"><span class="ws-rname">' + s.emoji + " " + escHtml(s.name) + "</span>";
+    h += '<span class="ws-rbar"><i style="width:' + pct + '%"></i></span>';
+    h += '<span class="ws-rpct">' + pct + "%</span>";
+    h += '<span class="ws-rsub">최고 ' + (rec.best || pct) + "% · " + (rec.tries || 1) + "회</span></div>";
+  });
+  h += "</div>";
+
+  if (wkOrder.length) {
+    h += '<div class="ws-res-sec"><div class="ws-report-h"><b>🎯 틀린 문제 정리</b><span>' + (res.n - res.c) + "문항</span></div>";
+    h += '<div class="ws-weak"><b class="ws-weak-t">부족한 유형</b>';
+    wkOrder.slice(0, 6).forEach(function (k) {
+      var w = weak[k];
+      h += '<button class="ws-weakrow" data-act="ws-weak" data-s="' + escHtml(w.s) + '" data-u="' + escHtml(w.unit || "") + '" type="button">';
+      h += '<span class="ws-weak-n">' + w.n + "문항</span><b>" + escHtml(k) + "</b>";
+      h += '<span class="ws-weak-go">이 유형 연습 →</span></button>';
+    });
+    h += "</div>";
+    h += '<div class="ws-lists">';
+    res.rows.forEach(function (r) {
+      if (r.ok) return;
+      h += '<div class="ws-wrong"><div class="ws-wrong-h">' + (r.i + 1) + "번 · " + escHtml(r.q.unit || "") + "</div>";
+      if (r.q.passage) h += '<div class="ws-wrong-pass">' + escHtml(r.q.passage) + "</div>";
+      h += '<p class="ws-wrong-q">' + escHtml(r.q.question) + "</p>";
+      h += '<div class="ws-wrong-a">정답 <b>' + KEYS[r.q.answer] + " " + escHtml(r.q.options[r.q.answer]) + "</b>";
+      if (r.picked != null) h += " · 고른 답 " + KEYS[r.picked] + " " + escHtml(r.q.options[r.picked]);
+      else h += " · 고르지 않음";
+      h += "</div>";
+      h += '<div class="ws-wrong-ex">' + escHtml(r.q.explain || "") + "</div></div>";
+    });
+    h += "</div></div>";
+  } else {
+    h += '<div class="ws-res-sec allright"><div class="ws-allright">🏆 모든 문항을 맞혔어요! 다음 과목에 도전해 볼까요?</div></div>';
+  }
+  h += '<div class="lm-note">💡 <b>이 유형 연습</b>을 누르면 같은 단원 문제 5개로 바로 연습할 수 있어요.</div>';
+  $("wsRes").innerHTML = h;
+}
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener("click", function (e) {
+  var el = e.target.closest ? e.target.closest("[data-act]") : null;
+  if (!el) return;
+  var act = el.getAttribute("data-act");
+  if (!/^(lm|wp|ws|wx)(-|$)/.test(act)) return;
+
+  if (act === "lm-home-back") { goHome(); return; }
+  if (act === "lm-dom") { LM.dom = el.getAttribute("data-k") || "science"; lmRenderHome(); beep("tap"); return; }
+  if (act === "lm-open") { lmOpenRead(el.getAttribute("data-id")); return; }
+  if (act === "lm-quit") { proStopSpeech(); lmOpen(); return; }
+  if (act === "lm-readaloud") {
+    var p0 = lmById(state.activeGrade, LM.pid);
+    if (!p0) return;
+    speakKo(p0.parts.map(function (x) { return x.t; }).join(" "));
+    return;
+  }
+  if (act === "lm-done") { lmOpenQuiz(LM.pid); beep("tap"); return; }
+  if (act === "lm-pass") { LM.showPass = !LM.showPass; lmRenderQuiz(); beep("tap"); return; }
+  if (act === "lm-backread") { showView("litread"); lmRenderRead(); return; }
+  if (act === "lm-again") {
+    var p1 = lmById(state.activeGrade, LM.pid);
+    if (p1) p1.questions.forEach(function (q, qi) { delete LM.picks[lmPickKey(p1.id, qi)]; });
+    lmRenderQuiz(); beep("tap"); return;
+  }
+  if (act === "lm-next") {
+    var g0 = state.activeGrade;
+    var i0 = lmIdxOf(g0, LM.pid);
+    var nx = lmAll(g0)[i0 + 1];
+    if (!nx) { toast("마지막 지문이에요"); return; }
+    lmOpenRead(nx.id);
+    return;
+  }
+  if (act === "lm-pick") {
+    var g1 = state.activeGrade;
+    var p2 = lmById(g1, LM.pid);
+    if (!p2) return;
+    var qi = parseInt(el.getAttribute("data-q"), 10) || 0;
+    var ci = parseInt(el.getAttribute("data-i"), 10) || 0;
+    var key = lmPickKey(p2.id, qi);
+    if (LM.picks[key] != null) return;
+    LM.picks[key] = ci;
+    var q0 = p2.questions[qi];
+    if (ci === q0.a) beep("ok"); else beep("no");
+    var answered = 0, correct = 0;
+    p2.questions.forEach(function (qq, i2) {
+      var pk = LM.picks[lmPickKey(p2.id, i2)];
+      if (pk != null) { answered++; if (pk === qq.a) correct++; }
+    });
+    if (answered === p2.questions.length) {
+      var prev = LM.done[p2.id];
+      LM.done[p2.id] = { c: correct, t: p2.questions.length, date: todayKey() };
+      lmSave();
+      if (!prev) { addCoins(10); addXp(g1, 12); confettiSoon(); }
+      else if (correct >= prev.c) { addXp(g1, 4); }
+    }
+    lmRenderQuiz();
+    return;
+  }
+
+  /* 문장제 */
+  if (act === "wp-unit") { LM.wpUnit = el.getAttribute("data-k") || "all"; wpRender(); beep("tap"); return; }
+  if (act === "wp-steps") {
+    var wid = el.getAttribute("data-id");
+    LM.wpOpen[wid] = !LM.wpOpen[wid];
+    wpRender();
+    return;
+  }
+  if (act === "wp-pick") {
+    var g2 = state.activeGrade;
+    var id2 = el.getAttribute("data-id");
+    var ci2 = parseInt(el.getAttribute("data-i"), 10) || 0;
+    var w2 = wpById(g2, id2);
+    if (!w2 || LM.wpPicks[id2] != null) return;
+    LM.wpPicks[id2] = ci2;
+    lmSave();
+    if (ci2 === w2.a) { beep("ok"); addXp(g2, 3); } else beep("no");
+    LM.wpOpen[id2] = true;
+    wpRender();
+    return;
+  }
+  if (act === "wp-solve") {
+    var qs2 = shuffle(wpList(state.activeGrade)).slice(0, 10);
+    if (!qs2.length) { toast("문제를 준비하지 못했어요"); return; }
+    startQuiz(qs2.map(function (q) { return q.id; }), { grade: state.activeGrade, title: "실생활 문장제 10문제", subjectKey: "math" });
+    return;
+  }
+
+  /* WSAT */
+  if (act === "ws-grade") {
+    var gk = el.getAttribute("data-g");
+    if (gk && gk !== state.activeGrade) { state.activeGrade = gk; saveState(); renderHome(); }
+    wsRender();
+    beep("tap");
+    return;
+  }
+  if (act === "ws-notice") { wsNotice(el.getAttribute("data-k")); return; }
+  if (act === "wx-close") { wxModalClose(); return; }
+  if (act === "ws-begin") { wsBegin(el.getAttribute("data-k")); return; }
+  if (act === "ws-home") { wsOpen(); return; }
+  if (act === "ws-pick") {
+    if (!WX) return;
+    WX.ans[WX.idx] = parseInt(el.getAttribute("data-i"), 10) || 0;
+    beep("tap");
+    wsRenderQ();
+    return;
+  }
+  if (act === "ws-jump") {
+    if (!WX) return;
+    WX.idx = Math.max(0, Math.min(WX.qs.length - 1, parseInt(el.getAttribute("data-i"), 10) || 0));
+    wsRenderQ();
+    beep("tap");
+    return;
+  }
+  if (act === "ws-prev") { if (WX && WX.idx > 0) { WX.idx--; wsRenderQ(); } return; }
+  if (act === "ws-next") { if (WX && WX.idx < WX.qs.length - 1) { WX.idx++; wsRenderQ(); } return; }
+  if (act === "ws-pad") { wsPadToggle(); return; }
+  if (act === "ws-pad-close") {
+    if (WX) {
+      WX.padOpen = false;
+      var pd = $("wxPadSheet");
+      if (pd) pd.hidden = true;
+      wsSyncPadBtn();
+    }
+    return;
+  }
+  if (act === "ws-pad-clear") {
+    if (WXP.ctx && WXP.w) { WXP.ctx.clearRect(0, 0, WXP.w, WXP.h); WXP.shot = null; }
+    return;
+  }
+  if (act === "ws-pad-eraser") {
+    WXP.eraser = !WXP.eraser;
+    if (WXP.ctx) {
+      WXP.ctx.lineWidth = WXP.eraser ? 16 : 3;
+      WXP.ctx.strokeStyle = WXP.eraser ? "#ffffff" : "#2b2b2b";
+    }
+    el.classList.toggle("is-on", !!WXP.eraser);
+    el.innerHTML = WXP.eraser ? "🧽 지우개 (켜짐)" : "🧽 지우개";
+    return;
+  }
+  if (act === "ws-quit") {
+    if (!WX) return;
+    wxModal('<div class="wx-notice-h">평가를 그만둘까요?</div><div class="wx-notice-sub">지금 나가면 이번 답은 채점되지 않아요.</div>' +
+      '<div class="wx-notice-btns"><button class="btn ghost" data-act="wx-close" type="button">계속 풀기</button>' +
+      '<button class="lm-go danger" data-act="ws-abandon" type="button">그만두기</button></div>');
+    return;
+  }
+  if (act === "ws-abandon") {
+    wxModalClose();
+    wsStopTimer();
+    WX = null;
+    document.body.classList.remove("wx-mode");
+    ["wxBar", "wxPadSheet", "wxPadBtn"].forEach(function (id) {
+      var b = $(id);
+      if (b && b.parentNode) b.parentNode.removeChild(b);
+    });
+    wsOpen();
+    return;
+  }
+  if (act === "ws-submit") { wsSubmit(false); return; }
+  if (act === "ws-again") { wsBegin(el.getAttribute("data-k")); return; }
+  if (act === "ws-weak") {
+    var s3 = el.getAttribute("data-s"), u3 = el.getAttribute("data-u");
+    var ids3 = GRADES[state.activeGrade].questions.filter(function (q) {
+      return q.subject === s3 && (!u3 || q.unit === u3);
+    }).slice(0, 5).map(function (q) { return q.id; });
+    if (!ids3.length) { toast("연습할 문제를 찾지 못했어요"); return; }
+    startQuiz(shuffle(ids3), { grade: state.activeGrade, title: "틀린 유형 연습 5문제", subjectKey: s3 });
+    return;
+  }
+});
+document.addEventListener("keydown", function (e) {
+  if (e.key !== "Escape") return;
+  var m = $("wxModal");
+  if (m && !m.hidden) { wxModalClose(); return; }
+  if (WX && WX.padOpen) {
+    WX.padOpen = false;
+    var pd = $("wxPadSheet");
+    if (pd) pd.hidden = true;
+    wsSyncPadBtn();
+  }
+});
+/* 화면을 벗어나면 타이머를 멈춰요 */
+(function () {
+  var _show = showView;
+  showView = function (v) {
+    _show(v);
+    document.body.classList.toggle("lm-wide", v === "lit" || v === "litread" || v === "litquiz" || v === "wordp" || v === "wsat" || v === "wsatexam" || v === "wsatresult");
+    if (v !== "wsatexam") {
+      wsStopTimer();
+      document.body.classList.remove("wx-mode");
+    }
+  };
+})();
+window.__LM = {
+  passages: function (g) {
+    return (LITM[g || state.activeGrade] || []).map(function (p) {
+      return { id: p.id, dom: p.dom, topic: p.topic, title: p.title, genre: p.genre, chars: lmChars(p), qn: p.questions.length };
+    });
+  },
+  domes: function () { return LM_DOM.map(function (d) { return d.key; }); },
+  raw: function (g) { return (LITM[g] || []).map(function (p) { return { id: p.id, dom: p.dom, questions: p.questions }; }); },
+  wordRaw: function (g) { return (WORDP[g] || []).map(function (w) { return { id: w.id, u: w.u, choices: w.choices, a: w.a, ans: w.ans }; }); },
+  open: lmOpen, openRead: lmOpenRead, openQuiz: lmOpenQuiz,
+  state: function () { return { view: view, dom: LM.dom, pid: LM.pid, picks: LM.picks, showPass: LM.showPass, done: LM.done }; },
+  words: function (g) {
+    return wpList(g || state.activeGrade).map(function (w) {
+      return { id: w.id, u: w.u, q: w.q, a: w.a, ans: w.ans, steps: [w.want, w.expr, w.calc, w.ans] };
+    });
+  },
+  bankCount: function (g) { return GRADES[g].questions.filter(function (q) { return q.unit === "실생활 문장제"; }).length; },
+  ws: function () {
+    return {
+      view: view,
+      active: !!WX,
+      left: WX ? WX.left : null,
+      idx: WX ? WX.idx : null,
+      n: WX ? WX.qs.length : null,
+      ans: WX ? WX.ans : null,
+      bar: (function () { var b = $("wxBar"); return b ? b.children.length : 0; })(),
+      padOpen: WX ? WX.padOpen : false,
+      hasPass: !!(document.querySelector(".wx-wrap.has-pass")),
+      rec: WSR
+    };
+  },
+  wsStart: wsBegin, wsNotice: wsNotice,
+  wsLeft: function (n) { if (WX) WX.left = n; },
+  wsJump: function (i) { if (WX) { WX.idx = i; wsRenderQ(); } },
+  wsSubmit: function () { wsSubmit(false); },
+  wsNext: function () { if (WX && WX.idx < WX.qs.length - 1) { WX.idx++; wsRenderQ(); } },
+  pad: function () { return { open: WX ? WX.padOpen : false, ctx: !!WXP.ctx, w: WXP.w || 0, h: WXP.h || 0 }; },
+  setGrade: function (g) { state.activeGrade = g; saveState(); renderHome(); }
+};
 
   function init() {
     bindEvents();
