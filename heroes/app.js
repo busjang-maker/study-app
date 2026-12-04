@@ -262,7 +262,7 @@
         : '<span class="brand-mark">' + brandMark() + '</span>') +
       '<div class="brand-text" style="flex:1 1 auto;min-width:0">' +
       '<div class="brand-title">' + esc(o.title || '위인탐험대') + '</div>' +
-      '<div class="brand-sub">' + esc(o.sub || '하루 한 명, 위인을 만나요') + '</div>' +
+      '<div class="brand-sub">' + esc(o.sub || '하루 두 명, 위인을 만나요') + '</div>' +
       '</div>' +
       '<button class="iconbtn' + (st.settings.sound ? ' on' : '') + '" data-act="toggleSound" aria-pressed="' + (!!st.settings.sound) + '" aria-label="' + (st.settings.sound ? '소리 끄기' : '소리 켜기') + '">' +
       icon(st.settings.sound ? 'sound' : 'mute') + '</button>' +
@@ -520,7 +520,7 @@
       '</section>' +
 
       '<section class="card home-stamp" style="margin-top:16px"><div class="stamp-card">' +
-      '<div class="stamp-head"><div><h3>7일 도장판</h3><p class="tiny muted" style="margin-top:2px">하루 한 명을 마치면 도장이 찍혀요</p></div>' +
+      '<div class="stamp-head"><div><h3>7일 도장판</h3><p class="tiny muted" style="margin-top:2px">위인을 한 명 마치면 도장이 찍혀요</p></div>' +
       '<span class="pill gold">' + icon('stamp') + ' ' + sc + '일 연속</span></div>' +
       stampRow() +
       '<div class="stamp-line">' + icon('medal') + (st.badge7 ? '7일 완주 상장을 받았어요' : '7일을 채우면 칭찬 상장을 받아요') + '</div>' +
@@ -866,7 +866,7 @@
     return appbar({ title: '도장판', sub: '나의 위인 탐험 기록' }) +
       '<main class="view has-tab" id="main">' +
       '<div class="page-head"><div><div class="page-title">나의 탐험 기록</div>' +
-      '<div class="page-sub">하루 한 명, 만난 위인이 쌓여요</div></div>' +
+      '<div class="page-sub">하루 두 명, 만난 위인이 쌓여요</div></div>' +
       '<div class="ph-pills"><span class="pill gold">' + icon('stamp') + ' ' + sc + '일 연속</span>' +
       (st.badge7 ? '<span class="pill gold">' + icon('medal') + ' 황금 배지</span>' : '') + '</div></div>' +
 
