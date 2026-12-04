@@ -202,6 +202,28 @@ b,strong{font-weight:800}
 .rm-tab[data-rm="all"]{--s1:#5b6cff;--s2:#a855f7}
 .rm-note{display:flex;flex-wrap:wrap;gap:4px 8px;font-size:11.5px;font-weight:800;color:var(--ink3);margin:-2px 2px 11px}
 .rm-note span{white-space:nowrap}
+/* 한 번에 풀 문제 수 (로드맵에서 바로 고르기) */
+.rm-counts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 2px 10px}
+.rmc-lab{font-size:11.5px;font-weight:900;color:#7c85a3}
+.rmc-chip{border:1.5px solid var(--line-2,#e2e6f2);background:#fff;border-radius:99px;padding:6px 12px;
+  font-family:inherit;font-size:12.5px;font-weight:900;color:#5b6584;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.rmc-chip:active{transform:translateY(1px)}
+.rmc-chip.is-on{border-color:#5b6cff;background:linear-gradient(135deg,#5b6cff,#8b5cf6);color:#fff;box-shadow:0 6px 14px -10px rgba(91,108,255,.9)}
+.rmc-hint{flex:1 1 100%;font-size:11px;font-weight:800;color:#98a0ba}
+
+/* 개념 브리핑: 문제 수 고르기 */
+.brief-count{margin:10px 0 2px;padding:11px 12px;border:1.5px solid #dfe5ff;border-radius:16px;background:#f7f9ff}
+.brief-count[hidden]{display:none}
+.bc-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:7px}
+.bc-head b{font-size:13px;font-weight:900;color:#3a4368}
+.bc-chip{border:1.5px solid #dfe5ff;background:#fff;border-radius:99px;padding:8px 14px;
+  font-family:inherit;font-size:14px;font-weight:900;color:#5b6584;cursor:pointer}
+.bc-chip:active{transform:translateY(1px)}
+.bc-chip.is-on{border-color:#5b6cff;background:linear-gradient(135deg,#5b6cff,#8b5cf6);color:#fff;box-shadow:0 6px 14px -10px rgba(91,108,255,.9)}
+.bc-chip.is-retry{border-style:dashed}
+.bc-chips{display:flex;gap:7px;flex-wrap:wrap}
+.bc-note{flex:1 1 100%;font-size:12px;font-weight:800;color:#6b7492;line-height:1.5;margin:2px 0 0}
+.bc-note b{color:#3a4368}
 .rm-note b{color:#4b5580}
 
 .subject-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -2177,7 +2199,7 @@ body{
 
 /* ---------- 오늘의 학습 : 3단 대시보드 ---------- */
 .tb-today{display:grid;gap:10px;grid-template-columns:264px minmax(0,1fr) 290px;
-  grid-template-areas:"strip strip strip" "tasks hero side";align-items:start}
+  grid-template-areas:"strip strip strip" "tasks hero side" "routine routine routine";align-items:start}
 .tb-strip{grid-area:strip;display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:18px;
   background:linear-gradient(120deg,#fffdf6,#fff7e3 58%,#f1faff);border:1.5px solid #f2e6c8;
   box-shadow:0 8px 20px -20px rgba(120,90,10,.5), inset 0 1px 0 #fff;overflow-x:auto;scrollbar-width:none}
@@ -2315,6 +2337,48 @@ body{
 .tb-quick i{font-style:normal;font-size:16px;line-height:1}
 .tb-quick span{font-size:10px;font-weight:900;color:#6d6547}
 
+/* 한 번에 풀 문제 수 — 히어로 카드 안에서 바로 고르기 */
+.tb-counts{display:flex;align-items:center;gap:5px;margin-top:9px;flex-wrap:wrap}
+.tb-counts>em{font-style:normal;font-size:10.5px;font-weight:900;color:#8a7f61;margin-right:2px}
+.tb-count{border:1.5px solid #f0e4c6;background:rgba(255,255,255,.9);border-radius:99px;padding:6px 11px;
+  font-family:inherit;font-size:12px;font-weight:900;color:#7c744f;cursor:pointer;transition:.14s}
+.tb-count:active{transform:translateY(1px)}
+.tb-count.is-on{border-color:#f5a300;background:linear-gradient(135deg,#ffd24a,#ffb020);color:#3a2a00;
+  box-shadow:0 3px 0 #d98f00}
+
+/* 주간 학습 루틴 — 오늘의 학습 대시보드 안에서 바로 보고 바꾸기 */
+.tb-routine{grid-area:routine;border-radius:18px;padding:10px 12px 11px;border:1.5px solid #f2e6c8;
+  background:linear-gradient(150deg,#fffdf7,#fff7e4 62%,#f4fbff);box-shadow:0 3px 0 #f6ecd4}
+.tb-routine>header{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tb-routine>header b{font-size:12.5px;font-weight:900;color:#243055;letter-spacing:-.03em}
+.tb-routine-week{font-size:10.5px;font-weight:900;color:#a06a00;background:#fff3cd;border:1px solid #ffe08a;border-radius:99px;padding:2px 7px}
+.tb-routine-now{flex:1 1 220px;min-width:0;font-size:11.5px;font-weight:800;color:#8a7f61;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-routine-edit{margin-left:auto;border:1.5px solid #dfe5ff;background:#fff;border-radius:12px;padding:7px 11px;
+  font-family:inherit;font-size:11.5px;font-weight:900;color:#4b57a8;cursor:pointer;box-shadow:0 2px 0 #e4e9fb;white-space:nowrap}
+.tb-routine-edit:active{transform:translateY(2px);box-shadow:none}
+.tb-routine-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:8px}
+.tb-routine-day{position:relative;display:flex;flex-direction:column;gap:1px;text-align:left;min-width:0;
+  border:1.5px solid #f0e4c6;background:#fffdf7;border-radius:12px;padding:6px 7px;cursor:pointer;font-family:inherit;
+  transition:.14s}
+.tb-routine-day:active{transform:translateY(1px)}
+.tb-routine-day em{font-style:normal;font-size:9.5px;font-weight:900;color:#b0a582;line-height:1.2}
+.tb-routine-day b{font-size:12px;font-weight:900;color:#3f4560;letter-spacing:-.03em;line-height:1.2}
+.tb-routine-day span{font-size:10px;font-weight:800;color:#6d6547;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-routine-day u{position:absolute;right:6px;top:6px;width:15px;height:15px;border-radius:50%;
+  border:1.5px solid #ecdfb9;background:#fff;display:grid;place-items:center;text-decoration:none;
+  font-size:9px;font-weight:900;color:transparent;line-height:1}
+.tb-routine-day.is-today{border-color:#ffcf3c;background:linear-gradient(150deg,#fffdf2,#fff3cd)}
+.tb-routine-day.is-done{border-color:#a9e6c9;background:#f4fdf9}
+.tb-routine-day.is-done u{background:#22b58a;border-color:#22b58a;color:#fff}
+.tb-routine-day.is-done b{color:#0f7d52}
+@media (max-width:719px){
+  .tb-routine-days{grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .tb-routine-day{padding:5px 4px}
+  .tb-routine-day span{display:none}
+  .tb-routine-now{flex:1 1 100%;order:3}
+}
+
 /* ---------- 공통 화면 머리 ---------- */
 .tb-viewhead{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:2px 2px 10px;flex-wrap:wrap}
 .tb-viewhead h2{font-size:19px;font-weight:900;letter-spacing:-.04em;color:#232741;display:flex;align-items:center;gap:6px}
@@ -2434,7 +2498,7 @@ body{
 
 @media (max-width:1023px){
   .tb-today{grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    grid-template-areas:"strip strip" "hero hero" "tasks side"}
+    grid-template-areas:"strip strip" "hero hero" "tasks side" "routine routine"}
   .tb-hero{min-height:0}
   .tb-calwrap{grid-template-columns:minmax(0,1fr)}
   .tb-calside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
@@ -2452,7 +2516,7 @@ body{
   .tb-tab b{font-size:12.5px}
   .tb-tab{padding:9px 8px;justify-content:center}
   .tb-tabs{gap:1px}
-  .tb-today{grid-template-columns:minmax(0,1fr);grid-template-areas:"strip" "hero" "tasks" "side"}
+  .tb-today{grid-template-columns:minmax(0,1fr);grid-template-areas:"strip" "hero" "tasks" "side" "routine"}
   .tb-strip{flex-wrap:wrap;overflow:visible}
   .tb-strip-date{min-width:0;padding-right:0;border-right:0}
   .tb-days{order:3;width:100%;flex:1 1 100%;grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -3500,6 +3564,7 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
           </button>
         </div>
         <div class="rm-note" id="roadmapNote"></div>
+        <div class="rm-counts" id="roadmapCounts" role="radiogroup" aria-label="한 번에 풀 문제 수"></div>
         <div class="roadmap-list" id="roadmapList"></div>
         <div class="rm-print">
           <button type="button" class="btn ghost small" id="printStageBtn">🖨️ 이번 단계 시험지 인쇄</button>
@@ -3869,6 +3934,13 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
           <button type="button" class="btn primary" id="briefFillOnly">이 단원 문제만 풀기</button>
           <button type="button" class="btn ghost" id="briefFillMore">같은 과목 다른 단원 문제로 채우기</button>
         </div>
+      </div>
+      <div class="brief-count" id="briefCountBox" hidden>
+        <div class="bc-head">
+          <b>한 번에 풀 문제 수</b>
+          <span class="bc-note" id="briefCountNote"></span>
+        </div>
+        <div class="bc-chips" id="briefCountChips" role="radiogroup" aria-label="한 번에 풀 문제 수"></div>
       </div>
       <div class="brief-actions">
         <button type="button" class="btn primary" id="briefStart">✏️ 문제 풀기 시작!</button>
@@ -5433,6 +5505,7 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
         autoClear: true,
         roadmap: { '5': 'korean', '6': 'korean' },
         dailyGoal: { '5': 10, '6': 10 },
+        stageWant: { '5': 5, '6': 5 },
         cat: 'learn',
         essaySubject: 'all',
         hanjaLevel: DEFAULT_HZ_LEVEL,
@@ -5563,6 +5636,12 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
         Object.keys(base.settings.dailyGoal).forEach(function (g) {
           var v = Number(s.dailyGoal[g]);
           if (v >= 1 && v <= 100) base.settings.dailyGoal[g] = v;
+        });
+      }
+      if (s.stageWant && typeof s.stageWant === 'object') {
+        Object.keys(base.settings.stageWant).forEach(function (g) {
+          var v = Number(s.stageWant[g]);
+          if (v === 5 || v === 10 || v === 20) base.settings.stageWant[g] = v;
         });
       }
       if (['learn', 'challenge', 'lang', 'review', 'me'].indexOf(s.cat) >= 0) base.settings.cat = s.cat;
@@ -6149,6 +6228,136 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
 
   /* ---------------- daily goal ---------------- */
   function goalOf(g) { return state.settings.dailyGoal[g] || 10; }
+
+  /* ---------------- 한 번에 풀 문제 수 (5 · 10 · 20) ---------------- */
+  var STAGE_WANT_OPTS = [5, 10, 20];
+
+  function stageWantOf(g) {
+    var w = state.settings.stageWant && state.settings.stageWant[g];
+    return STAGE_WANT_OPTS.indexOf(Number(w)) >= 0 ? Number(w) : 5;
+  }
+
+  function setStageWant(g, n) {
+    var v = Number(n);
+    if (STAGE_WANT_OPTS.indexOf(v) < 0) return;
+    if (!state.settings.stageWant) state.settings.stageWant = {};
+    state.settings.stageWant[g] = v;
+    saveState();
+  }
+
+  /* 로드맵·오늘의 학습에서 문제 수를 고르면 오늘 목표량도 같이 맞춘다 */
+  function applyStageWantChoice(g, n) {
+    var v = Number(n);
+    if (STAGE_WANT_OPTS.indexOf(v) < 0) return;
+    setStageWant(g, v);
+    var bumped = false;
+    if (!state.settings.dailyGoal) state.settings.dailyGoal = {};
+    if (goalOf(g) < v) {
+      state.settings.dailyGoal[g] = v;
+      bumped = true;
+    }
+    saveState();
+    renderGoal();
+    renderRoadmap();
+    if ($('tbTodayBox') && $('tbToday') && !$('tbToday').hidden) tbRenderToday();
+    beep('tap');
+    toast('한 번에 ' + v + '문제' + (bumped ? ' · 오늘 목표도 ' + v + '문제로 맞췄어요' : '로 정했어요'));
+  }
+
+  /* Day(단계)를 시작할 때 한 번에 풀 문제를 모은다.
+     - 그 Day가 아직이면: 그 Day 문제 → 다음 Day(같은 과목) 순서로 채움
+     - 이미 끝낸 Day면: 기본은 다음 Day의 새 문제로 이어서, mode==='retry'면 그 Day 문제 그대로
+     - 모자라면 같은 과목의 안 푼 문제 → 오래 전에 푼 문제 순으로 채움 */
+  function stagePlan(g, stageId, want, mode) {
+    var entry = stageEntry(g, stageId);
+    if (!entry) return null;
+    var st = entry.stage, rm = entry.roadmap;
+    var s = state.grades[g];
+    var done = !!s.stages[st.id];
+    var retry = mode === 'retry';
+    /* '다시 풀기'는 그 Day 문제만, 아니면 고른 문제 수만큼 */
+    var wantN = retry ? st.ids.length : (Number(want) || 5);
+    var ids = [];
+    var own = 0;
+    if (!(done && !retry)) {
+      st.ids.forEach(function (id) {
+        if (QMAP[g][id] && ids.indexOf(id) < 0) { ids.push(id); own++; }
+      });
+    }
+    var stages = rm.stages || [];
+    var idx = entry.index;
+    if (typeof idx !== 'number' || idx < 0) {
+      idx = -1;
+      for (var i = 0; i < stages.length; i++) if (stages[i].id === st.id) { idx = i; break; }
+    }
+    var fits = function (id) {
+      return QMAP[g][id] && ids.indexOf(id) < 0 && !cands.some(function (c) { return c.id === id; });
+    };
+    /* 다음 Day들의 문제를 모아 두고, 아직 안 푼 문제를 앞에 세운다 */
+    var cands = [];
+    for (var j = idx + 1; j < stages.length; j++) {
+      (function (stage) {
+        stage.ids.forEach(function (id) {
+          if (!fits(id)) return;
+          var r = s.records[id];
+          cands.push({ id: id, name: stage.name, fresh: !(r && r.attempts) });
+        });
+      })(stages[j]);
+    }
+    var freshC = cands.filter(function (c) { return c.fresh; });
+    var usedC = cands.filter(function (c) { return !c.fresh; });
+    var ordered = freshC.concat(usedC);
+    var nextName = ordered.length ? ordered[0].name : '';
+    var rest = ordered.map(function (c) { return c.id; });
+    /* 같은 로드맵 안에서 다 채우지 못하면: 같은 과목 안 푼 문제 → 오래 전에 푼 문제 */
+    if (ids.length + rest.length < wantN) {
+      var subs = (rm.kind === 'subject')
+        ? [rm.key]
+        : GRADES[g].subjects.map(function (x) { return x.key; });
+      var pool = GRADES[g].questions.filter(function (q) {
+        return subs.indexOf(q.subject) >= 0 && ids.indexOf(q.id) < 0 && rest.indexOf(q.id) < 0;
+      });
+      var fresh = shuffle(pool.filter(function (q) {
+        var r = s.records[q.id];
+        return !r || !r.attempts;
+      }));
+      var old = pool.filter(function (q) {
+        var r = s.records[q.id];
+        return r && r.attempts;
+      });
+      old.sort(function (a, b) {
+        var ra = s.records[a.id] || {}, rb = s.records[b.id] || {};
+        return String(ra.lastAt || '').localeCompare(String(rb.lastAt || ''));
+      });
+      fresh.concat(old).forEach(function (q) {
+        if (ids.length + rest.length >= wantN) return;
+        if (fits(q.id)) rest.push(q.id);
+      });
+    }
+    var extra = rest.slice(0, Math.max(0, wantN - ids.length));
+    return {
+      g: g, stageId: st.id, stageName: st.name, roadmap: rm,
+      ids: ids.concat(extra), own: own, extra: extra.length,
+      want: wantN, done: done, retry: retry,
+      nextName: nextName,
+      startsAt: own ? st.name : (nextName || st.name)
+    };
+  }
+
+  function stagePlanNoteHtml(plan) {
+    if (!plan) return '';
+    var total = plan.ids.length;
+    if (!plan.own) {
+      return (plan.done ? '이미 끝낸 <b>' + escHtml(plan.stageName) + '</b>예요. ' : '') +
+        (plan.nextName ? '다음 <b>' + escHtml(plan.nextName) + '</b>의 새 문제' : '같은 과목의 아직 안 푼 문제') +
+        ' <b>' + total + '개</b>로 이어서 풀어요';
+    }
+    if (plan.extra) {
+      return '<b>' + escHtml(plan.stageName) + '</b> ' + plan.own + '문제 + 이어서 ' + plan.extra +
+        '문제(' + escHtml(plan.nextName || '같은 과목 다른 문제') + '부터) = 총 <b>' + total + '문제</b>';
+    }
+    return '<b>' + escHtml(plan.stageName) + '</b> ' + total + '문제';
+  }
 
   function todayRec(g) {
     var s = state.grades[g];
@@ -6973,6 +7182,19 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
     if (bossAll) note += '<span>👑 보스 <b>' + bossDone + '/' + bossAll + '</b></span>';
     $('roadmapNote').innerHTML = note;
 
+    /* 한 번에 풀 문제 수 — 로드맵에서 바로 고른다 */
+    var wantNow = stageWantOf(g);
+    if ($('roadmapCounts')) {
+      $('roadmapCounts').innerHTML = '<span class="rmc-lab">한 번에</span>' +
+        STAGE_WANT_OPTS.map(function (n) {
+          return '<button type="button" class="rmc-chip' + (n === wantNow ? ' is-on' : '') +
+            '" data-rm-count="' + n + '" role="radio" aria-checked="' + (n === wantNow ? 'true' : 'false') + '">' +
+            n + '문제</button>';
+        }).join('') +
+        '<span class="rmc-hint">Day를 누르면 개념을 보고 ' + wantNow + '문제' +
+        (wantNow > 5 ? '(이 Day + 다음 Day 이어서)' : '') + '를 한 번에 풀어요</span>';
+    }
+
     stages.forEach(function (stage, i) {
       var gk = stage.group || stage.phase;
       if (gk && gk !== group) {
@@ -6995,7 +7217,7 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
       if (stage.boss) badge = '<span class="boss-tag">👑 보스</span>' + badge;
       var metaLine = done
         ? shortDate(rec.completedAt) + ' 완료 · ' + stage.ids.length + '문제'
-        : stage.ids.length + '문제';
+        : stage.ids.length + '문제' + (wantNow > 5 ? ' · 한 번에 ' + wantNow : '');
 
       html +=
         '<button type="button" class="' + cls + '" data-stage="' + stage.id + '"' + (locked ? ' data-locked="1"' : '') + '>' +
@@ -7198,9 +7420,10 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
     var resume = pos && pos.stageId === st.id && pos.idx > 0 && !state.grades[g].stages[st.id];
     if (resume) {
       var sub0 = entry.roadmap.kind === 'subject' ? entry.roadmap.label : '';
-      startQuiz(st.ids, {
+      var rplan = stagePlan(g, st.id, stageWantOf(g), 'auto');
+      startQuiz(rplan ? rplan.ids : st.ids, {
         grade: g,
-        title: (sub0 ? sub0 + ' ' : '') + st.name,
+        title: (sub0 ? sub0 + ' ' : '') + st.name + ' · ' + (rplan ? rplan.ids.length : st.ids.length) + '문제',
         stageId: st.id,
         roadmapKey: entry.roadmap.key,
         subjectKey: entry.roadmap.kind === 'subject' ? entry.roadmap.key : null,
@@ -7716,13 +7939,22 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
     var stageEntryInfo = session.stageId ? stageEntry(g, session.stageId) : null;
     if (stageEntryInfo) {
       stage = stageEntryInfo.stage;
+      /* 10·20문제처럼 다음 Day 문제를 같이 풀었을 때는,
+         이 Day 몫 문제만으로 점수를 매긴다(별점이 부당하게 깎이지 않도록) */
+      var ownIds = stage.ids.filter(function (id) { return session.ids.indexOf(id) >= 0; });
+      var ownOk = 0;
+      ownIds.forEach(function (id) {
+        var oi = session.ids.indexOf(id);
+        if (oi >= 0 && session.answers[oi] === QMAP[g][id].answer) ownOk++;
+      });
+      var stagePct = ownIds.length ? Math.round(ownOk / ownIds.length * 100) : pct;
       var rec = s.stages[stage.id] || { best: 0, last: 0, attempts: 0, completedAt: null, lastAt: null };
       firstStamp = !rec.completedAt;
       rec.attempts++;
-      rec.last = pct;
+      rec.last = stagePct;
       rec.lastAt = new Date().toISOString();
       rec.lastDate = todayKey();
-      if (pct > (rec.best || 0)) rec.best = pct;
+      if (stagePct > (rec.best || 0)) rec.best = stagePct;
       if (!rec.completedAt) rec.completedAt = todayKey();
       s.stages[stage.id] = rec;
       stageRec = rec;
@@ -9093,6 +9325,26 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
     $('briefBack').addEventListener('click', goHome);
     $('briefClose').addEventListener('click', goHome);
     $('briefStart').addEventListener('click', function () { beep('tap'); startBriefQuiz(); });
+    $('briefCountChips').addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('[data-bc-count]') : null;
+      if (c) {
+        var g = briefData ? briefData.grade : state.activeGrade;
+        var n = Number(c.getAttribute('data-bc-count'));
+        beep('tap');
+        briefRetry = false;
+        setStageWant(g, n);
+        if (goalOf(g) < n) { state.settings.dailyGoal[g] = n; saveState(); renderGoal(); }
+        renderBrief();
+        return;
+      }
+      var r = e.target.closest ? e.target.closest('[data-bc-retry]') : null;
+      if (r) { beep('tap'); briefRetry = !briefRetry; renderBrief(); }
+    });
+    $('roadmapCounts').addEventListener('click', function (e) {
+      var c = e.target.closest ? e.target.closest('[data-rm-count]') : null;
+      if (!c) return;
+      applyStageWantChoice(state.activeGrade, Number(c.getAttribute('data-rm-count')));
+    });
     $('briefPrint').addEventListener('click', function () { beep('tap'); printBriefSheet(); });
     $('briefListen').addEventListener('click', function () { briefListen(); });
     $('briefFillOnly').addEventListener('click', function () { beep('tap'); startBriefQuiz(); });
@@ -9991,6 +10243,7 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
 
   /* ---------------- 전 과목 단원 개념 (브리핑 · 사전) ---------------- */
   var briefData = null;
+  var briefRetry = false;
   var ucnSubject = null;
   var ucModalItem = null;
 
@@ -10060,6 +10313,7 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
   function openStageBrief(g, stageId) {
     var entry = stageEntry(g, stageId);
     if (!entry) { toast('단계를 찾지 못했어요.'); return; }
+    briefRetry = false;
     var st = entry.stage;
     var rm = entry.roadmap;
     var items = [];
@@ -10153,6 +10407,46 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
       } else {
         uf.hidden = true;
         if ($('briefStart')) $('briefStart').textContent = '✏️ 문제 풀기 시작!';
+      }
+    }
+
+    /* Day(단계) 브리핑: 한 번에 풀 문제 수(5·10·20)와 이어 풀기 */
+    var cbox = $('briefCountBox');
+    if (cbox) {
+      if (!b.stageId) {
+        cbox.hidden = true;
+      } else {
+        var want = stageWantOf(g);
+        var plan = stagePlan(g, b.stageId, want, briefRetry ? 'retry' : 'auto');
+        if (plan) {
+          b.ids = plan.ids;
+          b.plan = plan;
+          if (b.opts) {
+            var pref = b.opts.subjectKey ? subjTabName(b.opts.subjectKey) + ' ' : '';
+            b.opts.title = pref + plan.startsAt + ' · ' + plan.ids.length + '문제';
+            b.opts.stageId = plan.stageId;
+          }
+          cbox.hidden = false;
+          $('briefCountNote').innerHTML = briefRetry
+            ? '<b>' + escHtml(plan.stageName) + '</b> ' + plan.ids.length + '문제를 그대로 다시 풀어요'
+            : stagePlanNoteHtml(plan);
+          $('briefCountChips').innerHTML = STAGE_WANT_OPTS.map(function (n) {
+            return '<button type="button" class="bc-chip' + (n === want ? ' is-on' : '') +
+              '" data-bc-count="' + n + '" role="radio" aria-checked="' + (n === want ? 'true' : 'false') + '">' +
+              n + '문제</button>';
+          }).join('') + (plan.done
+            ? '<button type="button" class="bc-chip is-retry' + (briefRetry ? ' is-on' : '') +
+              '" data-bc-retry="1" role="switch" aria-checked="' + (briefRetry ? 'true' : 'false') + '">🔁 ' +
+              escHtml(plan.stageName) + '만 다시 풀기</button>'
+            : '');
+          if ($('briefStart')) {
+            $('briefStart').textContent = briefRetry
+              ? '🔁 ' + plan.stageName + ' ' + plan.ids.length + '문제 다시 풀기'
+              : plan.own
+                ? '✏️ ' + plan.ids.length + '문제 풀기 시작!'
+                : '✏️ ' + (plan.nextName || '다음 단계') + ' 새 문제 ' + plan.ids.length + '개 풀기';
+          }
+        }
       }
     }
   }
@@ -10608,7 +10902,13 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
       if (date === todayKey()) toast('📅 오늘 루틴 완료! +5 XP · 🪙 +5');
     }
     saveState();
+    refreshRoutineViews();
+  }
+
+  /* 루틴 목록은 전체 학습 도구와 오늘의 학습 대시보드 두 곳에 있다 */
+  function refreshRoutineViews() {
     renderRoutine();
+    if ($('tbTodayBox') && $('tbToday') && !$('tbToday').hidden) tbRenderToday();
   }
 
   function openRoutineEdit() {
@@ -10637,7 +10937,7 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
     });
     saveState();
     closeRoutineEdit();
-    renderRoutine();
+    refreshRoutineViews();
     toast('✏️ 주간 루틴을 저장했어요!');
   }
 
@@ -10646,7 +10946,7 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
     ROUTINE_ORDER.forEach(function (d) { r.plan[d] = ROUTINE_DEFAULT[d]; });
     saveState();
     closeRoutineEdit();
-    renderRoutine();
+    refreshRoutineViews();
     toast('기본 루틴으로 돌렸어요.');
   }
 
@@ -16194,6 +16494,31 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
     }
   }
 
+  /* 주간 학습 루틴 카드 — 오늘의 학습 대시보드 안에서 바로 보기·바꾸기 */
+  function tbRoutineHtml(g) {
+    var r = routineState();
+    var dates = weekDates();
+    var today = todayKey();
+    var todayDow = String(new Date().getDay());
+    var rows = ROUTINE_ORDER.map(function (d, i) {
+      var date = dates[i];
+      var on = !!r.done[date];
+      var isT = date === today;
+      var dayNum = Number(date.split('-')[2]);
+      return '<button type="button" class="tb-routine-day' + (on ? ' is-done' : '') + (isT ? ' is-today' : '') +
+        '" data-tb-routine="' + date + '" aria-pressed="' + (on ? 'true' : 'false') + '" title="' +
+        escHtml(DAY_LABEL[d] + '요일 · ' + r.plan[d] + (on ? ' · 완료' : '')) + '">' +
+        '<em>' + DAY_LABEL[d] + '</em><b>' + dayNum + '</b>' +
+        '<span>' + escHtml(r.plan[d]) + '</span><u aria-hidden="true">✓</u></button>';
+    }).join('');
+    return '<section class="tb-routine" aria-label="주간 학습 루틴">' +
+      '<header><b>📅 주간 학습 루틴</b>' +
+      '<span class="tb-routine-week">' + routineWeekCount() + ' / 7일</span>' +
+      '<span class="tb-routine-now">오늘(' + DAY_LABEL[todayDow] + ') · ' + escHtml(r.plan[todayDow]) + '</span>' +
+      '<button type="button" class="tb-routine-edit" data-tb-routine-edit="1">✏️ 루틴 바꾸기</button></header>' +
+      '<div class="tb-routine-days">' + rows + '</div></section>';
+  }
+
   function tbRenderToday() {
     var box = $('tbTodayBox');
     if (!box) return;
@@ -16256,6 +16581,7 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
       if (units.length > 3) subUnits += ' 외 ' + (units.length - 3) + '단원';
       var rmDone = rmStamps(g, t.rm.key);
       var rmPct = tbPct(rmDone, t.rm.stages.length);
+      var wantN = stageWantOf(g);
       hero = '<article class="tb-hero" data-subject="' + t.key + '">' +
         '<div class="tb-hero-top">' +
           '<span class="tb-hero-sub">' + inf.emoji + ' ' + escHtml(inf.name) + ' · ' + escHtml(GRADES[g].label) + '</span>' +
@@ -16276,8 +16602,14 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
           '<div class="tb-hero-art">' + cosFaceHTML(null, 'tb-hero-face') +
             '<span class="tb-hero-speech">' + escHtml(tbHeroLine(t)) + '</span></div>' +
         '</div>' +
+        '<div class="tb-counts" role="radiogroup" aria-label="한 번에 풀 문제 수"><em>한 번에</em>' +
+          STAGE_WANT_OPTS.map(function (n) {
+            return '<button type="button" class="tb-count' + (n === wantN ? ' is-on' : '') + '" data-tb-count="' + n +
+              '" role="radio" aria-checked="' + (n === wantN ? 'true' : 'false') + '">' + n + '문제</button>';
+          }).join('') + '</div>' +
         '<div class="tb-hero-acts">' +
-          '<button type="button" class="tb-start" data-tb-start="' + (stage ? stage.id : '') + '">▶ ' + (t.done ? '한 번 더 학습' : '학습 시작') + '</button>' +
+          '<button type="button" class="tb-start" data-tb-start="' + (stage ? stage.id : '') + '">▶ ' +
+            (t.done ? '한 번 더' : '학습 시작') + ' · ' + wantN + '문제</button>' +
           '<button type="button" class="tb-ghost" data-tb-unit="' + t.key + '|' + escHtml(units[0] || '') + '">개념 먼저 보기</button>' +
         '</div></article>';
     }
@@ -16315,7 +16647,8 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
     box.innerHTML = strip +
       '<div class="tb-col-tasks">' + tasksHtml + '</div>' +
       hero +
-      '<div class="tb-side">' + recoHtml + coinHtml + quick + '</div>';
+      '<div class="tb-side">' + recoHtml + coinHtml + quick + '</div>' +
+      tbRoutineHtml(g);
   }
 
   function tbRenderCal() {
@@ -16562,6 +16895,11 @@ body.wx-mode .app{padding-left:14px;padding-right:14px;padding-bottom:96px}
       if (th) { tbTaskIdx = Number(th.getAttribute('data-tb-task')) || 0; beep('tap'); tbRenderToday(); return; }
       var dy = pick('[data-tb-day]');
       if (dy) { tbDaySel = dy.getAttribute('data-tb-day'); beep('tap'); tbRenderToday(); return; }
+      var cn = pick('[data-tb-count]');
+      if (cn) { applyStageWantChoice(state.activeGrade, Number(cn.getAttribute('data-tb-count'))); return; }
+      if (pick('[data-tb-routine-edit]')) { beep('tap'); openRoutineEdit(); return; }
+      var rt = pick('[data-tb-routine]');
+      if (rt) { beep('tap'); toggleRoutineDay(rt.getAttribute('data-tb-routine')); return; }
       var st = pick('[data-tb-start]');
       if (st) {
         var sid = st.getAttribute('data-tb-start');
