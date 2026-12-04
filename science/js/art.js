@@ -1,0 +1,1280 @@
+/* ============================================================
+   과학탐험대 — SVG 실험 장면 라이브러리
+   외부 이미지 없이 장면마다 깔끔한 벡터 그림을 그립니다.
+   각 함수는 <svg viewBox="0 0 320 190"> 안에 들어갈 내부 마크업을 돌려줍니다.
+   ============================================================ */
+(function () {
+  'use strict';
+  var A = window.SCI_ART = window.SCI_ART || {};
+
+  var C = {
+    ink: '#25455A', sub: '#63808F', line: '#BCD8E8',
+    glass: '#EDF9FF', glassS: '#A8D5EC',
+    water: '#7CC6F1', waterD: '#4FAEE3', waterL: '#CFEBFB',
+    ice: '#DEF4FF', iceS: '#8FCDEA',
+    wood: '#EDCC9F', woodD: '#D3A977',
+    leaf: '#4FC08D', leafD: '#2E9C6E', leafL: '#A8E6C8',
+    soil: '#CB9F72', soilD: '#AE855B',
+    sun: '#FFD155', sunD: '#F3B01C',
+    red: '#F2705B', redD: '#D9543F', blue: '#3D86E8', blueD: '#2C69C2',
+    purple: '#8A6BE0', mint: '#41C4B0', mintD: '#2AA695',
+    warm: '#F98E6B', cool: '#63B8F0', gold: '#F2B233',
+    skin: '#FFDCC0', skinD: '#E8B894', hair: '#4A3A33',
+    night: '#263A57', gray: '#8FA4B2', white: '#FFFFFF'
+  };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c];
+    });
+  }
+  function txt(x, y, s, o) {
+    o = o || {};
+    return '<text x="' + x + '" y="' + y + '" font-size="' + (o.fs || 10) + '" font-weight="' + (o.w || 700) +
+      '" fill="' + (o.c || C.sub) + '" text-anchor="' + (o.a || 'middle') + '"' +
+      (o.ls ? ' letter-spacing="' + o.ls + '"' : '') + '>' + esc(s) + '</text>';
+  }
+  function rect(x, y, w, h, f, o) {
+    o = o || {};
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + (o.r == null ? 4 : o.r) +
+      '" fill="' + f + '"' + (o.s ? ' stroke="' + o.s + '" stroke-width="' + (o.sw || 1.6) + '"' : '') +
+      (o.op ? ' opacity="' + o.op + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+  }
+  function circ(cx, cy, r, f, o) {
+    o = o || {};
+    return '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="' + f + '"' +
+      (o.s ? ' stroke="' + o.s + '" stroke-width="' + (o.sw || 1.6) + '"' : '') +
+      (o.op ? ' opacity="' + o.op + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+  }
+  function ell(cx, cy, rx, ry, f, o) {
+    o = o || {};
+    return '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="' + f +
+      '"' + (o.s ? ' stroke="' + o.s + '" stroke-width="' + (o.sw || 1.6) + '"' : '') +
+      (o.op ? ' opacity="' + o.op + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+  }
+  function pth(d, f, o) {
+    o = o || {};
+    return '<path d="' + d + '" fill="' + f + '"' + (o.s ? ' stroke="' + o.s + '" stroke-width="' + (o.sw || 1.6) + '"' : '') +
+      (o.lc ? ' stroke-linecap="round"' : '') + (o.lj ? ' stroke-linejoin="round"' : '') +
+      (o.op ? ' opacity="' + o.op + '"' : '') + (o.cls ? ' class="' + o.cls + '"' : '') + '/>';
+  }
+  function line(x1, y1, x2, y2, s, o) {
+    o = o || {};
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + (s || C.line) +
+      '" stroke-width="' + (o.sw || 2) + '"' + (o.lc ? ' stroke-linecap="round"' : '') +
+      (o.d ? ' stroke-dasharray="' + o.d + '"' : '') + (o.op ? ' opacity="' + o.op + '"' : '') + '/>';
+  }
+  function arrow(x1, y1, x2, y2, s, o) {
+    o = o || {};
+    var ang = Math.atan2(y2 - y1, x2 - x1), len = 7;
+    var hx = x2 - Math.cos(ang) * len, hy = y2 - Math.sin(ang) * len;
+    var p1x = hx + Math.cos(ang + 1.9) * len, p1y = hy + Math.sin(ang + 1.9) * len;
+    var p2x = hx + Math.cos(ang - 1.9) * len, p2y = hy + Math.sin(ang - 1.9) * len;
+    return line(x1, y1, x2 - Math.cos(ang) * len * 0.6, y2 - Math.sin(ang) * len * 0.6, s, o) +
+      pth('M' + x2 + ' ' + y2 + 'L' + p1x.toFixed(1) + ' ' + p1y.toFixed(1) + 'L' + p2x.toFixed(1) + ' ' + p2y.toFixed(1) + 'Z', s,
+        o.op ? { op: o.op } : null);
+  }
+  function ground(y, color) {
+    y = y || 150;
+    return rect(0, y, 320, 190 - y, color || '#E6F3EC', { r: 0 }) +
+      line(0, y + 1, 320, y + 1, '#CBE5D8', { sw: 2 });
+  }
+  function glassCup(x, y, w, h, waterH, o) {
+    o = o || {};
+    var wr = w - 7, wh = Math.max(0, Math.min(h - 8, waterH));
+    var s = '';
+    s += pth('M' + x + ' ' + y + ' L' + (x + w) + ' ' + y + ' L' + (x + w - 5) + ' ' + (y + h) +
+      ' L' + (x + 5) + ' ' + (y + h) + ' Z', C.glass, { s: C.glassS, sw: 1.8, lj: 1 });
+    if (wh > 0) {
+      s += pth('M' + (x + 3.2) + ' ' + (y + 4) + ' L' + (x + wr + 0.8) + ' ' + (y + 4) + ' L' + (x + wr - 1.8) + ' ' + (y + 4 + wh) +
+        ' L' + (x + 5) + ' ' + (y + 4 + wh) + ' Z', o.color || C.water, { op: 0.95 });
+      s += ell(x + w / 2, y + 4 + wh, wr / 2 - 1.5, 2.4, o.colorL || C.waterL, { op: .9 });
+    }
+    s += line(x + 4, y + 3, x + w - 4, y + 3, C.glassS, { sw: 2.4, lc: 1 });
+    return s;
+  }
+  function starShape(x, y, r, color, op) {
+    return pth('M' + x + ' ' + (y - r) + 'Q' + (x + r * .2) + ' ' + (y - r * .2) + ' ' + (x + r) + ' ' + y +
+      'Q' + (x + r * .2) + ' ' + (y + r * .2) + ' ' + x + ' ' + (y + r) +
+      'Q' + (x - r * .2) + ' ' + (y + r * .2) + ' ' + (x - r) + ' ' + y +
+      'Q' + (x - r * .2) + ' ' + (y - r * .2) + ' ' + x + ' ' + (y - r) + 'Z', color || C.gold, { op: op == null ? 1 : op });
+  }
+
+  /* ---------- 공용 그림 ---------- */
+  function hand(x, y, s, rot) {
+    s = s || 1;
+    var g = '<g transform="translate(' + x + ',' + y + ') rotate(' + (rot || 0) + ') scale(' + s + ')">';
+    g += rect(-19, -20, 38, 28, C.skin, { r: 11, s: C.skinD, sw: 1.2 });
+    g += rect(-17, 2, 9, 23, C.skin, { r: 4.5, s: C.skinD, sw: 1 });
+    g += rect(-5.5, 4, 9, 25, C.skin, { r: 4.5, s: C.skinD, sw: 1 });
+    g += rect(6.5, 3, 9, 23, C.skin, { r: 4.5, s: C.skinD, sw: 1 });
+    g += rect(16.5, -1, 8.5, 20, C.skin, { r: 4.2, s: C.skinD, sw: 1 });
+    g += pth('M-19 -8 q-13 5 -9 18 q3 8 11 4', C.skin, { s: C.skinD, sw: 1.1 });
+    g += '</g>';
+    return g;
+  }
+  function ear(x, y, s) {
+    s = s || 1;
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      ell(0, 0, 12, 17, C.skin, { s: C.skinD, sw: 1.6 }) +
+      pth('M-2 -7 q9 1 9 9 q0 8 -9 8', 'none', { s: C.skinD, sw: 2, lc: 1 }) +
+      pth('M-1 10 q-5 2 -4 6 q2 4 6 2', 'none', { s: C.skinD, sw: 1.6, lc: 1 }) + '</g>';
+  }
+  function cloud(x, y, s) {
+    s = s || 1;
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      pth('M-26 8 q-2 -9 8 -11 q3 -10 14 -7 q8 -5 14 3 q11 0 10 9 q0 6 -7 6 H-19 q-7 0 -7 -6z', '#DCEBF5', { s: '#B9CFDB', sw: 1.4 }) + '</g>';
+  }
+  function fish(x, y, s, color) {
+    s = s || 1;
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      pth('M-12 0 q12 -11 26 0 q-14 11 -26 0z', color || '#F2A65A', { s: '#D9822B', sw: 1.2 }) +
+      pth('M12 0 l9 -7 l0 14z', color || '#F2A65A', { s: '#D9822B', sw: 1.2 }) +
+      circ(-6, -1.5, 1.7, C.ink) + '</g>';
+  }
+  function frog(x, y, s) {
+    s = s || 1;
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      ell(0, 4, 15, 10, '#6FC96F', { s: '#4E9E4E', sw: 1.3 }) +
+      circ(-7, -6, 5.4, '#6FC96F', { s: '#4E9E4E', sw: 1.2 }) +
+      circ(7, -6, 5.4, '#6FC96F', { s: '#4E9E4E', sw: 1.2 }) +
+      circ(-7, -6, 2.4, C.white) + circ(7, -6, 2.4, C.white) +
+      circ(-7, -6, 1.2, C.ink) + circ(7, -6, 1.2, C.ink) +
+      pth('M-14 10 q-6 4 -2 7 M14 10 q6 4 2 7', 'none', { s: '#4E9E4E', sw: 2.4, lc: 1 }) + '</g>';
+  }
+  function barMagnet(x, y, w, h, o) {
+    o = o || {};
+    var lc = o.left || C.blue, rc = o.right || C.red;
+    var s = '';
+    s += rect(x, y, w / 2, h, lc, { r: 4 });
+    s += rect(x + w / 2, y, w / 2, h, rc, { r: 4 });
+    s += rect(x + w / 2 - 2.5, y, 5, h, '#FFFFFF', { op: .22 });
+    s += txt(x + w * .17, y + h * .69, o.flip ? 'S' : 'N', { fs: 12, c: '#fff', w: 900 });
+    s += txt(x + w * .83, y + h * .69, o.flip ? 'N' : 'S', { fs: 12, c: '#fff', w: 900 });
+    return s;
+  }
+  function jar(x, y, w, h, fill) {
+    var s = '';
+    s += rect(x, y + 12, w, h - 12, fill || '#F4FCFF', { r: 9, s: C.glassS, sw: 1.8 });
+    s += rect(x + w / 2 - 10, y + 1, 20, 13, fill || '#F4FCFF', { s: C.glassS, sw: 1.8, r: 3 });
+    s += rect(x + w / 2 - 14, y - 7, 28, 9, '#DCEBF5', { r: 3, s: '#B9CFDB', sw: 1.1 });
+    s += line(x + 4, y + 14, x + w - 4, y + 14, '#D6E9F4', { sw: 1.4 });
+    return s;
+  }
+  function brickWall(x, y, w, h) {
+    var s = rect(x, y, w, h, '#D7E2E9', { r: 2, s: '#B9C9D4', sw: 1.2 });
+    for (var r = 1; r * 16 < h; r++) {
+      s += line(x, y + r * 16, x + w, y + r * 16, '#C2D1DB', { sw: 1 });
+      for (var k = 0; k < 2; k++) {
+        var bx = x + (r % 2 ? w * .5 : w * .25) + k * w * .5;
+        if (bx < x + w - 4) s += line(bx, y + (r - 1) * 16, bx, y + r * 16, '#C2D1DB', { sw: 1 });
+      }
+    }
+    return s;
+  }
+  function thermometer(x, y, h, pct, color, label) {
+    var s = '';
+    s += rect(x - 5, y, 10, h, '#FFFFFF', { r: 5, s: '#B3CBD8', sw: 1.4 });
+    s += circ(x, y + h + 7, 9, color, { s: '#93A6B2', sw: 1.1 });
+    s += rect(x - 2.4, y + h - (h - 16) * pct, 4.8, (h - 16) * pct + 4, color, { r: 2.4 });
+    for (var i = 1; i < 6; i++) s += line(x + 6.5, y + i * (h / 6), x + 10.5, y + i * (h / 6), '#B3CBD8', { sw: 1 });
+    if (label) s += txt(x, y - 8, label, { fs: 9.5, c: C.ink });
+    return s;
+  }
+  function paperclip(x, y, s, rot) {
+    s = s || 1;
+    return '<g transform="translate(' + x + ',' + y + ') rotate(' + (rot || 0) + ') scale(' + s + ')">' +
+      pth('M-7 6 v-11 a5 5 0 0 1 10 0 v9 a3 3 0 0 1-6 0 v-7', 'none', { s: '#8FA9BC', sw: 2.4, lc: 1 }) + '</g>';
+  }
+  function tori(x, y, s, mood) {
+    s = s || 1;
+    var g = '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">';
+    g += ell(0, 26, 18, 4, '#2E5D54', { op: .18 });
+    g += circ(0, 8, 20, C.mint, { s: C.mintD, sw: 2 });
+    g += pth('M0 -12 q-7 -12 2 -18 q2 8 9 9 q-3 7 -11 9z', C.leafD);
+    g += circ(2, -28, 2.4, C.leaf);
+    g += circ(0, 6, 12, '#DFFBF4', { op: .95 });
+    g += circ(-6.5, 5, 6, '#FFFFFF');
+    g += circ(6.5, 5, 6, '#FFFFFF');
+    if (mood === 'cheer') {
+      g += pth('M-9 4 q2.6 -3.4 5.2 0', 'none', { s: C.ink, sw: 2, lc: 1 });
+      g += pth('M3.8 4 q2.6 -3.4 5.2 0', 'none', { s: C.ink, sw: 2, lc: 1 });
+    } else {
+      g += circ(-6.2, 5.4, 2.9, C.ink);
+      g += circ(6.8, 5.4, 2.9, C.ink);
+      g += circ(-5.2, 4.2, 1, '#fff');
+      g += circ(7.8, 4.2, 1, '#fff');
+    }
+    g += pth('M-3.4 11 q3.4 3.4 6.8 0', 'none', { s: C.ink, sw: 1.8, lc: 1 });
+    g += circ(-11, 11, 2.6, '#FFB8C6', { op: .7 });
+    g += circ(11, 11, 2.6, '#FFB8C6', { op: .7 });
+    g += '</g>';
+    return g;
+  }
+
+  /* ============================================================
+     1. 물질의 상태
+     ============================================================ */
+  A.states = function (v) {
+    var s = '';
+    if (v === 'intro') {
+      s += ground(152);
+      s += ell(62, 152, 34, 6, '#CFE3D9');
+      s += rect(42, 112, 42, 38, C.ice, { r: 8, s: C.iceS, sw: 2 });
+      s += pth('M50 122 l10 -4', 'none', { s: '#FFFFFF', sw: 3, lc: 1, op: .9 });
+      s += glassCup(134, 96, 46, 54, 34);
+      s += ell(238, 74, 27, 33, '#A8E3D2', { s: '#75CBB5', sw: 2 });
+      s += pth('M232 100 l6 7 l6 -7', '#75CBB5');
+      s += pth('M238 108 q10 14 -2 24 q-8 6 -3 12', 'none', { s: '#8FAE9F', sw: 1.6, lc: 1 });
+      s += txt(62, 172, '고체', { fs: 11, c: C.ink });
+      s += txt(157, 172, '액체', { fs: 11, c: C.ink });
+      s += txt(238, 172, '기체', { fs: 11, c: C.ink });
+      s += tori(292, 114, .9);
+    } else if (v === 'solid') {
+      s += ground(154);
+      s += rect(106, 80, 108, 70, C.ice, { r: 10, s: C.iceS, sw: 2.4 });
+      s += pth('M116 90 l26 -6 M116 106 h20 M116 122 l14 -4', 'none', { s: '#FFFFFF', sw: 3.2, lc: 1, op: .85 });
+      s += rect(102, 76, 116, 78, 'none', { r: 12, s: '#7FBEDC', sw: 1.4, op: .7 });
+      s += hand(160, 54, 1.02, 0);
+      s += arrow(232, 62, 232, 92, C.red, { sw: 2.4 });
+      s += txt(240, 104, '꾹', { fs: 11, c: C.redD, a: 'start' });
+      s += txt(246, 74, '', {});
+      s += txt(160, 172, '눌러도 모양과 부피가 그대로예요', { fs: 10, c: C.ink });
+      s += txt(160, 60, '', {});
+    } else if (v === 'liquid') {
+      s += ground(154);
+      s += glassCup(36, 88, 46, 62, 44);
+      s += pth('M86 96 q30 6 46 18', 'none', { s: C.waterD, sw: 7, lc: 1, op: .85 });
+      s += ell(126, 118, 3, 4, C.waterD, { op: .9 });
+      s += ell(134, 124, 2.4, 3.2, C.waterD, { op: .8 });
+      s += pth('M160 112 h98 v30 q0 8 -8 8 h-82 q-8 0 -8 -8z', C.glass, { s: C.glassS, sw: 1.8, lj: 1 });
+      s += pth('M164 124 h90 v18 q0 6 -6 6 h-78 q-6 0 -6 -6z', C.water);
+      s += ell(209, 124, 44, 2.6, C.waterL, { op: .9 });
+      s += txt(59, 172, '모양은 변해요', { fs: 9.6, c: C.red });
+      s += txt(209, 172, '부피는 그대로', { fs: 9.6, c: C.blueD });
+      s += circ(139, 100, 11, '#FFFFFF', { s: C.line, sw: 1.2 });
+      s += txt(139, 104, '=', { fs: 12, c: C.sub, w: 900 });
+    } else if (v === 'gas') {
+      s += ground(154);
+      s += ell(108, 150, 26, 5, '#CFE3D9');
+      s += ell(108, 84, 40, 46, '#A8E3D2', { s: '#6FC7B2', sw: 2.4, cls: 'fx-balloon' });
+      s += pth('M100 128 l8 9 l8 -9', '#6FC7B2');
+      s += pth('M108 137 q12 16 -2 24', 'none', { s: '#93B3A6', sw: 1.6, lc: 1 });
+      s += arrow(150, 72, 178, 58, C.mintD, { sw: 1.8 });
+      s += arrow(150, 96, 178, 108, C.mintD, { sw: 1.8 });
+      s += arrow(66, 70, 40, 56, C.mintD, { sw: 1.8 });
+      s += arrow(66, 96, 40, 110, C.mintD, { sw: 1.8 });
+      s += txt(108, 26, '기체', { fs: 10.5, c: C.ink });
+      s += rect(198, 88, 90, 58, '#F7FCFF', { r: 9, s: C.glassS, sw: 1.8 });
+      for (var i = 0; i < 15; i++) {
+        var gx = 208 + (i % 5) * 16 + (i > 9 ? 8 : 0), gy = 100 + Math.floor(i / 5) * 16;
+        s += circ(gx, gy, 2, C.mintD, { op: .55, cls: 'fx-dot' });
+      }
+      s += txt(243, 166, '빈 공간을 가득 채워요', { fs: 9, c: C.ink });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     2. 자석의 이용
+     ============================================================ */
+  A.magnet = function (v) {
+    var s = '';
+    if (v === 'attract') {
+      s += ground(152);
+      s += '<g transform="rotate(-7 152 96)">' + barMagnet(100, 82, 104, 30) + '</g>';
+      s += paperclip(86, 66, .9, -22);
+      s += paperclip(106, 56, .85, 8);
+      s += paperclip(206, 62, .9, 24);
+      s += paperclip(224, 84, .85, -8);
+      s += txt(152, 48, '철 클립만 붙어요', { fs: 10, c: C.blueD });
+      s += rect(30, 138, 48, 5, C.wood, { r: 2.5 });
+      s += rect(38, 124, 32, 14, '#DCC9A9', { r: 3, s: '#C2AC8A', sw: 1 });
+      s += pth('M76 128 l12 6', C.woodD);
+      s += glassCup(238, 124, 30, 22, 12);
+      s += txt(160, 180, '나무·유리는 붙지 않아요', { fs: 9.2, c: C.sub });
+    } else if (v === 'poles') {
+      s += txt(160, 28, '같은 극 → 서로 밀어내요', { fs: 10.2, c: C.redD });
+      s += barMagnet(52, 42, 78, 26, { flip: true });
+      s += barMagnet(190, 42, 78, 26);
+      s += arrow(136, 36, 108, 36, C.red, { sw: 2 });
+      s += arrow(184, 36, 212, 36, C.red, { sw: 2 });
+      s += txt(160, 100, '다른 극 → 서로 끌어당겨요', { fs: 10.2, c: C.blueD });
+      s += barMagnet(52, 114, 78, 26);
+      s += barMagnet(190, 114, 78, 26, { right: C.red, left: C.red });
+      s += arrow(122, 156, 146, 156, C.blueD, { sw: 2 });
+      s += arrow(198, 156, 174, 156, C.blueD, { sw: 2 });
+      s += txt(160, 182, 'N극과 S극이 마주 봐요', { fs: 9, c: C.sub });
+    } else if (v === 'magnetize') {
+      s += ground(158);
+      s += barMagnet(64, 46, 92, 24);
+      s += arrow(104, 82, 152, 82, C.blueD, { sw: 2.2 });
+      s += txt(128, 100, '한 방향으로 문질러요', { fs: 9, c: C.sub });
+      s += pth('M96 118 h126 l14 8 l-14 8 H96z', '#C3CED6', { s: '#96A9B5', sw: 1.6, lj: 1 });
+      s += txt(158, 133, '못', { fs: 9, c: '#4A5C68' });
+      s += txt(90, 112, 'S', { fs: 10.5, c: C.redD, a: 'end' });
+      s += txt(234, 112, 'N', { fs: 10.5, c: C.blueD, a: 'start' });
+      s += paperclip(240, 130, 1, 90);
+      s += paperclip(240, 143, .9, 90);
+      s += txt(160, 178, '못이 자석이 되었어요', { fs: 10, c: C.blueD });
+    } else if (v === 'gap') {
+      s += rect(38, 76, 244, 9, '#FFFDF7', { r: 3, s: '#E0D6C2', sw: 1.5 });
+      s += txt(286, 72, '종이', { fs: 9, c: C.sub, a: 'end' });
+      s += barMagnet(118, 106, 84, 26);
+      s += paperclip(160, 56, 1, 0);
+      s += arrow(188, 56, 218, 56, C.blueD, { sw: 1.6, d: '3 3' });
+      s += pth('M126 106 q34 -34 68 0', 'none', { s: C.blue, sw: 1.4, d: '4 4', op: .75 });
+      s += pth('M138 106 q22 -22 44 0', 'none', { s: C.blue, sw: 1.4, d: '4 4', op: .75 });
+      s += txt(160, 148, '자석의 힘이 종이를 지나요', { fs: 9.5, c: C.ink });
+      s += txt(160, 176, '종이 위 클립이 따라와요', { fs: 9.5, c: C.blueD });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     3. 소리의 성질
+     ============================================================ */
+  function drum(x, y, w, h) {
+    var s = '';
+    s += pth('M' + x + ' ' + y + ' h' + w + ' v' + (h - 14) + ' q0 14 -' + (w / 2) + ' 14 q-' + (w / 2) + ' 0 -' + (w / 2) + ' -14z', '#F0C98A', { s: '#D8A967', sw: 1.6, lj: 1 });
+    s += pth('M' + x + ' ' + y + ' h' + w, 'none', { s: '#C98F4E', sw: 3 });
+    s += ell(x + w / 2, y, w / 2, 7, '#FFF4E0', { s: '#D8A967', sw: 2 });
+    s += line(x + 8, y + 12, x + 8, y + h - 16, '#D8A967', { sw: 1.4 });
+    s += line(x + w - 8, y + 12, x + w - 8, y + h - 16, '#D8A967', { sw: 1.4 });
+    return s;
+  }
+  A.sound = function (v) {
+    var s = '';
+    if (v === 'drum') {
+      s += ground(156);
+      s += drum(96, 88, 128, 54);
+      s += line(196, 34, 146, 78, C.wood, { sw: 4, lc: 1 });
+      s += circ(200, 32, 4, C.woodD);
+      s += pth('M78 96 q-12 12 0 24', 'none', { s: C.mintD, sw: 2, lc: 1 });
+      s += pth('M62 88 q-18 20 0 40', 'none', { s: C.mintD, sw: 2, lc: 1, op: .6 });
+      s += pth('M242 96 q12 12 0 24', 'none', { s: C.mintD, sw: 2, lc: 1 });
+      s += pth('M258 88 q18 20 0 40', 'none', { s: C.mintD, sw: 2, lc: 1, op: .6 });
+      s += txt(160, 174, '쿵! 소리가 나요', { fs: 11, c: C.ink });
+    } else if (v === 'rice') {
+      s += ground(156);
+      s += drum(96, 100, 128, 50);
+      s += line(196, 40, 146, 90, C.wood, { sw: 4, lc: 1 });
+      s += ell(140, 92, 5, 3, '#FFFFFF', { s: '#D9CBB4', sw: 1, cls: 'fx-rice' });
+      s += ell(160, 84, 5, 3, '#FFFFFF', { s: '#D9CBB4', sw: 1, cls: 'fx-rice2' });
+      s += ell(178, 90, 5, 3, '#FFFFFF', { s: '#D9CBB4', sw: 1, cls: 'fx-rice3' });
+      s += ell(150, 70, 5, 3, '#FFFFFF', { s: '#D9CBB4', sw: 1, cls: 'fx-rice2' });
+      s += txt(160, 172, '쌀알이 펄쩍!', { fs: 11, c: C.ink });
+      s += txt(252, 58, '북의 떨림', { fs: 9, c: C.mintD });
+      s += line(214, 62, 186, 88, C.mintD, { sw: 1, d: '3 3' });
+    } else if (v === 'travel') {
+      s += rect(24, 72, 54, 66, '#4A5C68', { r: 9 });
+      s += circ(51, 94, 13, '#8FA9BC');
+      s += circ(51, 94, 5, '#3A4A54');
+      s += circ(51, 120, 8, '#8FA9BC');
+      s += pth('M86 90 q16 10 0 20', 'none', { s: C.mintD, sw: 2.2, lc: 1 });
+      s += pth('M94 80 q30 20 0 40', 'none', { s: C.mintD, sw: 2.2, lc: 1, op: .75 });
+      s += pth('M102 70 q44 30 0 60', 'none', { s: C.mintD, sw: 2.2, lc: 1, op: .5 });
+      for (var i = 0; i < 8; i++) s += circ(122 + i * 13, 94 + (i % 2 ? 14 : -8), 2.2, C.mintD, { op: .4 });
+      s += txt(146, 50, '공기가 떨려요', { fs: 9, c: C.mintD });
+      s += ear(248, 96, 1.25);
+      s += txt(248, 130, '귀', { fs: 9, c: C.sub });
+      s += txt(160, 174, '소리가 귀까지 전달돼요', { fs: 10, c: C.ink });
+    } else if (v === 'pitch') {
+      s += line(108, 34, 108, 152, C.line, { sw: 1, d: '4 4' });
+      s += drum(24, 86, 62, 40);
+      s += line(88, 50, 60, 78, C.wood, { sw: 3, lc: 1 });
+      s += pth('M14 88 q-8 12 0 24', 'none', { s: C.mintD, sw: 2, lc: 1 });
+      s += pth('M6 80 q-12 20 0 40', 'none', { s: C.mintD, sw: 2, lc: 1, op: .55 });
+      s += txt(55, 152, '세게 치면 큰 소리', { fs: 9.2, c: C.ink });
+      s += rect(146, 62, 7, 78, C.wood, { r: 3 });
+      s += rect(272, 62, 7, 78, C.wood, { r: 3 });
+      s += line(153, 84, 272, 84, '#CBD8E1', { sw: 4, lc: 1 });
+      s += line(153, 108, 272, 108, '#7C8F9C', { sw: 4, lc: 1 });
+      s += line(153, 84, 272, 84, C.red, { sw: 1.4, lc: 1, d: '5 4' });
+      s += arrow(211, 82, 211, 68, C.red, { sw: 1.4 });
+      s += txt(216, 58, '팽팽', { fs: 9, c: C.redD });
+      s += txt(212, 152, '팽팽하면 높은 소리', { fs: 9.2, c: C.ink });
+      s += txt(212, 168, '느슨하면 낮은 소리', { fs: 9, c: C.sub });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     4. 동물의 한살이 (배추흰나비)
+     ============================================================ */
+  function leaf(x, y, s, rot) {
+    s = s || 1;
+    return '<g transform="translate(' + x + ',' + y + ') rotate(' + (rot || 0) + ') scale(' + s + ')">' +
+      pth('M0 0 q26 -18 52 0 q-26 18 -52 0z', C.leaf, { s: C.leafD, sw: 1.6 }) +
+      pth('M2 0 h48', 'none', { s: C.leafD, sw: 1.4, lc: 1 }) +
+      pth('M14 0 l8 -7 M26 0 l8 -7 M20 0 l8 7 M32 0 l8 7', 'none', { s: C.leafD, sw: 1, op: .6 }) + '</g>';
+  }
+  A.butterfly = function (v) {
+    var s = '';
+    if (v === 'egg') {
+      s += ground(158);
+      s += pth('M0 152 q40 -32 96 -24 q-14 -30 18 -44 q22 -10 44 6', 'none', { s: C.leafD, sw: 3, lc: 1 });
+      s += leaf(112, 98, 1.5, -8);
+      s += ell(146, 86, 2.6, 3.4, '#F6E27A', { s: '#D8BE45', sw: 1 });
+      s += ell(152, 82, 2.6, 3.4, '#F6E27A', { s: '#D8BE45', sw: 1 });
+      s += ell(149, 92, 2.6, 3.4, '#F6E27A', { s: '#D8BE45', sw: 1 });
+      s += circ(212, 72, 27, '#FFFFFF', { s: '#9EC6D8', sw: 2, op: .92 });
+      s += line(230, 90, 246, 108, '#9EC6D8', { sw: 4, lc: 1 });
+      s += ell(206, 66, 3.4, 4.4, '#F6E27A', { s: '#D8BE45', sw: 1 });
+      s += ell(216, 62, 3.4, 4.4, '#F6E27A', { s: '#D8BE45', sw: 1 });
+      s += ell(212, 78, 3.4, 4.4, '#F6E27A', { s: '#D8BE45', sw: 1 });
+      s += line(186, 58, 196, 62, C.sub, { sw: 1, d: '3 3' });
+      s += txt(176, 52, '알', { fs: 9.5, c: C.sub, a: 'end' });
+      s += txt(160, 176, '배추 잎에 붙은 작은 알', { fs: 10, c: C.ink });
+    } else if (v === 'larva') {
+      s += ground(158);
+      s += leaf(88, 122, 1.95, 4);
+      s += circ(126, 103, 2.5, '#2E7A56', { op: .4 }) + circ(146, 97, 2, '#2E7A56', { op: .4 });
+      var cx = 118;
+      s += pth('M' + (cx - 30) + ' 112 q14 -18 30 -6 q16 -12 30 4', 'none', { s: C.leafD, sw: 3.2, lc: 1 });
+      for (var i = 0; i < 6; i++) {
+        s += circ(cx - 26 + i * 10, 108 - (i % 2) * 2, 7, '#B7DFA0', { s: '#8CBF72', sw: 1.2 });
+      }
+      s += circ(cx - 32, 108, 8, '#C8E9B2', { s: '#8CBF72', sw: 1.2 });
+      s += circ(cx - 35, 106, 1.4, C.ink);
+      s += circ(cx - 35, 112, 1.4, '#F2A6A6');
+      s += pth('M' + (cx + 20) + ' 100 l8 -6 M' + (cx + 20) + ' 114 l8 6', 'none', { s: '#8CBF72', sw: 1.2 });
+      s += txt(160, 176, '애벌레는 잎을 먹고 자라요', { fs: 10, c: C.ink });
+      s += txt(244, 80, '허물을 벗으며 쑥쑥', { fs: 9, c: C.leafD });
+      s += arrow(244, 86, 236, 102, C.leafD, { sw: 1.2 });
+    } else if (v === 'pupa') {
+      s += ground(158);
+      s += pth('M72 22 q28 42 42 72 M212 20 q-12 36 4 64', 'none', { s: C.woodD, sw: 3, lc: 1 });
+      s += line(72, 40, 212, 32, C.wood, { sw: 4, lc: 1 });
+      s += line(162, 32, 162, 54, '#8FA9BC', { sw: 1.4 });
+      s += pth('M162 54 q-18 14 -12 40 q6 26 12 30 q6 -4 12 -30 q6 -26 -12 -40z', '#9FCB8C', { s: '#79AE68', sw: 1.8, lj: 1 });
+      s += line(156, 72, 168, 72, '#79AE68', { sw: 1.2, op: .7 });
+      s += line(155, 88, 169, 88, '#79AE68', { sw: 1.2, op: .7 });
+      s += line(156, 102, 168, 102, '#79AE68', { sw: 1.2, op: .7 });
+      s += txt(160, 176, '번데기 속에서 큰 변화가 일어나요', { fs: 10, c: C.ink });
+      s += txt(232, 104, '움직이지 않아요', { fs: 9, c: C.sub });
+      s += line(222, 100, 176, 90, C.sub, { sw: 1, d: '3 3' });
+    } else if (v === 'adult') {
+      s += ground(158);
+      s += pth('M150 128 q-10 -22 12 -30', 'none', { s: C.leafD, sw: 1.4, lc: 1 });
+      s += pth('M196 132 q8 -20 -8 -28', 'none', { s: C.leafD, sw: 1.4, lc: 1 });
+      s += '<g transform="translate(160,80)">';
+      s += pth('M0 -4 q-30 -30 -44 -12 q-12 16 6 28 q14 8 38 -4z', '#FFF6E2', { s: '#E4C98E', sw: 1.6 });
+      s += pth('M0 -4 q30 -30 44 -12 q12 16 -6 28 q-14 8 -38 -4z', '#FFF6E2', { s: '#E4C98E', sw: 1.6 });
+      s += pth('M0 0 q-26 4 -34 22 q-6 14 10 12 q14 -2 24 -18z', '#FFE9B8', { s: '#E4C98E', sw: 1.6 });
+      s += pth('M0 0 q26 4 34 22 q6 14 -10 12 q-14 -2 -24 -18z', '#FFE9B8', { s: '#E4C98E', sw: 1.6 });
+      s += circ(-28, -14, 5, '#F2A65A', { op: .9 });
+      s += circ(28, -14, 5, '#F2A65A', { op: .9 });
+      s += ell(0, 4, 4.4, 16, '#5B4636');
+      s += circ(0, -12, 5, '#5B4636');
+      s += pth('M0 -16 q-8 -14 -14 -18 M0 -16 q8 -14 14 -18', 'none', { s: '#5B4636', sw: 1.2, lc: 1 });
+      s += circ(-15, -34, 1.6, '#5B4636');
+      s += circ(15, -34, 1.6, '#5B4636');
+      s += '</g>';
+      s += starShape(226, 60, 7, C.gold, .9);
+      s += starShape(94, 54, 6, C.gold, .8);
+      s += txt(160, 176, '어른벌레가 되었어요', { fs: 10, c: C.ink });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     5. 지층과 화석
+     ============================================================ */
+  A.strata = function (v) {
+    var s = '';
+    if (v === 'layers' || v === 'order') {
+      s += rect(0, 24, 320, 30, '#DFF3FF', { r: 0 });
+      s += circ(276, 38, 14, C.sun);
+      s += pth('M0 64 q60 -6 110 4 q60 12 120 2 q50 -8 90 0 v120 H0z', '#EAF6EF', {});
+      s += rect(52, 62, 216, 104, C.soil, { r: 2 });
+      var bands = [
+        { y: 62, h: 22, c: '#E6C9A2' },
+        { y: 84, h: 26, c: '#CFA473' },
+        { y: 110, h: 24, c: '#B98B5C' },
+        { y: 134, h: 32, c: '#A6784D' }
+      ];
+      bands.forEach(function (b, i) {
+        s += rect(52, b.y, 216, b.h, b.c);
+        for (var k = 0; k < 7; k++) {
+          s += circ(66 + k * 32 + (i % 2) * 9, b.y + b.h * .55, 1.6 + (k % 3), '#00000018');
+        }
+      });
+      s += line(52, 62, 52, 166, '#8A6540', { sw: 2 });
+      s += line(268, 62, 268, 166, '#8A6540', { sw: 2 });
+      s += txt(160, 50, '강가 절벽', { fs: 9, c: C.sub });
+      if (v === 'order') {
+        s += arrow(288, 70, 288, 154, C.blueD, { sw: 2 });
+        s += txt(284, 62, '아래로', { fs: 8.5, c: C.blueD, a: 'end' });
+        s += circ(38, 146, 9, C.blueD);
+        s += txt(38, 149.5, '1', { fs: 10, c: '#fff', w: 900 });
+        s += circ(38, 120, 9, C.blue, { op: .82 });
+        s += txt(38, 123.5, '2', { fs: 10, c: '#fff', w: 900 });
+        s += circ(38, 96, 9, C.blue, { op: .62 });
+        s += txt(38, 99.5, '3', { fs: 10, c: '#fff', w: 900 });
+        s += circ(38, 72, 9, C.blue, { op: .42 });
+        s += txt(38, 75.5, '4', { fs: 10, c: '#fff', w: 900 });
+        s += txt(160, 182, '맨 아래층이 가장 먼저 쌓였어요', { fs: 9, c: C.ink });
+      } else {
+        s += txt(160, 182, '자갈·모래·진흙이 층층이', { fs: 9, c: C.ink });
+      }
+    } else if (v === 'fossil') {
+      s += ground(160);
+      s += pth('M28 112 q30 -18 62 -4 l6 46 H28z', '#C9A176', { s: '#A9814F', sw: 1.6, lj: 1 });
+      s += pth('M160 108 q34 -14 68 2 l-8 48 H160z', '#C9A176', { s: '#A9814F', sw: 1.6, lj: 1 });
+      s += pth('M96 112 q32 -8 60 0 l-6 42 H102z', '#D8B183', { s: '#A9814F', sw: 1.6, lj: 1 });
+      s += pth('M126 122 q14 0 14 12 q0 14 -14 14 q-14 0 -14 -14 q0 -11 11 -11 q10 0 10 10 q0 8 -8 8', 'none', { s: '#8A6540', sw: 2, lj: 1 });
+      s += line(120, 118, 112, 104, '#8A6540', { sw: 1.6, lc: 1 });
+      s += line(206, 44, 238, 72, C.woodD, { sw: 5, lc: 1 });
+      s += pth('M236 68 l10 12 l-8 6 l-10 -12z', '#B9C6CE', { s: '#93A6B2', sw: 1.2, lj: 1 });
+      s += circ(264, 96, 15, '#EAF7FF', { s: '#9EC6D8', sw: 2, op: .92 });
+      s += line(275, 108, 288, 120, '#9EC6D8', { sw: 4, lc: 1 });
+      s += txt(160, 180, '돌에 남은 조개 모양 = 화석', { fs: 9.5, c: C.ink });
+    } else if (v === 'info') {
+      s += rect(0, 18, 320, 48, '#DFF3FF', { r: 0 });
+      s += pth('M0 66 h320 v14 H0z', '#9FD8F2', { op: .5 });
+      s += pth('M0 80 q40 -8 80 0 q40 8 80 0 q40 -8 80 0 q40 8 80 0 v50 H0z', '#EDF8FF', {});
+      s += pth('M18 100 q30 -12 56 0 l-4 38 H18z', '#C9A176', { s: '#A9814F', sw: 1.4, lj: 1 });
+      s += pth('M54 116 q16 4 14 15 q-2 12 -15 10 q-11 -2 -9 -13 q2 -10 10 -12z', 'none', { s: '#8A6540', sw: 2 });
+      s += txt(52, 176, '조개 화석', { fs: 9, c: C.sub });
+      s += rect(144, 90, 154, 36, '#FFFFFF', { r: 10, s: C.line, sw: 1.4 });
+      s += txt(221, 106, '옛날 생물의 모습', { fs: 9.5, c: C.ink });
+      s += txt(221, 119, '조개가 살던 곳은 물속', { fs: 8.4, c: C.sub });
+      s += rect(144, 134, 154, 36, '#FFFFFF', { r: 10, s: C.line, sw: 1.4 });
+      s += txt(221, 150, '그때의 환경', { fs: 9.5, c: C.ink });
+      s += txt(221, 163, '여기는 바다였을 수 있어요', { fs: 8.4, c: C.sub });
+      s += line(96, 116, 142, 106, C.sub, { sw: 1, d: '3 3' });
+      s += line(96, 134, 142, 146, C.sub, { sw: 1, d: '3 3' });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     6. 식물의 한살이
+     ============================================================ */
+  A.plant = function (v) {
+    var s = '';
+    s += rect(0, 0, 320, 118, '#EAF8FF', { r: 0 });
+    s += circ(268, 40, 17, C.sun);
+    for (var i = 0; i < 8; i++) {
+      var a = i * Math.PI / 4;
+      s += line(268 + Math.cos(a) * 21, 40 + Math.sin(a) * 21, 268 + Math.cos(a) * 27, 40 + Math.sin(a) * 27, C.sunD, { sw: 2, lc: 1 });
+    }
+    s += rect(0, 118, 320, 72, '#D8B183', { r: 0 });
+    s += line(0, 118, 320, 118, C.soilD, { sw: 2 });
+    for (var k = 0; k < 10; k++) s += circ(20 + k * 32, 132 + (k % 3) * 16, 1.6, '#B08A5E', { op: .6 });
+
+    if (v === 'seed') {
+      s += ell(160, 138, 12, 8, '#C99A5B', { s: '#A87A3E', sw: 1.6 });
+      s += pth('M152 138 q8 -4 16 0', 'none', { s: '#A87A3E', sw: 1, op: .6 });
+      s += pth('M124 82 q9 12 2 20 q-9 2 -10 -7 q0 -8 8 -13z', C.cool, { op: .85 });
+      s += pth('M196 80 q9 12 2 20 q-9 2 -10 -7 q0 -8 8 -13z', C.cool, { op: .85 });
+      s += rect(134, 38, 54, 30, '#FFFFFF', { r: 9, s: C.line, sw: 1.4 });
+      s += txt(161, 57, '씨앗 심기', { fs: 9.5, c: C.ink });
+      s += line(160, 68, 160, 86, C.sub, { sw: 1, d: '3 3' });
+      s += txt(160, 176, '흙 속에 씨앗을 심었어요', { fs: 10, c: C.ink });
+    } else if (v === 'sprout') {
+      s += pth('M160 120 q-2 18 -10 28 M160 120 q2 22 10 30 M160 122 q-4 18 2 26', 'none', { s: '#E8D5B0', sw: 2.2, lc: 1 });
+      s += line(160, 122, 160, 92, C.leafD, { sw: 3, lc: 1 });
+      s += pth('M160 96 q-20 -14 -30 -2 q10 12 30 6z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += pth('M160 92 q20 -14 30 -2 q-10 12 -30 6z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += txt(160, 66, '떡잎', { fs: 9, c: C.leafD });
+      s += line(168, 70, 176, 80, C.leafD, { sw: 1, d: '3 3' });
+      s += txt(160, 176, '뿌리와 떡잎이 먼저 나와요', { fs: 10, c: C.ink });
+    } else if (v === 'grow') {
+      s += pth('M160 120 q0 14 -12 22 M160 120 q2 16 12 24', 'none', { s: '#E8D5B0', sw: 2, lc: 1 });
+      s += line(160, 122, 160, 62, C.leafD, { sw: 3.4, lc: 1 });
+      s += pth('M160 104 q-24 -14 -34 -2 q12 12 34 8z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += pth('M160 88 q24 -16 34 -4 q-12 12 -34 8z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += pth('M160 72 q-22 -14 -30 -4 q10 10 30 8z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += txt(246, 96, '잎에서 양분을', { fs: 9, c: C.leafD });
+      s += txt(246, 108, '만들어요', { fs: 9, c: C.leafD });
+      s += txt(160, 176, '줄기가 자라고 잎이 늘어요', { fs: 10, c: C.ink });
+    } else if (v === 'flower') {
+      s += pth('M160 120 q0 14 -12 22 M160 120 q2 16 12 24', 'none', { s: '#E8D5B0', sw: 2, lc: 1 });
+      s += line(160, 122, 160, 66, C.leafD, { sw: 3.4, lc: 1 });
+      s += pth('M160 108 q-22 -12 -30 -2 q10 10 30 6z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += pth('M160 92 q22 -12 30 -2 q-10 10 -30 6z', C.leaf, { s: C.leafD, sw: 1.4 });
+      for (var p = 0; p < 6; p++) {
+        var ang = p * Math.PI * 2 / 6;
+        s += ell(160 + Math.cos(ang) * 12, 60 + Math.sin(ang) * 12, 8, 6, '#FFB6C8');
+      }
+      s += circ(160, 60, 6.5, C.sun);
+      s += line(200, 92, 226, 92, C.sub, { sw: 1.2, d: '3 3' });
+      s += circ(260, 96, 21, '#F79A86', { s: '#D97A64', sw: 1.8 });
+      s += pth('M260 76 q1 -8 8 -10', 'none', { s: '#8A6540', sw: 2, lc: 1 });
+      s += pth('M262 78 q10 -8 14 2 q-8 6 -14 -2z', C.leaf, { s: C.leafD, sw: 1 });
+      s += circ(260, 100, 13, '#FFF3E4');
+      for (var q2 = 0; q2 < 4; q2++) s += ell(255 + (q2 % 2) * 10, 95 + Math.floor(q2 / 2) * 9, 2.2, 3.4, '#8A6540');
+      s += txt(260, 138, '열매(단면)', { fs: 8.5, c: C.sub });
+      s += txt(160, 176, '꽃이 피고 열매가 맺혔어요', { fs: 10, c: C.ink });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     7. 혼합물의 분리
+     ============================================================ */
+  function beaker(x, y, w, h, fillH, color) {
+    var s = pth('M' + x + ' ' + y + ' h' + w + ' v' + (h - 10) + ' q0 10 -10 10 h-' + (w - 20) + ' q-10 0 -10 -10 z', '#F2FBFF', { s: C.glassS, sw: 1.8, lj: 1 });
+    if (fillH > 0) {
+      s += pth('M' + (x + 2) + ' ' + (y + h - fillH) + ' h' + (w - 4) + ' v' + (fillH - 12) + ' q0 10 -10 10 h-' + (w - 24) + ' q-10 0 -10 -10 z', color || C.water, { op: .9 });
+      s += line(x + 4, y + h - fillH, x + w - 4, y + h - fillH, '#FFFFFF', { sw: 1.4, op: .8 });
+    }
+    return s;
+  }
+  function pebbles(x, y, n, spread, color) {
+    var s = '';
+    for (var i = 0; i < n; i++) {
+      var px = x + (i * 37 % spread), py = y + (i * 19 % 20);
+      s += circ(px, py, 4 + (i % 3), color || '#B7C3CB', { s: '#93A6B2', sw: 1 });
+    }
+    return s;
+  }
+  A.mixture = function (v) {
+    var s = '';
+    if (v === 'mix') {
+      s += ground(150);
+      s += pth('M86 96 h148 l-14 50 h-120z', '#F2FBFF', { s: C.glassS, sw: 1.8, lj: 1 });
+      s += pth('M94 120 h132 l-8 22 h-116z', '#E8D9B8', {});
+      s += pebbles(108, 112, 9, 116, '#C9A06A');
+      for (var i = 0; i < 14; i++) s += rect(102 + (i * 29 % 118), 104 + (i * 17 % 12), 3.4, 3.4, '#FFFFFF', { r: .8, s: '#E0D6C2', sw: .6 });
+      s += line(200, 62, 224, 96, C.woodD, { sw: 4, lc: 1 });
+      s += ell(198, 58, 8, 5, C.wood);
+      s += txt(160, 172, '모래 + 소금 = 혼합물', { fs: 10, c: C.ink });
+      s += tori(288, 110, .85, 'idle');
+    } else if (v === 'sieve') {
+      s += ground(156);
+      s += circ(150, 100, 40, '#FFFDF7', { op: .55 });
+      for (var gx = 0; gx < 7; gx++) for (var gy = 0; gy < 4; gy++) {
+        s += circ(124 + gx * 8, 86 + gy * 8, 1.2, '#9FAFB9', { op: .8 });
+      }
+      s += circ(150, 100, 40, 'none', { s: '#B9C6CE', sw: 3 });
+      s += pebbles(130, 92, 6, 40, '#B7C3CB');
+      s += rect(140, 52, 20, 6, '#C9D6DF', { r: 3 });
+      s += rect(146, 30, 8, 24, '#C9D6DF', { r: 3 });
+      for (var d = 0; d < 9; d++) s += circ(118 + (d * 27 % 70), 142 + (d % 3) * 5, 1.8, '#C9A06A', { op: .85 });
+      s += pth('M96 146 q54 18 110 0', 'none', { s: '#C9A06A', sw: 2, d: '3 4', op: .6 });
+      s += txt(160, 180, '큰 자갈은 체에 남아요', { fs: 9.5, c: C.ink });
+      s += txt(246, 76, '체', { fs: 10, c: C.sub });
+      s += arrow(246, 82, 196, 92, C.sub, { sw: 1.2 });
+    } else if (v === 'filter') {
+      s += ground(160);
+      s += pth('M104 56 h72 l-30 44 h-12z', '#F2FBFF', { s: C.glassS, sw: 1.8, lj: 1 });
+      s += pth('M112 60 h56 l-24 36 h-8z', '#FFFDF7', { s: '#E0D6C2', sw: 1.2 });
+      s += pebbles(130, 68, 5, 34, '#C9A06A');
+      s += line(140, 104, 140, 118, C.waterD, { sw: 2, lc: 1, d: '3 4' });
+      s += circ(140, 122, 2.2, C.waterD);
+      s += beaker(110, 124, 60, 46, 30, '#DDF1FF');
+      s += txt(160, 184, '모래는 거름종이에 남아요', { fs: 9, c: C.ink });
+      s += txt(214, 74, '거름종이', { fs: 8.5, c: C.sub, a: 'start' });
+      s += txt(206, 146, '소금물', { fs: 9, c: C.blueD, a: 'start' });
+    } else if (v === 'evaporate') {
+      s += ground(168);
+      s += line(204, 146, 196, 168, '#8FA4B2', { sw: 3 });
+      s += line(276, 146, 284, 168, '#8FA4B2', { sw: 3 });
+      s += line(232, 146, 232, 168, '#8FA4B2', { sw: 3 });
+      s += rect(198, 143, 84, 5, '#B9C6CE', { r: 2.5 });
+      s += pth('M208 128 h64 q4 10 -32 12 q-36 -2 -32 -12z', '#F2FBFF', { s: C.glassS, sw: 1.6 });
+      s += pth('M212 130 h56 q1 6 -28 8 q-29 -2 -28 -8z', '#FFFFFF');
+      for (var c2 = 0; c2 < 8; c2++) s += rect(220 + (c2 % 4) * 11, 127 - Math.floor(c2 / 4) * 3, 5.5, 3, '#FFFFFF', { r: 1, s: '#DCE6EC', sw: .6 });
+      s += pth('M232 158 q-7 8 0 12 q7 -4 0 -12z', '#FFB066', { cls: 'fx-flame' });
+      s += pth('M232 161 q-3 5 0 7 q3 -2 0 -7z', '#FFE9A8', { cls: 'fx-flame' });
+      s += pth('M216 112 q-7 -10 2 -16 M240 108 q-8 -12 2 -18 M266 112 q6 -10 -2 -16', 'none', { s: '#B9D6E4', sw: 2, lc: 1, cls: 'fx-steam' });
+      s += txt(290, 116, '소금 결정', { fs: 8.6, c: C.sub, a: 'end' });
+      s += line(252, 119, 240, 126, C.sub, { sw: .9, d: '2 2' });
+      s += txt(286, 154, '수증기', { fs: 8.2, c: '#8FB6C8', a: 'end' });
+      s += txt(150, 178, '물이 사라지고 소금만 남아요', { fs: 9.2, c: C.ink });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     8. 그림자와 거울
+     ============================================================ */
+  A.shadow = function (v) {
+    var s = '';
+    if (v === 'basic') {
+      s += ground(148);
+      s += circ(56, 44, 18, C.sun);
+      for (var i = 0; i < 8; i++) {
+        var a = i * Math.PI / 4;
+        s += line(56 + Math.cos(a) * 22, 44 + Math.sin(a) * 22, 56 + Math.cos(a) * 29, 44 + Math.sin(a) * 29, C.sunD, { sw: 2, lc: 1 });
+      }
+      s += line(78, 56, 150, 118, '#FFE9A8', { sw: 2, d: '5 5', op: .9 });
+      s += kid(172, 92, 1.35, { shirt: C.blue });
+      s += pth('M188 148 l58 0 l22 9 q-44 8 -92 1z', '#7E94A2', { op: .33 });
+      s += txt(248, 170, '그림자', { fs: 9.5, c: C.sub });
+    } else if (v === 'position') {
+      s += ground(120);
+      s += line(160, 14, 160, 178, C.line, { sw: 1, d: '4 4' });
+      s += circ(34, 84, 13, C.sun);
+      s += line(46, 88, 96, 116, '#FFE9A8', { sw: 2, d: '4 4' });
+      s += kid(106, 80, .92, { shirt: C.mint });
+      s += pth('M118 118 l66 2 l20 6 q-42 6 -86 1z', '#7E94A2', { op: .33 });
+      s += txt(112, 148, '아침 · 긴 그림자', { fs: 9.3, c: C.ink });
+      s += circ(240, 30, 13, C.sun);
+      s += line(240, 46, 224, 96, '#FFE9A8', { sw: 2, d: '4 4' });
+      s += kid(212, 80, .92, { shirt: C.mint });
+      s += pth('M220 118 l34 2 l10 5 q-26 4 -44 0z', '#7E94A2', { op: .33 });
+      s += txt(236, 148, '한낮 · 짧은 그림자', { fs: 9.3, c: C.ink });
+      s += txt(160, 172, '해가 높을수록 그림자가 짧아요', { fs: 9, c: C.sub });
+    } else if (v === 'mirror') {
+      s += ground(158);
+      s += line(44, 138, 44, 118, C.leafD, { sw: 2.4 });
+      for (var p = 0; p < 5; p++) {
+        var ang2 = p * Math.PI * 2 / 5 - Math.PI / 2;
+        s += circ(44 + Math.cos(ang2) * 7, 112 + Math.sin(ang2) * 7, 5, '#FFB6C8');
+      }
+      s += circ(44, 112, 4, C.sun);
+      s += pth('M78 124 q6 -10 14 -2 q-7 8 -14 2z', C.leaf, { s: C.leafD, sw: 1.2 });
+      s += rect(170, 48, 76, 62, '#CFE9F7', { r: 7, s: '#9EC6D8', sw: 2.2 });
+      s += pth('M180 96 L192 56 L204 96z', '#FFFFFF', { op: .45 });
+      s += line(168, 48, 168, 130, C.wood, { sw: 6, lc: 1 });
+      s += circ(206, 78, 6, '#FFB6C8', { op: .8 });
+      s += line(60, 108, 166, 96, '#F5C46A', { sw: 2, d: '5 4' });
+      s += arrow(146, 98, 164, 96, '#E0A93E', { sw: 1.2 });
+      s += line(248, 96, 264, 108, '#F5C46A', { sw: 2, d: '5 4' });
+      s += circ(272, 112, 11, '#FFFFFF', { s: C.skinD, sw: 1.4 });
+      s += circ(272, 112, 4.4, '#4A3A33');
+      s += circ(270, 109, 1.3, '#FFFFFF');
+      s += txt(160, 178, '빛이 거울에 반사되어 눈에 들어와요', { fs: 9, c: C.ink });
+    } else if (v === 'periscope') {
+      s += ground(186);
+      s += brickWall(148, 70, 26, 118);
+      s += line(56, 92, 96, 54, '#F5C46A', { sw: 2.4, d: '6 4' });
+      s += arrow(86, 64, 96, 54, '#E0A93E', { sw: 1.4 });
+      s += rect(92, 42, 46, 6, '#CFE9F7', { r: 2, s: '#9EC6D8', sw: 1.6 });
+      s += '<g transform="translate(115,45) rotate(45)">' + rect(-3, -18, 6, 36, '#BFE6F6', { r: 1.4, s: '#7FB9D4', sw: 1.2 }) + '</g>';
+      s += line(120, 50, 232, 50, '#F5C46A', { sw: 2.4 });
+      s += arrow(150, 50, 168, 50, '#E0A93E', { sw: 1.2 });
+      s += rect(206, 42, 46, 6, '#CFE9F7', { r: 2, s: '#9EC6D8', sw: 1.6 });
+      s += '<g transform="translate(229,45) rotate(-45)">' + rect(-3, -18, 6, 36, '#BFE6F6', { r: 1.4, s: '#7FB9D4', sw: 1.2 }) + '</g>';
+      s += line(236, 54, 236, 106, '#F5C46A', { sw: 2.4 });
+      s += arrow(236, 92, 236, 106, '#E0A93E', { sw: 1.2 });
+      s += circ(236, 120, 11, '#FFFFFF', { s: C.skinD, sw: 1.4 });
+      s += circ(236, 120, 4.4, '#4A3A33');
+      s += circ(234, 117, 1.3, '#FFFFFF');
+      s += circ(60, 100, 7, '#FFB6C8');
+      s += line(60, 106, 60, 122, C.leafD, { sw: 2 });
+      s += txt(160, 186, '거울 두 번 반사로 벽 너머를 봐요', { fs: 8.8, c: C.ink });
+      s += txt(78, 34, '거울', { fs: 8.6, c: C.sub });
+      s += txt(266, 34, '거울', { fs: 8.6, c: C.sub });
+      s += txt(161, 164, '벽', { fs: 8.6, c: '#5D7482' });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     9. 온도와 열
+     ============================================================ */
+  A.heat = function (v) {
+    var s = '';
+    if (v === 'thermo') {
+      s += ground(158);
+      s += glassCup(52, 86, 56, 66, 44, { color: '#F7B49C' });
+      s += glassCup(212, 86, 56, 66, 44, { color: '#BBE2FA' });
+      s += thermometer(80, 44, 70, .75, C.warm);
+      s += thermometer(240, 44, 70, .2, C.cool);
+      s += txt(80, 170, '따뜻한 물', { fs: 9, c: C.ink });
+      s += txt(240, 170, '찬 물', { fs: 9, c: C.ink });
+    } else if (v === 'read') {
+      s += ground(158);
+      s += rect(26, 38, 100, 80, '#FFFFFF', { r: 12, s: C.line, sw: 1.4 });
+      s += txt(76, 64, '따뜻한 물', { fs: 9.5, c: C.ink });
+      s += txt(76, 96, '50℃', { fs: 21, c: C.warm, w: 900 });
+      s += rect(194, 38, 100, 80, '#FFFFFF', { r: 12, s: C.line, sw: 1.4 });
+      s += txt(244, 64, '찬 물', { fs: 9.5, c: C.ink });
+      s += txt(244, 96, '10℃', { fs: 21, c: C.cool, w: 900 });
+      s += glassCup(54, 124, 44, 34, 22, { color: '#F7B49C' });
+      s += glassCup(222, 124, 44, 34, 22, { color: '#BBE2FA' });
+      s += txt(160, 180, '℃는 온도의 단위예요', { fs: 9.5, c: C.sub });
+    } else if (v === 'flow') {
+      s += ground(160);
+      s += pth('M92 112 h136 q12 0 12 14 v18 q0 12 -12 12 H92 q-12 0 -12 -12 v-18 q0 -14 12 -14z', '#F2FBFF', { s: C.glassS, sw: 1.8, lj: 1 });
+      s += pth('M82 128 h156 v16 q0 10 -10 10 H92 q-10 0 -10 -10z', '#CFEBFB', {});
+      s += glassCup(116, 90, 54, 58, 40, { color: '#F7B49C' });
+      s += arrow(178, 130, 224, 130, C.warm, { sw: 3 });
+      s += txt(200, 118, '열', { fs: 10, c: C.warm, w: 900 });
+      s += txt(160, 180, '열은 따뜻한 곳 → 차가운 곳으로', { fs: 9, c: C.ink });
+    } else if (v === 'equal') {
+      s += ground(158);
+      s += glassCup(46, 86, 56, 66, 44, { color: '#F2C0AC' });
+      s += glassCup(218, 86, 56, 66, 44, { color: '#F2C0AC' });
+      s += thermometer(74, 44, 70, .5, C.warm);
+      s += thermometer(246, 44, 70, .5, C.warm);
+      s += txt(74, 170, '30℃', { fs: 11, c: C.warm, w: 900 });
+      s += txt(246, 170, '30℃', { fs: 11, c: C.warm, w: 900 });
+      s += txt(160, 118, '=', { fs: 18, c: C.sub });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     10. 용해와 용액
+     ============================================================ */
+  A.dissolve = function (v) {
+    var s = '';
+    if (v === 'pour') {
+      s += ground(160);
+      s += glassCup(118, 84, 64, 74, 52);
+      s += line(70, 46, 128, 78, '#C9D6DF', { sw: 4, lc: 1 });
+      s += ell(66, 44, 11, 6, '#E3EDF3', { s: '#B9CFDB', sw: 1.4 });
+      for (var i = 0; i < 8; i++) s += circ(126 + (i * 7 % 20), 76 + i * 4, 1.5, '#FFFFFF');
+      s += line(100, 30, 78, 62, C.wood, { sw: 3, lc: 1 });
+      s += txt(160, 178, '소금 한 숟가락을 넣었어요', { fs: 9.5, c: C.ink });
+    } else if (v === 'stir') {
+      s += ground(160);
+      s += glassCup(118, 84, 64, 74, 52);
+      s += pth('M136 108 q18 8 36 0 q-18 10 -36 0', 'none', { s: '#FFFFFF', sw: 2, lc: 1, op: .8, cls: 'fx-swirl' });
+      s += pth('M132 124 q22 8 44 0', 'none', { s: '#FFFFFF', sw: 2, lc: 1, op: .6, cls: 'fx-swirl' });
+      s += line(188, 52, 152, 112, '#C9D6DF', { sw: 4, lc: 1 });
+      s += ell(190, 50, 9, 5, '#E3EDF3', { s: '#B9CFDB', sw: 1.4 });
+      for (var d = 0; d < 5; d++) s += circ(140 + d * 9, 118 + (d % 2) * 6, 1.4, '#FFFFFF', { op: .5, cls: 'fx-dot' });
+      s += txt(160, 178, '저었더니 소금이 보이지 않아요', { fs: 9.5, c: C.ink });
+    } else if (v === 'solution') {
+      s += ground(160);
+      s += glassCup(122, 78, 76, 82, 60);
+      for (var k = 0; k < 12; k++) s += circ(132 + (k * 13 % 54), 98 + (k * 17 % 44), 1.5, '#BFE3F7', { op: .9 });
+      s += rect(222, 82, 74, 66, '#FFFFFF', { r: 10, s: C.line, sw: 1.4 });
+      s += txt(259, 104, '투명해요', { fs: 9.5, c: C.ink });
+      s += txt(259, 120, '짜요', { fs: 9.5, c: C.ink });
+      s += txt(259, 136, '소금은 그대로', { fs: 8.5, c: C.sub });
+      s += txt(160, 178, '골고루 녹은 액체 = 용액', { fs: 9.5, c: C.blueD });
+    } else if (v === 'limit') {
+      s += ground(160);
+      s += glassCup(48, 84, 60, 72, 50, { color: '#CBE6F8' });
+      s += glassCup(202, 84, 60, 72, 50, { color: '#F7C6B6' });
+      s += pth('M60 152 q10 -12 20 -2 q7 7 15 0 q6 -6 8 2z', '#FFFFFF', { s: '#DDE8EE', sw: 1 });
+      s += pth('M214 154 q7 -7 13 -1 q6 4 10 0 q5 -3 7 2z', '#FFFFFF', { s: '#DDE8EE', sw: .9 });
+      s += txt(78, 68, '20℃', { fs: 11, c: C.cool, w: 900 });
+      s += txt(232, 68, '60℃', { fs: 11, c: C.warm, w: 900 });
+      s += txt(78, 180, '더 안 녹아요', { fs: 9, c: C.sub });
+      s += txt(232, 180, '더 녹아요', { fs: 9, c: C.warm });
+      s += txt(160, 120, '녹지 않은 소금', { fs: 8.4, c: C.sub });
+      s += line(160, 126, 96, 146, C.sub, { sw: 1, d: '3 3' });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     11. 태양계와 별
+     ============================================================ */
+  A.solar = function (v) {
+    var s = '';
+    if (v === 'order') {
+      s += rect(0, 0, 320, 190, '#101E3A', { r: 0 });
+      s += circ(24, 104, 44, '#FFB733', { op: .12 });
+      s += circ(24, 104, 34, '#FFC85E', { op: .16 });
+      s += circ(24, 104, 25, C.sun);
+      s += txt(24, 146, '태양', { fs: 8.6, c: '#FFE7A8' });
+      var planets = [
+        { n: '수성', r: 3.2, c: '#C9BBA8', x: 62 }, { n: '금성', r: 4.4, c: '#F2C879', x: 92 },
+        { n: '지구', r: 5, c: '#6FC3E8', x: 122 }, { n: '화성', r: 3.8, c: '#E5856B', x: 150 },
+        { n: '목성', r: 8, c: '#D9B48E', x: 182 }, { n: '토성', r: 6.8, c: '#E8D3A0', x: 214 },
+        { n: '천왕성', r: 5, c: '#9FD8DC', x: 248 }, { n: '해왕성', r: 4.8, c: '#7F9FE0', x: 278 }
+      ];
+      s += pth('M24 128 q140 26 292 -4', 'none', { s: '#3E5C8A', sw: 1.2, d: '3 4' });
+      planets.forEach(function (p, i) {
+        var py = 128 - Math.pow((p.x - 24) / 280, 2) * 30;
+        if (p.n === '토성') s += ell(p.x, py, p.r + 5, 2.2, 'none', { s: '#E8D3A0', sw: 1.6 });
+        s += circ(p.x, py, p.r, p.c);
+        var ly = i % 2 === 0 ? py - 13 : py + 18;
+        s += txt(p.x, ly, p.n, { fs: 7.4, c: '#C9D8EA' });
+      });
+      s += txt(160, 20, '태양계의 8개 행성', { fs: 10, c: '#FFE7A8' });
+      s += txt(160, 180, '태양에서 가까운 순서', { fs: 8, c: '#8FA9C8' });
+    } else if (v === 'earth') {
+      s += rect(0, 0, 320, 190, '#101E3A', { r: 0 });
+      s += circ(22, 44, 17, C.sun);
+      s += line(42, 50, 100, 76, '#FFD9A0', { sw: 2, d: '4 4', op: .8 });
+      s += circ(158, 100, 44, '#3E9AD6');
+      s += pth('M138 74 q16 -8 26 4 q-8 16 -22 14 q-12 -4 -4 -18z', '#5FC08A');
+      s += pth('M168 112 q18 -6 24 8 q-10 14 -24 8 q-8 -8 0 -16z', '#5FC08A');
+      s += circ(158, 100, 44, 'none', { s: '#8FD0F0', sw: 1.4, op: .6 });
+      s += pth('M158 100 m-66 0 a66 24 0 1 0 132 0 a66 24 0 1 0 -132 0', 'none', { s: '#5B7FB8', sw: 1.2, d: '3 4' });
+      s += circ(226, 80, 9, '#D8DEE6');
+      s += circ(220, 78, 2.2, '#B9C2CC');
+      s += arrow(204, 66, 218, 74, '#7FA9E0', { sw: 1.4 });
+      s += txt(226, 106, '달', { fs: 8.5, c: '#C9D8EA' });
+      s += txt(158, 172, '지구는 태양 빛을 받아 빛나요', { fs: 9, c: '#C9D8EA' });
+      s += txt(58, 128, '태양', { fs: 8.5, c: '#FFE7A8' });
+    } else if (v === 'stars') {
+      s += rect(0, 0, 320, 190, '#101E3A', { r: 0 });
+      var st = [[40, 40, 3], [80, 70, 2], [120, 34, 4], [160, 60, 2], [200, 38, 3], [250, 66, 2], [284, 36, 3.4], [60, 110, 2], [150, 104, 2.6], [236, 104, 2], [290, 132, 2.4], [30, 150, 1.8], [110, 140, 2.2], [190, 148, 1.8]];
+      st.forEach(function (q, i) {
+        s += starShape(q[0], q[1], q[2], i % 3 === 0 ? '#FFF2C4' : '#FFFFFF', .9);
+      });
+      s += starShape(160, 96, 18, C.gold, 1);
+      s += line(160, 78, 160, 64, C.gold, { sw: 1.4, op: .8 });
+      s += txt(160, 140, '별은 스스로 빛을 내요', { fs: 10, c: '#FFE7A8' });
+      s += txt(48, 176, '밝은 별 · 어두운 별', { fs: 8, c: '#8FA9C8' });
+    } else if (v === 'dipper') {
+      s += rect(0, 0, 320, 190, '#101E3A', { r: 0 });
+      var big = [[52, 108], [52, 76], [80, 66], [104, 80], [104, 108], [78, 118], [78, 144]];
+      s += pth('M52 108 L52 76 L80 66 L104 80 L104 108 L78 118 L78 144 L52 108', 'none', { s: '#7FA9E0', sw: 1.6, op: .9 });
+      big.forEach(function (q) { s += starShape(q[0], q[1], 3.4, '#FFFFFF'); });
+      s += line(52, 76, 52, 60, '#7FA9E0', { sw: 1, d: '3 3' });
+      s += line(104, 80, 186, 34, C.gold, { sw: 1.6, d: '4 4' });
+      s += arrow(170, 40, 186, 34, C.gold, { sw: 1.6 });
+      s += starShape(196, 28, 4.6, '#FFF2C4');
+      s += txt(210, 24, '북극성', { fs: 9, c: '#FFE7A8', a: 'start' });
+      s += txt(120, 124, '북두칠성', { fs: 9, c: '#C9D8EA' });
+      s += txt(160, 178, '국자 끝 두 별을 이어 북쪽을 찾아요', { fs: 8.6, c: '#8FA9C8' });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     12. 생물과 환경
+     ============================================================ */
+  A.eco = function (v) {
+    var s = '';
+    if (v === 'pond') {
+      s += rect(0, 0, 320, 190, '#EAF8FF', { r: 0 });
+      s += ell(168, 128, 148, 50, '#8ED0EE', {});
+      s += ell(168, 126, 148, 47, 'none', { s: '#63B4D8', sw: 1.6 });
+      s += pth('M40 150 q10 -40 8 -56 M64 152 q-4 -30 4 -46 M266 150 q-8 -32 -2 -50', 'none', { s: '#3E9E72', sw: 2.6, lc: 1 });
+      s += ell(80, 66, 10, 3, '#3E9E72');
+      s += ell(276, 84, 9, 3, '#3E9E72');
+      s += ell(86, 130, 27, 9, '#5FC08A', { s: '#3E9E72', sw: 1.2 });
+      s += frog(96, 122, .95);
+      s += fish(186, 138, 1.05, '#F2A65A');
+      s += fish(232, 116, .8, '#F2D06B');
+      s += ell(168, 152, 9, 4, '#B9C6CE', { s: '#93A6B2', sw: 1 });
+      s += pth('M250 98 l16 -8 M250 98 l16 4', 'none', { s: '#8A6BE0', sw: 1.4 });
+      s += ell(248, 98, 5, 2.4, '#8A6BE0');
+      s += circ(266, 90, 2.2, '#8A6BE0', { op: .7 });
+      s += txt(160, 182, '연못에는 여러 생물이 함께 살아요', { fs: 9, c: C.ink });
+    } else if (v === 'foodchain') {
+      s += ground(160);
+      s += rect(20, 70, 72, 64, '#FFFFFF', { r: 12, s: C.line, sw: 1.4 });
+      s += pth('M40 118 q0 -18 12 -22 q12 4 12 22 q-12 6 -24 0z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += txt(56, 128, '수초', { fs: 9, c: C.leafD });
+      s += arrow(96, 100, 122, 100, C.sub, { sw: 2 });
+      s += rect(124, 70, 72, 64, '#FFFFFF', { r: 12, s: C.line, sw: 1.4 });
+      s += ell(160, 96, 9, 6, '#F2C6D8', { s: '#D99CB4', sw: 1.2 });
+      s += circ(160, 88, 3, '#D99CB4');
+      s += txt(160, 124, '물벼룩', { fs: 9, c: C.sub });
+      s += arrow(200, 100, 226, 100, C.sub, { sw: 2 });
+      s += rect(228, 70, 72, 64, '#FFFFFF', { r: 12, s: C.line, sw: 1.4 });
+      s += fish(262, 98, 1, '#F2A65A');
+      s += txt(264, 124, '붕어', { fs: 9, c: '#C9762B' });
+      s += txt(160, 178, '먹고 먹히는 관계 = 먹이 사슬', { fs: 9.5, c: C.ink });
+    } else if (v === 'factors') {
+      s += ground(150);
+      s += pth('M0 150 h320 v-8 q-40 -8 -80 -2 q-50 8 -90 -4 q-60 -16 -150 2z', '#DFF0E6', {});
+      s += circ(48, 40, 14, C.sun);
+      s += cloud(104, 40, .85);
+      s += pth('M94 62 l-3 9 M106 62 l-3 9 M118 62 l-3 9', 'none', { s: C.cool, sw: 2, lc: 1 });
+      s += thermometer(252, 34, 46, .62, C.warm);
+      s += txt(48, 74, '빛', { fs: 9, c: C.sub });
+      s += txt(106, 90, '물', { fs: 9, c: C.cool });
+      s += txt(252, 98, '온도', { fs: 9, c: C.warm });
+      s += rect(154, 122, 10, 30, C.woodD, { r: 3 });
+      s += circ(146, 116, 15, C.leaf, { s: C.leafD, sw: 1.4 });
+      s += circ(172, 112, 17, C.leaf, { s: C.leafD, sw: 1.4 });
+      s += circ(160, 98, 15, '#5CCB97', { s: C.leafD, sw: 1.4 });
+      s += txt(160, 180, '빛·물·온도가 생물의 생활을 정해요', { fs: 9, c: C.ink });
+    } else if (v === 'cactus') {
+      s += rect(0, 0, 320, 128, '#FFF1D8', { r: 0 });
+      s += circ(264, 36, 19, C.sun);
+      s += rect(0, 128, 320, 62, '#E8D0A8', {});
+      s += pth('M148 128 h24 v-50 q0 -12 -12 -12 q-12 0 -12 12z', '#5FAE7A', { s: '#3E8E5E', sw: 1.4 });
+      s += pth('M82 128 h14 v-30 q0 -7 7 -7 q7 0 7 7 v9 h-5 v-7 h-4 v28 h10 q7 0 7 6 h-36z', '#5FAE7A', { s: '#3E8E5E', sw: 1.2 });
+      s += pth('M212 128 h14 v-24 q0 -7 7 -7 q7 0 7 7 v8 h-5 v-6 h-4 v22 h10 q7 0 7 6 h-36z', '#5FAE7A', { s: '#3E8E5E', sw: 1.2 });
+      for (var i = 0; i < 12; i++) {
+        var sx = 143 + (i * 11 % 20), sy = 82 + i * 4;
+        s += line(sx, sy, sx - 3, sy - 3, '#EAF8EE', { sw: 1 });
+      }
+      s += circ(160, 54, 6, '#FFC1D2');
+      s += circ(160, 54, 2.4, C.sun);
+      s += txt(70, 166, '잎이 가시로 변했어요', { fs: 9.5, c: '#8A6540' });
+      s += txt(258, 76, '물을 아껴요', { fs: 8.5, c: '#B07828' });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     13. 지구와 달의 운동
+     ============================================================ */
+  A.earthmoon = function (v) {
+    var s = '';
+    if (v === 'rotation') {
+      s += rect(0, 0, 320, 190, '#0F1B33', { r: 0 });
+      s += circ(42, 96, 38, C.sun);
+      s += pth('M80 70 l14 -8 M80 122 l14 8 M84 96 h16', 'none', { s: '#FFE9A8', sw: 2, lc: 1, op: .7 });
+      s += arrow(96, 96, 132, 96, '#E8A21E', { sw: 1.6 });
+      s += circ(210, 96, 50, '#2F7BC4');
+      s += pth('M210 46 A50 50 0 0 1 210 146 Z', '#183350', { op: .82 });
+      s += pth('M184 70 q16 -10 28 2 q-10 14 -24 10 q-8 -4 -4 -12z', '#5FC08A');
+      s += pth('M226 104 q14 -4 18 8 q-8 12 -20 6 q-6 -8 2 -14z', '#5FC08A');
+      s += pth('M210 46 A50 50 0 0 0 210 146', 'none', { s: '#8FD0F0', sw: 1.4, op: .7 });
+      s += line(210, 20, 210, 172, '#8FD0F0', { sw: 1, d: '4 4', op: .55 });
+      s += txt(174, 38, '낮', { fs: 9.5, c: '#FFE9A8', w: 800 });
+      s += txt(248, 38, '밤', { fs: 9.5, c: '#C9D8EA', w: 800 });
+      s += txt(210, 184, '지구가 하루에 한 번 자전해요', { fs: 8.8, c: '#C9D8EA' });
+      s += txt(24, 150, '태양', { fs: 8.5, c: '#FFE7A8' });
+    } else if (v === 'orbit') {
+      s += rect(0, 0, 320, 190, '#0F1B33', { r: 0 });
+      s += pth('M160 96 m-104 0 a104 44 0 1 0 208 0 a104 44 0 1 0 -208 0', 'none', { s: '#3E5C8A', sw: 1.4, d: '4 4' });
+      s += circ(160, 96, 32, '#2F7BC4');
+      s += pth('M144 76 q12 -8 22 2 q-8 12 -20 8 q-8 -4 -2 -10z', '#5FC08A');
+      s += circ(56, 96, 11, '#D8DEE6');
+      s += circ(160, 52, 11, '#D8DEE6');
+      s += circ(264, 96, 11, '#D8DEE6');
+      s += circ(160, 140, 11, '#D8DEE6', { op: .38 });
+      s += arrow(192, 68, 220, 60, C.gold, { sw: 1.6 });
+      s += txt(160, 184, '달은 지구 둘레를 약 한 달에 한 번 돌아요', { fs: 8.8, c: '#C9D8EA' });
+      s += txt(160, 100, '지구', { fs: 9, c: '#EAF6FF', w: 900 });
+    } else if (v === 'phases') {
+      s += rect(0, 0, 320, 190, '#0F1B33', { r: 0 });
+      var moons = [
+        { x: 42, n: '초승달' }, { x: 100, n: '반달' }, { x: 160, n: '보름달' },
+        { x: 220, n: '반달' }, { x: 278, n: '그믐달' }
+      ];
+      moons.forEach(function (m, i) {
+        s += circ(m.x, 88, 20, '#2A3E5C');
+        if (i === 0) { s += circ(m.x, 88, 20, '#F5EFD8'); s += circ(m.x - 9, 88, 20, '#0F1B33'); }
+        else if (i === 1) s += pth('M' + m.x + ' 68 A20 20 0 0 1 ' + m.x + ' 108 Z', '#F5EFD8');
+        else if (i === 2) s += circ(m.x, 88, 20, '#F5EFD8');
+        else if (i === 3) s += pth('M' + m.x + ' 68 A20 20 0 0 0 ' + m.x + ' 108 Z', '#F5EFD8');
+        else { s += circ(m.x, 88, 20, '#F5EFD8'); s += circ(m.x + 9, 88, 20, '#0F1B33'); }
+        s += txt(m.x, 126, m.n, { fs: 8.5, c: '#C9D8EA' });
+      });
+      s += arrow(40, 150, 282, 150, '#3E5C8A', { sw: 1.4 });
+      s += txt(160, 172, '태양 빛을 받는 부분을 보는 각도가 달라져요', { fs: 8.8, c: '#8FA9C8' });
+    } else if (v === 'revolution') {
+      s += rect(0, 0, 320, 190, '#0F1B33', { r: 0 });
+      s += circ(160, 100, 26, C.sun);
+      s += pth('M160 100 m-112 0 a112 58 0 1 0 224 0 a112 58 0 1 0 -224 0', 'none', { s: '#3E5C8A', sw: 1.4, d: '4 4' });
+      s += circ(48, 100, 14, '#2F7BC4');
+      s += circ(272, 100, 14, '#2F7BC4');
+      s += txt(48, 132, '봄', { fs: 8.5, c: '#C9D8EA' });
+      s += txt(272, 132, '가을', { fs: 8.5, c: '#C9D8EA' });
+      s += starShape(70, 38, 4, '#FFFFFF');
+      s += starShape(96, 28, 3, '#FFFFFF');
+      s += starShape(122, 40, 2.6, '#FFFFFF');
+      s += pth('M70 38 L96 28 L122 40', 'none', { s: '#7FA9E0', sw: 1.2, op: .8 });
+      s += starShape(202, 34, 3.4, '#FFFFFF');
+      s += starShape(230, 44, 2.8, '#FFFFFF');
+      s += starShape(254, 32, 3, '#FFFFFF');
+      s += pth('M202 34 L230 44 L254 32', 'none', { s: '#7FA9E0', sw: 1.2, op: .8 });
+      s += arrow(120, 156, 200, 156, C.gold, { sw: 1.4 });
+      s += txt(160, 176, '지구가 1년에 한 번 태양 둘레를 공전해요', { fs: 8.8, c: '#C9D8EA' });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     14. 여러 가지 기체
+     ============================================================ */
+  A.gas = function (v) {
+    var s = '';
+    if (v === 'oxygen') {
+      s += ground(158);
+      s += jar(112, 66, 88, 88, '#F6FDFF');
+      s += line(156, 22, 156, 106, C.wood, { sw: 3, lc: 1 });
+      s += pth('M156 104 q-9 10 0 18 q9 8 14 -2 q-6 -8 -14 -16z', C.sun, { cls: 'fx-flame' });
+      s += pth('M156 108 q-4 6 0 11 q5 4 8 -1 q-3 -5 -8 -10z', '#FFF3C4');
+      s += txt(160, 174, '꺼진 향이 다시 타올라요', { fs: 9.5, c: C.ink });
+      s += txt(212, 52, '산소', { fs: 10, c: C.blueD, a: 'start' });
+    } else if (v === 'co2') {
+      s += ground(158);
+      s += jar(112, 66, 88, 88, '#F3F9FC');
+      s += rect(146, 104, 18, 40, '#FFF1D8', { r: 4, s: '#E0C9A0', sw: 1 });
+      s += line(155, 104, 155, 96, '#8A6540', { sw: 2 });
+      s += pth('M155 94 q-6 -8 0 -12 q5 4 0 12', 'none', { s: '#C9D6DF', sw: 1.6, lc: 1 });
+      s += txt(160, 174, '촛불이 꺼져요', { fs: 9.5, c: C.ink });
+      s += txt(212, 52, '이산화탄소', { fs: 9, c: C.sub, a: 'start' });
+    } else if (v === 'hydrogen') {
+      s += ground(164);
+      for (var i = 0; i < 4; i++) {
+        var bx = 118 + i * 26, by = 112 - i * 18;
+        s += circ(bx, by, 9 + i, '#DDF3FF', { s: '#9EC6D8', sw: 1.2 });
+        s += circ(bx - 3, by - 3, 2, '#FFFFFF', { op: .9 });
+      }
+      s += arrow(232, 100, 232, 44, C.mintD, { sw: 2 });
+      s += txt(268, 72, '위로 떠요', { fs: 9, c: C.mintD, a: 'start' });
+      s += txt(160, 180, '수소는 기체 중 가장 가벼워요', { fs: 9.5, c: C.ink });
+    } else if (v === 'test') {
+      s += ground(160);
+      s += jar(42, 68, 78, 86, '#F6FDFF');
+      s += pth('M80 106 q-7 10 0 16 q8 7 12 -2 q-5 -7 -12 -14z', C.sun, { cls: 'fx-flame' });
+      s += line(80, 84, 80, 104, C.wood, { sw: 2.6, lc: 1 });
+      s += txt(80, 60, '향이 타올라요', { fs: 9, c: C.ink });
+      s += txt(80, 174, '산소', { fs: 11, c: C.blueD, w: 800 });
+      s += jar(200, 68, 78, 86, '#F3F9FC');
+      s += rect(232, 106, 16, 36, '#FFF1D8', { r: 4, s: '#E0C9A0', sw: 1 });
+      s += pth('M240 104 q-5 -8 0 -12', 'none', { s: '#C9D6DF', sw: 1.8, lc: 1, op: .6 });
+      s += txt(240, 60, '불이 꺼져요', { fs: 9, c: C.ink });
+      s += txt(240, 174, '이산화탄소', { fs: 10.5, c: C.sub, w: 800 });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     15. 식물의 구조와 기능
+     ============================================================ */
+  A.plantparts = function (v) {
+    var s = '';
+    if (v === 'root') {
+      s += rect(0, 0, 320, 112, '#EAF8FF', { r: 0 });
+      s += rect(0, 112, 320, 78, '#D8B183', { r: 0 });
+      s += line(0, 112, 320, 112, C.soilD, { sw: 2 });
+      s += line(160, 112, 160, 54, C.leafD, { sw: 3.4, lc: 1 });
+      s += pth('M160 74 q-26 -14 -36 -2 q12 12 36 8z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += pth('M160 62 q26 -14 36 -2 q-12 12 -36 8z', C.leaf, { s: C.leafD, sw: 1.4 });
+      s += pth('M160 112 q-4 24 -24 34 M160 112 q0 30 -10 42 M160 112 q6 26 22 36 M160 112 q16 18 34 20', 'none', { s: '#E8D5B0', sw: 2.6, lc: 1 });
+      s += pth('M142 140 l-12 4 M156 148 l-8 6 M182 142 l12 4 M190 156 l8 2', 'none', { s: '#E8D5B0', sw: 1.6, lc: 1 });
+      for (var i = 0; i < 6; i++) s += circ(52 + i * 40, 138 + (i % 3) * 14, 2.2, C.cool, { op: .65 });
+      s += arrow(78, 148, 128, 132, C.cool, { sw: 1.6 });
+      s += txt(160, 180, '뿌리: 물·양분 흡수, 식물 고정', { fs: 9, c: C.ink });
+    } else if (v === 'stem') {
+      s += ground(160);
+      s += pth('M146 40 h28 v120 h-28z', '#F2FBFF', { s: C.glassS, sw: 1.8 });
+      s += pth('M150 96 h20 v60 h-20z', '#E58FA8', { op: .85 });
+      s += arrow(160, 132, 160, 62, '#C9567A', { sw: 2.4 });
+      s += txt(186, 84, '물과 양분이', { fs: 9, c: '#C9567A', a: 'start' });
+      s += txt(186, 96, '위로 올라가요', { fs: 9, c: '#C9567A', a: 'start' });
+      s += rect(118, 128, 84, 30, '#E3F7F3', { r: 8 });
+      s += txt(160, 148, '줄기 단면', { fs: 8.5, c: C.mintD });
+      s += txt(160, 178, '줄기는 물과 양분의 길이에요', { fs: 9.5, c: C.ink });
+    } else if (v === 'leaf') {
+      s += rect(0, 0, 320, 190, '#F0FBFF', { r: 0 });
+      s += circ(46, 40, 15, C.sun);
+      for (var k = 0; k < 8; k++) {
+        var a = k * Math.PI / 4;
+        s += line(46 + Math.cos(a) * 19, 40 + Math.sin(a) * 19, 46 + Math.cos(a) * 25, 40 + Math.sin(a) * 25, C.sunD, { sw: 1.8, lc: 1 });
+      }
+      s += pth('M112 108 q42 -56 120 -22 q-20 64 -90 52 q-26 -6 -30 -30z', C.leaf, { s: C.leafD, sw: 1.8 });
+      s += pth('M114 126 q46 -8 110 -34', 'none', { s: C.leafD, sw: 1.6, lc: 1 });
+      s += pth('M144 112 l-6 -18 M166 106 l-2 -20 M188 98 l2 -18 M208 90 l4 -16', 'none', { s: C.leafD, sw: 1.1, op: .7 });
+      for (var d = 0; d < 6; d++) s += circ(138 + d * 12, 110 - d * 4, 1.6, '#2E7A56', { op: .55 });
+      s += arrow(292, 52, 240, 76, C.blue, { sw: 1.8 });
+      s += txt(300, 48, 'CO₂', { fs: 8.4, c: C.blue, a: 'end' });
+      s += arrow(238, 138, 286, 150, C.mintD, { sw: 1.8 });
+      s += txt(298, 158, 'O₂', { fs: 8.4, c: C.mintD, a: 'end' });
+      s += txt(160, 180, '잎: 빛을 이용해 양분을 만들어요(광합성)', { fs: 8.6, c: C.ink });
+    } else if (v === 'flower') {
+      s += rect(0, 0, 320, 118, '#EAF8FF', { r: 0 });
+      s += rect(0, 118, 320, 72, '#D8B183', { r: 0 });
+      s += line(0, 118, 320, 118, C.soilD, { sw: 2 });
+      s += line(90, 118, 90, 62, C.leafD, { sw: 3, lc: 1 });
+      s += pth('M90 96 q-22 -12 -30 -2 q10 10 30 6z', C.leaf, { s: C.leafD, sw: 1.4 });
+      for (var p = 0; p < 6; p++) {
+        var ang = p * Math.PI * 2 / 6;
+        s += ell(90 + Math.cos(ang) * 12, 58 + Math.sin(ang) * 12, 8, 6, '#FFB6C8');
+      }
+      s += circ(90, 58, 6, C.sun);
+      s += arrow(118, 78, 170, 88, C.sub, { sw: 2 });
+      s += circ(222, 96, 26, '#F79A86', { s: '#D97A64', sw: 1.8 });
+      s += pth('M222 70 q1 -9 9 -11', 'none', { s: '#8A6540', sw: 2.4, lc: 1 });
+      s += pth('M224 72 q11 -9 16 2 q-9 7 -16 -2z', C.leaf, { s: C.leafD, sw: 1.1 });
+      s += circ(222, 100, 16, '#FFF3E4');
+      for (var q2 = 0; q2 < 5; q2++) s += ell(215 + (q2 % 3) * 7, 94 + Math.floor(q2 / 3) * 11, 2.2, 3.4, '#8A6540');
+      s += txt(90, 24, '꽃', { fs: 10, c: C.ink });
+      s += txt(222, 146, '열매(단면)', { fs: 9, c: C.ink });
+      s += txt(160, 180, '꽃 → 열매 → 씨앗', { fs: 9.5, c: C.blueD });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     16. 전기의 이용
+     ============================================================ */
+  function bulb(x, y, on, s) {
+    s = s || 1;
+    var g = '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">';
+    if (on) g += circ(0, 0, 24, '#FFE28A', { op: .2 });
+    g += circ(0, 0, 15, on ? '#FFE28A' : '#DCE6EC', { s: on ? '#E8A21E' : '#B9C6CE', sw: 1.6 });
+    g += pth('M-7 6 q0 -14 7 -14 q7 0 7 14z', on ? '#FFF6D8' : '#F4F8FA', { op: .9 });
+    g += pth('M-4 10 v5 M0 10 v5 M4 10 v5', 'none', { s: '#8FA4B2', sw: 1.2 });
+    g += rect(-5, 14, 10, 7, '#B9C6CE', { r: 2 });
+    if (on) {
+      for (var i = 0; i < 6; i++) {
+        var a = -Math.PI / 2 + (i - 2.5) * .55;
+        g += line(Math.cos(a) * 20, Math.sin(a) * 20, Math.cos(a) * 26, Math.sin(a) * 26, '#F2B233', { sw: 1.6, lc: 1, op: .8 });
+      }
+    }
+    g += '</g>';
+    return g;
+  }
+  A.circuit = function (v) {
+    var s = '';
+    if (v === 'closed' || v === 'open') {
+      s += ground(176);
+      var isOpen = v === 'open';
+      s += bulb(166, 50, !isOpen, 1.15);
+      s += pth('M152 64 L152 44 H76 V150', 'none', { s: C.blue, sw: 3, lc: 1, lj: 1 });
+      s += pth('M180 64 L180 44 H262 V150', 'none', { s: C.red, sw: 3, lc: 1, lj: 1 });
+      s += pth('M76 150 H262', 'none', { s: '#8FA4B2', sw: 3, lc: 1 });
+      s += rect(118, 140, 64, 20, '#4A5C68', { r: 5 });
+      s += rect(118, 140, 64, 7, '#C9A06A', { r: 3 });
+      s += rect(182, 148, 6, 5, '#8FA4B2', { r: 2 });
+      s += txt(150, 154, '−', { fs: 11, c: '#E8F1F6', w: 900 });
+      s += txt(174, 154, '+', { fs: 11, c: '#E8F1F6', w: 900 });
+      s += txt(126, 134, '전지', { fs: 8.2, c: C.sub, a: 'start' });
+      if (isOpen) {
+        s += pth('M234 44 L234 58', 'none', { s: '#8FA4B2', sw: 3, lc: 1 });
+        s += line(234, 58, 252, 44, '#B9C6CE', { sw: 3.4, lc: 1 });
+        s += circ(234, 58, 3, '#8FA4B2');
+        s += txt(258, 66, '끊긴 곳', { fs: 9, c: C.redD, a: 'start' });
+        s += arrow(256, 72, 244, 62, C.redD, { sw: 1.1 });
+        s += txt(160, 172, '길이 끊기면 불이 꺼져요', { fs: 9.5, c: C.ink });
+      } else {
+        s += arrow(96, 74, 118, 74, C.blue, { sw: 1.5, op: .7 });
+        s += arrow(216, 74, 238, 74, C.red, { sw: 1.5, op: .7 });
+        s += txt(160, 26, '길이 이어져 불이 켜져요', { fs: 9.5, c: C.ink });
+        s += txt(160, 172, '전지 → 전선 → 전구 → 전지', { fs: 9, c: C.sub });
+      }
+    } else if (v === 'save') {
+      s += ground(160);
+      s += rect(100, 56, 130, 76, '#FFFFFF', { r: 12, s: C.line, sw: 1.6 });
+      s += txt(165, 80, '대기 전력', { fs: 9.5, c: C.sub });
+      s += txt(165, 106, '0 W', { fs: 16, c: C.mintD, w: 900 });
+      s += pth('M28 122 q10 -8 20 0 t20 0', 'none', { s: '#4A5C68', sw: 3, lc: 1 });
+      s += rect(36, 108, 26, 18, '#4A5C68', { r: 4 });
+      s += line(44, 106, 52, 96, '#C9D6DF', { sw: 2.4, lc: 1 });
+      s += line(56, 106, 64, 96, '#C9D6DF', { sw: 2.4, lc: 1 });
+      s += txt(66, 148, '플러그를 뽑아요', { fs: 9, c: C.ink });
+      s += txt(160, 178, '쓰지 않을 때는 플러그를 뽑아요', { fs: 9, c: C.sub });
+    } else if (v === 'safety') {
+      s += ground(164);
+      s += rect(120, 66, 76, 66, '#FFFDF7', { r: 10, s: C.line, sw: 1.6 });
+      s += circ(148, 92, 5, '#4A5C68');
+      s += circ(170, 92, 5, '#4A5C68');
+      s += rect(142, 112, 8, 10, '#4A5C68', { r: 2 });
+      s += rect(168, 112, 8, 10, '#4A5C68', { r: 2 });
+      s += pth('M212 58 l26 44 h-52z', '#FFE0A8', { s: '#E8A21E', sw: 2 });
+      s += txt(212, 92, '!', { fs: 18, c: '#C9762B', w: 900 });
+      s += hand(66, 118, .95, 42);
+      s += pth('M96 150 q-4 8 -12 10 M104 156 q-2 8 -10 12', 'none', { s: C.cool, sw: 2, lc: 1 });
+      s += circ(104, 162, 2.6, C.cool);
+      s += txt(160, 180, '젖은 손으로 만지지 않아요', { fs: 9.5, c: C.redD });
+    }
+    return s;
+  };
+
+  A.tori = tori;
+
+  /* ---------- 아이 (탐험대원) ---------- */
+  function kid(x, y, s, o) {
+    o = o || {};
+    s = s || 1;
+    var shirt = o.shirt || C.blue;
+    var g = '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">';
+    g += ell(0, 34, 15, 3.6, '#2E5D54', { op: .14 });
+    g += pth('M-10 32 q0 -20 10 -20 q10 0 10 20 z', shirt, { lj: 1 });
+    g += rect(-8, 12, 16, 16, shirt, { r: 6 });
+    g += circ(0, 2, 10.5, C.skin, { s: C.skinD, sw: 1.2 });
+    g += pth('M-10.6 0.5 q0 -12 10.6 -12 q10.6 0 10.6 12 q-2.6 -6 -10.6 -6 q-8 0 -10.6 6z', C.hair);
+    g += circ(-3.8, 3, 1.4, C.ink);
+    g += circ(3.8, 3, 1.4, C.ink);
+    g += pth('M-3 7.4 q3 2.6 6 0', 'none', { s: C.ink, sw: 1.4, lc: 1 });
+    g += rect(-13, 15, 5, 13, shirt, { r: 2.5 });
+    g += rect(8, 15, 5, 13, shirt, { r: 2.5 });
+    g += '</g>';
+    return g;
+  }
+})();
