@@ -20,7 +20,7 @@
   });
   var FIELDS = ['나라·정치', '과학·의학', '예술·문화', '배움·돕기'];
 
-  var APP_VERSION = '1.1.0';
+  var APP_VERSION = '1.2.0';
   var KEY = 'heroes_explorer_v1';
   var STEPS = ['인물', '에피소드', '퀴즈'];
 
@@ -229,7 +229,8 @@
     route = prev;
     draw();
   }
-  function draw() {
+  function draw(keepScroll) {
+    var scrollY = window.scrollY || 0;
     var html = '';
     switch (route.view) {
       case 'bio': html = viewBio(); break;
@@ -243,7 +244,7 @@
     app.innerHTML = html;
     var main = $('#main');
     if (main) main.setAttribute('tabindex', '-1');
-    window.scrollTo(0, 0);
+    window.scrollTo(0, keepScroll ? scrollY : 0);
   }
 
   /* ---------- 공통 조각 ---------- */
@@ -307,12 +308,17 @@
     if (!st.field || st.field === 'all') return cat.heroes.slice();
     return cat.heroes.filter(function (h) { return h.field === st.field; });
   }
-  function todayHero() {
+  var showAllHeroes = false;
+  function todayHeroes(count) {
     var list = visibleHeroes();
     if (!list.length) list = catById(st.cat).heroes.slice();
     var open = list.filter(function (h) { return !heroDone(h); });
     var pool = open.length ? open : list;
-    return pool[dayNumber() % pool.length];
+    var n = Math.min(count || 2, pool.length);
+    var start = dayNumber() % pool.length;
+    var picked = [];
+    for (var i = 0; i < n; i++) picked.push(pool[(start + i) % pool.length]);
+    return picked;
   }
 
   /* ---------- 인물 검색 (한국·세계 16명 전체) ---------- */
@@ -432,15 +438,34 @@
   }
 
   /* ---------- 홈 ---------- */
-  function viewHome() {
-    var cat = catById(st.cat);
-    var h = todayHero();
+  function renderTodayCard(h, idx, cat, sc) {
     var r = st.heroes[h.id] || {};
     var steps = heroSteps(h);
     var pct = Math.round(steps / 3 * 100);
-    var sc = streak();
     var isDone = !!r.quiz;
     var cta = isDone ? '한 번 더 보기' : steps > 0 ? '이어서 만나기' : '만나러 가기';
+    var badge = isDone ? '오늘의 복습' : '오늘의 위인 ' + (idx + 1);
+    return '<section class="today" style="--hc:' + cat.color + ';--hc-s:' + cat.soft + (idx > 0 ? ';margin-top:12px' : '') + '">' +
+      '<div class="today-art">' + portrait(h.portrait, 128, 'portrait today-face', h.name + ' 초상') +
+      '<div class="today-badge"><span class="pill gold">' + badge + '</span>' +
+      '<span class="pill gray">' + esc(h.field) + '</span></div></div>' +
+      '<div class="today-body">' +
+      '<div class="today-kicker">' + esc(h.era) + '</div>' +
+      '<div class="today-title">' + esc(h.name) + '<small>' + esc(h.hanja || '') + '</small></div>' +
+      '<div class="today-hook">' + esc(h.hook) + '</div>' +
+      stepChips(h) +
+      '<div class="today-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="today-foot"><span class="today-meta">' + (steps === 3 ? '완료했어요' : steps + '/3 단계') + ' · ' + (sc > 0 ? '🔥 ' + sc + '일 연속' : '첫 탐험') + '</span>' +
+      '<button class="btn primary small" data-act="openHero" data-hero="' + h.id + '">' + icon('play') + cta + '</button></div>' +
+      '</div></section>';
+  }
+
+  function viewHome() {
+    var cat = catById(st.cat);
+    var picks = todayHeroes(2);
+    var sc = streak();
+    var todayCards = picks.map(function (h, idx) { return renderTodayCard(h, idx, cat, sc); }).join('');
+    var qOn = norm(sq) !== '';
 
     var catTabs = CATS.map(function (c) {
       var n = doneCount(c.heroes);
@@ -457,7 +482,6 @@
 
     var list = visibleHeroes();
     var rows = list.map(function (hh) { return rowHTML(hh, cat, null); }).join('');
-    var qOn = norm(sq) !== '';
 
     var hour = new Date().getHours();
     var greet = hour < 11 ? '좋은 아침이에요' : hour < 17 ? '오늘은 누구를 만날까요' : '저녁 위인 탐험 어때요';
@@ -466,7 +490,7 @@
       '<section class="hero"><div class="hero-top"><div style="flex:1 1 auto;min-width:0">' +
       '<div class="hero-greet">' + greet + ' · ' + (new Date().getMonth() + 1) + '월 ' + new Date().getDate() + '일 ' + weekday(new Date()) + '요일</div>' +
       '<h1>위인의 삶을<br><em>함께 걸어 봐요</em></h1>' +
-      '<p>초상으로 만나고, 이야기로 느끼고, 퀴즈로 확인해요. 하루 한 명이면 충분해요.</p>' +
+      '<p>초상으로 만나고, 이야기로 느끼고, 퀴즈로 확인해요. 하루 두 명이면 충분해요.</p>' +
       '</div><div class="hero-badge">' + icon('book') + '</div></div>' +
       '<div class="hero-stats"><span><b>16</b>명의 위인</span><span class="dotsep">·</span><span><b>48</b>개의 퀴즈</span><span class="spacer"></span><span>' + doneCount(cat.heroes) + '명 완료</span></div>' +
       '</section>' +
@@ -475,28 +499,25 @@
 
       searchBarHTML() +
 
-      '<section class="today" style="--hc:' + cat.color + ';--hc-s:' + cat.soft + '">' +
-      '<div class="today-art">' + portrait(h.portrait, 128, 'portrait today-face', h.name + ' 초상') +
-      '<div class="today-badge"><span class="pill gold">' + (isDone ? '오늘의 복습' : '오늘의 위인') + '</span>' +
-      '<span class="pill gray">' + esc(h.field) + '</span></div></div>' +
-      '<div class="today-body">' +
-      '<div class="today-kicker">' + esc(h.era) + '</div>' +
-      '<div class="today-title">' + esc(h.name) + '<small>' + esc(h.hanja || '') + '</small></div>' +
-      '<div class="today-hook">' + esc(h.hook) + '</div>' +
-      stepChips(h) +
-      '<div class="today-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="today-foot"><span class="today-meta">' + (steps === 3 ? '완료했어요' : steps + '/3 단계') + ' · ' + (sc > 0 ? '🔥 ' + sc + '일 연속' : '첫 탐험') + '</span>' +
-      '<button class="btn primary small" data-act="openHero" data-hero="' + h.id + '">' + icon('play') + cta + '</button></div>' +
-      '</div></section>' +
-
-      fieldChips +
-
       '<div class="searchpanel" id="searchPanel" aria-live="polite"' + (qOn ? '' : ' hidden') + '>' +
       (qOn ? searchPanelHTML(sq) : '') + '</div>' +
 
-      '<section class="sec home-list"><div class="sec-head"><h2>' + esc(cat.label) + ' ' + (list.length) + '명</h2>' +
-      '<span class="today-meta">' + doneCount(list) + ' / ' + list.length + ' 완료</span></div>' +
-      '<div class="hero-list">' + (rows || '<p class="tiny muted center" style="padding:20px 0">이 분야의 위인이 아직 없어요.</p>') + '</div></section>' +
+      '<div class="home-body">' +
+
+      '<section class="sec home-today" style="margin-top:14px"><div class="sec-head"><h2>오늘의 위인 2명</h2>' +
+      '<span class="today-meta">' + doneCount(picks) + ' / ' + picks.length + ' 완료</span></div>' +
+      todayCards + '</section>' +
+
+      '<section class="sec home-all" style="margin-top:16px">' +
+      '<button class="btn ghost wide" data-act="toggleAllHeroes">' +
+      (showAllHeroes ? esc(cat.label) + ' 전체 목록 접기 ▴' : esc(cat.label) + ' ' + cat.heroes.length + '명 전체 보기 ▾') +
+      '</button>' +
+      (showAllHeroes
+        ? fieldChips + '<div class="sec-head" style="margin-top:12px"><h2>' + esc(cat.label) + ' ' + (list.length) + '명</h2>' +
+          '<span class="today-meta">' + doneCount(list) + ' / ' + list.length + ' 완료</span></div>' +
+          '<div class="hero-list home-list">' + (rows || '<p class="tiny muted center" style="padding:20px 0">이 분야의 위인이 아직 없어요.</p>') + '</div>'
+        : '') +
+      '</section>' +
 
       '<section class="card home-stamp" style="margin-top:16px"><div class="stamp-card">' +
       '<div class="stamp-head"><div><h3>7일 도장판</h3><p class="tiny muted" style="margin-top:2px">하루 한 명을 마치면 도장이 찍혀요</p></div>' +
@@ -505,7 +526,9 @@
       '<div class="stamp-line">' + icon('medal') + (st.badge7 ? '7일 완주 상장을 받았어요' : '7일을 채우면 칭찬 상장을 받아요') + '</div>' +
       '</div></section>' +
 
-      '<p class="tiny muted center home-foot" style="margin-top:16px">기록은 이 기기에만 저장돼요 · v' + APP_VERSION + '</p>' +
+      '</div>' +
+
+      '<p class="tiny muted center" style="margin-top:16px">기록은 이 기기에만 저장돼요 · v' + APP_VERSION + '</p>' +
       '</main>' + tabbar('home');
   }
 
@@ -980,6 +1003,7 @@
       case 'setCat': setCat(t.getAttribute('data-cat')); break;
       case 'setField': setField(t.getAttribute('data-field')); break;
       case 'clearSearch': clearSearch(true); break;
+      case 'toggleAllHeroes': showAllHeroes = !showAllHeroes; sfxTap(); draw(true); break;
       case 'openHero': openHero(t.getAttribute('data-hero')); break;
       case 'toggleSound': toggleSound(); break;
       case 'openEp':

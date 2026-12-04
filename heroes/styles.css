@@ -162,8 +162,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .search-empty p{font-size:.86rem;font-weight:700;color:var(--sub);line-height:1.6}
 mark{background:linear-gradient(180deg,rgba(232,198,122,0) 54%,rgba(232,198,122,.72) 54%,rgba(232,198,122,.72) 94%,rgba(232,198,122,0) 94%);
   color:inherit;font-weight:900;padding:0 1px;border-radius:2px}
-main.searching .today,main.searching .fieldchips,main.searching .home-list,
-main.searching .home-stamp,main.searching .home-foot{display:none}
+main.searching .home-body{display:none}
 
 /* ---------- 오늘의 위인 ---------- */
 .today{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-m);overflow:hidden}
