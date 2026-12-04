@@ -20,7 +20,7 @@
   });
   var FIELDS = ['나라·정치', '과학·의학', '예술·문화', '배움·돕기'];
 
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.1.0';
   var KEY = 'heroes_explorer_v1';
   var STEPS = ['인물', '에피소드', '퀴즈'];
 
@@ -70,7 +70,8 @@
       star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
       flag: '<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',
       quote: '<path d="M9 6c-3 1-5 3.5-5 7v5h5v-6H6.5c0-2 1-3.4 3-4zM19 6c-3 1-5 3.5-5 7v5h5v-6h-2.5c0-2 1-3.4 3-4z"/>',
-      arrow: '<path d="M5 12h13M12 6l6 6-6 6"/>'
+      arrow: '<path d="M5 12h13M12 6l6 6-6 6"/>',
+      search: '<circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/>'
     }[name] || '';
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
@@ -314,6 +315,122 @@
     return pool[dayNumber() % pool.length];
   }
 
+  /* ---------- 인물 검색 (한국·세계 16명 전체) ---------- */
+  var sq = '';   /* 검색어 — 화면을 오가도 이번 방문 동안 유지 */
+
+  function norm(s) {
+    s = String(s == null ? '' : s).toLowerCase();
+    if (s.normalize) { try { s = s.normalize('NFC'); } catch (e) { /* noop */ } }
+    return s.replace(/[\s\u00B7\u2027.]+/g, '');
+  }
+  function heroHay(h) {
+    if (h.__hay == null) {
+      var parts = [h.name, h.hanja, h.life, h.era, h.field, h.tag, h.hook];
+      parts = parts.concat(h.keywords || []);
+      (h.deeds || []).forEach(function (d) { parts.push(d.t); });
+      (h.lessons || []).forEach(function (l) { parts.push(l.t); });
+      h.__hay = norm(parts.filter(Boolean).join(' '));
+    }
+    return h.__hay;
+  }
+  function searchHeroes(q) {
+    var nq = norm(q);
+    if (!nq) return [];
+    var out = [];
+    CATS.forEach(function (cat) {
+      cat.heroes.forEach(function (h) {
+        if (heroHay(h).indexOf(nq) < 0) return;
+        var score = 20;
+        if (norm(h.name).indexOf(nq) >= 0) score = norm(h.name).indexOf(nq) === 0 ? 100 : 92;
+        else if (norm(h.hanja || '').indexOf(nq) >= 0) score = 84;
+        else if (norm((h.keywords || []).join(' ')).indexOf(nq) >= 0) score = 74;
+        else if (norm(h.tag || '').indexOf(nq) >= 0) score = 64;
+        else if (norm(h.era || '').indexOf(nq) >= 0) score = 54;
+        else if (norm(h.field || '').indexOf(nq) >= 0) score = 44;
+        out.push({ h: h, cat: cat, score: score });
+      });
+    });
+    out.sort(function (a, b) { return b.score - a.score; });
+    return out;
+  }
+  function markText(text, q) {
+    var t = String(text == null ? '' : text);
+    var raw = String(q || '').trim();
+    if (!raw) return esc(t);
+    var lt = t.toLowerCase(), lq = raw.toLowerCase();
+    var at = lt.indexOf(lq);
+    if (at < 0) return esc(t);
+    var out = '', i = 0;
+    while (at >= 0) {
+      out += esc(t.slice(i, at)) + '<mark>' + esc(t.slice(at, at + lq.length)) + '</mark>';
+      i = at + lq.length;
+      at = lt.indexOf(lq, i);
+    }
+    return out + esc(t.slice(i));
+  }
+  function rowHTML(hh, cat, q) {
+    var rr = st.heroes[hh.id] || {};
+    var dn = [!!rr.bio, !!rr.ep, !!rr.quiz];
+    var sub = (q ? esc(cat.short) + ' · ' : '') + esc(hh.field) + ' · ' + esc(hh.tag);
+    return '<button class="hero-row" data-act="openHero" data-hero="' + hh.id + '" style="--hc:' + cat.color + ';--hc-s:' + cat.soft + '">' +
+      '<span class="row-face">' + portrait(hh.portrait, 46, 'portrait sm', hh.name + ' 초상') + '</span>' +
+      '<span class="row-body"><span class="row-name">' + (q ? markText(hh.name, q) : esc(hh.name)) + ' <em>' + esc(hh.life) + '</em></span>' +
+      '<span class="row-sub">' + sub + '</span>' +
+      '<span class="row-dots">' + dn.map(function (x) { return '<i class="' + (x ? 'on' : '') + '"></i>'; }).join('') + '</span></span>' +
+      '<span class="row-state">' + (rr.quiz
+        ? '<span class="row-done">' + icon('check') + '</span>'
+        : '<span class="row-go">' + (dn[0] || dn[1] ? '이어서' : '시작') + '</span>') +
+      '<span class="chev">' + icon('right') + '</span></span></button>';
+  }
+  function searchBarHTML() {
+    return '<div class="searchbar' + (sq ? ' hasq' : '') + '" role="search">' +
+      '<label class="sr" for="searchInput">위인 검색</label>' +
+      '<input id="searchInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" ' +
+      'autocapitalize="off" spellcheck="false" aria-controls="searchPanel" aria-live="off" ' +
+      'placeholder="🔍 위인 이름, 업적, 시대 검색..." value="' + esc(sq) + '">' +
+      '<button class="searchclear" id="searchClear" type="button" data-act="clearSearch" aria-label="검색어 지우기">' + icon('x') + '</button>' +
+      '</div>';
+  }
+  function searchPanelHTML(q) {
+    var res = searchHeroes(q);
+    var head = '<div class="search-head"><h2>검색 결과 ' + res.length + '명</h2>' +
+      '<span class="search-kicker">한국·세계 16명에서 찾았어요</span></div>';
+    if (!res.length) {
+      return '<div class="search-head"><h2>검색 결과</h2><span class="search-kicker">한국·세계 16명에서 찾았어요</span></div>' +
+        '<div class="card search-empty">' + icon('search') +
+        '<p>찾는 위인이 아직 없어요. 다른 이름이나 업적으로 검색해 보세요.</p></div>';
+    }
+    return head + '<div class="hero-list">' + res.map(function (r) {
+      return rowHTML(r.h, r.cat, q);
+    }).join('') + '</div>';
+  }
+  function drawSearch() {
+    var main = $('#main');
+    var panel = $('#searchPanel');
+    if (!main || !panel) return;
+    var on = norm(sq) !== '';
+    if (on) main.classList.add('searching'); else main.classList.remove('searching');
+    var bar = $('.searchbar');
+    if (bar) { if (sq) bar.classList.add('hasq'); else bar.classList.remove('hasq'); }
+    panel.hidden = !on;
+    panel.innerHTML = on ? searchPanelHTML(sq) : '';
+  }
+  function clearSearch(focus) {
+    sq = '';
+    var inp = $('#searchInput');
+    if (inp) {
+      inp.value = '';
+      if (focus) { try { inp.focus(); } catch (e) { /* noop */ } }
+    }
+    drawSearch();
+  }
+  function onSearchInput(e) {
+    if (!e.target || e.target.id !== 'searchInput') return;
+    if (e.isComposing) return;
+    sq = e.target.value;
+    drawSearch();
+  }
+
   /* ---------- 홈 ---------- */
   function viewHome() {
     var cat = catById(st.cat);
@@ -339,24 +456,13 @@
       }).join('') + '</div>';
 
     var list = visibleHeroes();
-    var rows = list.map(function (hh) {
-      var rr = st.heroes[hh.id] || {};
-      var dn = [!!rr.bio, !!rr.ep, !!rr.quiz];
-      return '<button class="hero-row" data-act="openHero" data-hero="' + hh.id + '" style="--hc:' + cat.color + ';--hc-s:' + cat.soft + '">' +
-        '<span class="row-face">' + portrait(hh.portrait, 46, 'portrait sm', hh.name + ' 초상') + '</span>' +
-        '<span class="row-body"><span class="row-name">' + esc(hh.name) + ' <em>' + esc(hh.life) + '</em></span>' +
-        '<span class="row-sub">' + esc(hh.field) + ' · ' + esc(hh.tag) + '</span>' +
-        '<span class="row-dots">' + dn.map(function (x) { return '<i class="' + (x ? 'on' : '') + '"></i>'; }).join('') + '</span></span>' +
-        '<span class="row-state">' + (rr.quiz
-          ? '<span class="row-done">' + icon('check') + '</span>'
-          : '<span class="row-go">' + (dn[0] || dn[1] ? '이어서' : '시작') + '</span>') +
-        '<span class="chev">' + icon('right') + '</span></span></button>';
-    }).join('');
+    var rows = list.map(function (hh) { return rowHTML(hh, cat, null); }).join('');
+    var qOn = norm(sq) !== '';
 
     var hour = new Date().getHours();
     var greet = hour < 11 ? '좋은 아침이에요' : hour < 17 ? '오늘은 누구를 만날까요' : '저녁 위인 탐험 어때요';
 
-    return appbar() + '<main class="view has-tab" id="main">' +
+    return appbar() + '<main class="view has-tab' + (qOn ? ' searching' : '') + '" id="main">' +
       '<section class="hero"><div class="hero-top"><div style="flex:1 1 auto;min-width:0">' +
       '<div class="hero-greet">' + greet + ' · ' + (new Date().getMonth() + 1) + '월 ' + new Date().getDate() + '일 ' + weekday(new Date()) + '요일</div>' +
       '<h1>위인의 삶을<br><em>함께 걸어 봐요</em></h1>' +
@@ -366,6 +472,8 @@
       '</section>' +
 
       '<div class="segtabs" role="tablist" aria-label="위인 갈래">' + catTabs + '</div>' +
+
+      searchBarHTML() +
 
       '<section class="today" style="--hc:' + cat.color + ';--hc-s:' + cat.soft + '">' +
       '<div class="today-art">' + portrait(h.portrait, 128, 'portrait today-face', h.name + ' 초상') +
@@ -383,18 +491,21 @@
 
       fieldChips +
 
-      '<section class="sec"><div class="sec-head"><h2>' + esc(cat.label) + ' ' + (list.length) + '명</h2>' +
+      '<div class="searchpanel" id="searchPanel" aria-live="polite"' + (qOn ? '' : ' hidden') + '>' +
+      (qOn ? searchPanelHTML(sq) : '') + '</div>' +
+
+      '<section class="sec home-list"><div class="sec-head"><h2>' + esc(cat.label) + ' ' + (list.length) + '명</h2>' +
       '<span class="today-meta">' + doneCount(list) + ' / ' + list.length + ' 완료</span></div>' +
       '<div class="hero-list">' + (rows || '<p class="tiny muted center" style="padding:20px 0">이 분야의 위인이 아직 없어요.</p>') + '</div></section>' +
 
-      '<section class="card" style="margin-top:16px"><div class="stamp-card">' +
+      '<section class="card home-stamp" style="margin-top:16px"><div class="stamp-card">' +
       '<div class="stamp-head"><div><h3>7일 도장판</h3><p class="tiny muted" style="margin-top:2px">하루 한 명을 마치면 도장이 찍혀요</p></div>' +
       '<span class="pill gold">' + icon('stamp') + ' ' + sc + '일 연속</span></div>' +
       stampRow() +
       '<div class="stamp-line">' + icon('medal') + (st.badge7 ? '7일 완주 상장을 받았어요' : '7일을 채우면 칭찬 상장을 받아요') + '</div>' +
       '</div></section>' +
 
-      '<p class="tiny muted center" style="margin-top:16px">기록은 이 기기에만 저장돼요 · v' + APP_VERSION + '</p>' +
+      '<p class="tiny muted center home-foot" style="margin-top:16px">기록은 이 기기에만 저장돼요 · v' + APP_VERSION + '</p>' +
       '</main>' + tabbar('home');
   }
 
@@ -829,12 +940,14 @@
     if (!catById(cid)) return;
     st.cat = cid;
     if (st.field !== 'all' && fieldList(catById(cid)).indexOf(st.field) < 0) st.field = 'all';
+    clearSearch(false);
     save();
     sfxTap();
     draw();
   }
   function setField(f) {
     st.field = f || 'all';
+    clearSearch(false);
     save();
     sfxTap();
     draw();
@@ -859,12 +972,14 @@
       case 'tab':
         var tab = t.getAttribute('data-tab');
         navStack = [];
+        sq = '';
         if (tab === 'stamps') reset('stamps'); else reset('home');
         sfxTap();
         break;
       case 'back': back(); sfxTap(); break;
       case 'setCat': setCat(t.getAttribute('data-cat')); break;
       case 'setField': setField(t.getAttribute('data-field')); break;
+      case 'clearSearch': clearSearch(true); break;
       case 'openHero': openHero(t.getAttribute('data-hero')); break;
       case 'toggleSound': toggleSound(); break;
       case 'openEp':
@@ -931,6 +1046,8 @@
     }
     if (!catById(st.cat)) st.cat = CATS[0].id;
     document.addEventListener('click', onClick);
+    document.addEventListener('input', onSearchInput);
+    document.addEventListener('compositionend', onSearchInput);
     draw();
   }
 

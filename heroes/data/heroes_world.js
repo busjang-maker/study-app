@@ -18,6 +18,7 @@ window.HEROES_WORLD = {
       era: '폴란드 출신 · 프랑스 과학자',
       field: '과학·의학',
       tag: '노벨상을 두 번 받은 과학자',
+      keywords: ['노벨상', '라듐', '폴로늄', '방사선', 'X선'],
       hook: '두 번의 노벨상을 받은 과학자. 라듐을 찾아내고 방사선 연구의 길을 열었어요.',
       portrait: 'curie',
       timeline: [
@@ -101,6 +102,7 @@ window.HEROES_WORLD = {
       era: '미국 · 작가이자 교육자',
       field: '배움·돕기',
       tag: '보고 듣지 못해도 세상을 바꾼 사람',
+      keywords: ['앤 설리번', '점자', '장애인 교육', '래드클리프', '작가'],
       hook: '보지도 듣지도 못했지만, 배움으로 세상을 바꾼 사람.',
       portrait: 'hellen',
       quote: { text: '세상은 고통으로 가득하지만, 그것을 이겨 내는 사람도 가득하다.', src: '헬렌 켈러가 남긴 말' },
@@ -183,6 +185,7 @@ window.HEROES_WORLD = {
       era: '미국 · 발명가',
       field: '과학·의학',
       tag: '세상을 밝힌 발명가',
+      keywords: ['전구', '축음기', '발명', '멘로파크', '연구소'],
       hook: '실패를 수천 번 겪고도 다시 도전한 발명가. 집집마다 불을 밝혔어요.',
       portrait: 'edison',
       quote: { text: '실패한 것이 아니다. 되지 않는 방법을 찾은 것이다.', src: '전구 실험을 두고 전해지는 말' },
@@ -268,6 +271,7 @@ window.HEROES_WORLD = {
       era: '프랑스 · 미생물학자',
       field: '과학·의학',
       tag: '백신과 위생의 길을 열다',
+      keywords: ['백신', '저온살균', '광견병', '탄저병', '세균'],
       hook: '음식이 상하는 이유를 밝히고, 백신으로 생명을 구한 과학자.',
       portrait: 'pasteur',
       timeline: [
@@ -350,6 +354,7 @@ window.HEROES_WORLD = {
       era: '영국 · 생물학자',
       field: '과학·의학',
       tag: '생물의 변화를 밝힌 과학자',
+      keywords: ['진화론', '종의 기원', '갈라파고스', '비글호', '생물학'],
       hook: '비글호를 타고 5년 동안 세계를 돌며 “생물은 어떻게 달라질까”를 연구했어요.',
       portrait: 'darwin',
       timeline: [
@@ -430,6 +435,7 @@ window.HEROES_WORLD = {
       era: '독일 · 작곡가',
       field: '예술·문화',
       tag: '귀가 들리지 않아도 작곡한 음악가',
+      keywords: ['운명 교향곡', '교향곡 9번', '월광 소나타', '음악', '청력'],
       hook: '귀가 들리지 않아도 세상에 감동을 남긴 작곡가.',
       portrait: 'beethoven',
       quote: { text: '운명은 이렇게 문을 두드린다.', src: '교향곡 5번을 두고 전해지는 말' },
@@ -512,6 +518,7 @@ window.HEROES_WORLD = {
       era: '미국 · 제16대 대통령',
       field: '나라·정치',
       tag: '노예를 해방한 대통령',
+      keywords: ['노예 해방', '남북전쟁', '게티즈버그', '대통령', '통나무집'],
       hook: '노예를 해방하고 하나의 나라를 지키려 한 미국의 대통령.',
       portrait: 'lincoln',
       quote: { text: '국민의, 국민에 의한, 국민을 위한 정부는 이 땅에서 사라지지 않을 것입니다.', src: '게티즈버그 연설' },
@@ -593,6 +600,7 @@ window.HEROES_WORLD = {
       era: '영국 · 간호사',
       field: '배움·돕기',
       tag: '등불을 든 간호사',
+      keywords: ['간호', '등불', '병원 위생', '크림전쟁', '간호 학교'],
       hook: '등불을 들고 병든 사람을 돌본 간호사. 위생을 바꿔 많은 목숨을 구했어요.',
       portrait: 'nightingale',
       timeline: [

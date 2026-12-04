@@ -139,6 +139,32 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
   color:var(--sub);background:#FFFDF7;border:1px solid var(--line);white-space:nowrap}
 .fchip.on{background:var(--navy);color:#FFF8E7;border-color:var(--navy)}
 
+/* ---------- 위인 검색 ---------- */
+.searchbar{position:relative;margin-top:12px}
+.searchbar input{display:block;width:100%;min-height:48px;padding:0 46px 0 14px;
+  font-family:inherit;font-size:16px;font-weight:700;letter-spacing:-.01em;color:var(--ink);
+  background:var(--card);border:1px solid var(--line-2);border-radius:15px;box-shadow:var(--sh-s);
+  -webkit-appearance:none;appearance:none;transition:border-color .15s,box-shadow .15s}
+.searchbar input::placeholder{color:var(--sub-2);font-weight:700;font-size:.88rem;letter-spacing:-.01em}
+.searchbar input:focus{outline:none;border-color:#D9B77A;box-shadow:0 0 0 3px rgba(201,151,63,.16),var(--sh-s)}
+.searchclear{position:absolute;right:7px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;
+  display:none;align-items:center;justify-content:center;color:#6F5F49;background:#F3E8D2;border:1px solid var(--line)}
+.searchclear svg{width:15px;height:15px}
+.searchbar.hasq .searchclear{display:flex}
+.searchclear:active{background:#EBDCBE}
+.searchpanel{margin-top:14px}
+.search-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px;padding:0 2px}
+.search-head h2{font-size:1.02rem}
+.search-kicker{font-size:.72rem;font-weight:700;color:var(--sub-2);white-space:nowrap}
+.search-empty{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;
+  padding:26px 20px;border-radius:var(--r-lg)}
+.search-empty svg{width:30px;height:30px;color:var(--gold);opacity:.8}
+.search-empty p{font-size:.86rem;font-weight:700;color:var(--sub);line-height:1.6}
+mark{background:linear-gradient(180deg,rgba(232,198,122,0) 54%,rgba(232,198,122,.72) 54%,rgba(232,198,122,.72) 94%,rgba(232,198,122,0) 94%);
+  color:inherit;font-weight:900;padding:0 1px;border-radius:2px}
+main.searching .today,main.searching .fieldchips,main.searching .home-list,
+main.searching .home-stamp,main.searching .home-foot{display:none}
+
 /* ---------- 오늘의 위인 ---------- */
 .today{margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-m);overflow:hidden}
 .today-art{position:relative;height:150px;display:flex;align-items:center;justify-content:center;
