@@ -277,6 +277,7 @@ img.portrait{display:block;max-width:100%;object-fit:cover;object-position:cente
 .panel-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-xl);box-shadow:var(--sh-m);overflow:hidden}
 .stage{position:relative;background:#F4E8CF;cursor:pointer}
 .stage .scene{display:block;width:100%;height:auto}
+.stage img.scene{aspect-ratio:3/2;object-fit:cover}
 .panel-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;
   gap:8px;padding:9px 11px;background:linear-gradient(180deg,rgba(255,253,247,.92),rgba(255,253,247,0))}
 .panel-no{font-size:.74rem;font-weight:900;color:#5A4526;background:rgba(255,253,247,.9);border:1px solid #E7D6B4;

@@ -20,7 +20,7 @@
   });
   var FIELDS = ['나라·정치', '과학·의학', '예술·문화', '배움·돕기'];
 
-  var APP_VERSION = '1.2.0';
+  var APP_VERSION = '1.3.0';
   var KEY = 'heroes_explorer_v1';
   var STEPS = ['인물', '에피소드', '퀴즈'];
 
@@ -82,10 +82,17 @@
     return '<img class="' + (cls || 'portrait') + '" src="assets/portraits/' + esc(key) + '.webp" width="' + size +
       '" height="' + size + '" alt="' + esc(label || '위인 초상') + '" decoding="async" draggable="false">';
   }
-  function sceneSvg(hero, panel) {
+  /* 4컷 장면: assets/episodes/{id}_{n}.webp 삽화를 먼저 보여 주고,
+     파일이 없거나 열리지 않으면 js/art.js의 SVG 그림으로 대신합니다. */
+  function sceneSvg(hero, panel, idx) {
     var fn = window.HERO_ART && window.HERO_ART.scenes[panel.art];
-    if (!fn) return '<div style="height:190px"></div>';
-    return '<svg class="scene" viewBox="0 0 320 190" role="img" aria-label="' + esc(panel.cap || hero.name + ' 이야기 장면') + '">' + fn() + '</svg>';
+    var label = esc(panel.cap || hero.name + ' 이야기 장면');
+    var fallback = fn
+      ? '<svg class="scene" style="display:none" viewBox="0 0 320 190" role="img" aria-label="' + label + '">' + fn() + '</svg>'
+      : '<div style="display:none;height:190px"></div>';
+    var src = 'assets/episodes/' + esc(hero.id) + '_' + ((idx || 0) + 1) + '.webp';
+    return '<img class="scene" src="' + src + '" width="480" height="320" alt="' + label +
+      '" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' + fallback;
   }
 
   /* ---------- 저장 ---------- */
@@ -622,7 +629,7 @@
       '<div class="stage tap" data-act="tapStage">' +
       '<div class="panel-top"><span class="panel-no">' + esc(panel.cap) + '</span>' +
       '<div class="panel-dots" aria-label="에피소드 컷 진행">' + dots + '</div></div>' +
-      sceneSvg(h, panel) + '</div>' +
+      sceneSvg(h, panel, p) + '</div>' +
       '<div class="speech">' + bubbles + '</div>' +
       '<div class="panel-cap"><b>' + (p + 1) + '컷</b><span>' + esc(panel.cap) + '</span></div>' +
       '</section>' +
