@@ -18,9 +18,16 @@
     g.units.forEach(function (u) { u.grade = g.id; UNIT_BY[u.id] = u; });
   });
 
-  var APP_VERSION = '1.0.0';
+  var APP_VERSION = '1.1.0';
   var KEY = 'science_explorer_v1';
   var STEPS = ['실험', '이론', '퀴즈'];
+
+  /* 한 줄 소감 · 부모님 응원 저장 키 (brief: 단원별 sci_note_{unitId}, sci_review_done, sci_review_data) */
+  var NOTE_KEY = 'sci_note_';
+  var REVIEW_DONE_KEY = 'sci_review_done';
+  var REVIEW_DATA_KEY = 'sci_review_data';
+  var REVIEW_SNOOZE_KEY = 'sci_review_snooze';
+  var NOTE_CHIPS = ['실험 그림이 재밌어요!', '원리가 쏙쏙 들어와요!', '직접 해보고 싶어요!', '다음 실험이 기대돼요!'];
 
   /* ---------- 도구 ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -42,6 +49,9 @@
     }
     return a;
   }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) { /* noop */ } }
 
   /* ---------- 아이콘 ---------- */
   function icon(name, cls) {
@@ -63,7 +73,9 @@
       info: '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8.2v.1"/>',
       refresh: '<path d="M4.5 12a7.5 7.5 0 0 1 12.8-5.3L20 9.5M20 4.5v5h-5"/><path d="M19.5 12a7.5 7.5 0 0 1-12.8 5.3L4 14.5M4 19.5v-5h5"/>',
       map: '<path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
-      hand: '<path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 6.5-6 6.5S5 17 5 14.5V12"/>'
+      hand: '<path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 6.5-6 6.5S5 17 5 14.5V12"/>',
+      star: '<path d="M12 3.6l2.7 5.5 6.1.9-4.4 4.3 1.1 6-5.5-2.9-5.5 2.9 1.1-6L3.2 10l6.1-.9z"/>',
+      note: '<path d="M5 5.5h14v10H9l-4 3.5z"/><path d="M8.5 9h7M8.5 12h4.5"/>'
     }[name] || '';
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
@@ -143,6 +155,57 @@
   }
   function doneUnits() { return Object.keys(st.units).filter(function (id) { return st.units[id] && st.units[id].quiz; }).length; }
   function totalMinutes() { return Math.round((st.stats.answered || 0) * 0.6); }
+
+  /* ---------- 한 줄 소감 저장 (sci_note_{unitId}) ---------- */
+  var notes = {};
+  var noteDraft = {};
+  function parseNote(raw) {
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object' && o.text) return { text: String(o.text).slice(0, 120), at: o.at || '' };
+    } catch (e) { /* 예전 순수 텍스트 형식 */ }
+    return { text: String(raw).slice(0, 120), at: '' };
+  }
+  function noteLoad() {
+    notes = {};
+    try {
+      for (var i = 0; i < window.localStorage.length; i++) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf(NOTE_KEY) === 0) {
+          var uid = k.slice(NOTE_KEY.length);
+          var rec = parseNote(window.localStorage.getItem(k));
+          if (uid && rec && rec.text) notes[uid] = rec;
+        }
+      }
+    } catch (e) { /* 저장소를 못 쓰면 소감도 이번 실행만 */ }
+  }
+  function noteOf(uid) { return notes[uid] || null; }
+  function noteSave(uid, text) {
+    text = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, 60);
+    if (!uid || !text) return null;
+    var rec = { text: text, at: dkey() };
+    notes[uid] = rec;
+    lsSet(NOTE_KEY + uid, JSON.stringify(rec));
+    return rec;
+  }
+  function noteClear(uid) { delete notes[uid]; lsDel(NOTE_KEY + uid); }
+
+  /* ---------- 부모님 응원·리뷰 상태 ---------- */
+  var reviewDraft = { stars: 0, text: '' };
+  function reviewData() {
+    var raw = lsGet(REVIEW_DATA_KEY);
+    if (!raw) return null;
+    try { var o = JSON.parse(raw); return (o && typeof o === 'object') ? o : null; } catch (e) { return null; }
+  }
+  function reviewDone() { return !!lsGet(REVIEW_DONE_KEY); }
+  function reviewSnoozed() {
+    var t = Date.parse(lsGet(REVIEW_SNOOZE_KEY) || '');
+    return !isNaN(t) && (Date.now() - t) < 7 * 24 * 3600 * 1000;
+  }
+  function shouldAskReview() {
+    return !reviewDone() && !reviewSnoozed() && (doneUnits() >= 2 || streak() >= 1);
+  }
 
   /* ---------- 소리 (Web Audio) ---------- */
   var actx = null;
@@ -251,6 +314,7 @@
       '<div class="brand-title">' + (o.title || '과학탐험대') + '</div>' +
       '<div class="brand-sub">' + esc(o.sub || '실험으로 배우는 초등 과학') + '</div>' +
       '</div>' +
+      '<button class="iconbtn star" data-act="openReview" aria-label="응원 남기기">' + icon('star') + '</button>' +
       '<button class="iconbtn' + (st.settings.sound ? ' on' : '') + '" data-act="toggleSound" aria-pressed="' + (!!st.settings.sound) + '" aria-label="' + (st.settings.sound ? '소리 끄기' : '소리 켜기') + '">' +
       icon(st.settings.sound ? 'sound' : 'mute') + '</button>' +
       '</div></header>';
@@ -319,11 +383,13 @@
     var unitRows = g.units.map(function (uu) {
       var rr = st.units[uu.id] || {};
       var dn = [!!rr.comic, !!rr.theory, !!rr.quiz];
+      var nt = noteOf(uu.id);
       return '<button class="unit-row" data-act="openUnit" data-unit="' + uu.id + '" ' +
         'style="--gc:' + g.soft + ';--gc-d:' + g.color + ';--gc-l:' + g.color + '33">' +
         '<span class="unit-no has-photo">' + unitArtImg(uu, 'unit-photo', false, '') + '<b class="no-pill">' + uu.no + '</b></span>' +
         '<span class="unit-body"><span class="unit-title">' + esc(uu.title) + '</span>' +
         '<span class="unit-sub">' + esc(uu.area) + ' · ' + esc(uu.goal) + '</span>' +
+        (nt ? '<span class="unit-note">‘' + esc(nt.text) + '’</span>' : '') +
         '<span class="unit-dots">' + dn.map(function (x) { return '<i class="' + (x ? 'on' : '') + '"></i>'; }).join('') + '</span></span>' +
         '<span class="unit-state">' + (rr.quiz
           ? '<span class="unit-done">' + icon('check') + '</span>'
@@ -621,12 +687,40 @@
     session = null;
     reset('result', { unitId: u.id });
     if (lastResult.newBadge) setTimeout(certModal, 650);
+    else if (shouldAskReview()) {
+      setTimeout(function () {
+        var m = $('#modal');
+        if (route.view === 'result' && m && !m.children.length) openReview(true);
+      }, 1200);
+    }
   }
   function quitQuiz() {
     session = null;
     navStack = [];
     reset('home');
     toast('여기까지 할게요. 언제든 이어서 해요');
+  }
+
+  /* ---------- 결과: 한 줄 소감 카드 ---------- */
+  function noteCard(u) {
+    var saved = noteOf(u.id);
+    var draft = noteDraft[u.id] != null ? noteDraft[u.id] : (saved ? saved.text : '');
+    var chips = NOTE_CHIPS.map(function (t) {
+      return '<button class="note-chip' + (draft === t ? ' on' : '') + '" data-act="noteChip" data-t="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+    return '<section class="card note-card" id="noteCard">' +
+      '<div class="note-head"><span class="note-ico">' + icon('note') + '</span>' +
+      '<div><h3>오늘 실험에서 제일 신기했던 점은?</h3>' +
+      '<p class="tiny muted" style="margin-top:3px">한 줄이면 충분해요. 안 적어도 괜찮아요.</p></div></div>' +
+      '<div class="note-chips" role="group" aria-label="빠른 소감 문구">' + chips + '</div>' +
+      '<input id="noteInput" class="note-input" type="text" maxlength="60" autocomplete="off" ' +
+      'placeholder="예) 얼음이 물보다 가벼워서 둥둥 떠요" value="' + esc(draft) + '" aria-label="오늘의 한 줄 소감">' +
+      '<div class="note-foot"><button class="btn mint small" data-act="saveNote">' + icon('check') +
+      (saved ? '소감 고치기' : '소감 남기기') + '</button>' +
+      (saved ? '<button class="note-clear" data-act="clearNote">지우기</button>' : '') +
+      '<span class="note-status" id="noteStatus">' + (saved && saved.at ? esc(saved.at) + '에 남겼어요' : '') + '</span></div>' +
+      (saved ? '<div class="note-saved" id="noteSaved">‘' + esc(saved.text) + '’</div>' : '') +
+      '</section>';
   }
 
   /* ---------- 결과 ---------- */
@@ -668,6 +762,8 @@
 
       '<div class="stamp-earned"><span class="big">' + icon('stamp') + '</span>' +
       '<div><b>오늘 도장을 찍었어요</b><span>' + (st.badge7 ? '7일 연속 완주를 이미 이뤘어요!' : '7일 연속 완주까지 ' + Math.max(0, 7 - streak()) + '일 남았어요') + '</span></div></div>' +
+
+      noteCard(u) +
 
       (wrongs ? '<section class="card" style="margin-top:12px"><h3>틀린 문제 다시 보기</h3>' +
         '<div class="terms" style="margin-top:9px">' + wrongs + '</div></section>' : '') +
@@ -730,9 +826,33 @@
 
       '<section class="card"><h3>학년별 진행</h3><div style="margin-top:8px">' + gradeLines + '</div></section>' +
 
+      notesSection() +
+
+      '<button class="btn ghost wide" data-act="openReview" style="margin-top:14px">' + icon('star') + '부모님 응원 남기기</button>' +
+
       '<p class="tiny muted center" style="margin-top:14px">기록은 이 기기에만 저장돼요. 앱을 지우면 함께 사라져요.</p>' +
       '<div class="resetline"><button data-act="resetAsk">기록 지우기</button></div>' +
       '</main>' + tabbar('stamps');
+  }
+
+  /* ---------- 도장판: 내가 남긴 소감 목록 ---------- */
+  function notesSection() {
+    var arr = Object.keys(notes).map(function (id) {
+      var u = UNIT_BY[id];
+      return u && notes[id] ? { u: u, n: notes[id] } : null;
+    }).filter(Boolean).sort(function (a, b) { return String(b.n.at || '').localeCompare(String(a.n.at || '')); });
+    if (!arr.length) {
+      return '<section class="card"><h3>내가 남긴 한 줄 소감</h3>' +
+        '<p class="tiny muted" style="margin-top:6px">단원 퀴즈를 마치면 그날의 소감을 한 줄로 남길 수 있어요.</p></section>';
+    }
+    var rows = arr.map(function (x) {
+      return '<div class="noterow"><div class="noterow-head">' +
+        '<span class="pill mint">' + esc(gradeById(x.u.grade).label) + '</span><b>' + esc(x.u.title) + '</b>' +
+        '<span class="noterow-date">' + esc(x.n.at || '') + '</span></div>' +
+        '<p class="noterow-text">‘' + esc(x.n.text) + '’</p></div>';
+    }).join('');
+    return '<section class="card"><h3>내가 남긴 한 줄 소감 <span class="pill gray">' + arr.length + '</span></h3>' +
+      '<div class="noterows">' + rows + '</div></section>';
   }
 
   /* ---------- 상장 모달 ---------- */
@@ -785,6 +905,112 @@
     if (thenStamps) { navStack = []; reset('stamps'); }
   }
 
+  /* ---------- 부모님 응원·별점 리뷰 팝업 ---------- */
+  var STAR_LABELS = ['', '별로예요', '조금 아쉬워요', '괜찮아요', '좋아요', '최고예요'];
+  function reviewBody() {
+    var done = reviewDone();
+    var stars = [1, 2, 3, 4, 5].map(function (n) {
+      return '<button class="star-btn" data-act="rateStar" data-v="' + n + '" aria-label="' + n + '점" aria-pressed="false">' + icon('star') + '</button>';
+    }).join('');
+    return '<div class="review-head">' + mascot('cheer', 62) + '</div>' +
+      '<h2 class="review-title">' + (done ? '응원 고맙습니다!' : '과학탐험대, 어떠셨나요?') + '</h2>' +
+      '<p class="review-copy">' + (done
+        ? '남겨 주신 응원은 아이의 다음 탐험에 큰 힘이 돼요.'
+        : '학부모님의 별점과 한마디가 더 좋은 과학 탐험을 만드는 데 힘이 됩니다.') + '</p>' +
+      '<div class="review-stars" role="group" aria-label="별점">' + stars + '</div>' +
+      '<div class="review-score" id="reviewScoreLabel">별을 눌러 주세요</div>' +
+      '<textarea id="reviewText" class="review-text" maxlength="120" rows="2" ' +
+      'placeholder="응원의 한마디 (선택)">' + esc(reviewDraft.text) + '</textarea>' +
+      '<div class="modal-actions review-actions">' +
+      '<button class="btn primary wide" data-act="submitReview">' + icon('star') + (done ? '응원 다시 남기기' : '응원 남기기') + '</button>' +
+      (done ? '' : '<button class="btn ghost wide" data-act="closeReview">다음에 할게요</button>') +
+      '</div>';
+  }
+  function paintStars(root) {
+    var n = reviewDraft.stars || 0;
+    var btns = (root || document).querySelectorAll('.star-btn');
+    for (var i = 0; i < btns.length; i++) {
+      var on = i < n;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var lab = $('#reviewScoreLabel');
+    if (lab) lab.textContent = n ? STAR_LABELS[n] + ' · ' + n + '점' : '별을 눌러 주세요';
+  }
+  function openReview(auto) {
+    var prev = reviewData();
+    if (!auto || !reviewDraft.stars) {
+      reviewDraft = {
+        stars: prev && prev.stars ? clamp(parseInt(prev.stars, 10) || 0, 0, 5) : 0,
+        text: prev && prev.text ? String(prev.text).slice(0, 120) : ''
+      };
+    }
+    var box = $('#modal');
+    if (!box) return;
+    box.innerHTML = '';
+    var wrap = document.createElement('div');
+    wrap.className = 'modal-wrap review-wrap';
+    wrap.setAttribute('data-dismiss', 'review');
+    wrap.innerHTML = '<div class="modal-card review-card" role="dialog" aria-modal="true" aria-label="과학탐험대 응원 남기기">' +
+      '<button class="modal-x" data-act="closeReview" aria-label="닫기">' + icon('x') + '</button>' +
+      '<div class="review-body">' + reviewBody() + '</div></div>';
+    box.appendChild(wrap);
+    paintStars(wrap);
+    var first = wrap.querySelector('.star-btn');
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) { /* noop */ } }
+  }
+  function submitReview() {
+    var ta = $('#reviewText');
+    if (ta) reviewDraft.text = ta.value;
+    var stars = clamp(parseInt(reviewDraft.stars, 10) || 0, 0, 5);
+    if (!stars) {
+      toast('별점을 먼저 눌러 주세요');
+      var first = document.querySelector('.star-btn');
+      if (first) { try { first.focus(); } catch (e) { /* noop */ } }
+      return;
+    }
+    var text = String(reviewDraft.text || '').replace(/\s+/g, ' ').trim().slice(0, 200);
+    var payload = {
+      stars: stars, text: text, at: new Date().toISOString(), date: dkey(),
+      app: 'science-explorer', version: APP_VERSION
+    };
+    lsSet(REVIEW_DATA_KEY, JSON.stringify(payload));
+    lsSet(REVIEW_DONE_KEY, '1');
+    lsDel(REVIEW_SNOOZE_KEY);
+    var hooked = false;
+    if (typeof window.onAppReviewSubmit === 'function') {
+      try {
+        var hookResult = window.onAppReviewSubmit(payload);
+        if (hookResult && typeof hookResult.catch === 'function') hookResult.catch(function () { /* noop */ });
+        hooked = true;
+      } catch (e) { /* noop */ }
+    }
+    if (typeof window.TOSS_REVIEW_URL === 'string' && window.TOSS_REVIEW_URL) {
+      try { window.open(window.TOSS_REVIEW_URL, '_blank', 'noopener'); hooked = true; } catch (e) { /* noop */ }
+    }
+    sfxStamp();
+    var body = document.querySelector('.review-body');
+    if (body) {
+      var starsTxt = '';
+      for (var i = 0; i < 5; i++) starsTxt += i < stars ? '★' : '☆';
+      body.innerHTML = '<div class="review-thanks"><span class="big">' + icon('star') + '</span>' +
+        '<h2>응원 고맙습니다!</h2>' +
+        '<div class="thanks-stars" aria-label="별점 ' + stars + '점">' + starsTxt + '</div>' +
+        '<p>' + stars + '점 응원을 잘 담아 두었어요.' + (text ? '<br>‘' + esc(text) + '’' : '') +
+        (hooked ? '<br><span class="tiny">앱 리뷰로도 이어졌어요.</span>' : '') + '</p>' +
+        '<div class="modal-actions review-actions">' +
+        '<button class="btn primary wide" data-act="closeReview">' + icon('check') + '확인' +
+        '</button></div></div>';
+    }
+    var x = document.querySelector('.review-card .modal-x');
+    if (x) { try { x.focus(); } catch (e) { /* noop */ } }
+  }
+  function closeReview() {
+    if (!reviewDone()) lsSet(REVIEW_SNOOZE_KEY, new Date().toISOString());
+    var m = $('#modal');
+    if (m) m.innerHTML = '';
+  }
+
   /* ---------- 동작 ---------- */
   function openUnit(id) {
     var u = UNIT_BY[id];
@@ -814,6 +1040,8 @@
   }
 
   function onClick(e) {
+    if (e.target && e.target.classList && e.target.classList.contains('modal-wrap') &&
+        e.target.getAttribute('data-dismiss') === 'review') { closeReview(); return; }
     var t = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!t) return;
     var act = t.getAttribute('data-act');
@@ -828,6 +1056,57 @@
       case 'setGrade': setGrade(t.getAttribute('data-grade')); break;
       case 'openUnit': openUnit(t.getAttribute('data-unit')); break;
       case 'toggleSound': toggleSound(); break;
+      case 'noteChip': {
+        if (!lastResult) break;
+        var txt = t.getAttribute('data-t') || '';
+        var input = $('#noteInput');
+        if (input) input.value = txt;
+        noteDraft[lastResult.unitId] = txt;
+        var chips = document.querySelectorAll('#noteCard .note-chip');
+        for (var ci = 0; ci < chips.length; ci++) chips[ci].classList.toggle('on', chips[ci] === t);
+        sfxTap();
+        break;
+      }
+      case 'saveNote': {
+        if (route.view !== 'result' || !lastResult) break;
+        var nu = UNIT_BY[lastResult.unitId];
+        if (!nu) break;
+        var ni = $('#noteInput');
+        var val = String((ni ? ni.value : noteDraft[nu.id]) || '').trim();
+        if (!val) {
+          toast('한 줄 소감을 먼저 적어 주세요');
+          if (ni) { try { ni.focus(); } catch (e) { /* noop */ } }
+          break;
+        }
+        var rec = noteSave(nu.id, val);
+        if (!rec) { toast('저장하지 못했어요. 잠시 뒤 다시 해 주세요.'); break; }
+        noteDraft[nu.id] = rec.text;
+        sfxStamp();
+        toast('소감을 저장했어요');
+        var card = $('#noteCard');
+        if (card) card.outerHTML = noteCard(nu);
+        break;
+      }
+      case 'clearNote': {
+        if (!lastResult) break;
+        var cu = UNIT_BY[lastResult.unitId];
+        if (!cu) break;
+        noteClear(cu.id);
+        noteDraft[cu.id] = '';
+        sfxTap();
+        toast('소감을 지웠어요');
+        var c2 = $('#noteCard');
+        if (c2) c2.outerHTML = noteCard(cu);
+        break;
+      }
+      case 'openReview': openReview(false); sfxTap(); break;
+      case 'rateStar':
+        reviewDraft.stars = parseInt(t.getAttribute('data-v'), 10) || 0;
+        paintStars(t.closest('.modal-card') || document);
+        sfxTap();
+        break;
+      case 'submitReview': submitReview(); break;
+      case 'closeReview': closeReview(); break;
       case 'nextPanel':
         if (route.view !== 'comic') break;
         if (route.p < unitPanels() - 1) { route.p++; sfxNext(); draw(); }
@@ -883,6 +1162,14 @@
           st = fresh();
           save();
           actOn = {};
+          notes = {};
+          noteDraft = {};
+          try {
+            for (var rk = window.localStorage.length - 1; rk >= 0; rk--) {
+              var key = window.localStorage.key(rk);
+              if (key && (key.indexOf(NOTE_KEY) === 0 || key.indexOf('sci_review_') === 0)) window.localStorage.removeItem(key);
+            }
+          } catch (e) { /* noop */ }
           reset('home');
           toast('기록을 지웠어요');
         } else {
@@ -908,12 +1195,18 @@
   /* ---------- 시작 ---------- */
   function boot() {
     load();
+    noteLoad();
     if (!GRADES.length) {
       $('#app').innerHTML = '<div class="view"><div class="card"><h1>과학탐험대</h1><p class="muted">학습 데이터를 불러오지 못했어요.</p></div></div>';
       return;
     }
     if (!gradeById(st.grade)) st.grade = GRADES[0].id;
     document.addEventListener('click', onClick);
+    document.addEventListener('input', function (e) {
+      if (!e.target) return;
+      if (e.target.id === 'noteInput' && lastResult) noteDraft[lastResult.unitId] = e.target.value;
+      if (e.target.id === 'reviewText') reviewDraft.text = e.target.value;
+    });
     draw();
   }
 

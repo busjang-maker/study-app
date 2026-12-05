@@ -1,7 +1,8 @@
 /* ============================================================
-   위인탐험대 — 앱 로직
+   위인탐험대 — 앱 로직 (한국·세계 44명)
    외부 라이브러리·외부 이미지·오디오 0개(초상은 앱 내 WebP). 기록은 기기 localStorage.
-   흐름: 홈 → 인물(일대기·업적·본받을 점) → 4컷 에피소드 → 퀴즈 3문제 → 완료/도장판
+   흐름: 홈(통합 검색) → 인물(일대기·업적·본받을 점) → 4컷 에피소드 → 퀴즈 3문제
+        → 완료(한 줄 소감·부모님 별점 리뷰) → 도장판/상장
    ============================================================ */
 (function () {
   'use strict';
@@ -19,10 +20,20 @@
     c.heroes.forEach(function (h) { h.cat = c.id; HERO_BY[h.id] = h; });
   });
   var FIELDS = ['나라·정치', '과학·의학', '예술·문화', '배움·돕기'];
+  var TOTAL_HEROES = RAW.reduce(function (n, c) { return n + ((c.heroes || []).length); }, 0);
+  var TOTAL_QUIZ = RAW.reduce(function (n, c) {
+    return n + (c.heroes || []).reduce(function (m, h) { return m + ((h.quiz || []).length); }, 0);
+  }, 0);
 
-  var APP_VERSION = '1.3.0';
+  var APP_VERSION = '1.4.0';
   var KEY = 'heroes_explorer_v1';
   var STEPS = ['인물', '에피소드', '퀴즈'];
+  var NOTE_KEY = 'hero_note_';
+  var REVIEW_DONE_KEY = 'hero_review_done';
+  var REVIEW_SNOOZE_KEY = 'hero_review_snooze';
+  var REVIEW_DATA_KEY = 'hero_review_data';
+  var NOTE_MAX = 60;
+  var REVIEW_MAX = 80;
 
   /* ---------- 도구 ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -68,10 +79,10 @@
       hand: '<path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 6.5-6 6.5S5 17 5 14.5V12"/>',
       book: '<path d="M4 5.5c3-1.2 5.5-1 8 1 2.5-2 5-2.2 8-1v13c-3-1.2-5.5-1-8 1-2.5-2-5-2.2-8-1z"/><path d="M12 6.5v13"/>',
       star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
+      search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
       flag: '<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',
       quote: '<path d="M9 6c-3 1-5 3.5-5 7v5h5v-6H6.5c0-2 1-3.4 3-4zM19 6c-3 1-5 3.5-5 7v5h5v-6h-2.5c0-2 1-3.4 3-4z"/>',
-      arrow: '<path d="M5 12h13M12 6l6 6-6 6"/>',
-      search: '<circle cx="11" cy="11" r="6.6"/><path d="M16 16l4.6 4.6"/>'
+      arrow: '<path d="M5 12h13M12 6l6 6-6 6"/>'
     }[name] || '';
     return '<svg class="' + (cls || '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" ' +
       'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
@@ -82,17 +93,12 @@
     return '<img class="' + (cls || 'portrait') + '" src="assets/portraits/' + esc(key) + '.webp" width="' + size +
       '" height="' + size + '" alt="' + esc(label || '위인 초상') + '" decoding="async" draggable="false">';
   }
-  /* 4컷 장면: assets/episodes/{id}_{n}.webp 삽화를 먼저 보여 주고,
-     파일이 없거나 열리지 않으면 js/art.js의 SVG 그림으로 대신합니다. */
   function sceneSvg(hero, panel, idx) {
     var fn = window.HERO_ART && window.HERO_ART.scenes[panel.art];
-    var label = esc(panel.cap || hero.name + ' 이야기 장면');
-    var fallback = fn
-      ? '<svg class="scene" style="display:none" viewBox="0 0 320 190" role="img" aria-label="' + label + '">' + fn() + '</svg>'
-      : '<div style="display:none;height:190px"></div>';
+    var svg = fn ? '<svg class="scene" style="display:none" viewBox="0 0 320 190" role="img" aria-label="' + esc(panel.cap || hero.name + ' 이야기 장면') + '">' + fn() + '</svg>' : '';
     var src = 'assets/episodes/' + esc(hero.id) + '_' + ((idx || 0) + 1) + '.webp';
-    return '<img class="scene" src="' + src + '" width="480" height="320" alt="' + label +
-      '" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' + fallback;
+    return '<img class="scene" src="' + src + '" width="480" height="320" alt="' + esc(panel.cap || hero.name + ' 이야기 장면') +
+      '" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' + svg;
   }
 
   /* ---------- 저장 ---------- */
@@ -130,6 +136,9 @@
       }
     }
   }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) { /* noop */ } }
   function catById(id) {
     for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i];
     return CATS[0];
@@ -236,8 +245,7 @@
     route = prev;
     draw();
   }
-  function draw(keepScroll) {
-    var scrollY = window.scrollY || 0;
+  function draw() {
     var html = '';
     switch (route.view) {
       case 'bio': html = viewBio(); break;
@@ -251,7 +259,7 @@
     app.innerHTML = html;
     var main = $('#main');
     if (main) main.setAttribute('tabindex', '-1');
-    window.scrollTo(0, keepScroll ? scrollY : 0);
+    window.scrollTo(0, 0);
   }
 
   /* ---------- 공통 조각 ---------- */
@@ -269,8 +277,9 @@
         : '<span class="brand-mark">' + brandMark() + '</span>') +
       '<div class="brand-text" style="flex:1 1 auto;min-width:0">' +
       '<div class="brand-title">' + esc(o.title || '위인탐험대') + '</div>' +
-      '<div class="brand-sub">' + esc(o.sub || '하루 두 명, 위인을 만나요') + '</div>' +
+      '<div class="brand-sub">' + esc(o.sub || '하루 한 명, 위인을 만나요') + '</div>' +
       '</div>' +
+      '<button class="iconbtn star" data-act="openReview" aria-label="부모님 응원 남기기" title="부모님 응원">' + icon('star') + '</button>' +
       '<button class="iconbtn' + (st.settings.sound ? ' on' : '') + '" data-act="toggleSound" aria-pressed="' + (!!st.settings.sound) + '" aria-label="' + (st.settings.sound ? '소리 끄기' : '소리 켜기') + '">' +
       icon(st.settings.sound ? 'sound' : 'mute') + '</button>' +
       '</div></header>';
@@ -328,125 +337,297 @@
     return picked;
   }
 
-  /* ---------- 인물 검색 (한국·세계 16명 전체) ---------- */
-  var sq = '';   /* 검색어 — 화면을 오가도 이번 방문 동안 유지 */
-
+  /* ---------- 통합 검색 ---------- */
+  var searchQ = '';
   function norm(s) {
-    s = String(s == null ? '' : s).toLowerCase();
-    if (s.normalize) { try { s = s.normalize('NFC'); } catch (e) { /* noop */ } }
-    return s.replace(/[\s\u00B7\u2027.]+/g, '');
+    return String(s == null ? '' : s).toLowerCase()
+      .replace(/[\s\u00b7.,·'’"“”\-_/()~!?]/g, '');
   }
-  function heroHay(h) {
-    if (h.__hay == null) {
-      var parts = [h.name, h.hanja, h.life, h.era, h.field, h.tag, h.hook];
-      parts = parts.concat(h.keywords || []);
-      (h.deeds || []).forEach(function (d) { parts.push(d.t); });
-      (h.lessons || []).forEach(function (l) { parts.push(l.t); });
-      h.__hay = norm(parts.filter(Boolean).join(' '));
-    }
-    return h.__hay;
+  function wordsOf(s) {
+    return String(s == null ? '' : s).toLowerCase()
+      .split(/[^0-9a-z\uac00-\ud7a3]+/i).filter(Boolean);
   }
   function searchHeroes(q) {
-    var nq = norm(q);
-    if (!nq) return [];
+    var parts = String(q == null ? '' : q).trim().split(/\s+/).map(norm).filter(Boolean);
+    if (!parts.length) return [];
     var out = [];
-    CATS.forEach(function (cat) {
-      cat.heroes.forEach(function (h) {
-        if (heroHay(h).indexOf(nq) < 0) return;
-        var score = 20;
-        if (norm(h.name).indexOf(nq) >= 0) score = norm(h.name).indexOf(nq) === 0 ? 100 : 92;
-        else if (norm(h.hanja || '').indexOf(nq) >= 0) score = 84;
-        else if (norm((h.keywords || []).join(' ')).indexOf(nq) >= 0) score = 74;
-        else if (norm(h.tag || '').indexOf(nq) >= 0) score = 64;
-        else if (norm(h.era || '').indexOf(nq) >= 0) score = 54;
-        else if (norm(h.field || '').indexOf(nq) >= 0) score = 44;
-        out.push({ h: h, cat: cat, score: score });
+    CATS.forEach(function (c) {
+      c.heroes.forEach(function (h) {
+        var words = [];
+        var raw = [h.name, h.hanja, h.life, h.era, h.field, h.tag, h.hook]
+          .concat(h.keywords || [])
+          .concat((h.deeds || []).map(function (d) { return d.t; }))
+          .concat((h.deeds || []).map(function (d) { return d.d; }))
+          .concat((h.timeline || []).map(function (t) { return t.t; }));
+        raw.forEach(function (v) {
+          wordsOf(v).forEach(function (w) { words.push(w); words.push(norm(w)); });
+        });
+        var ok = parts.every(function (p) {
+          return words.some(function (w) { return w.indexOf(p) >= 0; });
+        });
+        if (ok) out.push(h);
       });
     });
-    out.sort(function (a, b) { return b.score - a.score; });
     return out;
   }
-  function markText(text, q) {
-    var t = String(text == null ? '' : text);
-    var raw = String(q || '').trim();
-    if (!raw) return esc(t);
-    var lt = t.toLowerCase(), lq = raw.toLowerCase();
-    var at = lt.indexOf(lq);
-    if (at < 0) return esc(t);
-    var out = '', i = 0;
-    while (at >= 0) {
-      out += esc(t.slice(i, at)) + '<mark>' + esc(t.slice(at, at + lq.length)) + '</mark>';
-      i = at + lq.length;
-      at = lt.indexOf(lq, i);
-    }
-    return out + esc(t.slice(i));
-  }
-  function rowHTML(hh, cat, q) {
+  function heroRow(hh) {
+    var cat = catById(hh.cat);
     var rr = st.heroes[hh.id] || {};
     var dn = [!!rr.bio, !!rr.ep, !!rr.quiz];
-    var sub = (q ? esc(cat.short) + ' · ' : '') + esc(hh.field) + ' · ' + esc(hh.tag);
+    var note = getNote(hh.id);
     return '<button class="hero-row" data-act="openHero" data-hero="' + hh.id + '" style="--hc:' + cat.color + ';--hc-s:' + cat.soft + '">' +
       '<span class="row-face">' + portrait(hh.portrait, 46, 'portrait sm', hh.name + ' 초상') + '</span>' +
-      '<span class="row-body"><span class="row-name">' + (q ? markText(hh.name, q) : esc(hh.name)) + ' <em>' + esc(hh.life) + '</em></span>' +
-      '<span class="row-sub">' + sub + '</span>' +
+      '<span class="row-body"><span class="row-name">' + esc(hh.name) + ' <em>' + esc(hh.life) + '</em></span>' +
+      '<span class="row-sub">' + esc(hh.field) + ' · ' + esc(hh.tag) + '</span>' +
+      (note ? '<span class="row-note">' + icon('spark') + esc(note.text) + '</span>' : '') +
       '<span class="row-dots">' + dn.map(function (x) { return '<i class="' + (x ? 'on' : '') + '"></i>'; }).join('') + '</span></span>' +
       '<span class="row-state">' + (rr.quiz
         ? '<span class="row-done">' + icon('check') + '</span>'
         : '<span class="row-go">' + (dn[0] || dn[1] ? '이어서' : '시작') + '</span>') +
       '<span class="chev">' + icon('right') + '</span></span></button>';
   }
-  function searchBarHTML() {
-    return '<div class="searchbar' + (sq ? ' hasq' : '') + '" role="search">' +
-      '<label class="sr" for="searchInput">위인 검색</label>' +
-      '<input id="searchInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" ' +
-      'autocapitalize="off" spellcheck="false" aria-controls="searchPanel" aria-live="off" ' +
-      'placeholder="🔍 위인 이름, 업적, 시대 검색..." value="' + esc(sq) + '">' +
-      '<button class="searchclear" id="searchClear" type="button" data-act="clearSearch" aria-label="검색어 지우기">' + icon('x') + '</button>' +
-      '</div>';
-  }
-  function searchPanelHTML(q) {
-    var res = searchHeroes(q);
-    var head = '<div class="search-head"><h2>검색 결과 ' + res.length + '명</h2>' +
-      '<span class="search-kicker">한국·세계 16명에서 찾았어요</span></div>';
-    if (!res.length) {
-      return '<div class="search-head"><h2>검색 결과</h2><span class="search-kicker">한국·세계 16명에서 찾았어요</span></div>' +
-        '<div class="card search-empty">' + icon('search') +
-        '<p>찾는 위인이 아직 없어요. 다른 이름이나 업적으로 검색해 보세요.</p></div>';
+  function searchResultsHtml() {
+    var found = searchHeroes(searchQ);
+    if (!found.length) {
+      return '<p class="tiny muted center" style="padding:26px 0">‘' + esc(searchQ) + '’ 검색 결과가 없어요.<br>다른 낱말로 찾아보세요.</p>';
     }
-    return head + '<div class="hero-list">' + res.map(function (r) {
-      return rowHTML(r.h, r.cat, q);
-    }).join('') + '</div>';
+    return '<div class="sec-head" style="margin:4px 2px 8px"><h2>검색 결과</h2>' +
+      '<span class="today-meta">' + found.length + '명</span></div>' +
+      '<div class="hero-list">' + found.map(heroRow).join('') + '</div>';
   }
-  function drawSearch() {
-    var main = $('#main');
-    var panel = $('#searchPanel');
-    if (!main || !panel) return;
-    var on = norm(sq) !== '';
-    if (on) main.classList.add('searching'); else main.classList.remove('searching');
-    var bar = $('.searchbar');
-    if (bar) { if (sq) bar.classList.add('hasq'); else bar.classList.remove('hasq'); }
-    panel.hidden = !on;
-    panel.innerHTML = on ? searchPanelHTML(sq) : '';
+  function renderSearch() {
+    var box = $('#searchResults'), main = $('#homeMain'), clr = $('.search-clear');
+    if (box) box.innerHTML = searchQ ? searchResultsHtml() : '';
+    if (main) main.style.display = searchQ ? 'none' : '';
+    if (clr) clr.style.display = searchQ ? 'inline-flex' : 'none';
   }
-  function clearSearch(focus) {
-    sq = '';
-    var inp = $('#searchInput');
+
+  /* ---------- 한 줄 소감 ---------- */
+  var NOTE_CHIPS = ['끝까지 해내는 힘이 멋져요', '어려워도 포기하지 않았어요', '나도 용기를 내 볼래요', '사람을 생각하는 마음이 따뜻해요'];
+  function getNote(id) {
+    var raw = lsGet(NOTE_KEY + id);
+    if (!raw) return null;
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object' && typeof o.text === 'string') return o;
+    } catch (e) { /* 예전에 글자만 저장한 경우 */ }
+    return { text: String(raw), at: '' };
+  }
+  function setNote(id, text) {
+    text = String(text || '').replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX);
+    if (!text) { lsDel(NOTE_KEY + id); return null; }
+    var o = { text: text, at: dkey() };
+    lsSet(NOTE_KEY + id, JSON.stringify(o));
+    return o;
+  }
+  function noteChips() {
+    return NOTE_CHIPS.map(function (t) {
+      return '<button class="note-chip" data-act="noteChip" data-text="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('');
+  }
+  function noteCard(h) {
+    var n = getNote(h.id);
+    return '<section class="card note-card">' +
+      '<h3>' + icon('spark') + '이 위인을 만나고 느낀 점을 한 줄 적어 볼까?</h3>' +
+      '<p class="tiny muted note-sub">선택이에요. 적어 두면 내 기록에 남아요.</p>' +
+      '<div class="note-chips">' + noteChips() + '</div>' +
+      '<div class="note-field"><input type="text" class="note-input" maxlength="' + NOTE_MAX + '" value="' + esc(n ? n.text : '') +
+      '" placeholder="한 줄로 적어 보세요" aria-label="' + esc(h.name) + '을 만나고 느낀 점">' +
+      '<span class="note-count">' + (n ? n.text.length : 0) + '/' + NOTE_MAX + '</span></div>' +
+      '<button class="btn primary wide small" data-act="saveNote" data-hero="' + h.id + '">' +
+      (n ? '소감 고치기' : '소감 남기기') + '</button>' +
+      (n ? '<p class="note-saved">' + icon('check') + ' 남긴 소감 · ' + esc(n.at) + '</p>' : '') +
+      '</section>';
+  }
+  function noteSaved(h) {
+    var n = getNote(h.id);
+    if (!n) return '';
+    return '<section class="card note-show"><div class="note-show-head">' + icon('spark') +
+      '<b>내가 남긴 한 줄</b><span class="today-meta">' + esc(n.at) + '</span></div>' +
+      '<p class="note-text">“' + esc(n.text) + '”</p>' +
+      '<button class="btn ghost small" data-act="editNote" data-hero="' + h.id + '">고쳐 쓰기</button></section>';
+  }
+  function noteList() {
+    var items = [];
+    CATS.forEach(function (c) {
+      c.heroes.forEach(function (h) {
+        var n = getNote(h.id);
+        if (n) items.push({ h: h, n: n });
+      });
+    });
+    if (!items.length) return '';
+    items.sort(function (a, b) { return String(b.n.at || '').localeCompare(String(a.n.at || '')); });
+    return '<section class="card note-list-card"><div class="sec-head"><h2>내가 남긴 한 줄 소감</h2>' +
+      '<span class="today-meta">' + items.length + '개</span></div>' +
+      '<div class="note-list">' + items.map(function (it) {
+        return '<button class="note-item" data-act="editNote" data-hero="' + it.h.id + '">' +
+          '<span class="note-item-face">' + portrait(it.h.portrait, 42, 'portrait sm', it.h.name + ' 초상') + '</span>' +
+          '<span class="note-item-body"><b>' + esc(it.h.name) + '</b>' +
+          '<span>' + esc(it.n.text) + '</span><em>' + esc(it.n.at) + '</em></span>' +
+          '<span class="chev">' + icon('right') + '</span></button>';
+      }).join('') + '</div></section>';
+  }
+  function noteModal(id) {
+    var h = HERO_BY[id];
+    if (!h) return;
+    var n = getNote(id);
+    var wrap = document.createElement('div');
+    wrap.className = 'modal-wrap';
+    wrap.innerHTML = '<div class="modal-card note-modal" role="dialog" aria-modal="true" aria-label="한 줄 소감 쓰기">' +
+      '<div class="note-show-head">' + icon('spark') + '<b>' + esc(h.name) + ' 한 줄 소감</b>' +
+      '<button class="review-x" data-act="closeModal" aria-label="닫기">' + icon('x') + '</button></div>' +
+      '<p class="tiny muted" style="margin-top:4px">' + esc(h.tag) + '</p>' +
+      '<div class="note-chips">' + noteChips() + '</div>' +
+      '<div class="note-field"><input type="text" class="note-input" maxlength="' + NOTE_MAX + '" value="' + esc(n ? n.text : '') +
+      '" placeholder="한 줄로 적어 보세요" aria-label="' + esc(h.name) + '을 만나고 느낀 점">' +
+      '<span class="note-count">' + (n ? n.text.length : 0) + '/' + NOTE_MAX + '</span></div>' +
+      '<div class="modal-actions"><button class="btn primary wide" data-act="saveNoteModal" data-hero="' + id + '">' +
+      (n ? '고쳐서 저장' : '소감 남기기') + '</button></div></div>';
+    var m = $('#modal');
+    if (!m) return;
+    m.innerHTML = '';
+    m.appendChild(wrap);
+    var inp = wrap.querySelector('.note-input');
     if (inp) {
-      inp.value = '';
-      if (focus) { try { inp.focus(); } catch (e) { /* noop */ } }
+      inp.focus();
+      try { inp.setSelectionRange(inp.value.length, inp.value.length); } catch (e) { /* noop */ }
     }
-    drawSearch();
   }
-  function onSearchInput(e) {
-    if (!e.target || e.target.id !== 'searchInput') return;
-    if (e.isComposing) return;
-    sq = e.target.value;
-    drawSearch();
+
+  /* ---------- 부모님 응원·별점 리뷰 ---------- */
+  var reviewPick = 0;
+  var reviewShown = false;
+  function reviewDone() { return !!lsGet(REVIEW_DONE_KEY); }
+  function reviewSnoozed() {
+    var u = parseInt(lsGet(REVIEW_SNOOZE_KEY) || '0', 10);
+    return !!u && Date.now() < u;
+  }
+  function reviewedTotal() {
+    return CATS.reduce(function (n, c) { return n + doneCount(c.heroes); }, 0);
+  }
+  function reviewEligible() {
+    if (reviewDone() || reviewSnoozed()) return false;
+    return reviewedTotal() >= 2 || streak() >= 1;
+  }
+  function readReview() {
+    var raw = lsGet(REVIEW_DATA_KEY);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function reviewStars(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) {
+      out += '<span class="star-static' + (i <= n ? ' on' : '') + '">' + icon('star') + '</span>';
+    }
+    return '<div class="review-stars-view">' + out + '</div>';
+  }
+  function reviewModal(auto) {
+    var prev = readReview();
+    reviewPick = prev && prev.rating ? clamp(prev.rating, 1, 5) : 0;
+    var wrap = document.createElement('div');
+    wrap.className = 'modal-wrap';
+    wrap.innerHTML = '<div class="modal-card review-card" role="dialog" aria-modal="true" aria-label="부모님 응원 남기기">' +
+      '<div class="review-head"><span class="review-badge">' + icon('star') + '</span>' +
+      '<div class="review-head-t"><b>부모님, 응원 한마디 남겨 주세요</b>' +
+      '<span>' + (auto ? '아이가 오늘 위인 탐험을 마쳤어요' : '아이의 탐험은 언제나 응원할 수 있어요') + '</span></div>' +
+      '<button class="review-x" data-act="closeReview" aria-label="닫기">' + icon('x') + '</button></div>' +
+      '<div class="review-body">' +
+      '<p class="review-q">아이의 위인 탐험은 어떠셨나요?</p>' +
+      '<div class="review-stars" role="radiogroup" aria-label="별점">' +
+      [1, 2, 3, 4, 5].map(function (i) {
+        return '<button class="rate-star' + (i <= reviewPick ? ' on' : '') + '" data-act="rate" data-v="' + i +
+          '" role="radio" aria-checked="' + (i === reviewPick) + '" aria-label="' + i + '점">' + icon('star') + '</button>';
+      }).join('') + '</div>' +
+      '<div class="review-scale"><span>아쉬워요</span><span>최고예요</span></div>' +
+      '<label class="review-label" for="reviewText">한마디 (선택)</label>' +
+      '<textarea class="review-ta" id="reviewText" maxlength="' + REVIEW_MAX + '" placeholder="아이에게 힘이 되는 말을 적어 주세요">' +
+      esc(prev && prev.text ? prev.text : '') + '</textarea>' +
+      '<div class="review-count" id="reviewCount">' + (prev && prev.text ? prev.text.length : 0) + '/' + REVIEW_MAX + '</div>' +
+      '<p class="review-err" id="reviewErr" hidden>별점을 먼저 골라 주세요.</p>' +
+      '<button class="btn primary wide" data-act="submitReview">' + icon('star') + '응원 남기기</button>' +
+      '<button class="btn ghost wide" data-act="closeReview">나중에 할게요</button>' +
+      '</div></div>';
+    var m = $('#modal');
+    if (!m) return;
+    m.innerHTML = '';
+    m.appendChild(wrap);
+    if (auto) reviewShown = true;
+    var first = wrap.querySelector('.rate-star') || wrap.querySelector('button');
+    if (first) first.focus();
+  }
+  function rate(v) {
+    reviewPick = clamp(v, 1, 5);
+    var stars = document.querySelectorAll('.rate-star');
+    for (var i = 0; i < stars.length; i++) {
+      var on = (i + 1) <= reviewPick;
+      stars[i].classList.toggle('on', on);
+      stars[i].setAttribute('aria-checked', (i + 1) === reviewPick ? 'true' : 'false');
+    }
+    var er = $('#reviewErr');
+    if (er) er.hidden = true;
+    sfxTap();
+  }
+  function submitReview() {
+    if (!reviewPick) {
+      var er = $('#reviewErr');
+      if (er) er.hidden = false;
+      toast('별점을 먼저 골라 주세요');
+      return;
+    }
+    var ta = $('#reviewText');
+    var payload = {
+      rating: reviewPick,
+      text: ta ? ta.value.replace(/\s+/g, ' ').trim().slice(0, REVIEW_MAX) : '',
+      at: new Date().toISOString(),
+      day: dkey(),
+      doneHeroes: reviewedTotal(),
+      appVersion: APP_VERSION
+    };
+    lsSet(REVIEW_DATA_KEY, JSON.stringify(payload));
+    lsSet(REVIEW_DONE_KEY, dkey());
+    lsDel(REVIEW_SNOOZE_KEY);
+    /* 토스 앱인토스 연동 지점: 호스트가 있으면 그쪽으로 넘기고, 없으면 앱 안에서 감사 화면. */
+    if (typeof window.onAppReviewSubmit === 'function') {
+      try { window.onAppReviewSubmit(payload); } catch (e) { /* 호스트 실패가 앱을 막지 않게 */ }
+    } else if (typeof window.TOSS_REVIEW_URL === 'string' && window.TOSS_REVIEW_URL) {
+      try { window.open(window.TOSS_REVIEW_URL, '_blank'); } catch (e) { /* noop */ }
+    }
+    reviewThanks(payload);
+  }
+  function reviewThanks(p) {
+    var m = $('#modal');
+    if (!m) return;
+    m.innerHTML = '<div class="modal-wrap"><div class="modal-card review-card thanks" role="dialog" aria-modal="true" aria-label="응원 감사">' +
+      reviewStars(p.rating) +
+      '<h2>응원 고마워요!</h2>' +
+      (p.text ? '<p class="thanks-quote">“' + esc(p.text) + '”</p>' : '') +
+      '<p class="thanks-msg">남겨 주신 마음은 아이의 다음 탐험에 힘이 돼요.</p>' +
+      '<div class="modal-actions"><button class="btn primary wide" data-act="closeReview">확인</button></div></div></div>';
+    sfxNext();
+  }
+  function closeReview() {
+    var m = $('#modal');
+    if (m) m.innerHTML = '';
+    reviewPick = 0;
+    if (!reviewDone()) lsSet(REVIEW_SNOOZE_KEY, String(Date.now() + 7 * 86400000));
+    reviewShown = false;
+  }
+  function maybeAutoReview() {
+    if (route.view !== 'result') return;
+    if (!reviewEligible() || reviewShown) return;
+    if ($('.modal-wrap')) return;
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) {
+      setTimeout(maybeAutoReview, 2500);
+      return;
+    }
+    reviewModal(true);
   }
 
   /* ---------- 홈 ---------- */
   function renderTodayCard(h, idx, cat, sc) {
     var r = st.heroes[h.id] || {};
+    var nt = getNote(h.id);
     var steps = heroSteps(h);
     var pct = Math.round(steps / 3 * 100);
     var isDone = !!r.quiz;
@@ -460,6 +641,7 @@
       '<div class="today-kicker">' + esc(h.era) + '</div>' +
       '<div class="today-title">' + esc(h.name) + '<small>' + esc(h.hanja || '') + '</small></div>' +
       '<div class="today-hook">' + esc(h.hook) + '</div>' +
+      (nt ? '<div class="today-note">' + icon('spark') + esc(nt.text) + '</div>' : '') +
       stepChips(h) +
       '<div class="today-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="today-foot"><span class="today-meta">' + (steps === 3 ? '완료했어요' : steps + '/3 단계') + ' · ' + (sc > 0 ? '🔥 ' + sc + '일 연속' : '첫 탐험') + '</span>' +
@@ -472,7 +654,6 @@
     var picks = todayHeroes(2);
     var sc = streak();
     var todayCards = picks.map(function (h, idx) { return renderTodayCard(h, idx, cat, sc); }).join('');
-    var qOn = norm(sq) !== '';
 
     var catTabs = CATS.map(function (c) {
       var n = doneCount(c.heroes);
@@ -488,51 +669,49 @@
       }).join('') + '</div>';
 
     var list = visibleHeroes();
-    var rows = list.map(function (hh) { return rowHTML(hh, cat, null); }).join('');
+    var rows = list.map(heroRow).join('');
 
     var hour = new Date().getHours();
     var greet = hour < 11 ? '좋은 아침이에요' : hour < 17 ? '오늘은 누구를 만날까요' : '저녁 위인 탐험 어때요';
 
-    return appbar() + '<main class="view has-tab' + (qOn ? ' searching' : '') + '" id="main">' +
+    return appbar() + '<main class="view has-tab" id="main">' +
       '<section class="hero"><div class="hero-top"><div style="flex:1 1 auto;min-width:0">' +
       '<div class="hero-greet">' + greet + ' · ' + (new Date().getMonth() + 1) + '월 ' + new Date().getDate() + '일 ' + weekday(new Date()) + '요일</div>' +
       '<h1>위인의 삶을<br><em>함께 걸어 봐요</em></h1>' +
       '<p>초상으로 만나고, 이야기로 느끼고, 퀴즈로 확인해요. 하루 두 명이면 충분해요.</p>' +
       '</div><div class="hero-badge">' + icon('book') + '</div></div>' +
-      '<div class="hero-stats"><span><b>16</b>명의 위인</span><span class="dotsep">·</span><span><b>48</b>개의 퀴즈</span><span class="spacer"></span><span>' + doneCount(cat.heroes) + '명 완료</span></div>' +
+      '<div class="hero-stats"><span><b>' + TOTAL_HEROES + '</b>명의 위인</span><span class="dotsep">·</span><span><b>' + TOTAL_QUIZ + '</b>개의 퀴즈</span><span class="spacer"></span><span>' + doneCount(cat.heroes) + '명 완료</span></div>' +
       '</section>' +
 
       '<div class="segtabs" role="tablist" aria-label="위인 갈래">' + catTabs + '</div>' +
 
-      searchBarHTML() +
+      '<div class="searchbar">' + icon('search') +
+      '<input id="heroSearch" class="search-input" type="search" autocomplete="off" placeholder="위인 이름, 업적, 시대 검색" aria-label="위인 검색" value="' + esc(searchQ) + '">' +
+      '<button class="search-clear" data-act="clearSearch" aria-label="검색어 지우기"' + (searchQ ? '' : ' style="display:none"') + '>' + icon('x') + '</button></div>' +
+      '<div id="searchResults" class="search-results">' + (searchQ ? searchResultsHtml() : '') + '</div>' +
 
-      '<div class="searchpanel" id="searchPanel" aria-live="polite"' + (qOn ? '' : ' hidden') + '>' +
-      (qOn ? searchPanelHTML(sq) : '') + '</div>' +
-
-      '<div class="home-body">' +
-
-      '<section class="sec home-today" style="margin-top:14px"><div class="sec-head"><h2>오늘의 위인 2명</h2>' +
+      '<div id="homeMain"' + (searchQ ? ' style="display:none"' : '') + '>' +
+      '<section class="sec" style="margin-top:14px"><div class="sec-head"><h2>오늘의 위인 2명</h2>' +
       '<span class="today-meta">' + doneCount(picks) + ' / ' + picks.length + ' 완료</span></div>' +
       todayCards + '</section>' +
 
-      '<section class="sec home-all" style="margin-top:16px">' +
+      '<section class="sec" style="margin-top:16px">' +
       '<button class="btn ghost wide" data-act="toggleAllHeroes">' +
       (showAllHeroes ? esc(cat.label) + ' 전체 목록 접기 ▴' : esc(cat.label) + ' ' + cat.heroes.length + '명 전체 보기 ▾') +
       '</button>' +
       (showAllHeroes
         ? fieldChips + '<div class="sec-head" style="margin-top:12px"><h2>' + esc(cat.label) + ' ' + (list.length) + '명</h2>' +
           '<span class="today-meta">' + doneCount(list) + ' / ' + list.length + ' 완료</span></div>' +
-          '<div class="hero-list home-list">' + (rows || '<p class="tiny muted center" style="padding:20px 0">이 분야의 위인이 아직 없어요.</p>') + '</div>'
+          '<div class="hero-list">' + (rows || '<p class="tiny muted center" style="padding:20px 0">이 분야의 위인이 아직 없어요.</p>') + '</div>'
         : '') +
       '</section>' +
 
-      '<section class="card home-stamp" style="margin-top:16px"><div class="stamp-card">' +
-      '<div class="stamp-head"><div><h3>7일 도장판</h3><p class="tiny muted" style="margin-top:2px">위인을 한 명 마치면 도장이 찍혀요</p></div>' +
+      '<section class="card" style="margin-top:16px"><div class="stamp-card">' +
+      '<div class="stamp-head"><div><h3>7일 도장판</h3><p class="tiny muted" style="margin-top:2px">하루 한 명을 마치면 도장이 찍혀요</p></div>' +
       '<span class="pill gold">' + icon('stamp') + ' ' + sc + '일 연속</span></div>' +
       stampRow() +
       '<div class="stamp-line">' + icon('medal') + (st.badge7 ? '7일 완주 상장을 받았어요' : '7일을 채우면 칭찬 상장을 받아요') + '</div>' +
       '</div></section>' +
-
       '</div>' +
 
       '<p class="tiny muted center" style="margin-top:16px">기록은 이 기기에만 저장돼요 · v' + APP_VERSION + '</p>' +
@@ -579,6 +758,7 @@
       '<div class="bio-tags"><span class="pill gold">' + esc(h.tag) + '</span><span class="pill gray">' + esc(h.field) + '</span></div>' +
       '</div></section>' +
       quote +
+      noteSaved(h) +
 
       '<section class="card"><h3>' + icon('spark') + '한눈에 보는 일대기</h3>' +
       '<ul class="timeline">' + timeline + '</ul></section>' +
@@ -781,6 +961,7 @@
     session = null;
     reset('result', { heroId: h.id });
     if (lastResult.newBadge) setTimeout(certModal, 650);
+    setTimeout(function () { if (route.view === 'result') maybeAutoReview(); }, 1800);
   }
   function quitQuiz() {
     session = null;
@@ -828,6 +1009,8 @@
       '<div class="qreview">' + marks + '</div>' +
       '</div>' +
 
+      noteCard(h) +
+
       '<div class="stamp-earned"><span class="big">' + icon('stamp') + '</span>' +
       '<div><b>오늘 도장을 찍었어요</b><span>' + (st.badge7 ? '7일 연속 완주를 이미 이뤘어요!' : '7일 연속 완주까지 ' + Math.max(0, 7 - streak()) + '일 남았어요') + '</span></div></div>' +
 
@@ -873,7 +1056,7 @@
     return appbar({ title: '도장판', sub: '나의 위인 탐험 기록' }) +
       '<main class="view has-tab" id="main">' +
       '<div class="page-head"><div><div class="page-title">나의 탐험 기록</div>' +
-      '<div class="page-sub">하루 두 명, 만난 위인이 쌓여요</div></div>' +
+      '<div class="page-sub">하루 한 명, 만난 위인이 쌓여요</div></div>' +
       '<div class="ph-pills"><span class="pill gold">' + icon('stamp') + ' ' + sc + '일 연속</span>' +
       (st.badge7 ? '<span class="pill gold">' + icon('medal') + ' 황금 배지</span>' : '') + '</div></div>' +
 
@@ -892,7 +1075,9 @@
 
       '<section class="card"><h3>갈래별 진행</h3><div style="margin-top:8px">' + catLines + '</div>' +
       '<div class="divider"></div>' +
-      '<p class="tiny muted">16명을 모두 만나면 위인 도감이 완성돼요. 틀린 문제는 결과 화면에서 다시 볼 수 있어요.</p></section>' +
+      '<p class="tiny muted">' + TOTAL_HEROES + '명을 모두 만나면 위인 도감이 완성돼요. 틀린 문제는 결과 화면에서 다시 볼 수 있어요.</p></section>' +
+
+      noteList() +
 
       '<p class="tiny muted center" style="margin-top:14px">기록은 이 기기에만 저장돼요. 앱을 지우면 함께 사라져요.</p>' +
       '<div class="resetline"><button data-act="resetAsk">기록 지우기</button></div>' +
@@ -947,6 +1132,7 @@
     var m = $('#modal');
     if (m) m.innerHTML = '';
     if (thenStamps) { navStack = []; reset('stamps'); }
+    else if (route.view === 'result') setTimeout(maybeAutoReview, 600);
   }
 
   /* ---------- 동작 ---------- */
@@ -970,14 +1156,12 @@
     if (!catById(cid)) return;
     st.cat = cid;
     if (st.field !== 'all' && fieldList(catById(cid)).indexOf(st.field) < 0) st.field = 'all';
-    clearSearch(false);
     save();
     sfxTap();
     draw();
   }
   function setField(f) {
     st.field = f || 'all';
-    clearSearch(false);
     save();
     sfxTap();
     draw();
@@ -994,6 +1178,29 @@
     return h && h.episode ? h.episode.length : 1;
   }
 
+  function onInput(e) {
+    var t = e.target;
+    if (!t) return;
+    if (t.classList && t.classList.contains('note-input')) {
+      var box = t.closest('.note-card, .note-modal');
+      var c = box ? box.querySelector('.note-count') : null;
+      if (c) c.textContent = t.value.length + '/' + NOTE_MAX;
+    } else if (t.id === 'reviewText') {
+      var rc = $('#reviewCount');
+      if (rc) rc.textContent = t.value.length + '/' + REVIEW_MAX;
+    } else if (t.id === 'heroSearch') {
+      searchQ = t.value;
+      renderSearch();
+    }
+  }
+  function onKey(e) {
+    if (e.key !== 'Escape') return;
+    var m = $('#modal');
+    if (!m || !m.children.length) return;
+    if (m.querySelector('.review-card')) closeReview();
+    else closeModal(false);
+  }
+
   function onClick(e) {
     var t = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!t) return;
@@ -1002,15 +1209,13 @@
       case 'tab':
         var tab = t.getAttribute('data-tab');
         navStack = [];
-        sq = '';
         if (tab === 'stamps') reset('stamps'); else reset('home');
         sfxTap();
         break;
       case 'back': back(); sfxTap(); break;
       case 'setCat': setCat(t.getAttribute('data-cat')); break;
       case 'setField': setField(t.getAttribute('data-field')); break;
-      case 'clearSearch': clearSearch(true); break;
-      case 'toggleAllHeroes': showAllHeroes = !showAllHeroes; sfxTap(); draw(true); break;
+      case 'toggleAllHeroes': showAllHeroes = !showAllHeroes; sfxTap(); draw(); break;
       case 'openHero': openHero(t.getAttribute('data-hero')); break;
       case 'toggleSound': toggleSound(); break;
       case 'openEp':
@@ -1046,6 +1251,56 @@
       case 'showCert': certModal(); break;
       case 'closeModal': closeModal(false); break;
       case 'closeModalGoStamps': closeModal(true); break;
+      case 'clearSearch':
+        searchQ = '';
+        draw();
+        sfxTap();
+        break;
+      case 'saveNote':
+        var nid = t.getAttribute('data-hero');
+        var ninp = $('.note-card .note-input');
+        var nhad = !!getNote(nid);
+        var nn = setNote(nid, ninp ? ninp.value : '');
+        if (!nn && !nhad) {
+          toast('한 줄을 적어 주세요');
+          if (ninp) ninp.focus();
+          break;
+        }
+        draw();
+        toast(nn ? '한 줄 소감을 남겼어요' : '소감을 지웠어요');
+        sfxNext();
+        break;
+      case 'saveNoteModal':
+        var mnid = t.getAttribute('data-hero');
+        var minp = $('.note-modal .note-input');
+        var mhad = !!getNote(mnid);
+        var mnn = setNote(mnid, minp ? minp.value : '');
+        if (!mnn && !mhad) {
+          toast('한 줄을 적어 주세요');
+          if (minp) minp.focus();
+          break;
+        }
+        closeModal(false);
+        draw();
+        toast(mnn ? '한 줄 소감을 남겼어요' : '소감을 지웠어요');
+        sfxNext();
+        break;
+      case 'noteChip':
+        var nbox = t.closest('.note-card, .note-modal');
+        var cinp = nbox ? nbox.querySelector('.note-input') : null;
+        if (cinp) {
+          cinp.value = t.getAttribute('data-text') || '';
+          var ccnt = nbox.querySelector('.note-count');
+          if (ccnt) ccnt.textContent = cinp.value.length + '/' + NOTE_MAX;
+          cinp.focus();
+          sfxTap();
+        }
+        break;
+      case 'editNote': noteModal(t.getAttribute('data-hero')); sfxTap(); break;
+      case 'openReview': reviewModal(false); sfxTap(); break;
+      case 'rate': rate(parseInt(t.getAttribute('data-v'), 10)); break;
+      case 'submitReview': submitReview(); break;
+      case 'closeReview': closeReview(); break;
       case 'resetAsk':
         if (t.dataset.armed === '1') {
           st = fresh();
@@ -1077,8 +1332,8 @@
     }
     if (!catById(st.cat)) st.cat = CATS[0].id;
     document.addEventListener('click', onClick);
-    document.addEventListener('input', onSearchInput);
-    document.addEventListener('compositionend', onSearchInput);
+    document.addEventListener('input', onInput);
+    document.addEventListener('keydown', onKey);
     draw();
   }
 

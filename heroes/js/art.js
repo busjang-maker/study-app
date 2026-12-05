@@ -1,5 +1,5 @@
 /* ============================================================
-   위인탐험대 — 4컷 에피소드 장면 SVG (64컷)
+   위인탐험대 — 4컷 에피소드 장면 SVG (176컷, 삽화 WebP 폴백)
    저작권 걱정 없는 순수 도형 일러스트.
    인물 초상은 assets/portraits/{id}.webp 일러스트 이미지를 씁니다.
    window.HERO_ART.scenes[key]()  → viewBox 0 0 320 190
@@ -478,7 +478,7 @@
 
 
   /* ============================================================
-     에피소드 장면 64컷
+     에피소드 장면 176컷
      ============================================================ */
   var scenes = {};
 
@@ -1285,6 +1285,1286 @@
     g += person(152, 146, 1.05, { robe: '#A9B8C4', apron: '#FBF8EE', hairStyle: 'bob', mouth: 'smile' });
     g += person(266, 150, 1.0, { robe: '#C9B9A8', apron: '#FBF8EE', hairStyle: 'bob', mouth: 'smile' });
     g += '<path d="M186 96 q10 -8 20 0" stroke="' + C.green + '" stroke-width="2" fill="none" opacity=".5"/>';
+    return g;
+  };
+
+  /* ---------- 장영실 ---------- */
+  scenes.jangyeongsil1 = function () {
+    var g = room(C.cream, C.wood3, { night: true, wx: 238, wy: 24 });
+    g += '<rect x="34" y="120" width="150" height="8" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="40" y="128" width="6" height="20" fill="' + C.wood + '"/><rect x="172" y="128" width="6" height="20" fill="' + C.wood + '"/>';
+    g += '<g transform="translate(216 158)">' +
+      '<rect x="-26" y="-58" width="52" height="10" rx="3" fill="' + C.wood2 + '"/>' +
+      '<path d="M-20 -48 h40 v22 q0 8 -8 8 h-24 q-8 0 -8 -8z" fill="#B98A4E" stroke="' + C.ink + '" stroke-width="1.2"/>' +
+      '<path d="M-16 -24 h32 v18 q0 7 -7 7 h-18 q-7 0 -7 -7z" fill="#C9973F" stroke="' + C.ink + '" stroke-width="1.2"/>' +
+      '<path d="M-18 -40 h36" stroke="#F2E2B8" stroke-width="1.6" opacity=".65"/>' +
+      '<path d="M0 -54 v6" stroke="' + C.ink2 + '" stroke-width="2"/>' +
+      '<circle cx="0" cy="-44" r="1.6" fill="#7FB6C8"/>' +
+      '<path d="M-30 4 h60" stroke="' + C.wood + '" stroke-width="4" stroke-linecap="round"/></g>';
+    g += person(116, 160, 1.5, { robe: '#3F6B62', hat: 'gat', mouth: 'firm', arm: 'down' });
+    g += person(268, 160, 1.35, { robe: '#8F2D2E', hat: 'king', mouth: 'smile' });
+    g += candle(44, 92, .85);
+    return g;
+  };
+  scenes.jangyeongsil2 = function () {
+    var g = palace({});
+    g += '<g transform="translate(206 148)">' +
+      '<rect x="-34" y="-70" width="68" height="8" rx="3" fill="' + C.wood + '"/>' +
+      '<rect x="-28" y="-62" width="8" height="62" fill="' + C.wood2 + '"/><rect x="20" y="-62" width="8" height="62" fill="' + C.wood2 + '"/>' +
+      '<rect x="-22" y="-56" width="44" height="26" rx="4" fill="#C9973F" stroke="' + C.ink2 + '" stroke-width="1.2"/>' +
+      '<circle cx="-4" cy="-70" r="8" fill="' + C.gold2 + '" stroke="' + C.gold + '" stroke-width="1.4"/>' +
+      '<rect x="-16" y="-28" width="32" height="14" rx="3" fill="' + C.red + '"/>' +
+      '<path d="M-12 -6 h24 M-6 -6 v14 M6 -6 v14" stroke="' + C.wood + '" stroke-width="4" stroke-linecap="round"/></g>';
+    g += person(104, 154, 1.45, { robe: '#3F6B62', hat: 'gat', mouth: 'smile', arm: 'up' });
+    g += person(158, 158, 1.2, { robe: '#4A5B75', hat: 'gat', mouth: 'smile' });
+    g += '<path d="M196 92 q-10 -8 -4 -18" stroke="' + C.gold + '" stroke-width="2" fill="none" opacity=".7"/>';
+    return g;
+  };
+  scenes.jangyeongsil3 = function () {
+    var g = base('#DCE9EE');
+    g += sun(268, 34, 14, '#F6D98A');
+    g += hills(104, '#B8C9B0', '#A9BBA3');
+    g += ground(140, '#CFC3A0');
+    g += '<rect x="196" y="132" width="40" height="30" fill="#B9A582" stroke="' + C.wood2 + '"/>';
+    g += '<path d="M194 132 q22 -14 44 0 q-2 14 -22 14 q-20 0 -22 -14z" fill="#C9973F" stroke="' + C.ink + '" stroke-width="1.4"/>';
+    g += '<path d="M216 132 l-4 -16" stroke="' + C.ink + '" stroke-width="2" stroke-linecap="round"/>';
+    g += person(108, 160, 1.35, { robe: '#3F6B62', hat: 'gat', mouth: 'smile', arm: 'down' });
+    g += person(146, 166, .9, { robe: '#D9A15C', hairStyle: 'bob', mouth: 'smile' });
+    g += person(174, 168, .85, { robe: '#6E9B6F', hairStyle: 'bob', mouth: 'smile' });
+    g += person(270, 162, 1.1, { robe: '#C9B9A8', hairStyle: 'bun', mouth: 'smile' });
+    return g;
+  };
+  scenes.jangyeongsil4 = function () {
+    var g = base('#C9D6DA');
+    g += '<rect x="14" y="46" width="112" height="92" fill="#E5D8BC"/>';
+    g += '<path d="M6 46 l64 -32 l64 32z" fill="#8F5F44"/>';
+    g += '<rect x="36" y="76" width="22" height="62" fill="' + C.wood + '"/><rect x="76" y="76" width="18" height="28" fill="#9DB4BC"/>';
+    g += ground(138, '#BDB49A');
+    g += rain(0, 320, 8, 132, 46, '#8FB6CB');
+    g += gauge(242, 160, 1.7);
+    g += person(166, 162, 1.35, { robe: '#3F6B62', hat: 'gat', mouth: 'firm', arm: 'down' });
+    g += '<path d="M166 128 v-34" stroke="' + C.wood + '" stroke-width="4" stroke-linecap="round"/>';
+    g += person(292, 164, 1.1, { robe: '#4A5B75', hat: 'gat', mouth: 'smile' });
+    return g;
+  };
+
+  /* ---------- 라이트 형제 ---------- */
+  scenes.wright1 = function () {
+    var g = room('#E9DFC6', C.wood3, { wx: 44, wy: 26 });
+    g += '<rect x="118" y="112" width="120" height="8" rx="3" fill="' + C.wood + '"/>';
+    g += '<circle cx="146" cy="128" r="20" fill="none" stroke="' + C.ink + '" stroke-width="3"/>';
+    g += '<circle cx="214" cy="128" r="20" fill="none" stroke="' + C.ink + '" stroke-width="3"/>';
+    g += '<path d="M146 128 l22 -26 h30 l16 26 M168 102 l28 26 M196 102 l-12 26" stroke="' + C.ink + '" stroke-width="3" fill="none"/>';
+    g += '<path d="M168 102 h16 M182 96 h10" stroke="' + C.wood + '" stroke-width="3" stroke-linecap="round"/>';
+    g += person(96, 162, 1.45, { robe: '#EAE3D2', pants: '#4A4038', hat: 'cap', hair: '#5A4632', beard: 'mustache', mouth: 'smile' });
+    g += person(262, 162, 1.4, { robe: '#D8D2C2', pants: '#4A4038', hat: 'cap', hair: '#5A4632', mouth: 'smile' });
+    g += '<circle cx="276" cy="94" r="14" fill="none" stroke="' + C.wood2 + '" stroke-width="3"/>';
+    return g;
+  };
+  scenes.wright2 = function () {
+    var g = room('#E2D8C2', C.wood3, { wx: 254, wy: 24 });
+    g += '<rect x="62" y="80" width="156" height="64" rx="4" fill="#B98A56" stroke="' + C.wood + '" stroke-width="3"/>';
+    g += '<rect x="70" y="88" width="140" height="48" fill="#6E5B45" opacity=".55"/>';
+    g += '<circle cx="84" cy="112" r="24" fill="none" stroke="' + C.gray + '" stroke-width="3"/>';
+    g += '<path d="M84 88 v48 M60 112 h48 M67 95 l34 34 M101 95 l-34 34" stroke="' + C.gray + '" stroke-width="2" opacity=".8"/>';
+    g += '<path d="M132 114 q14 -10 28 0" stroke="' + C.cream + '" stroke-width="4" fill="none"/>';
+    g += '<path d="M146 112 v14" stroke="' + C.ink2 + '" stroke-width="2"/>';
+    g += person(244, 164, 1.4, { robe: '#EAE3D2', pants: '#4A4038', hat: 'cap', hair: '#5A4632', mouth: 'smile', arm: 'down' });
+    g += person(288, 166, 1.15, { robe: '#D8D2C2', pants: '#4A4038', hair: '#5A4632', beard: 'mustache', mouth: 'smile' });
+    g += '<rect x="36" y="112" width="22" height="30" rx="3" fill="' + C.white + '" stroke="' + C.gray + '"/>';
+    return g;
+  };
+  scenes.wright3 = function () {
+    var g = base('#D7E4EA');
+    g += cloud(54, 30, 1) + cloud(250, 24, .8);
+    g += '<rect y="112" width="320" height="12" fill="#5E93A8"/>';
+    g += '<path d="M0 112 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0 t60 0" stroke="#DFF1F4" stroke-width="2" fill="none" opacity=".7"/>';
+    g += ground(124, '#DCC9A4');
+    /* 플라이어: 두 겹 날개와 버팀대, 프로펠러 */
+    g += '<g transform="translate(112 62) rotate(-6)">' +
+      '<rect x="-46" y="-12" width="92" height="10" rx="3" fill="#F3E7C8" stroke="' + C.wood + '" stroke-width="1.4"/>' +
+      '<rect x="-46" y="12" width="92" height="10" rx="3" fill="#F3E7C8" stroke="' + C.wood + '" stroke-width="1.4"/>' +
+      '<path d="M-36 -4 v16 M-12 -4 v16 M12 -4 v16 M36 -4 v16" stroke="' + C.wood + '" stroke-width="2"/>' +
+      '<path d="M-46 8 h92" stroke="' + C.wood2 + '" stroke-width="1.4" opacity=".8"/>' +
+      '<circle cx="46" cy="14" r="9" fill="none" stroke="' + C.ink2 + '" stroke-width="2" opacity=".6"/>' +
+      '<path d="M46 5 v18" stroke="' + C.ink2 + '" stroke-width="2"/></g>';
+    g += person(236, 172, 1.2, { robe: '#4A4038', pants: '#3A332C', hat: 'cap', hair: '#5A4632', beard: 'mustache', mouth: 'smile', arm: 'up' });
+    g += '<path d="M0 176 h320" stroke="' + C.wood + '" stroke-width="3" opacity=".55"/>';
+    g += '<circle cx="44" cy="150" r="7" fill="' + C.skin2 + '"/><circle cx="62" cy="152" r="7" fill="' + C.skin2 + '"/>';
+    g += '<path d="M36 166 q8 -16 16 0 M54 168 q8 -16 16 0" stroke="#3A3340" stroke-width="7" fill="none" opacity=".75"/>';
+    return g;
+  };
+  scenes.wright4 = function () {
+    var g = base('#DCE9EE');
+    g += cloud(70, 28, 1) + cloud(238, 20, .9) + sun(280, 30, 12, '#F6D98A');
+    g += hills(112, '#A9C0A0', '#95AF8D');
+    g += ground(132, '#B8C79A');
+    g += '<g transform="translate(150 62) rotate(-14)">' +
+      '<rect x="-40" y="-9" width="80" height="8" rx="3" fill="#F3E7C8" stroke="' + C.wood + '" stroke-width="1.2"/>' +
+      '<rect x="-40" y="9" width="80" height="8" rx="3" fill="#F3E7C8" stroke="' + C.wood + '" stroke-width="1.2"/>' +
+      '<path d="M-30 -1 v10 M-8 -1 v10 M14 -1 v10 M34 -1 v10" stroke="' + C.wood + '" stroke-width="1.8"/>' +
+      '<path d="M40 13 l10 8" stroke="' + C.ink2 + '" stroke-width="2" opacity=".6"/></g>';
+    g += crowd(104, 182, 7, .95, { colors: ['#4A5B75', '#8E5A6E', '#4E7B5D', '#B4452F', '#3A3F4A'] });
+    g += person(272, 174, 1.35, { robe: '#3A3F4A', pants: '#2E2A30', hat: 'tophat', mouth: 'smile' });
+    g += '<path d="M40 176 q40 -14 80 0 M200 178 q40 -12 80 0" stroke="' + C.green2 + '" stroke-width="2" fill="none" opacity=".5"/>';
+    return g;
+  };
+
+  /* ---------- 안중근 ---------- */
+  scenes.anjunggeun1 = function () {
+    var g = base('#DCE9EA');
+    g += sun(276, 28, 13, '#F6D98A');
+    g += cloud(60, 26, .9) + hills(106, '#B9C9A8', '#A7BA96');
+    g += ground(136, '#D8C8A0', { grass: true });
+    g += tree(38, 140, 1.15, '#8FB08C');
+    g += '<g transform="translate(252 136)">' +
+      '<rect x="-3" y="-30" width="6" height="30" fill="' + C.wood + '"/>' +
+      '<path d="M-14 0 h28" stroke="' + C.wood + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="0" cy="-44" r="19" fill="' + C.white + '" stroke="' + C.wood + '" stroke-width="2"/>' +
+      '<circle cx="0" cy="-44" r="12.5" fill="none" stroke="' + C.red + '" stroke-width="2"/>' +
+      '<circle cx="0" cy="-44" r="5.5" fill="' + C.red + '" opacity=".85"/>' +
+      '<path d="M0 -44 l10 -8" stroke="' + C.ink + '" stroke-width="1.8" stroke-linecap="round"/></g>';
+    g += person(150, 168, 1.25, { robe: '#F4EFE1', pants: '#8A7A5E', hair: '#2F2A33', mouth: 'smile' });
+    g += '<path d="M120 110 q-18 26 0 50" stroke="' + C.wood + '" stroke-width="3.4" fill="none"/>' +
+      '<path d="M120 110 q9 26 0 50" stroke="' + C.ink2 + '" stroke-width="1.1" fill="none" opacity=".65"/>';
+    g += person(84, 170, 1.4, { robe: '#7B5E8E', hairStyle: 'bun', mouth: 'smile' });
+    return g;
+  };
+  scenes.anjunggeun2 = function () {
+    var g = room('#EFE1C2', C.wood3, { wx: 42, wy: 24 });
+    g += mats(44, 148, 58) + mats(112, 148, 58) + mats(180, 152, 54);
+    g += person(68, 150, 1.1, { robe: '#D9C6A5', hairStyle: 'bun', mouth: 'smile' });
+    g += person(136, 150, 1.05, { robe: '#C9D8D2', hairStyle: 'bun', mouth: 'smile' });
+    g += person(202, 154, .95, { robe: '#D9B9A5', hairStyle: 'bun', mouth: 'smile' });
+    g += book(84, 132, .8, '#FBF3DF') + book(152, 134, .8, '#FBF3DF') + stack(230, 146, .55, 2);
+    g += person(272, 166, 1.45, { robe: '#3F5E58', hat: 'gat', beard: 'mustache', mouth: 'smile', arm: 'up' });
+    g += '<path d="M256 98 q-14 -6 -22 -16" stroke="' + C.wood2 + '" stroke-width="2" stroke-linecap="round" opacity=".75"/>';
+    g += candle(38, 96, .8);
+    return g;
+  };
+  scenes.anjunggeun3 = function () {
+    var g = nightSky(19);
+    g += ground(142, '#3C4452');
+    g += '<rect x="86" y="126" width="150" height="9" rx="3" fill="' + C.wood + '"/>' +
+      '<rect x="92" y="135" width="7" height="18" fill="' + C.wood + '"/><rect x="223" y="135" width="7" height="18" fill="' + C.wood + '"/>';
+    g += '<rect x="112" y="108" width="98" height="20" rx="2" fill="#FBF6EA" stroke="#D8CBB4"/>' +
+      '<path d="M122 118 h14 M146 114 v9 M166 118 h16 M190 114 v9" stroke="' + C.red + '" stroke-width="2.4" stroke-linecap="round" opacity=".85"/>';
+    g += person(112, 156, 1.35, { robe: '#EDE7D6', hat: 'gat', mouth: 'firm' });
+    g += person(168, 160, 1.2, { robe: '#5D6B7A', hat: 'gat', mouth: 'firm' });
+    g += person(214, 162, 1.15, { robe: '#6E7A5E', hat: 'gat', mouth: 'firm' });
+    g += crowd(64, 174, 5, .95, { colors: ['#5A6474', '#6E7A80', '#4A4E58'] });
+    g += crowd(272, 174, 4, .9, { colors: ['#5A6474', '#6E7A80', '#4A4E58'] });
+    g += lantern(56, 118, 1.15);
+    return g;
+  };
+  scenes.anjunggeun4 = function () {
+    var g = base('#4A4550');
+    g += '<rect y="132" width="320" height="58" fill="#3A3641"/>';
+    for (var i = 0; i < 7; i++) g += '<rect x="' + (18 + i * 15) + '" y="16" width="5" height="116" rx="2" fill="#6E6873" opacity=".8"/>';
+    g += '<rect x="118" y="20" width="54" height="36" fill="#8FA3B0"/>' +
+      '<path d="M145 20v36 M118 38h54" stroke="#4A4550" stroke-width="4"/>';
+    g += '<rect x="96" y="118" width="124" height="8" rx="3" fill="' + C.wood + '"/>';
+    g += person(150, 150, 1.4, { robe: '#EFEAD8', mouth: 'firm', arm: 'down' });
+    g += '<rect x="190" y="102" width="34" height="16" rx="2" fill="#FBF6EA" stroke="' + C.wood2 + '"/>' +
+      '<path d="M195 108 h24 M195 112 h18" stroke="' + C.ink2 + '" stroke-width="1.1" opacity=".5"/>';
+    g += '<rect x="56" y="114" width="30" height="6" rx="2" fill="#5A5560"/>' + candle(70, 96, .85);
+    return g;
+  };
+
+  /* ---------- 윤봉길 ---------- */
+  scenes.yunbonggil1 = function () {
+    var g = base('#D9DED4');
+    g += cloud(76, 28, .85, '#FFFFFF') + hills(114, '#A9B79E', '#95A68B');
+    g += ground(142, '#C7BFA6', { grass: true });
+    g += '<g transform="translate(46 142)"><rect x="-8" y="-32" width="16" height="32" rx="2" fill="#C9C3B2" stroke="#A29684"/><path d="M-8 -32 q8 -7 16 0" fill="#C9C3B2" stroke="#A29684"/></g>';
+    g += '<g transform="translate(74 146)"><rect x="-7" y="-24" width="14" height="24" rx="2" fill="#C3BCAA" stroke="#A29684"/><path d="M-7 -24 q7 -6 14 0" fill="#C3BCAA" stroke="#A29684"/></g>';
+    g += '<g transform="translate(102 148)"><rect x="-6" y="-20" width="12" height="20" rx="2" fill="#C9C3B2" stroke="#A29684"/></g>';
+    g += person(126, 166, 1.05, { robe: '#B9AE95', mouth: 'sad' });
+    g += person(196, 170, 1.4, { robe: '#E4DCC6', pants: '#6E6350', mouth: 'firm' });
+    g += tree(282, 144, 1.0, '#8A9E86');
+    return g;
+  };
+  scenes.yunbonggil2 = function () {
+    var g = room('#E6D8BC', C.wood3, { night: true, wx: 252, wy: 22 });
+    g += '<rect x="44" y="40" width="76" height="46" rx="2" fill="#3B3A3F" opacity=".6"/>' +
+      '<path d="M52 52 h44 M52 60 h56 M52 68 h30" stroke="#E7E1D2" stroke-width="2" stroke-linecap="round" opacity=".5"/>';
+    g += mats(48, 152, 58) + mats(118, 152, 58);
+    g += person(74, 154, 1.1, { robe: '#C9B9A8', hat: 'headband', mouth: 'smile' });
+    g += person(146, 156, 1.0, { robe: '#9FB6A8', hairStyle: 'bob', mouth: 'smile' });
+    g += person(192, 160, .85, { robe: '#D9A15C', hairStyle: 'bob', mouth: 'smile' });
+    g += person(266, 166, 1.35, { robe: '#5C6E63', hat: 'gat', mouth: 'smile', arm: 'up' });
+    g += book(94, 134, .8, '#FBF3DF') + book(166, 136, .8, '#FBF3DF');
+    g += lamp(52, 118, 1.1);
+    return g;
+  };
+  scenes.yunbonggil3 = function () {
+    var g = room('#E3DAC6', C.wood3, { wx: 250, wy: 24 });
+    g += '<rect x="66" y="112" width="150" height="9" rx="3" fill="' + C.wood + '"/>';
+    g += '<g transform="translate(106 112)">' +
+      '<rect x="-16" y="-30" width="32" height="30" rx="3" fill="#B9C5CB" stroke="#7E8C94" stroke-width="1.6"/>' +
+      '<path d="M-16 -30 q16 -9 32 0" fill="#CDD7DB" stroke="#7E8C94" stroke-width="1.4"/>' +
+      '<path d="M-16 -22 h32" stroke="#95A3AA" stroke-width="1.2"/></g>';
+    g += '<g transform="translate(158 112)">' +
+      '<rect x="-18" y="-14" width="36" height="14" rx="4" fill="#C9A86E" stroke="#8F7440" stroke-width="1.4"/>' +
+      '<path d="M-18 -14 q18 -9 36 0" fill="#DDBF86" stroke="#8F7440" stroke-width="1.4"/>' +
+      '<path d="M-6 -18 h12" stroke="#8F7440" stroke-width="2.4" stroke-linecap="round"/></g>';
+    g += person(94, 156, 1.3, { robe: '#4A4A52', hat: 'gat', beard: 'mustache', mouth: 'firm' });
+    g += person(216, 158, 1.35, { robe: '#5C6E63', hat: 'gat', mouth: 'firm', arm: 'up' });
+    g += candle(48, 98, .85);
+    return g;
+  };
+  scenes.yunbonggil4 = function () {
+    var g = base('#DCE9EE');
+    g += cloud(58, 28, 1) + cloud(258, 22, .85) + sun(296, 26, 11, '#F6D98A');
+    g += hills(104, '#A9C0A0', '#95AF8D');
+    g += ground(134, '#B9C79A');
+    g += '<path d="M0 44 q80 22 160 0 t160 0" stroke="' + C.ink2 + '" stroke-width="1.4" fill="none" opacity=".4"/>';
+    for (var i = 0; i < 9; i++) g += '<path d="M' + (18 + i * 34) + ' ' + (50 + (i % 2) * 4) + ' l10 3 l-10 5z" fill="' + (i % 2 ? C.red2 : C.blue2) + '" opacity=".8"/>';
+    g += '<rect x="190" y="112" width="112" height="10" rx="2" fill="' + C.wood + '"/>' +
+      '<rect x="196" y="122" width="8" height="26" fill="' + C.wood + '"/><rect x="288" y="122" width="8" height="26" fill="' + C.wood + '"/>' +
+      '<rect x="214" y="88" width="64" height="24" rx="2" fill="' + C.red + '" opacity=".75"/>';
+    g += person(152, 178, 1.4, { robe: '#EAE3D2', pants: '#4A4038', mouth: 'firm', arm: 'up' });
+    g += crowd(60, 186, 6, .95, { colors: ['#4A5B75', '#8E5A6E', '#4E7B5D', '#B4452F'] });
+    return g;
+  };
+
+  /* ---------- 아인슈타인 ---------- */
+  scenes.einstein1 = function () {
+    var g = room('#E7DFCC', C.wood3, { wx: 42, wy: 24 });
+    g += '<rect x="96" y="118" width="132" height="9" rx="3" fill="' + C.wood + '"/>';
+    g += person(140, 150, 1.15, { robe: '#6E7E8C', pants: '#4A5560', hair: '#6B5A48', mouth: 'smile' });
+    g += '<g transform="translate(200 118)">' +
+      '<circle cx="0" cy="0" r="20" fill="#C9D6D2" stroke="' + C.gold + '" stroke-width="2.4"/>' +
+      '<circle cx="0" cy="0" r="15" fill="#F4F0E2"/>' +
+      '<path d="M0 -12 l4 12 l-4 12 l-4 -12z" fill="' + C.red + '"/>' +
+      '<circle cx="0" cy="0" r="2" fill="' + C.ink + '"/></g>';
+    g += person(272, 162, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hair: '#5A4A3A', beard: 'mustache', mouth: 'smile' });
+    g += candle(56, 96, .8);
+    return g;
+  };
+  scenes.einstein2 = function () {
+    var g = nightSky(31);
+    g += '<path d="M0 150 q60 -28 120 -6 q50 18 100 -4 q50 -20 100 2 v48 H0z" fill="#2A3A50"/>';
+    g += '<path d="M0 176 q80 -18 160 0 q80 18 160 0 v14 H0z" fill="#22303F"/>';
+    g += '<path d="M40 -6 L282 122" stroke="#FFF4C2" stroke-width="10" opacity=".12"/>' +
+      '<path d="M40 -6 L282 122" stroke="#FFF4C2" stroke-width="3" opacity=".5"/>';
+    g += person(150, 178, 1.3, { robe: '#4A5B75', pants: '#3A4350', hair: '#6B5A48', mouth: 'smile', arm: 'up' });
+    return g;
+  };
+  scenes.einstein3 = function () {
+    var g = room('#E2D8C4', C.wood3, { night: true, wx: 246, wy: 22 });
+    g += '<rect x="58" y="112" width="174" height="9" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="86" y="94" width="24" height="18" rx="1" fill="#FBF6EA" stroke="#C9B48C"/>' +
+      '<rect x="112" y="90" width="24" height="22" rx="1" fill="#FBF6EA" stroke="#C9B48C"/>' +
+      '<rect x="138" y="96" width="22" height="16" rx="1" fill="#FBF6EA" stroke="#C9B48C"/>';
+    g += person(166, 150, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hairStyle: 'wild', hair: '#4A3D30', beard: 'mustache', mouth: 'calm' });
+    g += '<path d="M196 118 l12 -12" stroke="' + C.white + '" stroke-width="3" stroke-linecap="round"/>';
+    g += candle(52, 92, .85) + stack(240, 108, .6, 3);
+    return g;
+  };
+  scenes.einstein4 = function () {
+    var g = room('#DED6C6', C.wood3, { wx: 44, wy: 24 });
+    g += '<circle cx="232" cy="94" r="30" fill="#A8C2CE" stroke="' + C.wood2 + '" stroke-width="2"/>' +
+      '<path d="M202 94 h60 M232 64 q14 30 0 60 M232 64 q-14 30 0 60" stroke="#7FA6C6" stroke-width="1.6" fill="none" opacity=".8"/>';
+    g += '<rect x="60" y="112" width="132" height="9" rx="3" fill="' + C.wood + '"/>' +
+      '<rect x="74" y="90" width="42" height="22" rx="1" fill="#FBF6EA" stroke="#C9B48C"/>' +
+      '<path d="M80 96 h30 M80 101 h30 M80 106 h18" stroke="' + C.ink2 + '" stroke-width="1" opacity=".45"/>';
+    g += person(150, 152, 1.4, { robe: '#6A6A72', pants: '#4A4A52', hairStyle: 'wild', hair: '#E9E4D8', beard: 'mustache', mouth: 'calm' });
+    g += candle(52, 94, .8);
+    return g;
+  };
+
+  /* ---------- 뉴턴 ---------- */
+  scenes.newton1 = function () {
+    var g = base('#DCE9EE');
+    g += cloud(56, 28, .9) + sun(272, 30, 12, '#F6D98A') + '<circle cx="296" cy="62" r="9" fill="#F2F0E4" opacity=".9"/>';
+    g += hills(112, '#A9BBA3', '#95A78D');
+    g += ground(140, '#C9BE9C', { grass: true });
+    g += '<path d="M78 140 v-58" stroke="' + C.wood + '" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M78 112 l-17 -14 M78 104 l18 -16" stroke="' + C.wood + '" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="78" cy="64" r="34" fill="#8FB08C"/><circle cx="48" cy="82" r="20" fill="#8FB08C" opacity=".9"/>' +
+      '<circle cx="108" cy="80" r="22" fill="#8FB08C" opacity=".9"/>';
+    g += '<circle cx="58" cy="58" r="4" fill="' + C.red + '"/><circle cx="92" cy="52" r="4" fill="' + C.red + '"/>' +
+      '<circle cx="72" cy="76" r="4" fill="' + C.red + '"/><circle cx="102" cy="70" r="4" fill="' + C.red + '"/>';
+    g += '<circle cx="152" cy="110" r="5" fill="' + C.red + '"/>' +
+      '<path d="M152 102 q5 -6 9 -8" stroke="' + C.green + '" stroke-width="1.6" fill="none"/>';
+    g += person(186, 168, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hair: '#4A3D2E', mouth: 'smile' });
+    return g;
+  };
+  scenes.newton2 = function () {
+    var g = base('#2E3440');
+    g += '<rect y="124" width="320" height="66" fill="#262C38"/>';
+    g += '<rect x="26" y="34" width="12" height="62" rx="2" fill="#8FA3B0"/>';
+    g += '<path d="M38 64 L148 64" stroke="#FFF6D8" stroke-width="4" opacity=".8"/>';
+    g += '<path d="M148 48 l24 40 h-48z" fill="#CFE3E2" stroke="#9FB8B8" stroke-width="2"/>';
+    var cols = ['#E4796A', '#E8A45C', '#E8D06A', '#8FB08C', '#7FA6C6', '#8E7BC0'];
+    for (var i = 0; i < 6; i++) g += '<path d="M176 ' + (66 + i * 6) + ' L296 ' + (44 + i * 6) + '" stroke="' + cols[i] + '" stroke-width="5" opacity=".72"/>';
+    g += person(96, 164, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hair: '#4A3D2E', mouth: 'smile' });
+    return g;
+  };
+  scenes.newton3 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 44, wy: 24 });
+    g += '<rect x="74" y="112" width="152" height="9" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="150" y="88" width="56" height="26" rx="1" fill="#FBF6EA" stroke="#C9B48C"/>' +
+      '<path d="M158 96 h38 M158 102 h30" stroke="' + C.ink2 + '" stroke-width="1.1" opacity=".45"/>';
+    g += person(120, 148, 1.4, { robe: '#5A6A72', pants: '#3E4A52', hair: '#4A3D2E', mouth: 'calm' });
+    g += '<path d="M134 120 l10 -16" stroke="' + C.white + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M144 104 q10 -10 6 -18 q-10 6 -10 16z" fill="' + C.white + '" stroke="#D8CBB4" stroke-width="1"/>';
+    g += stack(58, 108, .7, 4, [C.teal2, C.red2, C.gold2]);
+    g += candle(250, 94, .85);
+    return g;
+  };
+  scenes.newton4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 250, wy: 22 });
+    g += '<rect x="40" y="40" width="98" height="72" rx="2" fill="#F1E7CE" stroke="' + C.wood2 + '" stroke-width="2"/>' +
+      '<circle cx="88" cy="74" r="22" fill="none" stroke="' + C.ink2 + '" stroke-width="1.4" opacity=".55"/>' +
+      '<circle cx="88" cy="74" r="5" fill="' + C.gold + '"/><circle cx="110" cy="74" r="3.4" fill="' + C.blue2 + '"/>';
+    g += '<rect x="168" y="106" width="114" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += person(196, 152, 1.4, { robe: '#5A6A72', pants: '#3E4A52', hairStyle: 'wild', hair: '#4A3D2E', mouth: 'smile' });
+    g += book(254, 98, 1.6, '#FBF6EA');
+    g += candle(156, 90, .85);
+    return g;
+  };
+
+  /* ============================================================
+     확장 22명 · 88컷 (한국 12~22 · 세계 12~22)
+     ============================================================ */
+
+  /* ---------- 광개토대왕 ---------- */
+  scenes.gwanggaeto1 = function () {
+    var g = palace({ night: false });
+    g += person(160, 172, 1.55, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'king', mouth: 'firm' });
+    g += crowd(54, 176, 5, .82) + crowd(266, 176, 5, .82);
+    g += flag(302, 178, .9, C.red);
+    return g;
+  };
+  scenes.gwanggaeto2 = function () {
+    var g = base('#DCE6EA');
+    g += cloud(60, 30, .9) + sun(276, 30, 12, '#F6D98A');
+    g += hills(108, '#A9BBA3', '#95A78D');
+    g += '<rect x="40" y="92" width="240" height="46" fill="#B9AE95"/>' +
+      '<path d="M40 92 h240 M40 108 h240" stroke="#9C9078" stroke-width="2"/>' +
+      '<path d="M64 92 v-12 h16 v12 M104 92 v-12 h16 v12 M144 92 v-12 h16 v12 M184 92 v-12 h16 v12 M224 92 v-12 h16 v12" fill="#B9AE95" stroke="#9C9078" stroke-width="1.6"/>' +
+      '<rect x="146" y="108" width="28" height="30" fill="#6B5A44"/>';
+    g += ground(138, '#C9BE9C', { grass: true });
+    g += crowd(90, 178, 4, .9, { colors: ['#6A6A72', '#5A6A72'] });
+    g += person(250, 176, 1.3, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'helmet', mouth: 'firm' });
+    g += flag(292, 176, .85, C.red);
+    return g;
+  };
+  scenes.gwanggaeto3 = function () {
+    var g = base('#E7DCC7');
+    g += mountains(112, '#9AA88F') + hills(126, '#A9BBA3', '#95A78D');
+    g += ground(144, '#C9BE9C', { grass: true });
+    g += crowd(108, 178, 6, 1, { colors: ['#6A6A72', '#5A6A72', '#8F2D2E'], arms: true });
+    g += person(206, 174, 1.35, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'helmet', mouth: 'firm' });
+    g += flag(250, 176, 1, C.red) + flag(286, 178, .8, C.gold2);
+    return g;
+  };
+  scenes.gwanggaeto4 = function () {
+    var g = base('#D9D5C9');
+    g += '<rect x="0" y="140" width="320" height="50" fill="#C9BE9C"/>';
+    g += '<path d="M104 40 h112 l-8 122 h-96z" fill="#9E9A8C" stroke="#7E7A6C" stroke-width="2"/>' +
+      '<path d="M112 54 h96 M112 70 h96 M112 86 h96 M112 102 h96 M112 118 h82 M112 134 h90 M112 148 h74" stroke="#6E6A5E" stroke-width="2" opacity=".55"/>';
+    g += person(238, 176, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hat: 'gat', mouth: 'calm' });
+    g += tree(38, 158, 1.1, '#8FA98A') + tree(290, 164, .85, '#8FA98A');
+    return g;
+  };
+
+  /* ---------- 을지문덕 ---------- */
+  scenes.eulji1 = function () {
+    var g = base('#2F3A4A');
+    g += stars(17, 16, 78) + moon(266, 34, 12);
+    g += ground(124, '#3E4A46', { grass: true });
+    g += '<path d="M70 124 l34 -54 h68 l34 54z" fill="#6A6252" stroke="#4E483C" stroke-width="2"/>' +
+      '<path d="M104 70 v54 M138 70 v54" stroke="#4E483C" stroke-width="1.6" opacity=".6"/>';
+    g += person(210, 174, 1.35, { robe: '#8A8578', pants: '#4A4740', hair: '#2F2A33', mouth: 'calm' });
+    g += lantern(250, 132, .8);
+    return g;
+  };
+  scenes.eulji2 = function () {
+    var g = base('#DCE6EA');
+    g += cloud(54, 28, .9) + cloud(238, 36, 1.1);
+    g += hills(108, '#A9BBA3', '#95A78D');
+    g += ground(136, '#C9BE9C', { grass: true });
+    g += crowd(120, 178, 5, .95, { colors: ['#6A6A72', '#5A6A72'] });
+    g += person(232, 176, 1.3, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'helmet', mouth: 'firm' });
+    g += flag(282, 176, .9, C.red);
+    return g;
+  };
+  scenes.eulji3 = function () {
+    var g = sea('#E6F1F3', '#7FA6B8');
+    g += mountains(92, '#A9BBA3');
+    g += '<path d="M20 158 q70 -12 140 0 t140 0" stroke="#CFE3E2" stroke-width="4" fill="none" opacity=".8"/>';
+    g += '<rect x="86" y="128" width="20" height="10" rx="2" fill="#9C9078"/><rect x="126" y="132" width="20" height="10" rx="2" fill="#9C9078"/><rect x="166" y="128" width="20" height="10" rx="2" fill="#9C9078"/><rect x="206" y="132" width="20" height="10" rx="2" fill="#9C9078"/>';
+    g += crowd(160, 116, 6, .8, { colors: ['#6A6A72', '#8F2D2E', '#5A6A72'] });
+    return g;
+  };
+  scenes.eulji4 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 240, wy: 24, night: true });
+    g += '<rect x="56" y="112" width="150" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += scroll(118, 98, 1.3) + brush(156, 100, .8);
+    g += person(196, 164, 1.4, { robe: '#5A6A72', pants: '#3E4A52', hat: 'gat', beard: 'chin', mouth: 'smile' });
+    g += '<path d="M214 126 v-22" stroke="' + C.wood + '" stroke-width="3" stroke-linecap="round"/>';
+    g += candle(72, 92, .8) + stack(268, 110, .6, 3);
+    return g;
+  };
+
+  /* ---------- 장보고 ---------- */
+  scenes.jangbogo1 = function () {
+    var g = sea('#EAF5FA', '#5E93A8');
+    g += hills(108, '#A9BBA3', '#95A78D');
+    g += '<path d="M0 150 q40 -10 80 0 t80 0 t80 0 t80 0" stroke="#DFF1F4" stroke-width="3" fill="none" opacity=".7"/>';
+    g += ship(258, 122, .9, C.white);
+    g += ground(140, '#D8C9A6', { grass: true });
+    g += person(86, 176, 1.2, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#2F2A33', mouth: 'smile' });
+    g += birds(196, 44, 1);
+    return g;
+  };
+  scenes.jangbogo2 = function () {
+    var g = palace({ night: false });
+    g += person(136, 172, 1.5, { robe: '#2B5C88', pants: '#2A3442', hat: 'gat', mouth: 'firm' });
+    g += person(212, 170, 1.55, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'king', beard: 'chin', mouth: 'calm' });
+    g += scroll(174, 118, 1.2);
+    return g;
+  };
+  scenes.jangbogo3 = function () {
+    var g = sea('#E6F1F3', '#5E93A8');
+    g += mountains(104, '#8FA98A');
+    g += '<path d="M196 140 q30 -40 62 -6 q18 18 34 10 v46 h-96z" fill="#A9BBA3"/>';
+    g += '<rect x="212" y="96" width="62" height="34" fill="#B9AE95" stroke="#9C9078" stroke-width="2"/>' +
+      '<path d="M218 96 v-8 h8 v8 M232 96 v-8 h8 v8 M246 96 v-8 h8 v8 M260 96 v-8 h8 v8" fill="#B9AE95" stroke="#9C9078" stroke-width="1.4"/>';
+    g += flag(286, 96, .8, C.red);
+    g += ship(84, 138, 1.1, C.white);
+    return g;
+  };
+  scenes.jangbogo4 = function () {
+    var g = sea('#EAF5FA', '#4E8296');
+    g += ship(96, 132, .9, '#FFFDF7');
+    g += ship(188, 152, 1.05, '#F3E3C3');
+    g += ship(268, 128, .75, '#FFFDF7');
+    g += birds(60, 40, 1) + birds(230, 54, .8);
+    return g;
+  };
+
+  /* ---------- 강감찬 ---------- */
+  scenes.ganggamchan1 = function () {
+    var g = palace({ night: false });
+    g += person(132, 172, 1.55, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'king', beard: 'chin', mouth: 'sad' });
+    g += person(212, 172, 1.45, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', beard: 'full', beardColor: '#C9C2B2', mouth: 'calm' });
+    g += scroll(172, 120, 1.1);
+    return g;
+  };
+  scenes.ganggamchan2 = function () {
+    var g = nightSky(23);
+    g += hills(104, '#3E4A46', '#35403C');
+    g += '<rect y="128" width="320" height="62" fill="#3B5568"/>' +
+      '<path d="M0 132 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#7FA6B8" stroke-width="2" fill="none" opacity=".5"/>';
+    g += '<path d="M84 128 q8 -26 40 -26 h72 q32 0 40 26z" fill="#6A6252"/>';
+    g += lantern(72, 116, .7) + lantern(250, 118, .7);
+    g += crowd(160, 124, 4, .75, { colors: ['#5A6A72', '#4E5A6B'] });
+    return g;
+  };
+  scenes.ganggamchan3 = function () {
+    var g = base('#E7DCC7');
+    g += mountains(108, '#9AA88F') + hills(124, '#A9BBA3', '#95A78D');
+    g += ground(142, '#C9BE9C', { grass: true });
+    g += crowd(72, 176, 5, .9, { colors: ['#5A6A72', '#6A6A72'], arms: true });
+    g += crowd(246, 176, 5, .9, { colors: ['#8F2D2E', '#5A6A72'], arms: true });
+    g += person(160, 178, 1.45, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', beard: 'full', beardColor: '#C9C2B2', mouth: 'firm' });
+    g += flag(300, 178, .9, C.gold2);
+    return g;
+  };
+  scenes.ganggamchan4 = function () {
+    var g = base('#EAF0E2');
+    g += hills(104, '#A9BBA3', '#95A78D');
+    g += ground(132, '#C9BE9C', { grass: true });
+    for (var i = 0; i < 12; i++) {
+      var fx = 18 + i * 26, fy = 150 + (i % 3) * 10;
+      g += '<path d="M' + fx + ' ' + fy + ' v-12" stroke="' + C.green + '" stroke-width="1.6"/>' +
+        '<circle cx="' + fx + '" cy="' + (fy - 14) + '" r="4" fill="' + (i % 2 ? C.red2 : C.gold2) + '"/>';
+    }
+    g += person(160, 174, 1.45, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', beard: 'full', beardColor: '#C9C2B2', mouth: 'smile' });
+    g += crowd(250, 178, 3, .8);
+    return g;
+  };
+
+  /* ---------- 서희 ---------- */
+  scenes.seohee1 = function () {
+    var g = base('#2F3A4A');
+    g += stars(31, 14, 74) + moon(268, 32, 11);
+    g += ground(130, '#3E4A46', { grass: true });
+    g += '<path d="M54 130 l40 -62 h76 l40 62z" fill="#6A6252" stroke="#4E483C" stroke-width="2"/>' +
+      '<path d="M94 68 v62 M134 68 v62" stroke="#4E483C" stroke-width="1.6" opacity=".55"/>';
+    g += flag(186, 112, .8, C.red);
+    g += person(250, 176, 1.3, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', mouth: 'calm' });
+    return g;
+  };
+  scenes.seohee2 = function () {
+    var g = room('#D8CDB6', '#8A6A44', { wx: 236, wy: 22 });
+    g += '<rect x="46" y="104" width="150" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += scroll(118, 92, 1.4);
+    g += person(96, 164, 1.4, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'helmet', mouth: 'firm' });
+    g += person(206, 164, 1.4, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', mouth: 'calm' });
+    g += '<path d="M186 118 h8" stroke="' + C.gold + '" stroke-width="2"/>';
+    return g;
+  };
+  scenes.seohee3 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 44, wy: 24 });
+    g += '<rect x="58" y="106" width="196" height="12" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="84" y="76" width="140" height="30" rx="2" fill="#FBF3DF" stroke="' + C.wood2 + '" stroke-width="1.4"/>' +
+      '<path d="M96 86 h60 M96 92 h84 M96 98 h48" stroke="' + C.ink2 + '" stroke-width="1.2" opacity=".5"/>' +
+      '<path d="M196 80 q10 4 14 12" stroke="' + C.red + '" stroke-width="1.4" fill="none"/>';
+    g += person(112, 166, 1.35, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', mouth: 'calm' });
+    g += person(232, 166, 1.35, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'helmet', mouth: 'firm' });
+    return g;
+  };
+  scenes.seohee4 = function () {
+    var g = base('#DCE6EA');
+    g += hills(102, '#A9BBA3', '#95A78D');
+    g += ground(136, '#C9BE9C', { grass: true });
+    g += '<rect x="52" y="92" width="216" height="42" fill="#B9AE95"/>' +
+      '<path d="M52 92 h216 M52 108 h216" stroke="#9C9078" stroke-width="2"/>' +
+      '<path d="M72 92 v-10 h14 v10 M108 92 v-10 h14 v10 M144 92 v-10 h14 v10 M180 92 v-10 h14 v10 M216 92 v-10 h14 v10" fill="#B9AE95" stroke="#9C9078" stroke-width="1.4"/>';
+    g += crowd(120, 168, 4, .8, { colors: ['#6A6A72', '#5A6A72'] });
+    g += person(226, 172, 1.3, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', mouth: 'smile' });
+    g += '<rect x="262" y="140" width="14" height="10" rx="2" fill="#9C9078"/><rect x="278" y="146" width="14" height="10" rx="2" fill="#9C9078"/>';
+    return g;
+  };
+
+  /* ---------- 김홍도 ---------- */
+  scenes.kimhongdo1 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 240, wy: 24 });
+    g += '<rect x="62" y="116" width="142" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="86" y="86" width="74" height="28" rx="2" fill="#FFFDF7" stroke="' + C.wood2 + '" stroke-width="1.2"/>' +
+      '<path d="M96 96 q12 -8 24 0 q12 -8 24 0" stroke="' + C.ink2 + '" stroke-width="1.2" fill="none"/>';
+    g += person(198, 166, 1.3, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#2F2A33', mouth: 'smile' });
+    g += brush(164, 96, .8) + stack(58, 112, .6, 3);
+    return g;
+  };
+  scenes.kimhongdo2 = function () {
+    var g = palace({ night: false });
+    g += '<rect x="196" y="52" width="84" height="72" rx="4" fill="#FBF3DF" stroke="' + C.gold + '" stroke-width="3"/>' +
+      '<circle cx="238" cy="82" r="18" fill="' + C.skin + '"/>' +
+      '<path d="M220 112 q18 -20 36 0z" fill="#8F2D2E"/>';
+    g += person(110, 170, 1.45, { robe: '#E9E2D2', pants: '#5A5244', hat: 'gat', beard: 'chin', mouth: 'calm' });
+    g += brush(146, 106, .9) + '<rect x="60" y="120" width="44" height="8" rx="2" fill="' + C.wood + '"/>';
+    return g;
+  };
+  scenes.kimhongdo3 = function () {
+    var g = base('#E7DCC7');
+    g += hills(102, '#A9BBA3', '#95A78D');
+    g += ground(130, '#D8C9A6', { grass: true });
+    g += '<path d="M0 130 q160 -18 320 0" stroke="#C9B48C" stroke-width="3" fill="none" opacity=".6"/>';
+    g += crowd(96, 172, 7, 1, { colors: ['#F1E7CE', '#7FA6C6', '#D97A63'], arms: true });
+    g += person(242, 172, 1.3, { robe: '#5A6A72', pants: '#3E4A52', hat: 'gat', mouth: 'smile' });
+    g += brush(276, 104, .9) + '<rect x="256" y="118" width="40" height="7" rx="2" fill="' + C.wood + '"/>';
+    return g;
+  };
+  scenes.kimhongdo4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 44, wy: 24 });
+    g += '<rect x="60" y="42" width="200" height="94" rx="4" fill="#FBF3DF" stroke="' + C.wood2 + '" stroke-width="2"/>';
+    g += '<rect x="74" y="56" width="52" height="30" fill="#F1E7CE" stroke="#C9B48C"/>' +
+      '<rect x="136" y="56" width="52" height="30" fill="#F1E7CE" stroke="#C9B48C"/>' +
+      '<rect x="198" y="56" width="46" height="30" fill="#F1E7CE" stroke="#C9B48C"/>' +
+      '<rect x="74" y="94" width="52" height="28" fill="#F1E7CE" stroke="#C9B48C"/>' +
+      '<rect x="136" y="94" width="52" height="28" fill="#F1E7CE" stroke="#C9B48C"/>' +
+      '<rect x="198" y="94" width="46" height="28" fill="#F1E7CE" stroke="#C9B48C"/>';
+    g += person(268, 172, 1.3, { robe: '#5A6A72', pants: '#3E4A52', hat: 'gat', mouth: 'smile' });
+    g += brush(240, 118, .8);
+    return g;
+  };
+
+  /* ---------- 김정호 ---------- */
+  scenes.kimjeongho1 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 238, wy: 24 });
+    g += '<rect x="48" y="108" width="176" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="64" y="76" width="56" height="32" rx="1" fill="#FBF3DF" stroke="' + C.wood2 + '"/>' +
+      '<rect x="132" y="76" width="56" height="32" rx="1" fill="#FBF3DF" stroke="' + C.wood2 + '"/>' +
+      '<path d="M70 86 h44 M70 92 h36 M70 98 h44 M138 86 h44 M138 92 h30 M138 98 h44" stroke="' + C.ink2 + '" stroke-width="1" opacity=".45"/>';
+    g += person(236, 164, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hat: 'gat', mouth: 'calm' });
+    g += candle(46, 92, .7);
+    return g;
+  };
+  scenes.kimjeongho2 = function () {
+    var g = room('#DED3BD', '#8A6A44', { wx: 244, wy: 22 });
+    g += '<rect x="60" y="112" width="176" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="82" y="62" width="126" height="50" rx="3" fill="#B08A58" stroke="#8E6A3E" stroke-width="2"/>' +
+      '<path d="M94 74 h102 M94 84 h102 M94 94 h86 M94 104 h96" stroke="#7A5A34" stroke-width="1.4" opacity=".7"/>';
+    g += person(238, 164, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hat: 'gat', mouth: 'calm' });
+    g += '<path d="M254 132 l-14 -18" stroke="' + C.ink2 + '" stroke-width="3" stroke-linecap="round"/>';
+    return g;
+  };
+  scenes.kimjeongho3 = function () {
+    var g = base('#E7DCC7');
+    g += mountains(106, '#9AA88F') + hills(124, '#A9BBA3', '#95A78D');
+    g += ground(146, '#C9BE9C', { grass: true });
+    g += '<path d="M0 176 q60 -28 120 -8 q70 22 200 -12" stroke="#C9B48C" stroke-width="10" fill="none" opacity=".7"/>';
+    g += '<path d="M60 150 h40 M106 148 h40 M152 144 h40 M198 142 h40" stroke="' + C.ink2 + '" stroke-width="2" stroke-dasharray="4 5" opacity=".5"/>';
+    g += person(186, 170, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hat: 'gat', mouth: 'calm' });
+    g += tree(34, 160, 1, '#8FA98A') + tree(292, 156, .9, '#8FA98A');
+    return g;
+  };
+  scenes.kimjeongho4 = function () {
+    var g = base('#E7DCC7');
+    g += hills(104, '#A9BBA3', '#95A78D');
+    g += ground(134, '#C9BE9C', { grass: true });
+    g += '<rect x="40" y="84" width="62" height="44" fill="#D8C9A6" stroke="#C9B48C" stroke-width="1.6"/>' +
+      '<path d="M46 104 l16 -22 l14 14 l10 -8 l10 16z" fill="#A9BBA3" opacity=".7"/>';
+    g += person(176, 170, 1.35, { robe: '#5A6A72', pants: '#3E4A52', hat: 'gat', mouth: 'smile' });
+    g += person(232, 172, 1.2, { robe: '#8FB08C', pants: '#4E5B4A', hair: '#2F2A33', mouth: 'smile' });
+    g += scroll(200, 134, .9) + tree(290, 160, .9, '#8FA98A');
+    return g;
+  };
+
+  /* ---------- 김정희 ---------- */
+  scenes.chusa1 = function () {
+    var g = base('#DCE6EA');
+    g += '<rect y="0" width="320" height="120" fill="#E8E0CE"/>' +
+      '<path d="M0 20 h320 M0 46 h320 M0 72 h320 M0 98 h320" stroke="#D4C8AE" stroke-width="2" opacity=".6"/>';
+    g += ground(126, '#C9BE9C');
+    g += '<rect x="48" y="66" width="70" height="60" fill="#C9B48C" stroke="#A99270" stroke-width="2"/><path d="M83 66 v60" stroke="#A99270" stroke-width="1.6"/>';
+    g += person(170, 172, 1.4, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', beard: 'chin', mouth: 'calm' });
+    g += person(238, 174, 1.2, { robe: '#8A6A44', pants: '#4E3A2A', hat: 'cap', mouth: 'smile' });
+    g += scroll(214, 128, .9);
+    return g;
+  };
+  scenes.chusa2 = function () {
+    var g = base('#E8E2D2');
+    g += hills(108, '#A9BBA3', '#95A78D');
+    g += ground(138, '#C9BE9C', { grass: true });
+    g += '<path d="M118 138 h84 l-8 -46 h-68z" fill="#A8A498" stroke="#8A867A" stroke-width="2"/>' +
+      '<path d="M126 102 h68 M130 110 h60 M134 118 h56" stroke="#7A766A" stroke-width="1.6" opacity=".6"/>';
+    g += person(228, 168, 1.35, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', beard: 'chin', mouth: 'calm' });
+    g += tree(44, 160, 1.1, '#8FA98A');
+    return g;
+  };
+  scenes.chusa3 = function () {
+    var g = sea('#DCE9EE', '#5E93A8');
+    g += '<path d="M190 132 q30 -34 60 -4 q18 16 46 8 v52 h-112z" fill="#A9BBA3"/>';
+    g += '<rect x="210" y="96" width="54" height="34" fill="#D8C9A6" stroke="#C9B48C" stroke-width="2"/>' +
+      '<path d="M210 104 l54 22 M264 104 l-54 22" stroke="#C9B48C" stroke-width="2"/>';
+    g += '<path d="M236 96 v-18" stroke="' + C.wood + '" stroke-width="3"/>';
+    g += person(140, 174, 1.35, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', beard: 'chin', mouth: 'sad' });
+    g += '<path d="M120 150 v-24" stroke="' + C.wood + '" stroke-width="3" stroke-linecap="round"/>';
+    g += birds(70, 42, 1);
+    return g;
+  };
+  scenes.chusa4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 244, wy: 22, night: true });
+    g += '<rect x="54" y="110" width="164" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="76" y="50" width="118" height="56" rx="2" fill="#FBF6EA" stroke="' + C.wood2 + '" stroke-width="1.6"/>';
+    g += '<path d="M96 94 q10 -30 26 -40 q6 22 20 30 q-12 10 -30 8 M120 96 q14 -18 30 -20" stroke="' + C.ink + '" stroke-width="2.4" fill="none" stroke-linecap="round"/>';
+    g += '<circle cx="128" cy="64" r="3" fill="' + C.red2 + '"/><circle cx="142" cy="58" r="3" fill="' + C.red2 + '"/><circle cx="150" cy="72" r="3" fill="' + C.red2 + '"/>';
+    g += person(234, 166, 1.4, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', beard: 'chin', mouth: 'calm' });
+    g += brush(196, 108, .8) + candle(48, 88, .75);
+    return g;
+  };
+
+  /* ---------- 방정환 ---------- */
+  scenes.bangjeonghwan1 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 240, wy: 24 });
+    g += person(176, 168, 1.4, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', glasses: true, mouth: 'smile' });
+    g += crowd(84, 178, 5, .78, { colors: ['#D97A63', '#7FA6C6', '#8FB08C'] });
+    g += book(236, 104, 1.2) + stack(276, 112, .5, 3);
+    g += '<path d="M150 120 q10 -14 24 -12" stroke="' + C.gold + '" stroke-width="1.8" fill="none" stroke-dasharray="3 4"/>';
+    return g;
+  };
+  scenes.bangjeonghwan2 = function () {
+    var g = base('#EAF0E2');
+    g += hills(104, '#A9BBA3', '#95A78D');
+    g += ground(132, '#C9BE9C', { grass: true });
+    g += '<rect x="48" y="66" width="86" height="64" fill="#D8C9A6" stroke="#C9B48C" stroke-width="2"/><path d="M91 66 v64" stroke="#C9B48C" stroke-width="1.6"/>';
+    g += person(176, 172, 1.4, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', glasses: true, mouth: 'smile' });
+    g += person(228, 176, .95, { robe: '#D97A63', hair: '#2F2A33', mouth: 'smile' });
+    g += '<path d="M196 128 q-14 -12 -2 -22" stroke="' + C.ink2 + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    return g;
+  };
+  scenes.bangjeonghwan3 = function () {
+    var g = base('#EAF0E2');
+    g += sun(272, 34, 14, '#F6D98A') + cloud(60, 30, .9);
+    g += hills(108, '#A9BBA3', '#95A78D');
+    g += ground(136, '#C9BE9C', { grass: true });
+    g += '<rect x="86" y="66" width="148" height="30" rx="4" fill="#FBF3DF" stroke="' + C.red + '" stroke-width="2"/>' +
+      '<path d="M100 82 h120" stroke="' + C.red + '" stroke-width="2" opacity=".6"/>';
+    g += '<path d="M86 66 v-18 M234 66 v-18" stroke="' + C.wood + '" stroke-width="3"/>';
+    g += crowd(160, 178, 9, .9, { colors: ['#D97A63', '#7FA6C6', '#8FB08C', '#E8C67A'], arms: true });
+    return g;
+  };
+  scenes.bangjeonghwan4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 240, wy: 24, night: true });
+    g += '<rect x="52" y="110" width="168" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<path d="M70 96 h44 l-3 -10 h-38z" fill="#FBF6EA" stroke="' + C.wood2 + '"/>' +
+      '<path d="M120 96 h46 l-3 -10 h-40z" fill="#FBF6EA" stroke="' + C.wood2 + '"/>' +
+      '<path d="M172 96 h36 l-2 -10 h-32z" fill="#FBF6EA" stroke="' + C.wood2 + '"/>';
+    g += person(128, 168, 1.4, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', glasses: true, mouth: 'calm' });
+    g += lamp(232, 100, .9) + stack(282, 116, .5, 4);
+    return g;
+  };
+
+  /* ---------- 주시경 ---------- */
+  scenes.jushikyeong1 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 44, wy: 24 });
+    g += '<rect x="92" y="46" width="146" height="86" rx="3" fill="#3E4A46" stroke="' + C.wood + '" stroke-width="5"/>';
+    g += '<path d="M110 70 h18 v10 h-18z M138 70 h10 v18 h-10z M160 70 h18 v6 h-18z M190 70 h12 v14 h-12z M110 98 h12 v14 h-12z M134 98 h16 v8 h-16z M162 98 h10 v16 h-10z M182 98 h20 v8 h-20z" fill="#F4EBD6" opacity=".9"/>';
+    g += person(256, 168, 1.35, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', glasses: true, mouth: 'calm' });
+    g += '<path d="M228 128 l-8 -18" stroke="' + C.white + '" stroke-width="3" stroke-linecap="round"/>';
+    return g;
+  };
+  scenes.jushikyeong2 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 246, wy: 22 });
+    g += '<rect x="46" y="40" width="118" height="54" rx="2" fill="#3E4A46" stroke="' + C.wood + '" stroke-width="4"/>';
+    g += '<path d="M58 58 h16 v8 h-16z M82 58 h10 v16 h-10z M100 58 h18 v8 h-18z M126 58 h12 v14 h-12z M58 78 h12 v8 h-12z M78 78 h14 v10 h-14z M100 78 h10 v12 h-10z" fill="#F4EBD6" opacity=".85"/>';
+    g += crowd(150, 176, 7, .92, { colors: ['#F1E7CE', '#7FA6C6', '#D97A63'] });
+    g += person(258, 170, 1.3, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', glasses: true, mouth: 'smile' });
+    return g;
+  };
+  scenes.jushikyeong3 = function () {
+    var g = room('#DED3BD', C.wood3, { wx: 244, wy: 22, night: true });
+    g += '<rect x="50" y="112" width="176" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="70" y="82" width="70" height="26" rx="1" fill="#FBF6EA" stroke="' + C.wood2 + '"/>' +
+      '<path d="M78 90 h54 M78 96 h44 M78 102 h50" stroke="' + C.ink2 + '" stroke-width="1.1" opacity=".5"/>';
+    g += person(206, 166, 1.4, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', glasses: true, mouth: 'calm' });
+    g += lamp(156, 104, .85) + stack(266, 116, .55, 4) + book(60, 110, .9);
+    return g;
+  };
+  scenes.jushikyeong4 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 240, wy: 24 });
+    g += person(126, 164, 1.4, { robe: '#4E5A6B', pants: '#3A4152', hat: 'gat', glasses: true, mouth: 'smile' });
+    g += person(206, 170, .95, { robe: '#7FA6C6', hair: '#2F2A33', mouth: 'smile' });
+    g += book(170, 130, 1.1);
+    g += '<path d="M150 124 q10 -12 24 -8" stroke="' + C.gold + '" stroke-width="1.8" fill="none" stroke-dasharray="3 4"/>';
+    g += stack(282, 118, .5, 4) + candle(54, 96, .7);
+    return g;
+  };
+
+  /* ---------- 우장춘 ---------- */
+  scenes.woojangchun1 = function () {
+    var g = base('#EAF0E2');
+    g += hills(104, '#A9BBA3', '#95A78D');
+    g += ground(136, '#C9BE9C', { grass: true });
+    for (var i = 0; i < 8; i++) {
+      var fx = 30 + i * 34;
+      g += '<path d="M' + fx + ' 156 v-26" stroke="' + C.green + '" stroke-width="2"/>' +
+        '<circle cx="' + fx + '" cy="124" r="6" fill="' + (i % 2 ? C.gold2 : C.red2) + '"/>' +
+        '<circle cx="' + fx + '" cy="124" r="2" fill="#8A5544"/>';
+    }
+    g += person(236, 172, 1.4, { robe: '#E9E2D2', pants: '#5A5244', mouth: 'smile' });
+    g += brush(204, 126, .85);
+    return g;
+  };
+  scenes.woojangchun2 = function () {
+    var g = base('#EAF0E2');
+    g += hills(102, '#A9BBA3', '#95A78D');
+    g += ground(132, '#C9BE9C', { grass: true });
+    g += '<circle cx="72" cy="146" r="20" fill="#CFE3CD" stroke="#8FB08C" stroke-width="2"/><circle cx="96" cy="152" r="14" fill="#D8E7D2" stroke="#8FB08C" stroke-width="1.6"/>';
+    g += '<circle cx="240" cy="144" r="24" fill="#D8E7D2" stroke="#8FB08C" stroke-width="2"/><path d="M224 136 q16 -10 32 0" stroke="#8FB08C" stroke-width="1.6" fill="none"/>';
+    g += person(160, 172, 1.4, { robe: '#E9E2D2', pants: '#5A5244', mouth: 'calm' });
+    g += '<path d="M160 132 q-26 -14 -54 -6 M160 132 q28 -12 54 -8" stroke="' + C.gold + '" stroke-width="1.8" fill="none" stroke-dasharray="4 3"/>';
+    return g;
+  };
+  scenes.woojangchun3 = function () {
+    var g = sea('#E6F1F3', '#5E93A8');
+    g += '<rect y="0" width="320" height="96" fill="#DCE6EA"/>';
+    g += ground(132, '#B8AE96');
+    g += ship(240, 126, 1, '#FFFDF7');
+    g += person(112, 174, 1.35, { robe: '#4E5A6B', pants: '#3A4152', hat: 'tophat', mouth: 'smile' });
+    g += '<rect x="146" y="140" width="26" height="20" rx="2" fill="#8A6A44" stroke="#6E5232"/>';
+    g += birds(76, 40, 1);
+    return g;
+  };
+  scenes.woojangchun4 = function () {
+    var g = base('#EAF0E2');
+    g += hills(102, '#A9BBA3', '#95A78D');
+    g += ground(132, '#C9BE9C', { grass: true });
+    g += '<circle cx="90" cy="150" r="26" fill="#4E7B5D" stroke="#3A5B46" stroke-width="2"/>' +
+      '<path d="M68 146 q22 -14 44 0" stroke="#2F4A38" stroke-width="2" fill="none"/>';
+    g += '<circle cx="160" cy="156" r="14" fill="#8FB08C" stroke="#4E7B5D" stroke-width="1.6"/>';
+    g += person(238, 174, 1.35, { robe: '#E9E2D2', pants: '#5A5244', mouth: 'smile' });
+    return g;
+  };
+
+  /* ---------- 갈릴레오 ---------- */
+  scenes.galileo1 = function () {
+    var g = base('#DCE6EA');
+    g += cloud(56, 28, .9) + sun(272, 30, 12, '#F6D98A');
+    g += hills(118, '#A9BBA3', '#95A78D');
+    g += ground(146, '#C9BE9C');
+    g += '<path d="M196 40 h14 v124 h-14z" fill="#D9CDB2" stroke="#B8A98A" stroke-width="2"/>' +
+      '<rect x="188" y="34" width="30" height="10" fill="#C9B48C"/>';
+    g += '<circle cx="196" cy="70" r="6" fill="#8A6A44"/><circle cx="224" cy="94" r="5" fill="#8A6A44"/>';
+    g += '<path d="M196 64 q10 4 24 26" stroke="' + C.ink2 + '" stroke-width="1.4" stroke-dasharray="3 3" fill="none"/>';
+    g += person(112, 174, 1.35, { robe: '#3E4A52', pants: '#2E3440', hairStyle: 'wild', hair: '#6A5A48', beard: 'full', mouth: 'smile' });
+    return g;
+  };
+  scenes.galileo2 = function () {
+    var g = room('#D8CDB6', '#8A6A44', { wx: 244, wy: 22 });
+    g += '<path d="M160 0 v40" stroke="#8F7A5E" stroke-width="2.4"/>' +
+      '<path d="M150 40 h20 l4 8 v14 l-4 8 h-20 l-4 -8 v-14z" fill="#FFE7A8" stroke="' + C.gold + '" stroke-width="1.8"/>';
+    g += '<circle cx="160" cy="56" r="34" fill="#FFD98A" opacity=".16"/>';
+    g += '<path d="M160 56 L196 82" stroke="#D9C79A" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/>';
+    g += person(106, 170, 1.4, { robe: '#3E4A52', pants: '#2E3440', hairStyle: 'wild', hair: '#6A5A48', beard: 'full', mouth: 'calm' });
+    g += '<rect x="44" y="112" width="120" height="8" rx="3" fill="' + C.wood + '"/>' + stack(58, 108, .5, 3);
+    return g;
+  };
+  scenes.galileo3 = function () {
+    var g = nightSky(41);
+    g += hills(132, '#2F3E38', '#26322E');
+    g += ground(152, '#3E4A46');
+    g += '<circle cx="238" cy="52" r="13" fill="#F6E7B8"/>' +
+      '<circle cx="220" cy="46" r="2.6" fill="#FFF6D8"/><circle cx="258" cy="44" r="2.2" fill="#FFF6D8"/><circle cx="252" cy="66" r="2.8" fill="#FFF6D8"/><circle cx="222" cy="66" r="2.2" fill="#FFF6D8"/>';
+    g += '<path d="M86 168 l46 -52" stroke="' + C.wood + '" stroke-width="7" stroke-linecap="round"/>' +
+      '<path d="M120 128 l22 -8" stroke="' + C.gold + '" stroke-width="9" stroke-linecap="round"/>';
+    g += person(74, 176, 1.3, { robe: '#3E4A52', pants: '#2E3440', hairStyle: 'wild', hair: '#6A5A48', beard: 'full', mouth: 'smile' });
+    return g;
+  };
+  scenes.galileo4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 236, wy: 24, night: true });
+    g += '<rect x="52" y="112" width="170" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<path d="M66 100 l42 -26" stroke="' + C.wood + '" stroke-width="6" stroke-linecap="round"/>' +
+      '<path d="M100 80 l20 -8" stroke="' + C.gold + '" stroke-width="8" stroke-linecap="round"/>';
+    g += person(222, 166, 1.4, { robe: '#3E4A52', pants: '#2E3440', hairStyle: 'wild', hair: '#6A5A48', beard: 'full', mouth: 'calm' });
+    g += book(94, 108, 1) + candle(266, 96, .8);
+    return g;
+  };
+
+  /* ---------- 레오나르도 다빈치 ---------- */
+  scenes.davinci1 = function () {
+    var g = base('#E7DCC7');
+    g += hills(104, '#A9BBA3', '#95A78D') + tree(44, 150, 1.2, '#8FA98A') + tree(276, 156, 1, '#8FA98A');
+    g += ground(136, '#C9BE9C', { grass: true });
+    g += '<path d="M96 136 l26 -30 h44 l26 30z" fill="#C9B48C" stroke="#A99270" stroke-width="2"/><rect x="118" y="136" width="52" height="26" fill="#D8C9A6"/>';
+    g += person(222, 174, 1.3, { robe: '#8A6A44', pants: '#5A4A34', hair: '#6A4A2A', mouth: 'smile' });
+    g += '<rect x="240" y="126" width="24" height="18" rx="1" fill="#FBF6EA" stroke="#C9B48C"/>';
+    g += birds(180, 40, 1);
+    return g;
+  };
+  scenes.davinci2 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 244, wy: 22 });
+    g += '<path d="M84 128 l26 -40 h72 l26 40z" fill="#B08A58" stroke="#8E6A3E" stroke-width="2"/>';
+    g += '<rect x="102" y="62" width="100" height="66" rx="2" fill="#FBF3DF" stroke="' + C.gold + '" stroke-width="2"/>';
+    g += '<path d="M126 108 q14 -34 28 -40 q6 22 22 40" stroke="#C9B48C" stroke-width="2" fill="none"/>' +
+      '<circle cx="160" cy="80" r="10" fill="' + C.skin + '"/>' +
+      '<path d="M138 74 q22 -26 46 -6 q-16 4 -24 2" fill="#FFF6D8" opacity=".9"/>';
+    g += person(228, 168, 1.3, { robe: '#8A6A44', pants: '#5A4A34', hair: '#6A4A2A', mouth: 'smile' });
+    g += brush(200, 116, .9) + stack(60, 112, .6, 3);
+    return g;
+  };
+  scenes.davinci3 = function () {
+    var g = room('#DED3BD', C.wood3, { wx: 44, wy: 22, night: true });
+    g += '<rect x="76" y="38" width="150" height="92" rx="2" fill="#F1E7CE" stroke="' + C.wood2 + '" stroke-width="2"/>';
+    g += '<circle cx="150" cy="58" r="10" fill="none" stroke="' + C.ink2 + '" stroke-width="1.6"/>' +
+      '<path d="M150 68 v34 M150 78 l-24 14 M150 78 l24 14 M150 102 l-18 18 M150 102 l18 18" stroke="' + C.ink2 + '" stroke-width="1.6" fill="none" opacity=".65"/>' +
+      '<path d="M136 54 a16 16 0 0 1 28 0" stroke="' + C.red + '" stroke-width="1.2" fill="none" opacity=".6"/>';
+    g += person(256, 170, 1.35, { robe: '#8A6A44', pants: '#5A4A34', hair: '#6A4A2A', mouth: 'calm' });
+    g += candle(246, 104, .8) + brush(54, 112, .8);
+    return g;
+  };
+  scenes.davinci4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 240, wy: 24 });
+    g += '<rect x="52" y="42" width="126" height="92" rx="3" fill="#FBF3DF" stroke="' + C.gold + '" stroke-width="3"/>';
+    g += '<circle cx="112" cy="76" r="19" fill="' + C.skin + '"/>' +
+      '<path d="M92 80 q20 -30 40 0 q-8 -3 -20 -3 q-12 0 -20 3z" fill="#6A4A2A"/>' +
+      '<path d="M86 118 q26 -26 52 0z" fill="#4E5A6B"/>' +
+      '<path d="M104 92 q8 6 16 0" stroke="#8A5544" stroke-width="1.4" fill="none"/>';
+    g += person(226, 168, 1.4, { robe: '#8A6A44', pants: '#5A4A34', hair: '#6A4A2A', beard: 'full', beardColor: '#D8D2C2', mouth: 'calm' });
+    g += brush(196, 108, .85) + candle(48, 92, .7);
+    return g;
+  };
+
+  /* ---------- 모차르트 ---------- */
+  scenes.mozart1 = function () {
+    var g = palace({ night: false });
+    g += piano(160, 146, 1.1);
+    g += person(196, 168, 1.1, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#E9E4D8', hat: 'tophat', mouth: 'smile' });
+    g += crowd(70, 176, 5, .8, { colors: ['#8F2D2E', '#4E5A6B', '#8A6A44'] });
+    g += '<path d="M232 84 q6 -10 12 0 q6 -10 12 0" stroke="' + C.gold + '" stroke-width="2" fill="none"/>';
+    return g;
+  };
+  scenes.mozart2 = function () {
+    var g = base('#DCE6EA');
+    g += hills(112, '#A9BBA3', '#95A78D');
+    g += ground(142, '#C9BE9C', { grass: true });
+    g += '<rect x="78" y="104" width="150" height="52" rx="6" fill="#8F2D2E" stroke="#6E2020" stroke-width="2"/>' +
+      '<rect x="96" y="82" width="114" height="26" rx="4" fill="#B4452F" stroke="#6E2020" stroke-width="1.6"/>' +
+      '<circle cx="112" cy="160" r="13" fill="#5A4A34" stroke="#3B2C22" stroke-width="2"/><circle cx="196" cy="160" r="13" fill="#5A4A34" stroke="#3B2C22" stroke-width="2"/>';
+    g += person(160, 140, .95, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#E9E4D8', mouth: 'smile' });
+    g += '<path d="M238 92 q8 -12 16 0 q8 -12 16 0" stroke="' + C.gold + '" stroke-width="2" fill="none"/>';
+    return g;
+  };
+  scenes.mozart3 = function () {
+    var g = room('#DED3BD', C.wood3, { wx: 244, wy: 22, night: true });
+    g += '<rect x="64" y="112" width="160" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="84" y="80" width="66" height="30" rx="1" fill="#FBF6EA" stroke="' + C.wood2 + '"/>' +
+      '<path d="M92 88 h50 M92 94 h44 M92 100 h50" stroke="' + C.ink2 + '" stroke-width="1" opacity=".5"/>' +
+      '<path d="M112 88 q4 -6 8 0 M130 94 q4 -6 8 0" stroke="' + C.ink + '" stroke-width="1.2" fill="none"/>';
+    g += person(204, 166, 1.35, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#E9E4D8', mouth: 'calm' });
+    g += candle(166, 92, .85) + '<path d="M186 118 l10 -16" stroke="' + C.white + '" stroke-width="3" stroke-linecap="round"/>';
+    return g;
+  };
+  scenes.mozart4 = function () {
+    var g = palace({ night: true });
+    g += '<path d="M0 0 h320 v40 q-160 24 -320 0z" fill="#6E2020" opacity=".9"/>';
+    g += '<rect y="150" width="320" height="40" fill="#3B2C22"/>';
+    g += piano(160, 152, 1.05);
+    g += person(198, 174, 1.15, { robe: '#22252D', pants: '#3E4A52', hair: '#E9E4D8', mouth: 'smile' });
+    g += crowd(76, 178, 6, .78, { colors: ['#E8C67A', '#8F2D2E', '#4E5A6B'] });
+    g += '<path d="M238 84 q8 -12 16 0 q8 -12 16 0" stroke="' + C.gold + '" stroke-width="2" fill="none"/>';
+    return g;
+  };
+
+  /* ---------- 반 고흐 ---------- */
+  scenes.gogh1 = function () {
+    var g = base('#3A3A38');
+    g += '<rect y="0" width="320" height="96" fill="#2E2E2C"/>';
+    g += '<rect y="110" width="320" height="80" fill="#4A4438"/>';
+    g += '<path d="M40 96 l40 -44 h60 l40 44z" fill="#1F1F1D" opacity=".6"/>';
+    g += crowd(160, 176, 7, .95, { colors: ['#5A5244', '#4A4438', '#6A5A48'] });
+    g += lantern(74, 92, .8) + lantern(246, 94, .8);
+    g += person(268, 172, 1.2, { robe: '#5A5244', pants: '#3E3A30', hair: '#6A4A2A', beard: 'chin', mouth: 'sad' });
+    return g;
+  };
+  scenes.gogh2 = function () {
+    var g = base('#EAF0E2');
+    g += '<rect x="0" y="0" width="320" height="92" fill="#8FBFD8"/>';
+    g += ground(112, '#C9BE9C', { grass: true });
+    g += '<rect x="64" y="56" width="94" height="58" fill="#E8C84C" stroke="#C9A83A" stroke-width="2"/>' +
+      '<path d="M64 56 l47 -26 l47 26z" fill="#D9A227" stroke="#C9A83A" stroke-width="2"/>' +
+      '<rect x="94" y="84" width="18" height="30" fill="#7FA6C6"/><rect x="124" y="84" width="18" height="18" fill="#9FC7D9"/>';
+    for (var i = 0; i < 7; i++) {
+      var fx = 190 + (i % 4) * 24, fy = 148 - (i % 3) * 14;
+      g += '<path d="M' + fx + ' 156 v-' + (18 + (i % 3) * 6) + '" stroke="' + C.green + '" stroke-width="2"/>' +
+        '<circle cx="' + fx + '" cy="' + fy + '" r="6" fill="#E8C84C"/><circle cx="' + fx + '" cy="' + fy + '" r="2" fill="#8A6A2A"/>';
+    }
+    g += person(272, 174, 1.25, { robe: '#2B5C88', pants: '#3A3F4A', hair: '#C9A24A', beard: 'chin', beardColor: '#C9A24A', mouth: 'calm' });
+    return g;
+  };
+  scenes.gogh3 = function () {
+    var g = nightSky(53);
+    g += hills(118, '#26322E', '#1F2A26');
+    g += '<rect y="138" width="320" height="52" fill="#2A3A4A"/>' +
+      '<path d="M0 146 q30 -6 60 0 t60 0 t60 0 t60 0 t60 0" stroke="#E8C84C" stroke-width="2" fill="none" opacity=".4"/>';
+    g += '<circle cx="86" cy="54" r="3" fill="#FFF6D8"/><circle cx="150" cy="38" r="2.4" fill="#FFF6D8"/><circle cx="220" cy="70" r="3" fill="#FFF6D8"/>';
+    g += '<path d="M0 120 q40 -14 80 0 q40 14 80 0" stroke="#4A5A66" stroke-width="2" fill="none" opacity=".6"/>';
+    g += person(250, 172, 1.25, { robe: '#2B5C88', pants: '#3A3F4A', hair: '#C9A24A', beard: 'chin', beardColor: '#C9A24A', mouth: 'calm' });
+    g += '<path d="M64 160 v-28" stroke="' + C.wood + '" stroke-width="3"/>';
+    return g;
+  };
+  scenes.gogh4 = function () {
+    var g = base('#E8C84C');
+    g += hills(112, '#C9A83A', '#B8962E');
+    g += ground(140, '#D9B84C', { grass: true, grassColor: '#A8862A' });
+    for (var i = 0; i < 18; i++) {
+      var wx = 8 + i * 18, wy = 150 + (i % 4) * 9;
+      g += '<path d="M' + wx + ' ' + wy + ' q2 -14 0 -20" stroke="#A8862A" stroke-width="2" fill="none" opacity=".7"/>';
+    }
+    g += '<path d="M60 52 q8 -8 16 0 M92 40 q8 -8 16 0 M200 54 q8 -8 16 0 M236 38 q8 -8 16 0" stroke="#3A3A38" stroke-width="2" fill="none"/>';
+    g += person(166, 172, 1.25, { robe: '#2B5C88', pants: '#3A3F4A', hair: '#C9A24A', beard: 'chin', beardColor: '#C9A24A', mouth: 'sad' });
+    g += '<rect x="196" y="120" width="44" height="34" rx="1" fill="#FBF6EA" stroke="' + C.wood2 + '"/>';
+    return g;
+  };
+
+  /* ---------- 노벨 ---------- */
+  scenes.nobel1 = function () {
+    var g = room('#DED3BD', C.wood3, { wx: 244, wy: 22 });
+    g += '<rect x="46" y="108" width="180" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += flask(84, 94, 1, '#7FD1B8') + flask(118, 98, .8, '#E8A45C') + vial(148, 92, 1, '#9FC7D9');
+    g += machineLift(230, 128, .9);
+    g += person(70, 166, 1.3, { robe: '#8A6A44', pants: '#5A4A34', hair: '#3A3A38', beard: 'chin', mouth: 'calm' });
+    g += person(180, 172, 1, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#6A4A2A', mouth: 'smile' });
+    return g;
+  };
+  scenes.nobel2 = function () {
+    var g = sea('#DCE9EE', '#5E93A8');
+    g += hills(104, '#A9BBA3', '#95A78D');
+    g += '<path d="M86 138 q34 -18 76 0 q-6 20 -38 20 q-32 0 -38 -20z" fill="#B08A58" stroke="#8E6A3E" stroke-width="2"/>';
+    g += person(120, 132, .95, { robe: '#8A6A44', pants: '#5A4A34', hair: '#3A3A38', mouth: 'calm' });
+    g += '<circle cx="176" cy="140" r="8" fill="#E8A45C" opacity=".8"/>' +
+      '<path d="M176 132 q8 -16 20 -20" stroke="#8A5544" stroke-width="1.6" fill="none"/>';
+    g += cloud(60, 34, .8) + birds(220, 42, .9);
+    return g;
+  };
+  scenes.nobel3 = function () {
+    var g = base('#4A4438');
+    g += '<path d="M0 0 h320 v110 q-160 22 -320 0z" fill="#3A362E"/>';
+    g += ground(120, '#5A5244');
+    g += '<path d="M52 120 l34 -70 h60 l30 70z" fill="#6A6252" opacity=".7"/>';
+    g += '<rect x="132" y="112" width="46" height="26" rx="2" fill="#B08A58" stroke="#8E6A3E" stroke-width="2"/>' +
+      '<path d="M154 112 v-14" stroke="#D9C79A" stroke-width="2"/>' +
+      '<circle cx="154" cy="94" r="4" fill="#E8A45C"/>';
+    g += person(232, 172, 1.35, { robe: '#8A6A44', pants: '#5A4A34', hair: '#3A3A38', beard: 'chin', mouth: 'firm' });
+    g += lantern(66, 104, .75);
+    return g;
+  };
+  scenes.nobel4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 240, wy: 24, night: true });
+    g += '<rect x="54" y="112" width="168" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="78" y="76" width="82" height="34" rx="1" fill="#FBF6EA" stroke="' + C.wood2 + '"/>' +
+      '<path d="M86 86 h66 M86 92 h56 M86 98 h62 M86 104 h40" stroke="' + C.ink2 + '" stroke-width="1" opacity=".5"/>';
+    g += person(212, 166, 1.4, { robe: '#8A6A44', pants: '#5A4A34', hair: '#3A3A38', beard: 'chin', mouth: 'calm' });
+    g += candle(48, 90, .85) + '<path d="M190 118 l8 -14" stroke="' + C.white + '" stroke-width="3" stroke-linecap="round"/>';
+    return g;
+  };
+
+  /* ---------- 알렉산더 그레이엄 벨 ---------- */
+  scenes.bell1 = function () {
+    var g = room('#E7DECB', C.wood3, { wx: 242, wy: 24 });
+    g += piano(118, 148, 1.05);
+    g += person(96, 170, 1.2, { robe: '#3E4A52', pants: '#2E3440', hair: '#2F2A33', mouth: 'smile' });
+    g += person(224, 170, 1.25, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#6A4A2A', mouth: 'calm' });
+    g += '<path d="M150 130 q30 -20 54 -6" stroke="' + C.gold + '" stroke-width="1.8" fill="none" stroke-dasharray="3 4"/>';
+    g += '<path d="M118 84 q8 -12 16 0" stroke="' + C.gold + '" stroke-width="2" fill="none"/>';
+    return g;
+  };
+  scenes.bell2 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 246, wy: 22 });
+    g += '<rect x="44" y="40" width="112" height="54" rx="2" fill="#3E4A46" stroke="' + C.wood + '" stroke-width="4"/>';
+    g += '<path d="M58 58 h14 v8 h-14z M78 58 h8 v16 h-8z M94 58 h16 v8 h-16z M118 58 h10 v12 h-10z" fill="#F4EBD6" opacity=".85"/>';
+    g += person(196, 168, 1.4, { robe: '#3E4A52', pants: '#2E3440', hair: '#2F2A33', beard: 'full', mouth: 'smile' });
+    g += crowd(86, 178, 4, .82, { colors: ['#7FA6C6', '#D97A63', '#8FB08C'] });
+    return g;
+  };
+  scenes.bell3 = function () {
+    var g = room('#DED3BD', C.wood3, { wx: 44, wy: 22 });
+    g += '<rect x="154" y="0" width="12" height="190" fill="#C9B48C"/>' +
+      '<path d="M160 0 v190" stroke="#A99270" stroke-width="2"/>';
+    g += '<path d="M160 112 h-58" stroke="' + C.ink2 + '" stroke-width="2"/>' +
+      '<path d="M160 112 h58" stroke="' + C.ink2 + '" stroke-width="2"/>';
+    g += person(92, 168, 1.3, { robe: '#3E4A52', pants: '#2E3440', hair: '#2F2A33', beard: 'full', mouth: 'smile' });
+    g += person(240, 168, 1.3, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#6A4A2A', mouth: 'smile' });
+    g += '<path d="M124 118 q10 -14 22 -10" stroke="' + C.gold + '" stroke-width="1.8" fill="none" stroke-dasharray="3 4"/>';
+    return g;
+  };
+  scenes.bell4 = function () {
+    var g = palace({ night: false });
+    g += '<rect x="84" y="102" width="152" height="12" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="122" y="74" width="34" height="28" rx="4" fill="#3E4A46"/>' +
+      '<path d="M156 84 q10 -10 0 -18" stroke="' + C.ink2 + '" stroke-width="2.4" fill="none"/>' +
+      '<circle cx="132" cy="88" r="5" fill="#D9C79A"/>';
+    g += person(196, 166, 1.3, { robe: '#3E4A52', pants: '#2E3440', hair: '#2F2A33', beard: 'full', mouth: 'smile' });
+    g += crowd(76, 178, 6, .8, { colors: ['#8F2D2E', '#4E5A6B', '#8A6A44'] });
+    return g;
+  };
+
+  /* ---------- 장 앙리 파브르 ---------- */
+  scenes.fabre1 = function () {
+    var g = base('#EAF0E2');
+    g += hills(104, '#A9BBA3', '#95A78D') + tree(276, 156, 1.1, '#8FA98A');
+    g += ground(134, '#C9BE9C', { grass: true });
+    g += person(160, 174, 1.25, { robe: '#8FB08C', pants: '#4E5B4A', hair: '#6A4A2A', mouth: 'smile' });
+    for (var i = 0; i < 6; i++) {
+      var bx = 60 + i * 38, by = 90 + (i % 3) * 12;
+      g += '<path d="M' + bx + ' ' + by + ' q-6 -6 -10 0 q4 6 10 0 q6 -6 10 0 q-4 6 -10 0z" fill="' + (i % 2 ? C.gold2 : C.red2) + '" opacity=".9"/>';
+    }
+    g += '<path d="M214 150 q6 -8 12 0" stroke="' + C.ink2 + '" stroke-width="1.4" fill="none"/>';
+    return g;
+  };
+  scenes.fabre2 = function () {
+    var g = base('#EAF0E2');
+    g += hills(102, '#A9BBA3', '#95A78D');
+    g += ground(132, '#C9BE9C', { grass: true });
+    g += '<path d="M196 140 q14 -46 34 -56" stroke="' + C.wood + '" stroke-width="4" fill="none"/>' +
+      '<path d="M214 110 q10 -6 18 -2" stroke="' + C.green + '" stroke-width="2" fill="none"/>';
+    for (var i = 0; i < 5; i++) g += '<circle cx="' + (222 + i * 7) + '" cy="' + (104 + (i % 2) * 3) + '" r="3" fill="#8FB08C" stroke="#4E7B5D"/>';
+    g += person(140, 174, 1.3, { robe: '#8FB08C', pants: '#4E5B4A', hair: '#6A4A2A', mouth: 'smile' });
+    g += person(84, 178, .9, { robe: '#D97A63', hair: '#2F2A33', mouth: 'smile' });
+    return g;
+  };
+  scenes.fabre3 = function () {
+    var g = base('#EAF0E2');
+    g += hills(104, '#A9BBA3', '#95A78D');
+    g += ground(136, '#C9BE9C', { grass: true });
+    g += '<path d="M198 148 q-8 -34 10 -54" stroke="' + C.green + '" stroke-width="5" fill="none"/>' +
+      '<path d="M208 94 l10 -14 l4 10 l12 -6" stroke="' + C.green + '" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+      '<circle cx="208" cy="104" r="4" fill="#4E7B5D"/><circle cx="222" cy="112" r="4" fill="#4E7B5D"/>';
+    g += person(122, 174, 1.35, { robe: '#8FB08C', pants: '#4E5B4A', hair: '#6A4A2A', beard: 'chin', mouth: 'calm' });
+    g += tree(44, 158, 1.1, '#8FA98A');
+    return g;
+  };
+  scenes.fabre4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 242, wy: 24 });
+    g += '<rect x="56" y="110" width="170" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += stack(96, 104, .8, 7, [C.teal2, C.red2, C.gold2, C.green2]);
+    g += person(214, 166, 1.4, { robe: '#8FB08C', pants: '#4E5B4A', hair: '#6A4A2A', beard: 'chin', mouth: 'smile' });
+    g += book(266, 100, 1) + candle(50, 92, .75);
+    return g;
+  };
+
+  /* ---------- 구텐베르크 ---------- */
+  scenes.gutenberg1 = function () {
+    var g = room('#DED3BD', '#8A6A44', { wx: 244, wy: 22 });
+    g += '<rect x="48" y="108" width="184" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="70" y="80" width="74" height="28" rx="2" fill="#8A7A62" stroke="#6E5E48"/>';
+    for (var i = 0; i < 12; i++) {
+      g += '<rect x="' + (76 + (i % 6) * 11) + '" y="' + (86 + Math.floor(i / 6) * 10) + '" width="7" height="7" fill="#C9B48C" stroke="#8A7A62" stroke-width=".6"/>';
+    }
+    g += person(202, 166, 1.35, { robe: '#6A5A48', pants: '#4A3E30', hair: '#3A3A38', mouth: 'calm' });
+    g += '<rect x="232" y="94" width="22" height="26" rx="2" fill="#4A4A48" stroke="#2E2E2C"/>';
+    return g;
+  };
+  scenes.gutenberg2 = function () {
+    var g = room('#D8CDB6', '#8A6A44', { wx: 44, wy: 22 });
+    g += '<path d="M90 140 h140 M108 140 v-50 h104 v50" stroke="' + C.wood + '" stroke-width="6" fill="none"/>' +
+      '<path d="M120 90 h80 v70 h-80z" fill="#B08A58" stroke="#8E6A3E" stroke-width="2"/>' +
+      '<path d="M160 90 v-38" stroke="' + C.ink2 + '" stroke-width="4"/>' +
+      '<circle cx="160" cy="44" r="18" fill="none" stroke="' + C.wood + '" stroke-width="4"/>' +
+      '<path d="M160 44 l12 -8" stroke="' + C.wood + '" stroke-width="3"/>';
+    g += person(250, 168, 1.35, { robe: '#6A5A48', pants: '#4A3E30', hair: '#3A3A38', mouth: 'smile' });
+    g += '<circle cx="70" cy="132" r="8" fill="#8E5A6E"/><circle cx="86" cy="136" r="7" fill="#8E5A6E"/>';
+    return g;
+  };
+  scenes.gutenberg3 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 240, wy: 24 });
+    g += '<rect x="72" y="52" width="118" height="78" rx="3" fill="#FBF6EA" stroke="' + C.gold + '" stroke-width="2"/>' +
+      '<path d="M86 68 h90 M86 78 h90 M86 88 h90 M86 98 h66 M86 108 h82 M86 118 h54" stroke="' + C.ink2 + '" stroke-width="1.4" opacity=".45"/>' +
+      '<rect x="86" y="56" width="90" height="8" fill="' + C.red + '" opacity=".35"/>';
+    g += person(238, 168, 1.4, { robe: '#6A5A48', pants: '#4A3E30', hair: '#3A3A38', mouth: 'smile' });
+    g += machineLift(52, 150, .8);
+    return g;
+  };
+  scenes.gutenberg4 = function () {
+    var g = base('#DCE6EA');
+    g += '<rect y="0" width="320" height="96" fill="#E8E0CE"/>' +
+      '<path d="M0 24 h320 M0 52 h320 M0 80 h320" stroke="#D4C8AE" stroke-width="2" opacity=".6"/>';
+    g += ground(124, '#C9BE9C');
+    g += '<rect x="44" y="60" width="78" height="64" fill="#C9B48C" stroke="#A99270" stroke-width="2"/><path d="M83 60 v64" stroke="#A99270" stroke-width="1.6"/>';
+    g += stack(190, 152, .9, 5) + book(230, 120, 1.2) + book(258, 136, .9);
+    g += person(286, 174, 1.15, { robe: '#6A5A48', pants: '#4A3E30', hair: '#3A3A38', mouth: 'smile' });
+    return g;
+  };
+
+  /* ---------- 마르코 폴로 ---------- */
+  scenes.polo1 = function () {
+    var g = sea('#EAF5FA', '#5E93A8');
+    g += '<rect y="0" width="320" height="90" fill="#DCE6EA"/>';
+    g += ground(122, '#B8AE96');
+    g += '<rect x="34" y="50" width="60" height="72" fill="#D8C9A6" stroke="#C9B48C" stroke-width="2"/><path d="M64 50 v72" stroke="#C9B48C" stroke-width="1.4"/>';
+    g += ship(214, 124, 1.15, C.white);
+    g += person(126, 172, 1.3, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'cap', mouth: 'smile' });
+    g += birds(70, 34, 1);
+    return g;
+  };
+  scenes.polo2 = function () {
+    var g = nightSky(61);
+    g += '<path d="M0 132 q70 -14 140 0 t180 0 v58 H0z" fill="#C9A86E"/>' +
+      '<path d="M0 150 q80 -10 160 0 t160 0" stroke="#B8965A" stroke-width="3" fill="none" opacity=".6"/>';
+    g += person(160, 168, 1.3, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'cap', mouth: 'calm' });
+    g += '<path d="M84 132 q10 -22 30 -24 q20 2 30 24z" fill="#8A6A44" stroke="#6E5232" stroke-width="1.6"/>' +
+      '<circle cx="96" cy="132" r="4" fill="#6E5232"/><circle cx="132" cy="132" r="4" fill="#6E5232"/>';
+    g += '<circle cx="250" cy="70" r="3" fill="#FFF6D8"/><circle cx="272" cy="92" r="2.4" fill="#FFF6D8"/>';
+    return g;
+  };
+  scenes.polo3 = function () {
+    var g = palace({ night: false });
+    g += '<rect x="112" y="34" width="96" height="52" fill="' + C.gold + '" opacity=".22"/>';
+    g += person(132, 170, 1.5, { robe: '#C9A83A', pants: '#8A6A2A', hat: 'king', hair: '#2F2A33', beard: 'chin', mouth: 'firm' });
+    g += person(216, 172, 1.35, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'cap', mouth: 'smile' });
+    g += crowd(76, 178, 4, .75, { colors: ['#4E5A6B', '#8A6A44', '#7FA6C6'] });
+    return g;
+  };
+  scenes.polo4 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 242, wy: 24 });
+    g += '<rect x="54" y="110" width="168" height="10" rx="3" fill="' + C.wood + '"/>';
+    g += '<rect x="78" y="62" width="120" height="44" rx="2" fill="#FBF6EA" stroke="' + C.gold + '" stroke-width="2"/>' +
+      '<path d="M90 74 h96 M90 82 h88 M90 90 h96 M90 98 h60" stroke="' + C.ink2 + '" stroke-width="1.2" opacity=".45"/>';
+    g += person(230, 166, 1.4, { robe: '#8F2D2E', pants: '#3B2C22', hat: 'cap', mouth: 'calm' });
+    g += '<path d="M196 118 l10 -16" stroke="' + C.white + '" stroke-width="3" stroke-linecap="round"/>';
+    g += candle(48, 94, .75);
+    return g;
+  };
+
+  /* ---------- 마하트마 간디 ---------- */
+  scenes.gandhi1 = function () {
+    var g = base('#2F3A4A');
+    g += stars(73, 14, 70) + moon(264, 30, 11);
+    g += '<rect y="0" width="320" height="96" fill="#26303E"/>';
+    g += ground(126, '#4A4438');
+    g += '<rect x="40" y="58" width="240" height="10" fill="#6A6252"/>' +
+      '<path d="M60 68 v30 M260 68 v30" stroke="#4E483C" stroke-width="3"/>';
+    g += '<rect x="176" y="118" width="76" height="12" rx="3" fill="#6A6252"/>' +
+      '<path d="M186 130 v26 M242 130 v26" stroke="#4E483C" stroke-width="3"/>';
+    g += person(110, 170, 1.3, { robe: '#E9E2D2', pants: '#D8D2C2', bald: true, glasses: true, mouth: 'sad' });
+    g += '<rect x="138" y="146" width="20" height="16" rx="2" fill="#8A6A44"/>';
+    g += lantern(262, 104, .7);
+    return g;
+  };
+  scenes.gandhi2 = function () {
+    var g = sea('#E6F1F3', '#5E93A8');
+    g += ground(128, '#D8C9A6');
+    g += '<rect x="0" y="128" width="320" height="30" fill="#C9B48C"/>' +
+      '<path d="M0 140 h320 M0 152 h320" stroke="#B8965A" stroke-width="1.6" opacity=".5"/>';
+    for (var i = 0; i < 5; i++) g += '<rect x="' + (46 + i * 24) + '" y="132" width="18" height="10" fill="#FBF6EA" opacity=".8"/>';
+    g += person(188, 174, 1.35, { robe: '#E9E2D2', pants: '#D8D2C2', bald: true, glasses: true, mouth: 'calm' });
+    g += '<path d="M212 134 q10 -6 16 0" stroke="' + C.white + '" stroke-width="2" fill="none"/>';
+    g += sun(270, 38, 13, '#F6D98A');
+    return g;
+  };
+  scenes.gandhi3 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 240, wy: 24 });
+    g += '<circle cx="196" cy="112" r="40" fill="none" stroke="' + C.wood + '" stroke-width="5"/>' +
+      '<circle cx="196" cy="112" r="6" fill="' + C.wood + '"/>';
+    for (var i = 0; i < 8; i++) {
+      var a = i * Math.PI / 4;
+      g += '<path d="M196 112 L' + r2(196 + Math.cos(a) * 38) + ' ' + r2(112 + Math.sin(a) * 38) + '" stroke="' + C.wood2 + '" stroke-width="2"/>';
+    }
+    g += '<path d="M160 152 h72 M176 152 v22 M216 152 v22" stroke="' + C.wood + '" stroke-width="4"/>';
+    g += person(92, 172, 1.35, { robe: '#E9E2D2', pants: '#D8D2C2', bald: true, glasses: true, mouth: 'smile' });
+    g += '<path d="M120 136 q18 -10 30 -12" stroke="' + C.white + '" stroke-width="2" fill="none"/>';
+    return g;
+  };
+  scenes.gandhi4 = function () {
+    var g = base('#EAF0E2');
+    g += sun(160, 44, 18, '#F6D98A');
+    g += hills(112, '#A9BBA3', '#95A78D');
+    g += ground(140, '#C9BE9C', { grass: true });
+    g += crowd(80, 178, 7, .85, { colors: ['#D97A63', '#7FA6C6', '#8FB08C'], arms: true });
+    g += person(244, 172, 1.35, { robe: '#E9E2D2', pants: '#D8D2C2', bald: true, glasses: true, mouth: 'smile' });
+    g += flag(290, 176, .9, '#D97A63');
+    return g;
+  };
+
+  /* ---------- 앨런 튜링 ---------- */
+  scenes.turing1 = function () {
+    var g = room('#DED3BD', C.wood3, { wx: 244, wy: 22 });
+    g += '<circle cx="118" cy="78" r="34" fill="none" stroke="' + C.ink2 + '" stroke-width="1.6" opacity=".55"/>' +
+      '<circle cx="118" cy="78" r="14" fill="none" stroke="' + C.gold + '" stroke-width="2"/>' +
+      '<path d="M118 64 v-10 M118 92 v10 M104 78 h-10 M132 78 h10" stroke="' + C.ink2 + '" stroke-width="1.6"/>' +
+      '<circle cx="118" cy="64" r="3" fill="' + C.red + '"/><circle cx="132" cy="78" r="3" fill="' + C.blue + '"/>';
+    g += person(212, 170, 1.35, { robe: '#3E4A52', pants: '#2E3440', hair: '#6A4A2A', mouth: 'calm' });
+    g += '<rect x="54" y="112" width="80" height="8" rx="2" fill="' + C.wood + '"/>' + stack(64, 108, .5, 3);
+    return g;
+  };
+  scenes.turing2 = function () {
+    var g = room('#D8CDB6', '#8A6A44', { wx: 44, wy: 22 });
+    g += '<rect x="116" y="82" width="116" height="54" rx="4" fill="#4A4A48" stroke="#2E2E2C" stroke-width="2"/>' +
+      '<circle cx="146" cy="108" r="13" fill="none" stroke="#D9C79A" stroke-width="2"/>' +
+      '<circle cx="184" cy="108" r="13" fill="none" stroke="#D9C79A" stroke-width="2"/>' +
+      '<circle cx="214" cy="108" r="8" fill="none" stroke="#D9C79A" stroke-width="2"/>' +
+      '<path d="M146 95 v-8 M184 95 v-8" stroke="#D9C79A" stroke-width="1.6"/>';
+    g += person(70, 170, 1.3, { robe: '#3E4A52', pants: '#2E3440', hair: '#6A4A2A', mouth: 'firm' });
+    g += person(256, 170, 1.25, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#6A4A2A', mouth: 'calm' });
+    return g;
+  };
+  scenes.turing3 = function () {
+    var g = room('#E2D8C4', C.wood3, { wx: 242, wy: 24 });
+    g += '<rect x="96" y="86" width="118" height="48" rx="4" fill="#4A4A48" stroke="#2E2E2C" stroke-width="2"/>' +
+      '<circle cx="124" cy="110" r="10" fill="none" stroke="#D9C79A" stroke-width="2"/>' +
+      '<circle cx="152" cy="110" r="10" fill="none" stroke="#D9C79A" stroke-width="2"/>' +
+      '<path d="M178 102 h22 M178 110 h22 M178 118 h14" stroke="#8FB08C" stroke-width="2"/>';
+    g += person(70, 170, 1.3, { robe: '#3E4A52', pants: '#2E3440', hair: '#6A4A2A', mouth: 'smile' });
+    g += person(240, 170, 1.25, { robe: '#7FA6C6', pants: '#3E4A52', hair: '#6A4A2A', mouth: 'smile' });
+    g += '<path d="M86 128 q-10 -14 2 -24 M226 128 q10 -14 -2 -24" stroke="' + C.gold + '" stroke-width="2" fill="none"/>';
+    return g;
+  };
+  scenes.turing4 = function () {
+    var g = room('#DED3BD', C.wood3, { wx: 44, wy: 22, night: true });
+    g += '<rect x="104" y="72" width="126" height="80" rx="5" fill="#4A4A48" stroke="#2E2E2C" stroke-width="2"/>' +
+      '<rect x="116" y="84" width="102" height="48" fill="#2E3A3E"/>' +
+      '<path d="M122 92 h20 M122 100 h34 M122 108 h26 M122 116 h40" stroke="#8FB08C" stroke-width="1.6" opacity=".8"/>' +
+      '<circle cx="206" cy="92" r="3" fill="#D97A63"/><circle cx="206" cy="102" r="3" fill="#E8C67A"/><circle cx="206" cy="112" r="3" fill="#8FB08C"/>';
+    g += '<rect x="152" y="152" width="30" height="18" rx="2" fill="#6A6252"/>';
+    g += person(252, 170, 1.3, { robe: '#3E4A52', pants: '#2E3440', hair: '#6A4A2A', mouth: 'smile' });
+    g += '<circle cx="64" cy="58" r="2.4" fill="#E8C67A"/><circle cx="86" cy="44" r="2" fill="#E8C67A"/><circle cx="48" cy="80" r="1.8" fill="#E8C67A"/>';
     return g;
   };
 

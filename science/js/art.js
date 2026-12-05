@@ -1349,6 +1349,351 @@
     return s;
   };
 
+  /* ============================================================
+     18. 물체의 무게
+     ============================================================ */
+  function beaker(x, y, w, h, color, fillH) {
+    var s = '';
+    s += pth('M' + x + ' ' + y + ' L' + (x + w) + ' ' + y + ' L' + (x + w) + ' ' + (y + h) +
+      ' L' + x + ' ' + (y + h) + ' Z', C.glass, { s: C.glassS, sw: 1.8, lj: 1 });
+    if (color && fillH > 0) {
+      s += rect(x + 2, y + h - fillH, w - 4, fillH - 2, color, { r: 2, op: .92 });
+      s += rect(x + 3, y + h - fillH, w - 6, 2.2, '#FFFFFF', { r: 1, op: .5 });
+    }
+    s += line(x + 1, y, x + w - 1, y, C.glassS, { sw: 2.2, lc: 1 });
+    return s;
+  }
+  function flame(x, cy, w, h, outer, inner) {
+    var s = pth('M' + x + ' ' + (cy - h) +
+      ' Q' + (x + w) + ' ' + (cy - h * .45) + ' ' + (x + w * .55) + ' ' + cy +
+      ' Q' + (x + w * .3) + ' ' + (cy + h * .28) + ' ' + x + ' ' + (cy + h * .28) +
+      ' Q' + (x - w * .3) + ' ' + (cy + h * .28) + ' ' + (x - w * .55) + ' ' + cy +
+      ' Q' + (x - w) + ' ' + (cy - h * .45) + ' ' + x + ' ' + (cy - h) + ' Z', outer || '#FFC46B', { cls: 'fx-flame' });
+    s += pth('M' + x + ' ' + (cy - h * .54) +
+      ' Q' + (x + w * .52) + ' ' + (cy - h * .24) + ' ' + (x + w * .3) + ' ' + (cy + h * .08) +
+      ' Q' + (x + w * .14) + ' ' + (cy + h * .24) + ' ' + x + ' ' + (cy + h * .24) +
+      ' Q' + (x - w * .14) + ' ' + (cy + h * .24) + ' ' + (x - w * .3) + ' ' + (cy + h * .08) +
+      ' Q' + (x - w * .52) + ' ' + (cy - h * .24) + ' ' + x + ' ' + (cy - h * .54) + ' Z', inner || '#FFE2A8');
+    return s;
+  }
+  function candle(x, y, w, h) {
+    var s = rect(x, y, w, h, '#FFF6E2', { r: 3, s: '#E3CFA6', sw: 1.4 });
+    s += rect(x + 2.5, y + 4, 3, h - 9, '#FFFFFF', { r: 1.5, op: .8 });
+    s += line(x + w / 2, y, x + w / 2, y - 6, '#6E5B4A', { sw: 1.8, lc: 1 });
+    return s;
+  }
+  A.weight = function (v) {
+    var s = '';
+    if (v === 'compare') {
+      s += ground(160);
+      s += ell(82, 82, 30, 36, '#F7A8BC', { s: '#E07F98', sw: 2 });
+      s += pth('M82 116 l-6 9 h12 z', '#E07F98');
+      s += pth('M82 125 q8 16 -2 26', 'none', { s: '#C4A6AE', sw: 1.6, lc: 1 });
+      s += pth('M66 68 q7 -7 14 -3', 'none', { s: '#FFFFFF', sw: 3, lc: 1, op: .75 });
+      s += hand(82, 148, .95, 0);
+      s += txt(82, 42, '큰 풍선', { fs: 10.5, c: C.ink });
+      s += txt(82, 184, '커도 가벼워요', { fs: 9.4, c: C.mintD });
+      s += circ(232, 136, 15, '#93A9B8', { s: '#6D8695', sw: 1.8 });
+      s += pth('M224 130 q5 -5 11 -4', 'none', { s: '#FFFFFF', sw: 2.6, lc: 1, op: .55 });
+      s += hand(232, 162, .9, 0);
+      s += txt(232, 104, '작은 쇠구슬', { fs: 10.5, c: C.ink });
+      s += txt(232, 184, '작아도 무거워요', { fs: 9.4, c: C.redD });
+    } else if (v === 'balance') {
+      s += ground(158);
+      s += rect(150, 88, 12, 60, '#D9C4A3', { s: '#C2AC8A', sw: 1.2 });
+      s += rect(120, 148, 72, 10, '#C2AC8A', { r: 4, s: '#A9906C', sw: 1.2 });
+      s += circ(156, 86, 5, '#8FA4B2');
+      s += pth('M156 78 l-5 -10 h10 z', '#8FA4B2');
+      s += line(64, 98, 250, 80, '#A9906C', { sw: 5, lc: 1 });
+      s += line(64, 98, 46, 126, C.line, { sw: 1.4 });
+      s += line(64, 98, 82, 126, C.line, { sw: 1.4 });
+      s += ell(64, 130, 26, 5, '#E3EDF3', { s: '#B9C9D4', sw: 1.4 });
+      s += line(250, 80, 232, 106, C.line, { sw: 1.4 });
+      s += line(250, 80, 268, 106, C.line, { sw: 1.4 });
+      s += ell(250, 110, 26, 5, '#E3EDF3', { s: '#B9C9D4', sw: 1.4 });
+      s += rect(44, 112, 18, 18, '#9EC7E8', { r: 3, s: '#6FA9D6', sw: 1.2 });
+      s += rect(66, 112, 18, 18, '#9EC7E8', { r: 3, s: '#6FA9D6', sw: 1.2 });
+      s += rect(240, 92, 20, 18, '#9EC7E8', { r: 3, s: '#6FA9D6', sw: 1.2 });
+      s += txt(160, 28, '기울어진 쪽이 더 무거워요', { fs: 10, c: C.ink });
+      s += txt(64, 152, '무거워요', { fs: 9, c: C.sub });
+      s += txt(250, 132, '가벼워요', { fs: 9, c: C.sub });
+    } else if (v === 'scale') {
+      s += pth('M166 6 v9', 'none', { s: '#8FA4B2', sw: 2, lc: 1 });
+      s += circ(166, 18, 8, 'none', { s: '#A8D5EC', sw: 2.4 });
+      s += rect(144, 24, 44, 84, '#F4FCFF', { r: 9, s: '#A8D5EC', sw: 1.8 });
+      for (var i = 1; i <= 6; i++) s += line(150, 24 + i * 11.5, 166, 24 + i * 11.5, '#9EC3D8', { sw: 1.1 });
+      s += txt(174, 42, '0', { fs: 7.5, c: C.sub, a: 'start' });
+      s += txt(174, 65, '100', { fs: 7, c: C.sub, a: 'start' });
+      s += txt(174, 88, '200', { fs: 7, c: C.sub, a: 'start' });
+      s += line(146, 76, 184, 76, C.red, { sw: 2 });
+      s += pth('M166 108 v10', 'none', { s: '#8FA4B2', sw: 2.4, lc: 1 });
+      s += pth('M158 118 q8 8 16 0', 'none', { s: '#8FA4B2', sw: 2.2, lc: 1 });
+      s += rect(144, 126, 44, 30, '#DCC9A9', { r: 3, s: '#C2AC8A', sw: 1.4 });
+      s += line(148, 138, 184, 138, '#C2AC8A', { sw: 1.2 });
+      s += txt(166, 176, '눈금을 읽어 무게를 숫자로 알아요', { fs: 9.4, c: C.ink });
+      s += txt(232, 76, '단위는 g(그램)', { fs: 9.2, c: C.sub });
+      s += txt(232, 92, '무거우면 kg(킬로그램)', { fs: 8.6, c: C.sub });
+      s += line(220, 78, 190, 76, C.line, { sw: 1, d: '3 3' });
+    } else if (v === 'shape') {
+      s += ground(150);
+      s += ell(74, 116, 27, 23, '#DE9A6B', { s: '#BE7A4E', sw: 1.8 });
+      s += ell(64, 106, 8, 5, '#EFB98F', { op: .85 });
+      s += arrow(112, 116, 136, 116, C.sub, { sw: 2 });
+      s += rect(144, 102, 98, 27, '#DE9A6B', { r: 13, s: '#BE7A4E', sw: 1.8 });
+      s += rect(156, 108, 30, 6, '#EFB98F', { r: 3, op: .7 });
+      s += txt(74, 152, '동글동글한 점토', { fs: 9, c: C.sub });
+      s += txt(193, 152, '길쭉한 점토', { fs: 9, c: C.sub });
+      s += txt(160, 182, '모양이 달라져도 무게는 그대로예요', { fs: 9.6, c: C.ink });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     19. 뼈와 근육
+     ============================================================ */
+  function boneSeg(x1, y1, x2, y2, w) {
+    return line(x1, y1, x2, y2, '#C6D8E4', { sw: w + 3, lc: 1 }) +
+      line(x1, y1, x2, y2, '#FFFFFF', { sw: w, lc: 1 });
+  }
+  function ribSeg(d) {
+    return pth(d, 'none', { s: '#C6D8E4', sw: 5.2, lc: 1, lj: 1 }) +
+      pth(d, 'none', { s: '#FFFFFF', sw: 2.8, lc: 1, lj: 1 });
+  }
+  A.bones = function (v) {
+    var s = '';
+    if (v === 'skeleton') {
+      s += ell(160, 176, 44, 5, '#DCEBF5');
+      s += circ(160, 40, 16, '#FFFFFF', { s: '#C6D8E4', sw: 2 });
+      s += pth('M151 51 q9 7 18 0', 'none', { s: '#C6D8E4', sw: 1.6, lc: 1 });
+      s += circ(153.5, 37, 4, '#E7F1F7', { s: '#C6D8E4', sw: 1 });
+      s += circ(166.5, 37, 4, '#E7F1F7', { s: '#C6D8E4', sw: 1 });
+      s += boneSeg(160, 56, 160, 110, 6);
+      for (var i = 0; i < 8; i++) s += line(154, 58 + i * 6.6, 166, 58 + i * 6.6, '#D8E7F0', { sw: 1 });
+      s += ribSeg('M158 64 q-26 2 -28 16');
+      s += ribSeg('M162 64 q26 2 28 16');
+      s += ribSeg('M158 75 q-23 2 -25 14');
+      s += ribSeg('M162 75 q23 2 25 14');
+      s += ribSeg('M158 86 q-18 2 -20 11');
+      s += ribSeg('M162 86 q18 2 20 11');
+      s += circ(160, 80, 5, '#F7B0BC', { op: .55 });
+      s += boneSeg(140, 62, 124, 96, 7);
+      s += boneSeg(124, 96, 117, 120, 6);
+      s += boneSeg(180, 62, 196, 96, 7);
+      s += boneSeg(196, 96, 203, 120, 6);
+      s += circ(124, 96, 5, '#FFFFFF', { s: '#C6D8E4', sw: 1.4 });
+      s += circ(196, 96, 5, '#FFFFFF', { s: '#C6D8E4', sw: 1.4 });
+      s += pth('M146 107 q14 10 28 0 q-1 12 -14 14 q-13 -2 -14 -14z', '#FFFFFF', { s: '#C6D8E4', sw: 1.8 });
+      s += boneSeg(150, 120, 147, 148, 7);
+      s += boneSeg(147, 148, 145, 170, 6);
+      s += boneSeg(170, 120, 173, 148, 7);
+      s += boneSeg(173, 148, 175, 170, 6);
+      s += circ(147, 148, 5, '#FFFFFF', { s: '#C6D8E4', sw: 1.4 });
+      s += circ(173, 148, 5, '#FFFFFF', { s: '#C6D8E4', sw: 1.4 });
+      s += circ(201, 52, 2.6, C.blueD);
+      s += line(199, 52, 178, 44, C.blueD, { sw: 1, d: '3 3' });
+      s += txt(202, 45, '머리뼈', { fs: 8.6, c: C.blueD, a: 'start' });
+      s += txt(232, 84, '갈비뼈', { fs: 8.6, c: C.blueD, a: 'start' });
+      s += line(229, 83, 190, 80, C.blueD, { sw: 1, d: '3 3' });
+      s += txt(24, 152, '팔·다리뼈', { fs: 8.6, c: C.blueD, a: 'start' });
+      s += line(74, 151, 140, 146, C.blueD, { sw: 1, d: '3 3' });
+      s += txt(160, 184, '뼈는 몸을 받치고 기관을 보호해요', { fs: 9.4, c: C.ink });
+    } else if (v === 'joint') {
+      s += ground(160);
+      s += boneSeg(104, 44, 104, 106, 11);
+      s += boneSeg(104, 106, 148, 144, 10);
+      s += circ(104, 106, 13, '#FFE9D6', { s: '#E8B894', sw: 2 });
+      s += circ(104, 106, 5, '#FFFFFF', { s: '#E8B894', sw: 1.4 });
+      s += pth('M128 74 q26 6 30 26', 'none', { s: C.blue, sw: 2, d: '5 4' });
+      s += arrow(158, 100, 152, 116, C.blue, { sw: 2 });
+      s += txt(146, 62, '여기서 꺾여요', { fs: 9, c: C.blueD, a: 'start' });
+      s += txt(70, 106, '관절', { fs: 9.6, c: '#B9764E', a: 'end' });
+      s += line(74, 110, 90, 110, '#C99A76', { sw: 1, d: '3 3' });
+      s += txt(160, 182, '뼈와 뼈가 만나는 관절에서 몸이 꺾여요', { fs: 9.4, c: C.ink });
+      s += kid(246, 118, 1.05, { shirt: C.mint });
+    } else if (v === 'muscle') {
+      s += ground(160);
+      s += pth('M108 52 L110 110 L152 142', 'none', { s: '#E8B894', sw: 22, lc: 1, lj: 1 });
+      s += pth('M108 52 L110 110 L152 142', 'none', { s: '#FFDCC0', sw: 17, lc: 1, lj: 1 });
+      s += '<g transform="rotate(3 106 82)">' + ell(106, 82, 8.5, 19, '#F2705B', { op: .85 }) + '</g>';
+      s += '<g transform="rotate(3 106 82)">' + ell(104, 76, 3, 8, '#FFB3A4', { op: .9 }) + '</g>';
+      s += arrow(152, 62, 120, 76, C.red, { sw: 2 });
+      s += txt(156, 54, '근육이 줄며 당겨요', { fs: 8.8, c: C.redD, a: 'start' });
+      s += txt(58, 92, '근육', { fs: 9.6, c: '#B7412F', a: 'end' });
+      s += line(62, 90, 94, 84, '#D07A66', { sw: 1, d: '3 3' });
+      s += txt(160, 184, '근육이 뼈를 당겨 팔이 움직여요', { fs: 9.4, c: C.ink });
+    } else if (v === 'pair') {
+      s += txt(160, 24, '근육은 짝을 지어 번갈아 당겨요', { fs: 9.8, c: C.ink });
+      s += line(160, 36, 160, 150, '#DCEBF5', { sw: 1.4, d: '4 4' });
+      s += pth('M84 62 L84 104 L126 84', 'none', { s: '#E8B894', sw: 14, lc: 1, lj: 1 });
+      s += pth('M84 62 L84 104 L126 84', 'none', { s: '#FFDCC0', sw: 10, lc: 1, lj: 1 });
+      s += '<g transform="rotate(-34 88 92)">' + ell(88, 92, 13, 7, '#F2705B', { op: .85 }) + '</g>';
+      s += txt(84, 42, '구부릴 때', { fs: 9, c: C.redD });
+      s += txt(84, 154, '앞쪽 근육이 당겨요', { fs: 8.6, c: C.sub });
+      s += pth('M236 62 L236 146', 'none', { s: '#E8B894', sw: 14, lc: 1 });
+      s += pth('M236 62 L236 146', 'none', { s: '#FFDCC0', sw: 10, lc: 1 });
+      s += '<g transform="rotate(0 243 92)">' + ell(243, 92, 7, 13, '#F2705B', { op: .85 }) + '</g>';
+      s += txt(236, 42, '펼 때', { fs: 9, c: C.redD });
+      s += txt(236, 166, '뒤쪽 근육이 당겨요', { fs: 8.6, c: C.sub });
+      s += txt(160, 182, '한 근육은 당기기만 해서 짝이 필요해요', { fs: 8.8, c: C.sub });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     20. 산과 염기
+     ============================================================ */
+  function litmusStrip(x, y, color) {
+    var s = rect(x, y, 10, 30, color, { r: 2, s: '#B9C9D4', sw: 1 });
+    for (var i = 0; i < 4; i++) s += line(x + 2, y + 6 + i * 6, x + 8, y + 6 + i * 6, '#FFFFFF', { sw: .8, op: .35 });
+    return s;
+  }
+  A.acidbase = function (v) {
+    var s = '';
+    if (v === 'life') {
+      s += ground(156);
+      s += ell(66, 120, 20, 17, '#F7D64A', { s: '#D9B335', sw: 2 });
+      s += pth('M82 110 q7 3 4 9 q-4 -2 -6 -4z', '#D9B335');
+      s += pth('M50 130 q-7 3 -2 8 q4 -2 5 -5z', '#D9B335');
+      s += pth('M52 122 q14 -8 28 0', 'none', { s: '#E8C94A', sw: 1, op: .9 });
+      s += pth('M70 104 q12 -10 22 -3 q-10 10 -22 3z', C.leaf, { s: C.leafD, sw: 1 });
+      s += rect(112, 96, 34, 58, '#EAF6E4', { r: 5, s: '#A8D5A0', sw: 1.8 });
+      s += rect(122, 82, 14, 16, '#EAF6E4', { s: '#A8D5A0', sw: 1.6 });
+      s += rect(120, 76, 18, 8, '#8FBF86', { r: 2 });
+      s += rect(117, 112, 24, 16, '#FFFFFF', { r: 2, s: '#CFE4C9', sw: 1 });
+      s += txt(129, 124, '식초', { fs: 7.6, c: C.leafD });
+      s += txt(97, 178, '산성 · 신맛', { fs: 9.4, c: C.redD });
+      s += rect(196, 124, 74, 26, '#BFE3F7', { r: 9, s: '#8FC6E4', sw: 1.8 });
+      s += rect(204, 132, 22, 5, '#FFFFFF', { r: 2.5, op: .7 });
+      s += circ(196, 112, 6, '#FFFFFF', { s: '#A8D5EC', sw: 1.4 });
+      s += circ(212, 104, 4, '#FFFFFF', { s: '#A8D5EC', sw: 1.2 });
+      s += circ(226, 112, 3.2, '#FFFFFF', { s: '#A8D5EC', sw: 1 });
+      s += txt(233, 178, '염기성 · 미끌미끌', { fs: 9.4, c: C.blueD });
+      s += txt(160, 30, '집에 있는 산성·염기성 용액', { fs: 9.8, c: C.ink });
+      s += txt(160, 48, '식초·레몬은 산성, 비누·세제는 염기성', { fs: 8.4, c: C.sub });
+    } else if (v === 'litmus') {
+      s += txt(160, 30, '리트머스 종이의 색 변화', { fs: 9.8, c: C.ink });
+      s += litmusStrip(58, 46, '#3D86E8');
+      s += arrow(63, 78, 63, 92, C.sub, { sw: 1.6 });
+      s += litmusStrip(58, 96, '#E0573F');
+      s += beaker(40, 96, 66, 58, '#F5F9E8', 44);
+      s += txt(73, 170, '산성 → 파랑이 빨강', { fs: 8.8, c: C.redD });
+      s += litmusStrip(228, 46, '#E0573F');
+      s += arrow(233, 78, 233, 92, C.sub, { sw: 1.6 });
+      s += litmusStrip(228, 96, '#3D86E8');
+      s += beaker(210, 96, 66, 58, '#EAF3FA', 44);
+      s += txt(243, 170, '염기성 → 빨강이 파랑', { fs: 8.8, c: C.blueD });
+      s += txt(160, 184, '종이의 색이 변하면 용액의 성질을 알 수 있어요', { fs: 8.6, c: C.sub });
+    } else if (v === 'cabbage') {
+      s += txt(160, 28, '양배추 지시약은 색이 여러 가지로 변해요', { fs: 9.4, c: C.ink });
+      var cols = ['#E0573F', '#C86FA0', '#8A6BE0', '#4FC08D'];
+      var names = ['강한 산', '약한 산', '중성', '염기성'];
+      for (var i = 0; i < 4; i++) {
+        var cx0 = 20 + i * 74;
+        s += rect(cx0, 48, 34, 8, '#DCEBF5', { r: 3, s: '#B9CFDB', sw: 1 });
+        s += pth('M' + (cx0 + 17) + ' 56 v12', 'none', { s: '#A8D5EC', sw: 2.4, lc: 1 });
+        s += rect(cx0 + 2, 70, 30, 62, C.glass, { r: 4, s: C.glassS, sw: 1.6 });
+        s += rect(cx0 + 4, 92, 26, 38, cols[i], { r: 2, op: .95 });
+        s += ell(cx0 + 17, 92, 13, 2.4, '#FFFFFF', { op: .45 });
+        s += txt(cx0 + 17, 150, names[i], { fs: 8.6, c: C.ink });
+      }
+      s += txt(160, 176, '산성이 강할수록 붉게, 염기성은 초록으로 변해요', { fs: 8.2, c: C.sub });
+    } else if (v === 'neutral') {
+      s += txt(160, 28, '산과 염기를 섞으면 서로의 성질이 약해져요', { fs: 9.4, c: C.ink });
+      s += beaker(52, 84, 72, 72, '#F1F6E4', 54);
+      s += pth('M104 60 h26 q8 0 8 8 v10', 'none', { s: '#C2AC8A', sw: 3, lc: 1 });
+      s += ell(122, 82, 12, 5, '#FFFFFF', { s: '#C2AC8A', sw: 1.2 });
+      s += rect(126, 46, 22, 12, '#FFFFFF', { r: 2, s: '#C2AC8A', sw: 1.2 });
+      s += circ(74, 112, 5, '#FFFFFF', { s: '#CFE0B8', sw: 1.2, cls: 'fx-bub' });
+      s += circ(92, 126, 3.6, '#FFFFFF', { s: '#CFE0B8', sw: 1, cls: 'fx-bub2' });
+      s += circ(104, 104, 3, '#FFFFFF', { s: '#CFE0B8', sw: 1, cls: 'fx-bub' });
+      s += circ(82, 96, 2.6, '#FFFFFF', { s: '#CFE0B8', sw: 1, cls: 'fx-bub2' });
+      s += txt(88, 176, '부글부글 거품', { fs: 9, c: C.leafD });
+      s += arrow(140, 120, 176, 120, C.sub, { sw: 2 });
+      s += beaker(192, 84, 72, 72, '#EAF3FA', 54);
+      s += litmusStrip(224, 96, '#8A6BE0');
+      s += txt(228, 176, '색이 거의 그대로', { fs: 9, c: C.blueD });
+    }
+    return s;
+  };
+
+  /* ============================================================
+     21. 연소와 소화
+     ============================================================ */
+  A.burn = function (v) {
+    var s = '';
+    if (v === 'burn') {
+      s += ground(160);
+      s += ell(160, 158, 52, 7, '#DDE7EE', { s: '#B9C9D4', sw: 1.2 });
+      s += candle(150, 112, 20, 46);
+      s += flame(160, 112, 9, 24, '#FFB347', '#FFE2A8');
+      s += rect(118, 46, 84, 112, '#DCEEFA', { r: 10, s: C.glassS, sw: 2, op: .5 });
+      s += pth('M126 46 q34 -12 68 0', 'none', { s: C.glassS, sw: 2, op: .7 });
+      s += circ(160, 40, 4, '#C9DCE6');
+      s += ell(134, 76, 3.4, 5, '#FFFFFF', { s: '#BFDCEA', sw: 1 });
+      s += ell(186, 90, 3, 4.4, '#FFFFFF', { s: '#BFDCEA', sw: 1 });
+      s += ell(132, 104, 2.6, 4, '#FFFFFF', { s: '#BFDCEA', sw: 1 });
+      s += txt(160, 28, '유리컵 속에서 불이 점점 작아져요', { fs: 9.2, c: C.ink });
+      s += txt(160, 180, '컵 속 산소가 없어져 불이 꺼져요', { fs: 9, c: C.sub });
+    } else if (v === 'oxygen') {
+      s += ground(160);
+      s += jar(96, 54, 128, 104, '#F4FCFF');
+      s += rect(100, 140, 120, 14, '#DCEBF5', { r: 2 });
+      s += candle(150, 104, 20, 36);
+      s += flame(160, 104, 12, 30, '#FFAE3C', '#FFF0BE');
+      s += pth('M224 66 h34 v-16', 'none', { s: '#A8D5EC', sw: 4, lc: 1 });
+      s += circ(258, 48, 7, '#BFE3F7', { s: '#8FC6E4', sw: 1.4 });
+      s += circ(258, 34, 4.5, '#BFE3F7', { s: '#8FC6E4', sw: 1.2 });
+      s += circ(266, 26, 3, '#BFE3F7', { s: '#8FC6E4', sw: 1 });
+      s += txt(258, 70, '산소', { fs: 9, c: C.blueD });
+      s += pth('M126 96 q-10 10 0 20', 'none', { s: '#F2B233', sw: 2, lc: 1, op: .8 });
+      s += pth('M112 88 q-16 20 0 40', 'none', { s: '#F2B233', sw: 2, lc: 1, op: .5 });
+      s += txt(160, 32, '산소를 채운 병에서 초를 태웠어요', { fs: 9.2, c: C.ink });
+      s += txt(160, 182, '산소가 많으면 불꽃이 더 밝고 세게 타요', { fs: 9, c: C.leafD });
+    } else if (v === 'co2') {
+      s += txt(160, 30, '연소하면 무엇이 생길까요?', { fs: 9.6, c: C.ink });
+      s += rect(46, 52, 82, 72, '#E6F4FC', { r: 8, s: C.glassS, sw: 1.8, op: .55 });
+      s += ell(70, 74, 3.6, 5.2, '#FFFFFF', { s: '#BFDCEA', sw: 1 });
+      s += ell(104, 70, 3, 4.4, '#FFFFFF', { s: '#BFDCEA', sw: 1 });
+      s += ell(88, 94, 2.6, 4, '#FFFFFF', { s: '#BFDCEA', sw: 1 });
+      s += ell(60, 102, 5, 3.4, '#FFFFFF', { s: '#BFDCEA', sw: 1 });
+      s += txt(87, 142, '물방울 = 물', { fs: 9, c: C.blueD });
+      s += line(170, 88, 192, 88, '#B9C9D4', { sw: 1.4, d: '4 4' });
+      s += jar(196, 52, 90, 80, '#F4FCFF');
+      s += rect(202, 92, 78, 34, '#FFFFFF', { r: 4, s: '#D6E9F4', sw: 1.4 });
+      for (var i = 0; i < 12; i++) s += circ(208 + (i % 6) * 12, 98 + Math.floor(i / 6) * 12, 1.8, '#CBDDE8', { op: .8 });
+      s += txt(241, 148, '석회수가 뿌옇게', { fs: 8.8, c: C.sub });
+      s += txt(160, 180, '연소하면 이산화탄소와 물이 생겨요', { fs: 9.2, c: C.ink });
+    } else if (v === 'extinguish') {
+      s += txt(160, 26, '불을 끄는 세 가지 방법', { fs: 9.8, c: C.ink });
+      // 1) 컵 덮기
+      s += candle(46, 116, 14, 32);
+      s += rect(28, 92, 50, 56, '#DCEEFA', { r: 7, s: C.glassS, sw: 1.8, op: .55 });
+      s += pth('M46 100 q6 -8 0 -14 q-5 -6 2 -11', 'none', { s: '#C9DCE6', sw: 2, lc: 1, op: .9 });
+      s += txt(53, 166, '컵으로 덮기', { fs: 8.4, c: C.ink });
+      s += txt(53, 180, '산소 막기', { fs: 8, c: C.sub });
+      // 2) 물 붓기
+      s += candle(146, 116, 14, 32);
+      s += flame(153, 110, 8, 20, '#FFAE3C', '#FFF0BE');
+      s += pth('M176 76 q6 10 0 14 q-6 -4 0 -14z', C.waterD);
+      s += pth('M182 88 q5 9 0 12 q-5 -3 0 -12z', C.water);
+      s += pth('M170 90 q5 9 0 12 q-5 -3 0 -12z', C.water);
+      s += pth('M153 96 q-12 8 -8 20 q4 10 12 0 q6 -12 -4 -20z', '#BFE3F7', { op: .8 });
+      s += txt(153, 166, '물 붓기', { fs: 8.4, c: C.ink });
+      s += txt(153, 180, '온도 낮추기', { fs: 8, c: C.sub });
+      // 3) 소화기
+      s += candle(246, 116, 14, 32);
+      s += flame(253, 110, 8, 20, '#FFAE3C', '#FFF0BE');
+      s += pth('M212 96 h18 l6 -10 v34 h-30 v-24z', '#E0573F', { s: '#B7412F', sw: 1.4, lj: 1 });
+      s += rect(216, 84, 10, 10, '#8FA4B2', { r: 2 });
+      s += pth('M236 100 q14 2 18 10 M236 108 q12 4 14 12', 'none', { s: '#E3EDF3', sw: 3, lc: 1 });
+      s += circ(250, 108, 2.4, '#DCEBF5');
+      s += circ(256, 116, 2, '#DCEBF5');
+      s += txt(253, 166, '소화기', { fs: 8.4, c: C.ink });
+      s += txt(253, 180, '산소 막기', { fs: 8, c: C.sub });
+    }
+    return s;
+  };
+
   A.tori = tori;
 
   /* ---------- 아이 (탐험대원) ---------- */

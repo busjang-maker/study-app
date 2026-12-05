@@ -19,11 +19,11 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;font-size:19px}
 body{
   background:var(--bg); color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Noto Sans CJK KR","Malgun Gothic",sans-serif;
-  font-size:16px; line-height:1.6; letter-spacing:-.012em;
+  font-size:19px; line-height:1.65; letter-spacing:-.012em;
   word-break:keep-all; min-height:100vh; overscroll-behavior-y:none;
   background-image:
     radial-gradient(circle at 10% -4%, #DBEEFF 0, rgba(219,238,255,0) 42%),
@@ -402,6 +402,54 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .modal-actions{padding:0 20px 20px;display:flex;flex-direction:column;gap:8px}
 .badge-note{font-size:.8rem;color:var(--sub);text-align:center;margin-top:4px}
+
+/* ---------- 한 줄 소감 ---------- */
+.note-card{background:linear-gradient(160deg,#F4FDFA,#FFFFFF);border-color:#CDEEE5}
+.note-head{display:flex;gap:10px;align-items:flex-start}
+.note-ico{width:34px;height:34px;border-radius:11px;background:var(--mint-s);color:var(--mint-d);display:grid;place-items:center;flex:0 0 auto}
+.note-ico svg{width:19px;height:19px}
+.note-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.note-chip{padding:7px 10px;border-radius:999px;background:#fff;border:1px solid var(--line-2);font-size:.76rem;font-weight:800;color:var(--ink-2);line-height:1.3}
+.note-chip.on{background:var(--mint-s);border-color:var(--mint-l);color:var(--mint-d)}
+.note-input{width:100%;margin-top:10px;min-height:46px;padding:0 13px;border-radius:13px;border:1.5px solid var(--line-2);background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+.note-input:focus{outline:none;border-color:var(--mint);box-shadow:0 0 0 3px rgba(15,164,140,.14)}
+.note-foot{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.note-clear{font-size:.76rem;font-weight:800;color:var(--sub-2);text-decoration:underline;padding:6px 2px}
+.note-status{font-size:.74rem;color:var(--sub);font-weight:700;margin-left:auto}
+.note-saved{margin-top:9px;padding:9px 12px;border-radius:12px;background:#fff;border:1px dashed #CFE7DF;font-size:.84rem;color:var(--mint-d);font-weight:700}
+.unit-note{display:block;margin-top:3px;font-size:.73rem;color:var(--mint-d);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.noterows{margin-top:8px;display:flex;flex-direction:column;gap:9px}
+.noterow{padding:10px 12px;border-radius:13px;background:var(--card-2);border:1px solid var(--line)}
+.noterow-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.noterow-head b{font-size:.88rem}
+.noterow-date{margin-left:auto;font-size:.7rem;color:var(--sub-2);font-weight:700}
+.noterow-text{margin-top:4px;font-size:.86rem;color:var(--ink-2)}
+
+/* ---------- 부모님 응원·리뷰 팝업 ---------- */
+.iconbtn.star{color:#A16B0A;background:var(--gold-s);border-color:#F3E1B6}
+.iconbtn.star svg{fill:#FFC94D;stroke:#D9A227}
+.review-card{position:relative;max-width:360px;background:#FFFDF6;padding:20px 18px}
+.review-head{display:flex;justify-content:center;margin-top:2px}
+.review-title{text-align:center;font-size:1.14rem;margin-top:4px;color:#4A3A1C}
+.review-copy{text-align:center;font-size:.84rem;color:var(--sub);margin-top:6px;line-height:1.6}
+.review-stars{display:flex;justify-content:center;gap:6px;margin-top:14px}
+.star-btn{width:46px;height:46px;display:grid;place-items:center;border-radius:13px;background:#fff;border:1px solid var(--line-2);color:#C9C2AE;transition:transform .12s,background .15s}
+.star-btn:active{transform:scale(.94)}
+.star-btn svg{width:26px;height:26px}
+.star-btn.on{color:#E8A21E;background:#FFF8E4;border-color:#F3D99A}
+.star-btn.on svg{fill:#FFC94D}
+.review-score{text-align:center;font-size:.78rem;font-weight:800;color:#A16B0A;margin-top:6px;min-height:18px}
+.review-text{width:100%;margin-top:10px;padding:10px 12px;border-radius:13px;border:1.5px solid var(--line-2);background:#fff;font:inherit;font-size:15px;line-height:1.5;resize:none;color:var(--ink)}
+.review-text:focus{outline:none;border-color:#E8A21E;box-shadow:0 0 0 3px rgba(232,162,30,.15)}
+.review-card .modal-actions{padding:14px 0 0}
+.modal-x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--sub);background:#fff;border:1px solid var(--line);z-index:1}
+.modal-x svg{width:17px;height:17px}
+.review-thanks{text-align:center;padding:6px 4px 2px}
+.review-thanks .big{width:64px;height:64px;margin:0 auto;border-radius:50%;background:var(--gold-s);color:#E8A21E;display:grid;place-items:center}
+.review-thanks .big svg{width:34px;height:34px;fill:#FFC94D}
+.review-thanks h2{font-size:1.24rem;margin-top:12px;color:#7A5714}
+.review-thanks p{font-size:.86rem;color:var(--sub);margin-top:6px;line-height:1.65}
+.thanks-stars{font-size:1.3rem;letter-spacing:3px;color:#E8A21E;margin-top:10px}
 
 /* ---------- 토스트 ---------- */
 #toast{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);z-index:90;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
