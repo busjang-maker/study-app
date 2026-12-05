@@ -313,7 +313,7 @@
     var gradeTabs = GRADES.map(function (gg) {
       var n = gg.units.filter(unitDone).length;
       return '<button class="segtab' + (gg.id === g.id ? ' on' : '') + '" data-act="setGrade" data-grade="' + gg.id + '">' +
-        gg.label.replace('학년', '') + '학년<small>' + n + '/4</small></button>';
+        gg.label.replace('학년', '') + '학년<small>' + n + '/' + gg.units.length + '</small></button>';
     }).join('');
 
     var unitRows = g.units.map(function (uu) {
