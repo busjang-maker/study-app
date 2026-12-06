@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#FFF4E2" />
+<title>K-택배 · 오늘의 일당</title>
+<style>
+  :root{
+    --ui:'Pretendard','Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+    --ink:#20263A;
+    --ink2:#6E7787;
+    --muted:#A08A69;
+    --line:#EADCC6;
+    --card:#FFFDF8;
+    --orange:#FF7A2F;
+    --orange-d:#E05F16;
+    --blue:#2E6BE6;
+    --blue-d:#1C4FB8;
+    --green:#1CAF70;
+    --green-d:#10824F;
+    --gold:#E3A100;
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{margin:0; padding:0; width:100%; min-height:100%;}
+  body{
+    font-family:var(--ui);
+    color:var(--ink);
+    background:
+      radial-gradient(120% 60% at 100% 0%, rgba(255,203,128,.55) 0%, rgba(255,203,128,0) 60%),
+      radial-gradient(100% 55% at 0% 100%, rgba(140,190,255,.35) 0%, rgba(140,190,255,0) 62%),
+      linear-gradient(180deg,#FFF9EF 0%,#FFF0DA 52%,#FFE6CB 100%);
+    background-attachment:fixed;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior-y:none;
+    -webkit-font-smoothing:antialiased;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; opacity:.5;
+    background-image:radial-gradient(rgba(180,140,90,.13) 1px, transparent 1px);
+    background-size:22px 22px;
+    mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 30%,#000 70%,transparent 100%);
+  }
+  #app{
+    position:relative; z-index:1;
+    width:100%; max-width:460px; margin:0 auto;
+    min-height:100vh; min-height:100dvh;
+    display:flex; flex-direction:column;
+    padding: calc(12px + env(safe-area-inset-top)) 18px calc(14px + env(safe-area-inset-bottom));
+    gap:12px;
+  }
+
+  /* ---------- header ---------- */
+  .brand{display:flex; align-items:center; gap:11px; padding:2px 2px 0;}
+  .mark{
+    width:46px; height:46px; border-radius:15px; flex:0 0 auto;
+    background:linear-gradient(160deg,#FFB35C,#F07A1E);
+    box-shadow:0 5px 0 #C96313, 0 10px 18px rgba(240,122,30,.28);
+    display:grid; place-items:center; color:#fff;
+  }
+  .mark svg{width:27px; height:27px; display:block;}
+  .brand-txt{display:flex; flex-direction:column; gap:1px; min-width:0;}
+  .brand-txt b{font-size:23px; font-weight:900; letter-spacing:-.045em; line-height:1.1;}
+  .brand-txt span{font-size:11px; font-weight:700; color:var(--muted); letter-spacing:-.01em;}
+
+  /* ---------- today card ---------- */
+  .today{
+    position:relative; overflow:hidden;
+    border-radius:24px; padding:17px 18px 15px;
+    background:linear-gradient(155deg,#26334D 0%,#1D273C 55%,#182033 100%);
+    color:#fff;
+    box-shadow:0 14px 26px rgba(30,38,58,.26), inset 0 1px 0 rgba(255,255,255,.14);
+  }
+  .today::after{
+    content:""; position:absolute; width:190px; height:190px; right:-64px; top:-76px;
+    background:radial-gradient(circle,rgba(255,190,90,.34),rgba(255,190,90,0) 68%);
+    pointer-events:none;
+  }
+  .today-top{display:flex; align-items:center; justify-content:space-between; gap:10px; position:relative; z-index:1;}
+  .today-label{font-size:11px; font-weight:800; letter-spacing:.06em; color:#FFCF8E;}
+  .today-sub{
+    font-size:9px; font-weight:800; color:#B9C3D4;
+    border:1px solid rgba(255,255,255,.18); border-radius:999px; padding:3px 8px; white-space:nowrap;
+  }
+  .today-amt{
+    position:relative; z-index:1;
+    display:flex; align-items:flex-end; gap:3px; margin-top:5px;
+    font-variant-numeric:tabular-nums;
+  }
+  .today-amt b{font-size:43px; font-weight:900; letter-spacing:-.05em; line-height:1.02;}
+  .today-amt .won{font-size:17px; font-weight:800; color:#C9D3E4; margin-bottom:6px;}
+  .today-foot{
+    position:relative; z-index:1;
+    margin-top:9px; padding-top:9px; border-top:1px solid rgba(255,255,255,.12);
+    display:flex; align-items:center; justify-content:space-between; gap:8px;
+    font-size:10.5px; font-weight:700; color:#AEB9CC;
+  }
+  .today-foot b{color:#fff; font-weight:900;}
+  .coins{position:absolute; right:16px; top:46px; display:flex; align-items:flex-start; z-index:0; opacity:.9;}
+  .coin{
+    width:26px; height:26px; border-radius:50%;
+    background:radial-gradient(circle at 34% 28%,#FFE07A,#E3A100 70%);
+    border:2px solid #C98C00; color:#8A5B00;
+    display:grid; place-items:center; font-size:11px; font-weight:900;
+    box-shadow:0 3px 0 #B87E00, 0 6px 12px rgba(0,0,0,.2);
+    margin-left:-9px;
+  }
+  .coin:nth-child(2){width:21px;height:21px;font-size:9px;margin-top:7px;}
+
+  /* ---------- section ---------- */
+  .sec{display:flex; align-items:baseline; justify-content:space-between; padding:2px 3px 0;}
+  .sec b{font-size:13px; font-weight:900; letter-spacing:-.02em;}
+  .sec span{font-size:10px; font-weight:700; color:var(--muted);}
+
+  /* ---------- mode cards ---------- */
+  .modes{display:flex; flex-direction:column; gap:10px; flex:1 1 auto; min-height:0;}
+  .mode{
+    position:relative; width:100%; text-align:left;
+    flex:1 1 0;
+    display:grid; grid-template-columns:58px 1fr auto;
+    align-items:center; gap:12px;
+    padding:12px 14px 12px 12px;
+    border:2px solid var(--ml); border-radius:20px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFFBF4 100%);
+    box-shadow:0 5px 0 var(--ms), 0 9px 18px rgba(140,100,50,.10);
+    font-family:inherit; color:inherit; cursor:pointer;
+    transition:transform .08s ease, box-shadow .08s ease;
+    min-height:84px; max-height:134px;
+  }
+  .mode:active{transform:translateY(4px); box-shadow:0 1px 0 var(--ms);}
+  .mode[data-tone="orange"]{--mc:#FF7A2F; --md:#D95E12; --ml:#FFD2B5; --ms:#F3C3A2; --msoft:#FFEEE2;}
+  .mode[data-tone="blue"]{--mc:#2E6BE6; --md:#1C4FB8; --ml:#C3D6FF; --ms:#B6CBF7; --msoft:#EAF1FF;}
+  .mode[data-tone="green"]{--mc:#1CAF70; --md:#10824F; --ml:#B7EBD2; --ms:#A9DFC6; --msoft:#E7F8EF;}
+  .thumb{
+    position:relative; width:60px; height:60px; border-radius:17px;
+    background:linear-gradient(160deg,var(--msoft),#fff);
+    border:1.5px solid var(--ml);
+    display:grid; place-items:center; color:var(--md);
+    overflow:hidden;
+  }
+  .thumb svg{width:38px; height:38px; display:block;}
+  .thumb .no{
+    position:absolute; left:4px; top:3px;
+    font-size:8px; font-weight:900; color:var(--md); opacity:.55; letter-spacing:.04em;
+  }
+  .mbody{min-width:0;}
+  .mbody .t{
+    display:flex; align-items:center; gap:6px;
+    font-size:16px; font-weight:900; letter-spacing:-.035em; line-height:1.2;
+  }
+  .mbody .t .time{
+    font-size:9.5px; font-weight:900; color:#fff; background:var(--mc);
+    border-radius:999px; padding:2.5px 7px; letter-spacing:0; white-space:nowrap;
+    box-shadow:0 2px 0 var(--md);
+  }
+  .mbody .d{margin-top:3px; font-size:10.5px; font-weight:700; color:var(--ink2); line-height:1.35; letter-spacing:-.01em; word-break:keep-all;}
+  .mbody .tags{margin-top:5px; display:flex; gap:5px;}
+  .tag{
+    font-size:9px; font-weight:800; color:var(--md); background:var(--msoft);
+    border-radius:6px; padding:2px 6px; letter-spacing:-.01em;
+  }
+  .best{
+    display:flex; flex-direction:column; align-items:flex-end; gap:2px;
+    padding-left:4px; white-space:nowrap;
+  }
+  .best .k{font-size:8.5px; font-weight:900; letter-spacing:.08em; color:#B6A78F;}
+  .best .v{font-size:12.5px; font-weight:900; color:var(--md); font-variant-numeric:tabular-nums;}
+  .best .v.none{color:#BEB3A3; font-weight:800;}
+  .best .go{
+    margin-top:3px; width:22px; height:22px; border-radius:50%;
+    background:var(--msoft); color:var(--md); display:grid; place-items:center;
+    font-size:12px; font-weight:900;
+  }
+
+  /* ---------- guide ---------- */
+  .guide{
+    border-radius:18px; padding:12px 14px 11px;
+    background:rgba(255,253,248,.72);
+    border:1.5px dashed #EFD9B8;
+    display:flex; flex-direction:column; gap:7px;
+  }
+  .guide .gt{font-size:10px; font-weight:900; color:#B08447; letter-spacing:.02em;}
+  .grow{display:flex; align-items:center; gap:8px; font-size:10.5px; font-weight:700; color:var(--ink2); line-height:1.3;}
+  .grow i{
+    width:18px; height:18px; border-radius:50%; flex:0 0 auto;
+    background:#FFEBD2; color:#B08447; display:grid; place-items:center;
+    font-size:9px; font-style:normal; font-weight:900;
+  }
+  .grow b{color:var(--ink); font-weight:900;}
+  .grow em{font-style:normal; margin-left:auto; font-size:9.5px; color:#A8967C; text-align:right;}
+
+  /* ---------- footer ---------- */
+  .foot{
+    margin-top:auto; padding:2px 4px 0;
+    display:flex; align-items:center; gap:6px;
+    font-size:9.5px; font-weight:700; color:#A8967C; line-height:1.45;
+  }
+  .foot svg{width:13px; height:13px; flex:0 0 auto; opacity:.7;}
+  @media (max-width:374px){
+    .mbody .t{font-size:15px;}
+    .mbody .d{font-size:10px;}
+    .best .v{font-size:11.5px;}
+  }
+  @media (max-height:720px){
+    #app{gap:10px; padding-top:calc(8px + env(safe-area-inset-top));}
+    .brand-txt b{font-size:21px;}
+    .mark{width:42px;height:42px;}
+    .today{padding:14px 16px 12px; border-radius:22px;}
+    .today-amt b{font-size:38px;}
+    .mode{min-height:78px; padding:10px 12px 10px 10px; grid-template-columns:52px 1fr auto; gap:10px;}
+    .thumb{width:52px;height:52px;border-radius:15px;}
+    .thumb svg{width:32px;height:32px;}
+    .mbody .t{font-size:15px;}
+    .mbody .d{font-size:10px;}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="brand">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M3 16V7.5h9.5l3.5 3.5h4V16" fill="rgba(255,255,255,.22)"/>
+        <path d="M3 16V7.5h9.5l3.5 3.5h4V16"/>
+        <circle cx="7.4" cy="17.4" r="1.7" fill="currentColor" stroke="none"/>
+        <circle cx="16.6" cy="17.4" r="1.7" fill="currentColor" stroke="none"/>
+        <path d="M10 7.5v4M10 7.5H6.4"/>
+      </svg>
+    </div>
+    <div class="brand-txt">
+      <b>K-택배</b>
+      <span>하루 세 판, 오늘의 일당을 채워요</span>
+    </div>
+  </header>
+
+  <section class="today" aria-label="오늘의 누적 일당">
+    <div class="today-top">
+      <span class="today-label">오늘의 누적 일당</span>
+      <span class="today-sub">3개 모드 합산</span>
+    </div>
+    <div class="today-amt"><b id="todayVal">0</b><span class="won">원</span></div>
+    <div class="today-foot">
+      <span id="todayDate">오늘</span>
+      <span>오늘 <b id="todayPlays">0</b>판 완료</span>
+    </div>
+    <div class="coins" aria-hidden="true">
+      <div class="coin">₩</div><div class="coin">₩</div><div class="coin">₩</div>
+    </div>
+  </section>
+
+  <div class="sec"><b>모드 선택</b><span>탭 한 번으로 바로 시작</span></div>
+
+  <main class="modes" id="modes">
+    <button class="mode" data-tone="orange" data-mode="sort" aria-label="1분 탑차 테트리스 시작">
+      <div class="thumb">
+        <span class="no">01</span>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+          <rect x="5" y="20" width="30" height="5" rx="2.5" fill="currentColor" opacity=".14"/>
+          <rect x="5" y="20" width="30" height="5" rx="2.5"/>
+          <rect x="12" y="6.5" width="15" height="11" rx="2.2" fill="currentColor" opacity=".16"/>
+          <rect x="12" y="6.5" width="15" height="11" rx="2.2"/>
+          <path d="M16 6.5v11M19.5 9.5h4"/>
+          <path d="M9 29v3M30 29v3"/>
+          <circle cx="9" cy="33.4" r="1.5" fill="currentColor" stroke="none"/>
+          <circle cx="30" cy="33.4" r="1.5" fill="currentColor" stroke="none"/>
+        </svg>
+      </div>
+      <div class="mbody">
+        <div class="t">1분 탑차 테트리스 <span class="time">60초</span></div>
+        <div class="d">컨베이어 분류 &amp; 5×4 적재</div>
+        <div class="tags"><span class="tag">분류</span><span class="tag">콤보</span></div>
+      </div>
+      <div class="best">
+        <span class="k">BEST</span>
+        <span class="v none" data-best="sort">기록 없음</span>
+        <span class="go">›</span>
+      </div>
+    </button>
+
+    <button class="mode" data-tone="blue" data-mode="rush" aria-label="90초 아파트 러쉬 시작">
+      <div class="thumb">
+        <span class="no">02</span>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M7 34V9.5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2V34" fill="currentColor" opacity=".12"/>
+          <path d="M7 34V9.5a2 2 0 0 1 2-2h15a2 2 0 0 1 2 2V34"/>
+          <path d="M4.5 34h25"/>
+          <path d="M12 12h3M17.5 12h3M12 18h3M17.5 18h3M12 24h3M17.5 24h3"/>
+          <path d="M27 15h5.5v19H30"/>
+          <path d="M29.7 18.5v12" opacity=".55"/>
+          <circle cx="33" cy="10" r="2.2" fill="currentColor" stroke="none" opacity=".45"/>
+        </svg>
+      </div>
+      <div class="mbody">
+        <div class="t">90초 아파트 러쉬 <span class="time">90초</span></div>
+        <div class="d">1F~7F 대차 · 엘리베이터 · 완료샷</div>
+        <div class="tags"><span class="tag">배송</span><span class="tag">사진</span></div>
+      </div>
+      <div class="best">
+        <span class="k">BEST</span>
+        <span class="v none" data-best="rush">기록 없음</span>
+        <span class="go">›</span>
+      </div>
+    </button>
+
+    <button class="mode" data-tone="green" data-mode="oneday" aria-label="2분 30초 원데이 시작">
+      <div class="thumb">
+        <span class="no">03</span>
+        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M4 15h15v11H4z" fill="currentColor" opacity=".14"/>
+          <path d="M4 15h15v11H4z"/>
+          <path d="M19 18.5h5.5l4.5 4v3.5h-10z"/>
+          <path d="M24.5 18.5V22H29"/>
+          <circle cx="10" cy="28" r="2.2" fill="currentColor" stroke="none"/>
+          <circle cx="25.5" cy="28" r="2.2" fill="currentColor" stroke="none"/>
+          <path d="M3 33.5h32" stroke-dasharray="4 3" opacity=".7"/>
+          <path d="M8 9.5h7M8 6h4.5" opacity=".55"/>
+        </svg>
+      </div>
+      <div class="mbody">
+        <div class="t">2분 30초 원데이 <span class="time">150초</span></div>
+        <div class="d">상차 30초 → 도로 60초 → 배송 60초</div>
+        <div class="tags"><span class="tag">종합</span><span class="tag">3페이즈</span></div>
+      </div>
+      <div class="best">
+        <span class="k">BEST</span>
+        <span class="v none" data-best="oneday">기록 없음</span>
+        <span class="go">›</span>
+      </div>
+    </button>
+  </main>
+
+  <section class="guide" aria-label="이용 안내">
+    <div class="gt">한 판이 이렇게 흘러가요</div>
+    <div class="grow"><i>1</i><b>모드 선택</b><em>1분 · 90초 · 2분 30초</em></div>
+    <div class="grow"><i>2</i><b>한 판 플레이</b><em>최고 기록 자동 저장</em></div>
+    <div class="grow"><i>3</i><b>로비 복귀</b><em>오늘 누적 일당에 합산</em></div>
+  </section>
+
+  <footer class="foot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
+    <span>기록은 이 기기에만 저장돼요 · 자정이 지나면 오늘 일당은 새로 시작해요</span>
+  </footer>
+</div>
+
+<script src="kdelivery-store.js"></script>
+<script src="ait-bridge.js"></script>
+<script>
+(function(){
+  'use strict';
+  var K = window.KDelivery;
+  var MODES = { sort:{file:'modes/sort.html'}, rush:{file:'modes/rush.html'}, oneday:{file:'modes/oneday.html'} };
+
+  function fmt(n){ return Math.round(n||0).toLocaleString('ko-KR'); }
+
+  function dateLabel(){
+    var d = new Date();
+    var days = ['일','월','화','수','목','금','토'];
+    return (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ')';
+  }
+
+  var lastTotal = null;
+  function render(){
+    K.ensureToday();
+    var s = K.snapshot();
+    var total = s.total;
+    var el = document.getElementById('todayVal');
+    // 숫자 카운트업 (로비 복귀 시에도 부드럽게)
+    if(lastTotal !== null && lastTotal !== total && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+      var from = lastTotal, to = total, t0 = performance.now(), dur = 520;
+      (function step(now){
+        var p = Math.min(1, (now - t0) / dur);
+        var e = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(from + (to - from) * e);
+        if(p < 1) requestAnimationFrame(step);
+      })(t0);
+    } else {
+      el.textContent = fmt(total);
+    }
+    lastTotal = total;
+    document.getElementById('todayPlays').textContent = s.plays;
+    document.getElementById('todayDate').textContent = dateLabel();
+    ['sort','rush','oneday'].forEach(function(m){
+      var node = document.querySelector('[data-best="' + m + '"]');
+      if(!node) return;
+      if(s[m] > 0){ node.textContent = fmt(s[m]) + '원'; node.classList.remove('none'); }
+      else { node.textContent = '기록 없음'; node.classList.add('none'); }
+    });
+  }
+
+  document.getElementById('modes').addEventListener('click', function(e){
+    var btn = e.target.closest('.mode');
+    if(!btn) return;
+    var mode = btn.getAttribute('data-mode');
+    var m = MODES[mode];
+    if(!m) return;
+    try { if(window.AIT) AIT.haptic('light'); } catch(err){}
+    btn.style.transform = 'translateY(4px)';
+    setTimeout(function(){ location.href = m.file; }, 70);
+  });
+
+  // 모드에서 돌아왔을 때(bfcache 포함) 최신 기록 반영
+  window.addEventListener('pageshow', function(e){
+    if(e.persisted){ lastTotal = null; render(); }
+  });
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState === 'visible') render();
+  });
+
+  render();
+
+  // 검증용 읽기 전용 훅
+  window.__KDLobby = {
+    snapshot: function(){ return K.snapshot(); },
+    ready: true
+  };
+
+  try { if(window.AIT) AIT.ready({ screen:'lobby' }); } catch(e){}
+})();
+</script>
+</body>
+</html>
