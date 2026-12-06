@@ -1,0 +1,686 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2440">
+<meta name="description" content="출생연도와 예상 월 연금만 넣으면 국민연금 조기·정상·연기 수령의 손익분기점을 1분 안에 계산합니다.">
+<title>국민연금 손익분기점 1분 계산기</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#f2f6f9;color:#12263a;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","AppleGothic","Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;
+  }
+  h1,h2,p{margin:0}
+  button{font-family:inherit;font-size:15px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible{outline:3px solid #7fe0bd;outline-offset:2px}
+
+  /* ===== top band ===== */
+  .top{background:linear-gradient(158deg,#0a1d34 0%,#123354 58%,#0d4a44 100%);color:#fff;padding:15px 0 36px}
+  .top-in{max-width:760px;margin:0 auto;padding:0 18px}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;letter-spacing:.01em;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#3ddca0;display:block}
+  h1{font-size:22px;line-height:1.3;letter-spacing:-.6px;margin:9px 0 4px;font-weight:800}
+  h1 .hl{color:#5ce6b0}
+  .lead{font-size:14.5px;line-height:1.5;color:#b7c9dc;max-width:30em}
+
+  /* ===== layout ===== */
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px 44px}
+  .card{background:#fff;border:1px solid #e3eaf1;border-radius:18px;box-shadow:0 8px 24px rgba(11,30,54,.07)}
+  .sec-title{font-size:17px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;margin:0 0 3px}
+  .sec-title i{width:4px;height:16px;border-radius:2px;background:#0e9f6e;display:block}
+  .sec-sub{font-size:15px;color:#5b7186;margin:0 0 12px}
+
+  /* ===== input card ===== */
+  .input{margin-top:-30px;padding:14px 15px 13px;position:relative;z-index:2}
+  .field+.field{margin-top:10px;padding-top:10px;border-top:1px dashed #e8eef4}
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .field-head label{font-size:15px;font-weight:700;letter-spacing:-.2px}
+  .hint{font-size:13.5px;font-weight:600;color:#0a7c56;background:#e8f7f0;border-radius:8px;padding:3px 8px;white-space:nowrap}
+  .hint.plain{color:#5b7186;background:#f1f5f9}
+
+  .stepper{display:flex;align-items:center;gap:7px}
+  .step{width:40px;height:44px;flex:0 0 40px;border-radius:12px;background:#f1f5f9;color:#21507c;font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1;transition:background .15s}
+  .step:active{background:#e2eaf3}
+  .stepper input{flex:1 1 auto;min-width:0;height:44px;text-align:center;border:1.5px solid #dbe4ee;border-radius:12px;
+    background:#fff;font-size:22px;font-weight:800;color:#0d2440;letter-spacing:-.5px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .unit{font-size:15px;font-weight:700;color:#5b7186;white-space:nowrap}
+
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+  .quick button{height:40px;border-radius:10px;background:#f6f9fb;border:1px solid #e3eaf1;font-size:15px;font-weight:700;color:#3b566f;transition:.15s}
+  .quick button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 4px 10px rgba(14,159,110,.28)}
+
+  .tune{margin-top:12px;padding:12px 14px 13px}
+  .tune-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:7px}
+  .tune-title{font-size:15px;font-weight:800;letter-spacing:-.2px}
+  .tune-note{font-size:13.5px;font-weight:600;color:#5b7186;white-space:nowrap}
+  .tune-row{display:flex;align-items:center;gap:8px}
+  .tune-row+.tune-row{margin-top:6px}
+  .tune-l{flex:0 0 30px;font-size:14px;font-weight:800;letter-spacing:-.2px}
+  .tune-l.e{color:#b35f0f}
+  .tune-l.l{color:#1f4fc4}
+  .tune-v{flex:0 0 44px;text-align:right;font-size:13.5px;font-weight:800;letter-spacing:-.2px}
+  .tune-v.e{color:#b35f0f}
+  .tune-v.l{color:#1f4fc4}
+  .seg{flex:1 1 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;min-width:0}
+  .seg button{height:40px;border-radius:9px;background:#f6f9fb;border:1px solid #e3eaf1;font-size:15px;font-weight:700;color:#3b566f;transition:.15s}
+  .seg button.on[data-t="e"]{background:#e07a1f;border-color:#e07a1f;color:#fff;box-shadow:0 4px 10px rgba(224,122,31,.26)}
+  .seg button.on[data-t="l"]{background:#2f6fed;border-color:#2f6fed;color:#fff;box-shadow:0 4px 10px rgba(47,111,237,.24)}
+
+  /* ===== break-even panel ===== */
+  .be{margin-top:10px;border-radius:20px;padding:12px 13px 12px;color:#fff;
+    background:linear-gradient(160deg,#0c2340,#13375a 66%,#0e4a45);box-shadow:0 14px 30px rgba(12,35,64,.22)}
+  .be-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+  .be-kicker{font-size:13.5px;font-weight:800;letter-spacing:.04em;color:#5ce6b0}
+  .be-note{font-size:13.5px;color:#9fb6cc;margin-left:auto}
+  .be-list{display:grid;gap:8px}
+  .be-item{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.13);border-radius:13px;padding:9px 12px}
+  .be-k{font-size:15px;font-weight:700;color:#dbe8f3;letter-spacing:-.2px}
+  .be-v{font-size:22px;font-weight:800;letter-spacing:-.7px;white-space:nowrap;color:#fff}
+  .be-v em{font-style:normal;color:#5ce6b0}
+  .concl{margin-top:8px;font-size:15px;line-height:1.5;color:#a9c1d6;letter-spacing:-.2px}
+  .concl b{color:#fff;font-weight:800}
+  .concl .w{color:#fff;font-weight:700}
+
+  .copy{width:100%;margin-top:8px;height:44px;border-radius:13px;background:#0e9f6e;color:#fff;font-size:16px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.2px;transition:.15s;box-shadow:0 6px 16px rgba(14,159,110,.32)}
+  .copy:active{transform:translateY(1px)}
+  .copy.done{background:#12b57e}
+
+  /* ===== type cards ===== */
+  .types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:8px}
+  .tc{background:#fff;border:1px solid #e3eaf1;border-radius:16px;padding:8px 9px 9px;box-shadow:0 4px 14px rgba(11,30,54,.06);
+    border-top:4px solid #dbe4ee;position:relative;min-width:0}
+  .tc.e{border-top-color:#e07a1f}
+  .tc.n{border-top-color:#0e9f6e;box-shadow:0 8px 20px rgba(14,159,110,.16)}
+  .tc.l{border-top-color:#2f6fed}
+  .tc-name{font-size:15px;font-weight:800;letter-spacing:-.3px}
+  .tc.e .tc-name{color:#b35f0f}
+  .tc.n .tc-name{color:#0a7c56}
+  .tc.l .tc-name{color:#1f4fc4}
+  .tc-tag{font-size:13.5px;font-weight:700;color:#6b8299;margin-top:1px}
+  .tc-age{font-size:15px;font-weight:600;color:#3b566f;margin-top:4px;letter-spacing:-.3px;white-space:nowrap}
+  .tc-money{font-size:18px;font-weight:800;color:#0d2440;letter-spacing:-.6px;margin-top:1px;white-space:nowrap;line-height:1.15}
+  .tc-money span{font-size:13px;font-weight:700;color:#6b8299;margin-left:1px;letter-spacing:0}
+
+  /* ===== tip ===== */
+  .tip{margin-top:12px;display:flex;gap:10px;align-items:flex-start;border-radius:16px;padding:12px 14px;
+    background:#eef8f3;border:1px solid #cdeade}
+  .tip.warn{background:#fff7ea;border-color:#f6ddb4}
+  .tip svg{flex:0 0 20px;margin-top:1px;color:#0a7c56}
+  .tip.warn svg{color:#b87514}
+  .tip-t{font-size:15px;font-weight:800;letter-spacing:-.2px;margin-bottom:2px}
+  .tip-p{font-size:15px;line-height:1.55;color:#3f586f;letter-spacing:-.2px}
+
+  /* ===== table + chart ===== */
+  .panel{margin-top:12px;padding:15px 14px 13px}
+  .tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px}
+  .tbl caption{caption-side:bottom;text-align:left;font-size:14px;color:#7288a0;padding-top:9px;letter-spacing:-.2px}
+  .tbl th,.tbl td{padding:9px 3px;text-align:right;border-bottom:1px solid #eef2f7}
+  .tbl thead th{font-size:13.5px;font-weight:700;color:#5b7186;background:#f7fafc;border-bottom:1px solid #e3eaf1}
+  .tbl thead th:first-child{border-radius:8px 0 0 8px;text-align:left;padding-left:8px}
+  .tbl thead th:last-child{border-radius:0 8px 8px 0;padding-right:8px}
+  .tbl tbody th{text-align:left;font-size:15px;width:44px;padding-left:8px}
+  .tbl tbody tr:last-child td,.tbl tbody tr:last-child th{border-bottom:0}
+  .tbl td{font-weight:600;color:#243b52}
+  .tbl td.best{color:#0a7c56;font-weight:800}
+  .tbl td.best::after{content:"";display:block;height:3px;width:18px;border-radius:2px;background:#0e9f6e;margin:3px 0 0 auto}
+  .r-e{color:#b35f0f}
+  .r-n{color:#0a7c56}
+  .r-l{color:#1f4fc4}
+
+  .chart{margin-top:4px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+  .legend span{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;color:#5b7186}
+  .legend i{width:10px;height:10px;border-radius:3px;display:block}
+  .cg{padding:8px 0 4px;border-top:1px solid #f0f4f8}
+  .cg:first-of-type{border-top:0;padding-top:2px}
+  .cg-age{font-size:15px;font-weight:800;color:#243b52;margin-bottom:5px;letter-spacing:-.2px}
+  .brow{display:flex;align-items:center;gap:7px;margin-bottom:5px;min-width:0}
+  .bl{flex:0 0 32px;font-size:14px;font-weight:800}
+  .bl.e{color:#b35f0f}
+  .bl.n{color:#0a7c56}
+  .bl.l{color:#1f4fc4}
+  .bt{flex:1 1 auto;min-width:0;height:11px;border-radius:6px;background:#eef2f7;overflow:hidden}
+  .bf{display:block;height:100%;border-radius:6px;transition:width .35s cubic-bezier(.32,.72,.32,1)}
+  .bf.e{background:linear-gradient(90deg,#f0a44b,#e07a1f)}
+  .bf.n{background:linear-gradient(90deg,#34c38f,#0e9f6e)}
+  .bf.l{background:linear-gradient(90deg,#6795f5,#2f6fed)}
+  .bv{flex:0 0 52px;text-align:right;font-size:14px;font-weight:800;color:#243b52}
+
+  /* ===== notes / disclaimer ===== */
+  .notes{margin-top:12px;padding:15px 14px}
+  .notes ul{margin:6px 0 0;padding-left:17px}
+  .notes li{font-size:15px;line-height:1.6;color:#3f586f;letter-spacing:-.2px;margin-bottom:4px}
+  .disclaimer{margin-top:12px;font-size:15px;line-height:1.62;color:#64798f;letter-spacing:-.2px;
+    background:#eef3f8;border-radius:14px;padding:13px 15px;border:1px solid #e0e9f1}
+  .foot{margin-top:14px;text-align:center;font-size:13.5px;color:#8ba0b5;letter-spacing:-.2px}
+
+  /* ===== toast ===== */
+  .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#0d2440;color:#fff;font-size:15px;font-weight:700;padding:11px 18px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(13,36,64,.3);transition:.25s;z-index:20;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:620px){
+    .wrap,.top-in{max-width:760px}
+    h1{font-size:27px}
+    .be-list{grid-template-columns:1fr 1fr}
+    .be-v{font-size:22px}
+    .tc{padding:13px 14px 14px}
+    .tc-money{font-size:23px}
+    .tc-money span{font-size:14px}
+    .tc-tag{margin-top:2px}
+    .input{padding:18px}
+    .step{width:44px;flex-basis:44px}
+    .stepper{max-width:440px}
+  }
+  @media (min-width:900px){
+    .wrap{max-width:880px}
+    .be,.types,.tip,.panel,.notes,.disclaimer,.tune{margin-top:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <span class="badge"><i></i>국민연금 · 1분 계산</span>
+    <h1>조기로 받을까,<br><span class="hl">연기</span>해서 더 받을까</h1>
+    <p class="lead">출생연도와 예상 월 연금만 넣으면 바로 계산됩니다.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card input" aria-label="입력">
+    <div class="field">
+      <div class="field-head">
+        <label for="birth">출생연도</label>
+        <span class="hint" id="startHint">정상 수령 만 65세</span>
+      </div>
+      <div class="stepper">
+        <button class="step" id="birthMinus" type="button" aria-label="출생연도 1년 줄이기">&minus;</button>
+        <input id="birth" type="number" inputmode="numeric" min="1945" max="2012" step="1" value="1969" aria-label="출생연도">
+        <span class="unit">년생</span>
+        <button class="step" id="birthPlus" type="button" aria-label="출생연도 1년 늘리기">+</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="amount">정상 수령 기준 월 연금</label>
+        <span class="hint plain">직접 입력 가능</span>
+      </div>
+      <div class="stepper">
+        <button class="step" id="amtMinus" type="button" aria-label="월 연금 10만원 줄이기">&minus;</button>
+        <input id="amount" type="number" inputmode="numeric" min="50" max="500" step="10" value="150" aria-label="월 연금 만원 단위">
+        <span class="unit">만원</span>
+        <button class="step" id="amtPlus" type="button" aria-label="월 연금 10만원 늘리기">+</button>
+      </div>
+      <div class="quick" id="quick" role="group" aria-label="빠른 금액 선택">
+        <button type="button" data-amt="100">100</button>
+        <button type="button" data-amt="150">150</button>
+        <button type="button" data-amt="200">200</button>
+        <button type="button" data-amt="250">250</button>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="be" aria-label="손익분기점 결과">
+    <div class="be-top">
+      <span class="be-kicker">손익분기점</span>
+      <span class="be-note" id="beNote">만 65세 정상 · 조기 5년 / 연기 5년</span>
+    </div>
+    <div class="be-list">
+      <div class="be-item">
+        <div class="be-k">조기 ↔ 정상</div>
+        <div class="be-v" id="be1">만 76세 8개월</div>
+      </div>
+      <div class="be-item">
+        <div class="be-k">정상 ↔ 연기</div>
+        <div class="be-v" id="be2">만 83세 11개월</div>
+      </div>
+    </div>
+    <p class="concl" id="concl"></p>
+    <button class="copy" id="copyBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"></path></svg>
+      <span id="copyLabel">결과 복사하기</span>
+    </button>
+  </section>
+
+  <div class="types">
+    <article class="tc e">
+      <div class="tc-name">조기 수령</div>
+      <div class="tc-tag" id="tcEarlyTag">5년 · −30%</div>
+      <div class="tc-age" id="tcEarlyAge">만 60세부터</div>
+      <div class="tc-money"><b id="tcEarlyMoney">105</b><span>만원</span></div>
+    </article>
+    <article class="tc n">
+      <div class="tc-name">정상 수령</div>
+      <div class="tc-tag" id="tcNormalTag">감액·증액 없음</div>
+      <div class="tc-age" id="tcNormalAge">만 65세부터</div>
+      <div class="tc-money"><b id="tcNormalMoney">150</b><span>만원</span></div>
+    </article>
+    <article class="tc l">
+      <div class="tc-name">연기 수령</div>
+      <div class="tc-tag" id="tcLateTag">5년 · +36%</div>
+      <div class="tc-age" id="tcLateAge">만 70세부터</div>
+      <div class="tc-money"><b id="tcLateMoney">204</b><span>만원</span></div>
+    </article>
+  </div>
+
+  <section class="card tune" aria-label="받는 시점 조정">
+    <div class="tune-head">
+      <span class="tune-title">받는 시점 조정</span>
+      <span class="tune-note" id="nodeHint">조기 5년 · 연기 5년</span>
+    </div>
+    <div class="tune-row">
+      <span class="tune-l e">조기</span>
+      <div class="seg" id="earlySeg" role="group" aria-label="조기 수령 연수">
+        <button type="button" data-t="e" data-k="1">1년</button>
+        <button type="button" data-t="e" data-k="2">2년</button>
+        <button type="button" data-t="e" data-k="3">3년</button>
+        <button type="button" data-t="e" data-k="4">4년</button>
+        <button type="button" data-t="e" data-k="5">5년</button>
+      </div>
+      <span class="tune-v e" id="earlyHint">−30%</span>
+    </div>
+    <div class="tune-row">
+      <span class="tune-l l">연기</span>
+      <div class="seg" id="lateSeg" role="group" aria-label="연기 수령 연수">
+        <button type="button" data-t="l" data-k="1">1년</button>
+        <button type="button" data-t="l" data-k="2">2년</button>
+        <button type="button" data-t="l" data-k="3">3년</button>
+        <button type="button" data-t="l" data-k="4">4년</button>
+        <button type="button" data-t="l" data-k="5">5년</button>
+      </div>
+      <span class="tune-v l" id="lateHint">+36%</span>
+    </div>
+  </section>
+
+  <div class="tip" id="tip">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+    <div>
+      <div class="tip-t" id="tipTitle">건보료·세금 참고</div>
+      <div class="tip-p" id="tipText"></div>
+    </div>
+  </div>
+
+  <section class="card panel" aria-labelledby="tblTitle">
+    <h2 class="sec-title" id="tblTitle"><i></i>누적 수령액 비교</h2>
+    <p class="sec-sub">수령을 시작한 나이부터 해당 나이까지 받는 총액입니다.</p>
+    <table class="tbl">
+      <caption>단위: 만원 · 초록색이 그 나이에 가장 많이 받는 방식 · 정상 기준 월 <span id="capAmount">150</span>만원</caption>
+      <thead>
+        <tr><th scope="col">구분</th><th scope="col">만 75세</th><th scope="col">만 80세</th><th scope="col">만 85세</th><th scope="col">만 90세</th></tr>
+      </thead>
+      <tbody id="tblBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card panel" aria-labelledby="chartTitle">
+    <h2 class="sec-title" id="chartTitle"><i></i>한눈에 보는 누적 그래프</h2>
+    <p class="sec-sub">막대가 길수록 그 나이까지 더 많이 받은 것입니다.</p>
+    <div class="legend">
+      <span><i style="background:#e07a1f"></i>조기</span>
+      <span><i style="background:#0e9f6e"></i>정상</span>
+      <span><i style="background:#2f6fed"></i>연기</span>
+    </div>
+    <div class="chart" id="chart"></div>
+  </section>
+
+  <section class="card notes" aria-labelledby="noteTitle">
+    <h2 class="sec-title" id="noteTitle"><i></i>계산 기준</h2>
+    <ul>
+      <li>조기 수령은 정상 수령보다 최대 5년 먼저 받고, 1년당 6%(월 0.5%)씩 깎입니다.</li>
+      <li>연기 수령은 최대 5년 늦게 받고, 1년당 7.2%(월 0.6%)씩 더 받습니다.</li>
+      <li>정상 수령 나이는 출생연도에 따라 만 61세~65세로 달라집니다(1969년생 이후 만 65세).</li>
+      <li>손익분기점은 두 수령 방식의 누적 수령액이 같아지는 시점을 월 단위로 계산했습니다.</li>
+    </ul>
+  </section>
+
+  <p class="disclaimer">국민연금법 기준 단순 시뮬레이션이며, 물가상승률·소득활동 감액 등에 따라 실제 수령액은 국민연금공단과 다를 수 있습니다.</p>
+  <p class="foot">국민연금 손익분기점 1분 계산기 · 만 나이 기준</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MIN_Y = 1945, MAX_Y = 2012, MIN_AMT = 50, MAX_AMT = 500;
+  var EARLY_RATE = 0.06, LATE_RATE = 0.072;
+  var TARGETS = [75, 80, 85, 90];
+  var DISCLAIMER = "국민연금법 기준 단순 시뮬레이션이며, 물가상승률·소득활동 감액 등에 따라 실제 수령액은 국민연금공단과 다를 수 있습니다.";
+
+  var state = { birth: 1969, amount: 150, early: 5, late: 5 };
+
+  function $(id){ return document.getElementById(id); }
+  function startAge(y){ return y <= 1956 ? 61 : y <= 1960 ? 62 : y <= 1964 ? 63 : y <= 1968 ? 64 : 65; }
+  function nf(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function ageText(months){
+    var m = Math.max(0, Math.round(months));
+    var y = Math.floor(m / 12), r = m % 12;
+    return r ? ("만 " + y + "세 " + r + "개월") : ("만 " + y + "세");
+  }
+  function ageShort(months){
+    var m = Math.max(0, Math.round(months));
+    var y = Math.floor(m / 12), r = m % 12;
+    return r ? (y + "세 " + r + "개월") : (y + "세");
+  }
+
+  function compute(){
+    var N = startAge(state.birth);
+    var kE = state.early, kL = state.late;
+    var mE = 1 - EARLY_RATE * kE;      // 0.70 ~ 0.94
+    var mL = 1 + LATE_RATE * kL;       // 1.072 ~ 1.36
+    var sE = N - kE, sL = N + kL;
+    var pN = state.amount;
+    var pE = pN * mE, pL = pN * mL;
+    var tE = mE * kE * 12 / (1 - mE);  // months after N when early==normal
+    var tL = mL * kL * 12 / (mL - 1);  // months after N when late==normal
+    return {
+      N: N, kE: kE, kL: kL, mE: mE, mL: mL, sE: sE, sL: sL,
+      pE: pE, pN: pN, pL: pL,
+      beE: N * 12 + tE, beL: N * 12 + tL
+    };
+  }
+  function cum(monthly, fromAge, toAge){
+    var months = Math.max(0, Math.round((toAge - fromAge) * 12));
+    return monthly * months;
+  }
+
+  // which type leads at each month (for the one-line conclusion)
+  function leaderSegments(c){
+    var keys = ["e", "n", "l"];
+    var names = { e: "조기 수령", n: "정상 수령", l: "연기 수령" };
+    function val(k, m){
+      if (k === "e") return c.pE * Math.max(0, m - c.sE * 12);
+      if (k === "n") return c.pN * Math.max(0, m - c.N * 12);
+      return c.pL * Math.max(0, m - c.sL * 12);
+    }
+    var startM = Math.min(c.sE, c.N, c.sL) * 12 + 1;
+    var endM = 108 * 12;
+    var segs = [];
+    for (var m = startM; m <= endM; m++){
+      var best = keys[0], bv = -1e9, v;
+      for (var i = 0; i < 3; i++){
+        v = val(keys[i], m);
+        if (v >= bv - 1e-6){ bv = v; best = keys[i]; }
+      }
+      var last = segs[segs.length - 1];
+      if (!last || last.type !== best) segs.push({ type: best, from: m });
+    }
+    if (segs.length) segs[0].from = Math.min(c.sE, c.N, c.sL) * 12;
+    segs.forEach(function(s, i){
+      s.to = (i < segs.length - 1) ? segs[i + 1].from - 1 : endM;
+      s.name = names[s.type];
+    });
+    return segs;
+  }
+
+  function renderHints(c){
+    $("startHint").textContent = "정상 수령 만 " + c.N + "세";
+    $("nodeHint").textContent = "조기 " + c.kE + "년 · 연기 " + c.kL + "년";
+    $("earlyHint").textContent = "−" + Math.round((1 - c.mE) * 100) + "%";
+    $("lateHint").textContent = "+" + Math.round((c.mL - 1) * 100) + "%";
+    $("beNote").textContent = "만 " + c.N + "세 정상 · 조기 " + c.kE + "년 / 연기 " + c.kL + "년";
+    $("tcEarlyTag").textContent = c.kE + "년 · −" + Math.round((1 - c.mE) * 100) + "%";
+    $("tcLateTag").textContent = c.kL + "년 · +" + Math.round((c.mL - 1) * 100) + "%";
+
+    var segBtns = document.querySelectorAll("#earlySeg button, #lateSeg button");
+    for (var i = 0; i < segBtns.length; i++){
+      var b = segBtns[i], t = b.getAttribute("data-t"), k = +b.getAttribute("data-k");
+      var on = (t === "e" && k === c.kE) || (t === "l" && k === c.kL);
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+    }
+    var qs = document.querySelectorAll("#quick button");
+    for (var j = 0; j < qs.length; j++){
+      var q = qs[j], on2 = +q.getAttribute("data-amt") === state.amount;
+      q.classList.toggle("on", on2);
+      q.setAttribute("aria-pressed", on2 ? "true" : "false");
+    }
+  }
+
+  function render(){
+    var c = compute();
+
+    // headline break-even
+    $("be1").textContent = ageText(c.beE);
+    $("be2").textContent = ageText(c.beL);
+
+    // month amounts
+    $("tcEarlyAge").textContent = "만 " + c.sE + "세부터";
+    $("tcNormalAge").textContent = "만 " + c.N + "세부터";
+    $("tcLateAge").textContent = "만 " + c.sL + "세부터";
+    $("tcEarlyMoney").textContent = nf(c.pE);
+    $("tcNormalMoney").textContent = nf(c.pN);
+    $("tcLateMoney").textContent = nf(c.pL);
+
+    // conclusion
+    var segs = leaderSegments(c);
+    var html = "";
+    if (segs.length === 1){
+      html = ' 지금 설정에서는 <b>' + segs[0].name + '</b>이 가장 많아요.';
+    } else {
+      segs.forEach(function(s, i){
+        var head = (i === 0) ? ("만 " + ageShort(s.from) + "부터") : ("만 " + ageShort(s.from) + "부터는");
+        if (i === 0){
+          html += head + " <b>" + s.name + "</b>";
+        } else if (i < segs.length - 1){
+          html += ", " + head.slice(0, -1) + " <b>" + s.name + "</b>";
+        } else {
+          html += ", " + head + " <b>" + s.name + "</b>이 가장 많아요.";
+        }
+      });
+    }
+    $("concl").innerHTML = html;
+
+    // table
+    var rows = [
+      { key: "e", cls: "r-e", label: "조기", p: c.pE, s: c.sE },
+      { key: "n", cls: "r-n", label: "정상", p: c.pN, s: c.N },
+      { key: "l", cls: "r-l", label: "연기", p: c.pL, s: c.sL }
+    ];
+    var body = "", maxByAge = {};
+    TARGETS.forEach(function(a){
+      maxByAge[a] = Math.max.apply(null, rows.map(function(r){ return cum(r.p, r.s, a); }));
+    });
+    rows.forEach(function(r){
+      body += '<tr><th scope="row" class="' + r.cls + '">' + r.label + "</th>";
+      TARGETS.forEach(function(a){
+        var v = cum(r.p, r.s, a);
+        var best = v >= maxByAge[a] - 1e-6 && v > 0 ? " best" : "";
+        body += '<td class="' + best.trim() + '">' + nf(v) + "</td>";
+      });
+      body += "</tr>";
+    });
+    $("tblBody").innerHTML = body;
+    $("capAmount").textContent = nf(state.amount);
+
+    // chart
+    var gmax = 1;
+    TARGETS.forEach(function(a){ if (maxByAge[a] > gmax) gmax = maxByAge[a]; });
+    var ch = "";
+    TARGETS.forEach(function(a){
+      ch += '<div class="cg"><div class="cg-age">만 ' + a + "세까지 누적</div>";
+      rows.forEach(function(r){
+        var v = cum(r.p, r.s, a);
+        var w = Math.max(1.5, (v / gmax) * 100);
+        ch += '<div class="brow"><span class="bl ' + r.key + '">' + r.label + "</span>" +
+              '<div class="bt"><i class="bf ' + r.key + '" style="width:' + w.toFixed(2) + '%"></i></div>' +
+              '<span class="bv">' + nf(v) + "</span></div>";
+      });
+      ch += "</div>";
+    });
+    $("chart").innerHTML = ch;
+
+    // health insurance / tax tip
+    var annual = [
+      { label: "조기", v: c.pE * 12 },
+      { label: "정상", v: c.pN * 12 },
+      { label: "연기", v: c.pL * 12 }
+    ];
+    var over = annual.filter(function(a){ return a.v > 2000; });
+    var top = annual.reduce(function(p, x){ return x.v > p.v ? x : p; });
+    var tipEl = $("tip");
+    if (over.length){
+      tipEl.classList.add("warn");
+      $("tipTitle").textContent = "건보료 주의 · 연 2,000만원 초과";
+      $("tipText").textContent = over.map(function(a){ return a.label + " " + nf(a.v) + "만원"; }).join(" · ") +
+        " — 연금소득이 연 2,000만원을 넘으면 건강보험 피부양자에서 빠질 수 있어요.";
+    } else {
+      tipEl.classList.remove("warn");
+      $("tipTitle").textContent = "건보료·세금 참고";
+      $("tipText").textContent = "지금 설정은 연 " + nf(top.v) + "만원으로 연 2,000만원 이하예요. 연금소득이 연 2,000만원을 넘으면 건강보험 피부양자에서 빠질 수 있어요.";
+    }
+
+    // inputs reflect state
+    if (document.activeElement !== $("birth")) $("birth").value = state.birth;
+    if (document.activeElement !== $("amount")) $("amount").value = state.amount;
+    renderHints(c);
+    return c;
+  }
+
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+
+  // ---- events ----
+  $("birthMinus").addEventListener("click", function(){ state.birth = clamp(state.birth - 1, MIN_Y, MAX_Y); render(); });
+  $("birthPlus").addEventListener("click", function(){ state.birth = clamp(state.birth + 1, MIN_Y, MAX_Y); render(); });
+  $("amtMinus").addEventListener("click", function(){ state.amount = clamp(state.amount - 10, MIN_AMT, MAX_AMT); render(); });
+  $("amtPlus").addEventListener("click", function(){ state.amount = clamp(state.amount + 10, MIN_AMT, MAX_AMT); render(); });
+
+  $("birth").addEventListener("input", function(){
+    var v = parseInt(this.value, 10);
+    if (isFinite(v) && v >= MIN_Y && v <= MAX_Y){ state.birth = v; render(); }
+  });
+  $("amount").addEventListener("input", function(){
+    var v = parseInt(this.value, 10);
+    if (isFinite(v) && v >= MIN_AMT && v <= MAX_AMT){ state.amount = v; render(); }
+  });
+
+  function clampInput(input, key, min, max){
+    var v = parseInt(input.value, 10);
+    if (!isFinite(v)) v = state[key];
+    v = clamp(v, min, max);
+    state[key] = v; input.value = v; render();
+  }
+  $("birth").addEventListener("change", function(){ clampInput(this, "birth", MIN_Y, MAX_Y); });
+  $("birth").addEventListener("blur", function(){ clampInput(this, "birth", MIN_Y, MAX_Y); });
+  $("amount").addEventListener("change", function(){ clampInput(this, "amount", MIN_AMT, MAX_AMT); });
+  $("amount").addEventListener("blur", function(){ clampInput(this, "amount", MIN_AMT, MAX_AMT); });
+
+  $("quick").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-amt]");
+    if (!b) return;
+    state.amount = +b.getAttribute("data-amt");
+    render();
+  });
+  $("earlySeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-k]");
+    if (!b) return;
+    state.early = +b.getAttribute("data-k");
+    render();
+  });
+  $("lateSeg").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-k]");
+    if (!b) return;
+    state.late = +b.getAttribute("data-k");
+    render();
+  });
+
+  // ---- copy ----
+  function buildCopyText(){
+    var c = compute();
+    var segs = leaderSegments(c);
+    var lines = [];
+    lines.push("[국민연금 수령 비교]");
+    lines.push("· 출생연도: " + state.birth + "년 → 정상 수령 " + ageText(c.N * 12));
+    lines.push("· 정상 기준 예상 월 연금: " + nf(c.pN) + "만원");
+    lines.push("");
+    lines.push("[월 수령액]");
+    lines.push("· 조기 수령 " + c.kE + "년 (" + Math.round(c.mE * 100) + "%): " + ageText(c.sE * 12) + "부터 월 " + nf(c.pE) + "만원");
+    lines.push("· 정상 수령 (100%): " + ageText(c.N * 12) + "부터 월 " + nf(c.pN) + "만원");
+    lines.push("· 연기 수령 " + c.kL + "년 (" + Math.round(c.mL * 100) + "%): " + ageText(c.sL * 12) + "부터 월 " + nf(c.pL) + "만원");
+    lines.push("");
+    lines.push("[손익분기점]");
+    lines.push("· 조기 ↔ 정상: " + ageText(c.beE) + " (이후 정상이 유리)");
+    lines.push("· 정상 ↔ 연기: " + ageText(c.beL) + " (이후 연기가 유리)");
+    lines.push("· 가장 유리한 구간: " + segs.map(function(s){ return "만 " + ageShort(s.from) + "부터 " + s.name; }).join(" → "));
+    lines.push("");
+    lines.push("[누적 수령액] (만원)");
+    TARGETS.forEach(function(a){
+      lines.push("· 만 " + a + "세: 조기 " + nf(cum(c.pE, c.sE, a)) + " / 정상 " + nf(cum(c.pN, c.N, a)) + " / 연기 " + nf(cum(c.pL, c.sL, a)));
+    });
+    lines.push("");
+    lines.push("※ " + DISCLAIMER);
+    return lines.join("\n");
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $("copyBtn").addEventListener("click", function(){
+    var text = buildCopyText();
+    var btn = $("copyBtn");
+    function done(ok){
+      $("copyLabel").textContent = ok ? "복사 완료!" : "복사했어요";
+      btn.classList.add("done");
+      toast(ok ? "결과를 복사했어요" : "결과를 복사했어요");
+      setTimeout(function(){
+        $("copyLabel").textContent = "결과 복사하기";
+        btn.classList.remove("done");
+      }, 1900);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){
+        done(legacyCopy(text));
+      });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
