@@ -1279,6 +1279,91 @@ function layout2(){
 }
 function laneX(i){ return L2.road.x + L2.laneW*(i+0.5); }
 
+/* ---- 2단계 스폰 공정성 모델 ----
+   장애물은 현재 모두 같은 화면 속도로 내려오지만(플레이어가 브레이크/부스트하면 전체가 함께 변함),
+   차량별 상대속도 o.vy(px/s)가 있어도 예측이 성립하도록 '시간 전진 시뮬레이션'으로 검사한다.
+   플레이어 차체(truckY)에 어떤 장애물이 닿는 순간 3개 차선이 동시에 막히면 회피 불가 → 그런 배치는 만들지 않는다. */
+var SAFE2 = {
+  body: 64,        // 충돌 판정에 포함된 플레이어 차체 높이
+  k: 0.30,         // 기존 충돌 판정 반높이 계수(변경 없음)
+  gap: 40,         // 최소 안전 세로 간격(px) — 차선 변경/판단 여유
+  laneT: 0.14,     // 차선 1회 변경에 필요한 시간(초)
+  minRowGap: 150,  // 스폰 행 사이 최소 세로 간격(px) — 저속에서 행이 뭉치는 것을 방지
+  horizon: 6.0,    // 예측 지평(초)
+  retry: 0.18,     // 스폰 보류 후 재시도 간격(초)
+  vSlow: 0.60,     // 예측에 쓰는 최저 속도 배율
+  vFast: 1.75      // 예측에 쓰는 최고 속도 배율
+};
+// 장애물 하나가 비워야 하는 세로 반높이(차체 높이 + 안전 간격)
+function obsGuard(o){ return (o.h + SAFE2.body) * SAFE2.k + SAFE2.gap; }
+
+/* 장애물 배치가 '어떤 순간에도 최소 1개 차선은 뚫려 있는지'를 시간 전진으로 검사한다.
+   - 각 장애물이 플레이어 차체 밴드(|y-truckY| < 안전 반높이)를 스치는 시간 구간을 해석적으로 구해
+     구간 교집합으로 '3차선 동시 점유'를 정확히 판정한다(샘플링 누락 없음).
+   - o.vy(상대 화면 속도)가 달라도 성립하므로 느린 차·빠른 차가 추월/합류하는 경우까지 예측한다.
+   - 차선 변경은 SAFE2.laneT초가 걸리므로, 인접 차선이 함께 비어 있을 때만 옮겨갈 수 있다고 보고
+     출발 차선 3가지 각각에서 탈출 경로가 있는지 확인한다.
+   반환: {ok, walls, minFree} */
+function simRoadFair(list, refY, baseV){
+  var n=list.length, i, k, l, c;
+  var evA=[], evB=[], evL=[];
+  for(i=0;i<n;i++){
+    var o=list[i], vel=baseV+(o.vy||0), D=obsGuard(o);
+    if(vel<=0) continue;                       // 플레이어보다 빨라 화면에서 멀어지는 장애물
+    var t1=(refY-D-o.y)/vel, t2=(refY+D-o.y)/vel;
+    if(t2<=0) continue;                        // 이미 지나간 장애물
+    if(t1>=SAFE2.horizon) continue;            // 지평 밖
+    evA.push(Math.max(0,t1)); evB.push(Math.min(SAFE2.horizon,t2)); evL.push(o.lane);
+  }
+  var out={ok:true, walls:0, minFree:3};
+  var m=evA.length;
+  // 점유 상태가 바뀌는 시각(구간 시작/끝) + 그 사이 중간점에서만 확인하면 정확하다
+  var ts=[];
+  for(i=0;i<m;i++){ ts.push(evA[i]); ts.push(evB[i]); }
+  ts.sort(function(a,b){ return a-b; });
+  var probe=[];
+  for(i=0;i<ts.length;i++){
+    probe.push(ts[i]+1e-6);
+    if(i+1<ts.length && ts[i+1]-ts[i]>1e-6) probe.push((ts[i]+ts[i+1])/2);
+  }
+  for(k=0;k<probe.length;k++){
+    var t=probe[k], cnt=[0,0,0];
+    for(i=0;i<m;i++) if(evA[i]<=t && t<=evB[i]) cnt[evL[i]]=1;
+    var freeN=3-(cnt[0]+cnt[1]+cnt[2]);
+    if(freeN<out.minFree) out.minFree=freeN;
+    if(freeN===0){ out.walls++; out.ok=false; }
+  }
+  if(!out.ok) return out;
+  // 탈출 경로(차선 변경 시간 반영) 검사
+  var dt=1/90, steps=Math.ceil(SAFE2.horizon/dt);
+  var COOL=Math.max(1,Math.round(SAFE2.laneT/dt)), S=COOL+1;
+  var cur=new Uint8Array(3*S), nxt=new Uint8Array(3*S);
+  cur[0]=1; cur[S]=2; cur[2*S]=4;
+  for(k=1;k<=steps;k++){
+    var tt=k*dt;
+    var fr=[true,true,true];
+    for(i=0;i<m;i++) if(evA[i]<=tt && tt<=evB[i]) fr[evL[i]]=false;
+    nxt.fill(0);
+    for(l=0;l<3;l++){
+      if(!fr[l]) continue;
+      for(c=0;c<S;c++){
+        var q=cur[l*S+c];
+        if(!q) continue;
+        nxt[l*S+(c>0?c-1:0)] |= q;
+        if(c===0){
+          if(l>0 && fr[l-1]) nxt[(l-1)*S+COOL] |= q;
+          if(l<2 && fr[l+1]) nxt[(l+1)*S+COOL] |= q;
+        }
+      }
+    }
+    var tmp=cur; cur=nxt; nxt=tmp;
+  }
+  var all=0;
+  for(i=0;i<3*S;i++) all|=cur[i];
+  if(all!==7) out.ok=false;
+  return out;
+}
+
 var P2 = {
   introT:0,
   init:function(){
@@ -1308,36 +1393,61 @@ var P2 = {
     this.finish=null;
     this.lastLaneSwipe=0;
   },
-  makeObs:function(lane,type){
-    var o={lane:lane, x:laneX(lane), y:L2.road.y-110-rnd(0,50), hit:false, passed:false, kind:type};
+  makeObs:function(lane,type,y){
+    var o={lane:lane, x:laneX(lane), y:(y==null ? L2.road.y-110-rnd(0,50) : y), hit:false, passed:false, kind:type, vy:0};
     o.color=pick(['#69A7F0','#5AC8B0','#EFA8A8','#C0AEF0','#F2CE7A']);
     if(type==='car'){ o.w=48; o.h=82; }
     else if(type==='truck'){ o.w=58; o.h=108; }
     else { o.w=26; o.h=26; }
+    // 상대속도: 기본 0(모든 차량이 같은 화면 속도). 테스트/튜닝에서 vyJitter를 주면 차량마다 달라진다.
+    if(this.vyJitter && type!=='cone') o.vy = -rnd(0, this.vyJitter);
     return o;
   },
+  // 후보 배치가 어떤 Y 밴드에서도 3차선 동시 점유를 만들지 않는지 예측 검사
+  fairWith:function(cands){
+    var list=[], i, varying=false;
+    for(i=0;i<this.obs.length;i++){ if(!this.obs[i].hit) list.push(this.obs[i]); }
+    for(i=0;i<cands.length;i++) list.push(cands[i]);
+    for(i=0;i<list.length;i++){ if(list[i].vy) { varying=true; break; } }
+    var v=305;
+    if(!simRoadFair(list, L2.truckY, v*SAFE2.vSlow).ok) return false;
+    // 차량별 속도차가 있을 때만 빠른 속도 기준도 함께 본다(같은 속도면 결과가 동일)
+    if(varying && !simRoadFair(list, L2.truckY, v*SAFE2.vFast).ok) return false;
+    return true;
+  },
   spawnRow:function(){
-    // guarantee at least one clear lane in the danger band
-    var band=[false,false,false];
-    for(var i=0;i<this.obs.length;i++){
-      var o=this.obs[i];
-      if(!o.hit && o.y > L2.road.y-170 && o.y < L2.truckY-70) band[o.lane]=true;
-    }
-    var free=[];
-    for(var l=0;l<3;l++) if(!band[l]) free.push(l);
-    if(free.length===0) return;
-    // prefer a lane the player is not in, so they must steer
-    var pool=free.filter(function(l){ return l!==P2.lane; });
-    if(pool.length===0) pool=free;
-    var lane=pick(pool);
+    var i, top=1e9;
+    for(i=0;i<this.obs.length;i++){ if(this.obs[i].y<top) top=this.obs[i].y; }
+    // 행 간 최소 세로 간격: 저속·브레이크·사고 복구 중 행이 뭉쳐 '벽'이 되는 것을 원천 차단
+    if(top < L2.road.y-110 + SAFE2.minRowGap) return false;
+    var y0 = L2.road.y-112 - rnd(0,46);
+    // 플레이어가 있는 차선은 가급적 피해 조작을 유도(마지막 순위로만 사용)
+    var pool = shuffle([0,1,2].filter(function(l){ return l!==P2.lane; })).concat([P2.lane]);
     var roll=Math.random();
     var type = roll<0.52?'car':(roll<0.74?'truck':'cone');
-    this.obs.push(this.makeObs(lane,type));
-    // second obstacle only if at least two lanes stay clear
-    if(free.length>=3 && Math.random()<0.24){
-      var rest=free.filter(function(l){ return l!==lane; });
-      if(rest.length){ this.obs.push(this.makeObs(pick(rest), Math.random()<0.55?'car':'cone')); }
+    var made=null;
+    for(i=0;i<pool.length;i++){
+      var cand=this.makeObs(pool[i], type, y0);
+      if(this.fairWith([cand])){ made=cand; break; }
     }
+    // 좁은 틈에는 가장 작은 장애물(라바콘)로만 메워 도로가 비지 않게 한다
+    if(!made){
+      for(i=0;i<pool.length;i++){
+        var cf=this.makeObs(pool[i], 'cone', y0);
+        if(this.fairWith([cf])){ made=cf; break; }
+      }
+    }
+    if(!made) return false;                        // 안전하게 이번 스폰은 건너뜀
+    this.obs.push(made);
+    // 두 번째 장애물: 예측 검사를 통과할 때만(최대 2차선 점유)
+    if(Math.random()<0.24){
+      var rest = shuffle([0,1,2].filter(function(l){ return l!==made.lane; }));
+      for(i=0;i<rest.length;i++){
+        var c2=this.makeObs(rest[i], Math.random()<0.55?'car':'cone', y0 - rnd(4,40));
+        if(this.fairWith([c2])){ this.obs.push(c2); break; }
+      }
+    }
+    return true;
   },
   spawnItem:function(){
     var free=[0,1,2].filter(function(l){
@@ -1390,7 +1500,7 @@ var P2 = {
     // obstacles
     for(var i=this.obs.length-1;i>=0;i--){
       var o=this.obs[i];
-      o.y += move;
+      o.y += move + (o.vy||0)*dt;
       // collision
       if(!o.hit && !(this.iframe>0) && !this.braking && this.spd>0.5){
         var dx=Math.abs(o.x-this.x), dy=Math.abs(o.y-L2.truckY);
@@ -1435,7 +1545,10 @@ var P2 = {
     // spawn
     if(this.spd>0.35){
       this.spawnT -= dt*(0.7+0.75*this.spd)*(rush?1.25:1);
-      if(this.spawnT<=0){ this.spawnRow(); this.spawnT = 0.8; }
+      if(this.spawnT<=0){
+        if(this.spawnRow()) this.spawnT = 0.8;
+        else this.spawnT = SAFE2.retry;              // 공정성/간격상 지금은 못 놓음 → 잠시 뒤 재시도
+      }
       this.itemT -= dt*(0.5+0.5*this.spd);
       if(this.itemT<=0){ this.spawnItem(); this.itemT = rnd(2.6,4.2); }
     }
@@ -2912,6 +3025,25 @@ window.__K3 = {
   doorRect:function(f,d){ return P3.doorRect(f,d); },
   setLight:function(y){ P2.light={y:y,hold:false,stopT:0,done:null,green:0,t:0}; },
   floorY:function(f){ return floorY(f); },
+  p2test:{
+    begin:function(opts){
+      opts=opts||{};
+      startPhase(2);
+      P.ended=true; P.t=99; P.dur=99;
+      P2.targetDist=1e9; P2.lightT=1e9; P2.vyJitter=opts.vyJitter||0;
+      return true;
+    },
+    step:function(dt){ P2.update(dt); },
+    setSpd:function(v){ P2.spd=v; },
+    set:function(k,v){ P2[k]=v; },
+    rush:function(on){ if(on){ P.ended=false; P.dur=60; P.t=15; } else { P.ended=true; P.dur=99; P.t=99; } },
+    tune:function(o){ o=o||{}; if(o.gap!=null) SAFE2.gap=o.gap; if(o.rowGap!=null) SAFE2.minRowGap=o.rowGap; if(o.laneT!=null) SAFE2.laneT=o.laneT; return {gap:SAFE2.gap,rowGap:SAFE2.minRowGap}; },
+    changeLane:function(dir){ P2.changeLane(dir); },
+    state:function(){
+      return {truckY:L2.truckY, road:L2.road, lane:P2.lane, spd:P2.spd, live:P2.obs.length,
+        obs:P2.obs.map(function(o){return {lane:o.lane,y:o.y,h:o.h,w:o.w,kind:o.kind,hit:o.hit,vy:o.vy||0};})};
+    }
+  },
   ready:true
 };
 
