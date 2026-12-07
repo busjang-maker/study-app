@@ -7,7 +7,14 @@
 
   var DATA = window.HJ || { chars: [], quiz: [], levels: [] };
   var KEY = 'hanja_explorer_v1';
-  var APP_VERSION = '1.1.0';
+  var APP_VERSION = '1.3.0';
+  /* 한 줄 소감·부모님 응원은 학습 기록과 섞이지 않게 따로 저장한다. */
+  var NOTE_KEY = 'hanja_note_';
+  var NOTE_MAX = 60;
+  var REVIEW_DONE_KEY = 'hanja_review_done';
+  var REVIEW_DATA_KEY = 'hanja_review_data';
+  var REVIEW_SNOOZE_KEY = 'hanja_review_snooze';
+  var REVIEW_MAX = 120;
 
   /* ---------- 작은 도구들 ---------- */
   function $(sel, root) { return (root || document).querySelector(sel); }
@@ -22,6 +29,10 @@
   function weekday(d) { return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()]; }
   function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
   function uid() { return Math.random().toString(36).slice(2, 9); }
+  /* localStorage가 막힌 환경(파일 직접 열기·사생활 보호 모드)에서도 앱이 멈추지 않게 */
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) { /* noop */ } }
 
   function seeded(seed) {
     var a = seed >>> 0;
@@ -50,6 +61,7 @@
   var CHARS = DATA.chars || [];
   var LEVELS = DATA.levels || [];
   var QUIZ = DATA.quiz || [];
+  var TOTAL = CHARS.length || 220;
   var CHAR_BY = {};
   CHARS.forEach(function (c) { CHAR_BY[c.lv + '-' + c.c] = c; });
   var Q_BY_ID = {};
@@ -63,8 +75,8 @@
   function charKey(q) { return q.lv + '-' + q.c; }
 
   /* ---------- 어원 일러스트 ---------- */
-  /* 150자 그림은 assets/chars/u{코드}.webp 에 있고,
-     미니앱 번들에서는 window.CHAR_IMG_DATA(앞 90자 base64)를 먼저 본다. */
+  /* 220자 그림은 assets/chars/u{코드}.webp 에 있고,
+     미니앱 번들에서는 window.CHAR_IMG_DATA(앞 130자 base64)를 먼저 본다. */
   function charHex(ch) { return ch.codePointAt(0).toString(16); }
   function charImgSrc(c) {
     var k = charHex(c.c);
@@ -83,7 +95,7 @@
     return {
       v: 1,
       learned: {}, seen: {}, wrong: {}, days: {},
-      stats: { answered: 0, correct: 0, sessions: 0 },
+      stats: { answered: 0, correct: 0, sessions: 0, levelDone: {} },
       settings: { sound: true, guide: true }
     };
   }
@@ -98,7 +110,8 @@
       st.seen = p.seen || {};
       st.wrong = p.wrong || {};
       st.days = p.days || {};
-      st.stats = p.stats || st.stats;
+      st.stats = Object.assign(st.stats, p.stats || {});
+      st.stats.levelDone = st.stats.levelDone || {};
       st.settings = Object.assign(st.settings, p.settings || {});
     } catch (e) { /* 저장소를 못 쓰면 이번 실행만 기록 */ }
   }
@@ -169,13 +182,24 @@
 
   /* ---------- 말하기 ---------- */
   var voiceOn = true;
+  /* 음성이 없거나 소리가 꺼진 기기에서도 읽기 버튼이 반응한 것이 보이게 글자를 잠깐 밝힌다. */
+  function speakVisual() {
+    var r = document.querySelector('.reading');
+    if (!r) return;
+    r.classList.remove('speaking');
+    void r.offsetWidth;
+    r.classList.add('speaking');
+    setTimeout(function () { r.classList.remove('speaking'); }, 1900);
+  }
   function speak(text) {
-    if (!st.settings.sound) return;
-    if (!('speechSynthesis' in window)) { toast('이 기기에서는 소리를 낼 수 없어요'); return; }
+    if (!st.settings.sound) { toast('소리가 꺼져 있어요 · 읽기는 글자로만 보여 줘요'); speakVisual(); return; }
+    if (!window.speechSynthesis || typeof window.speechSynthesis.speak !== 'function') { toast('이 기기에서는 소리를 낼 수 없어요'); speakVisual(); return; }
+    speakVisual();
     try {
       window.speechSynthesis.cancel();
       var u = new SpeechSynthesisUtterance(text);
       u.lang = 'ko-KR'; u.rate = 0.92; u.pitch = 1.02;
+      u.onerror = function () { toast('소리를 내지 못했어요'); };
       var vs = window.speechSynthesis.getVoices() || [];
       for (var i = 0; i < vs.length; i++) {
         if (/ko(-|_)KR/i.test(vs[i].lang) && /Google|Suna|Heami|Yuna/i.test(vs[i].name)) { u.voice = vs[i]; break; }
@@ -188,6 +212,72 @@
     try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* noop */ }
   }
 
+  /* ---------- 효과음 (Web Audio) ---------- */
+  /* 오디오 파일 없이 그 자리에서 소리를 만든다. 소리를 끄면 AudioContext도 만들지 않는다.
+     첫 탭(사용자 동작) 안에서만 만들기 때문에 브라우저의 자동 재생 제한에 걸리지 않는다. */
+  var AC = null;
+  function ac() {
+    if (!st.settings.sound) return null;
+    try {
+      var C = window.AudioContext || window.webkitAudioContext;
+      if (!C) return null;
+      if (!AC) AC = new C();
+      if (AC.state === 'suspended' && AC.resume) { try { AC.resume(); } catch (e) { /* noop */ } }
+      return AC;
+    } catch (e) { return null; }
+  }
+  function tone(ctx, f, t, dur, type, vol, endF) {
+    var o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type || 'sine';
+    o.frequency.setValueAtTime(f, t);
+    if (endF) o.frequency.exponentialRampToValueAtTime(Math.max(40, endF), t + dur);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(vol || 0.045, t + 0.014);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(ctx.destination);
+    o.start(t); o.stop(t + dur + 0.04);
+  }
+  function noiseBurst(ctx, t, dur, fc, vol) {
+    var len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var d = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    var src = ctx.createBufferSource(); src.buffer = buf;
+    var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = fc || 1200;
+    var g = ctx.createGain();
+    g.gain.setValueAtTime(vol || 0.03, t);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    src.connect(f); f.connect(g); g.connect(ctx.destination);
+    src.start(t); src.stop(t + dur + 0.02);
+  }
+  function sfx(name) {
+    var ctx = ac(); if (!ctx) return;
+    var t = ctx.currentTime + 0.012;
+    try {
+      switch (name) {
+        case 'tap': tone(ctx, 660, t, 0.06, 'triangle', 0.032, 470); break;
+        case 'start': tone(ctx, 420, t, 0.1, 'sine', 0.038, 620); tone(ctx, 690, t + 0.09, 0.16, 'sine', 0.032, 900); break;
+        case 'card': noiseBurst(ctx, t, 0.19, 1450, 0.028); tone(ctx, 520, t + 0.02, 0.1, 'sine', 0.022, 720); break;
+        case 'read': tone(ctx, 784, t, 0.08, 'sine', 0.045); tone(ctx, 1047, t + 0.07, 0.1, 'sine', 0.04); break;
+        case 'brush': tone(ctx, 300, t, 0.1, 'sine', 0.02, 215); break;
+        case 'erase': noiseBurst(ctx, t, 0.22, 820, 0.026); break;
+        case 'correct': tone(ctx, 660, t, 0.11, 'sine', 0.05); tone(ctx, 880, t + 0.1, 0.15, 'sine', 0.044); tone(ctx, 1320, t + 0.2, 0.2, 'sine', 0.026); break;
+        case 'wrong': tone(ctx, 330, t, 0.15, 'triangle', 0.038, 255); tone(ctx, 250, t + 0.14, 0.19, 'triangle', 0.032, 205); break;
+        case 'stamp': tone(ctx, 150, t, 0.13, 'sine', 0.058, 88); tone(ctx, 540, t + 0.09, 0.09, 'sine', 0.028); break;
+        case 'complete': [523, 659, 784, 1046].forEach(function (f, i) { tone(ctx, f, t + i * 0.11, 0.24, 'sine', 0.04); }); break;
+        case 'star': tone(ctx, 1046, t, 0.1, 'sine', 0.03); tone(ctx, 1318, t + 0.07, 0.14, 'sine', 0.026); break;
+      }
+    } catch (e) { /* 소리가 나지 않아도 앱은 그대로 */ }
+  }
+  /* 누른 버튼에 짧은 빛 번짐을 남겨 소리와 함께 눈으로도 반응을 준다. */
+  function pulse(el) {
+    if (!el || !el.classList) return;
+    el.classList.remove('tap-pulse');
+    void el.offsetWidth;
+    el.classList.add('tap-pulse');
+    setTimeout(function () { if (el.classList) el.classList.remove('tap-pulse'); }, 360);
+  }
+
   /* ---------- 토스트 ---------- */
   function toast(msg) {
     var box = $('#toast');
@@ -197,6 +287,282 @@
     el.textContent = msg;
     box.appendChild(el);
     setTimeout(function () { el.remove(); }, 1800);
+  }
+
+  /* ---------- 아이 한 줄 소감 (hanja_note_{급수|한자}) ---------- */
+  var NOTE_CHIPS = ['낱말에서 뜻이 보여요', '어원이 재미있어요', '이제 이 한자를 알아요', '쓰면서 외웠어요'];
+  var notes = {};
+  function noteLoad() {
+    notes = {};
+    try {
+      var ls = window.localStorage;
+      for (var i = 0; i < ls.length; i++) {
+        var k = ls.key(i);
+        if (!k || k.indexOf(NOTE_KEY) !== 0) continue;
+        var raw = ls.getItem(k), rec = null;
+        try { rec = JSON.parse(raw); } catch (e) { rec = raw ? { text: String(raw), at: '' } : null; }
+        if (rec && rec.text) notes[k.slice(NOTE_KEY.length)] = rec;
+      }
+    } catch (e) { /* 저장소를 못 쓰면 소감도 이번 실행만 */ }
+  }
+  function noteOf(key) { return notes[key] || null; }
+  function noteSave(key, text) {
+    text = String(text == null ? '' : text).replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX);
+    if (!text) return null;
+    var rec = { text: text, at: dkey() };
+    if (!lsSet(NOTE_KEY + key, JSON.stringify(rec))) { toast('이 브라우저에서는 소감 저장이 막혀 있어요'); return null; }
+    notes[key] = rec;
+    return rec;
+  }
+  function noteKeys() {
+    var out = [];
+    for (var k in notes) if (notes[k] && notes[k].text) out.push(k);
+    out.sort(function (a, b) { return String(notes[b].at || '').localeCompare(String(notes[a].at || '')); });
+    return out;
+  }
+  function noteLabel(key) {
+    if (key.indexOf('lv-') === 0) return levelInfo(key.slice(3)).name + ' 탐험';
+    if (key.indexOf('daily-') === 0) return '오늘의 5문제';
+    if (key.indexOf('review-') === 0) return '오답 복습';
+    var i = key.indexOf('-');
+    var lv = key.slice(0, i), ch = key.slice(i + 1);
+    var c = CHAR_BY[lv + '-' + ch];
+    return c ? lv + '급 ' + c.c + '(' + c.e + ')' : lv + '급 한자';
+  }
+  function noteChipsHTML() {
+    return '<div class="note-chips">' + NOTE_CHIPS.map(function (t) {
+      return '<button class="note-chip" data-act="noteChip" data-text="' + esc(t) + '">' + esc(t) + '</button>';
+    }).join('') + '</div>';
+  }
+  function resultNoteKey() {
+    if (!lastResult) return 'daily-' + dkey();
+    if (lastResult.mode === 'level') return 'lv-' + lastResult.lv;
+    if (lastResult.mode === 'review') return 'review-' + dkey();
+    return 'daily-' + dkey();
+  }
+  function noteCard() {
+    var key = resultNoteKey();
+    var saved = noteOf(key);
+    var title = lastResult && lastResult.mode === 'level'
+      ? levelInfo(lastResult.lv).name + ' 탐험, 어땠어요?' : '오늘의 탐험, 어땠어요?';
+    return '<section class="card note-card" id="noteCard" style="margin-top:12px">' +
+      '<h3>' + icon('note') + title + '</h3>' +
+      '<p class="tiny muted note-sub">선택이에요. 한 줄만 적어 두면 내 기록에 남아요.</p>' +
+      noteChipsHTML() +
+      '<div class="note-field"><input id="noteInput" class="note-input" type="text" maxlength="' + NOTE_MAX + '" ' +
+      'autocomplete="off" value="' + esc(saved ? saved.text : '') + '" placeholder="예) 뜻이 낱말 속에 숨어 있어요" aria-label="한 줄 소감">' +
+      '<span class="note-count">' + (saved ? saved.text.length : 0) + '/' + NOTE_MAX + '</span></div>' +
+      '<button class="btn primary wide sm" data-act="saveNote" data-key="' + esc(key) + '">' + icon('check') +
+      (saved ? '소감 고치기' : '소감 남기기') + '</button>' +
+      (saved ? '<p class="note-saved">' + icon('check') + ' 남긴 소감 · ' + esc(saved.at) + ' ‘' + esc(saved.text) + '’</p>' : '') +
+      '</section>';
+  }
+  function charNoteCard(lv, ch) {
+    var key = lv + '-' + ch;
+    var saved = noteOf(key);
+    return '<section class="card note-card" style="margin-top:12px">' +
+      '<h3>' + icon('note') + '이 한자를 만나고 느낀 점</h3>' +
+      '<p class="tiny muted note-sub">한 줄이면 충분해요.</p>' +
+      noteChipsHTML() +
+      '<div class="note-field"><input id="charNoteInput" class="note-input" type="text" maxlength="' + NOTE_MAX + '" ' +
+      'autocomplete="off" value="' + esc(saved ? saved.text : '') + '" placeholder="예) 나무에 열매가 열린 모양이에요" aria-label="이 한자를 만나고 느낀 점">' +
+      '<span class="note-count">' + (saved ? saved.text.length : 0) + '/' + NOTE_MAX + '</span></div>' +
+      '<button class="btn ghost wide sm" data-act="saveCharNote" data-lv="' + lv + '" data-c="' + ch + '">' + icon('check') +
+      (saved ? '소감 고치기' : '소감 남기기') + '</button>' +
+      (saved ? '<p class="note-saved">' + icon('check') + ' 남긴 소감 · ' + esc(saved.at) + '</p>' : '') +
+      '</section>';
+  }
+  function notesSection() {
+    var keys = noteKeys();
+    if (!keys.length) return '';
+    var rows = keys.slice(0, 12).map(function (k) {
+      var n = notes[k];
+      return '<div class="noterow"><div class="noterow-head"><b>' + esc(noteLabel(k)) + '</b>' +
+        '<span class="noterow-date">' + esc(n.at || '') + '</span></div>' +
+        '<p class="noterow-text">‘' + esc(n.text) + '’</p></div>';
+    }).join('');
+    return '<section class="card" style="margin-top:12px">' +
+      '<div class="between"><h3>내가 남긴 한 줄 소감</h3><span class="pill gray">' + keys.length + '개</span></div>' +
+      '<div class="noterows">' + rows + '</div></section>';
+  }
+  /* 저장 뒤 화면을 다시 그리면 쓰기 패드에 쓴 획이 지워진다. 소감 칸만 그 자리에서 갱신한다. */
+  function noteApplySaved(card, key) {
+    var rec = noteOf(key);
+    if (!card || !rec) return;
+    var btn = card.querySelector('button[data-act="saveNote"], button[data-act="saveCharNote"]');
+    if (btn) btn.innerHTML = icon('check') + '소감 고치기';
+    var line = card.querySelector('.note-saved');
+    if (!line) {
+      line = document.createElement('p');
+      line.className = 'note-saved';
+      card.appendChild(line);
+    }
+    line.innerHTML = icon('check') + ' 남긴 소감 · ' + esc(rec.at) + ' ‘' + esc(rec.text) + '’';
+  }
+  function saveNoteFrom(t) {
+    var inp = $('#noteInput');
+    if (!inp) return;
+    if (!inp.value.trim()) { toast('한 줄을 먼저 적어 주세요'); inp.focus(); return; }
+    var key = t.getAttribute('data-key') || resultNoteKey();
+    if (noteSave(key, inp.value)) {
+      toast('한 줄 소감을 남겼어요');
+      noteApplySaved(t.closest ? t.closest('.note-card') : null, key);
+    }
+  }
+  function saveCharNoteFrom(t) {
+    var lv = t.getAttribute('data-lv'), ch = t.getAttribute('data-c');
+    var inp = $('#charNoteInput');
+    if (!lv || !ch || !inp) return;
+    if (!inp.value.trim()) { toast('한 줄을 먼저 적어 주세요'); inp.focus(); return; }
+    var key = lv + '-' + ch;
+    if (noteSave(key, inp.value)) {
+      toast('소감을 남겼어요');
+      noteApplySaved(t.closest ? t.closest('.note-card') : null, key);
+    }
+  }
+
+  /* ---------- 부모님 응원·별점 리뷰 팝업 ---------- */
+  var reviewPick = 0;
+  var reviewShown = false;
+  function reviewDone() { return !!lsGet(REVIEW_DONE_KEY); }
+  function reviewSnoozed() {
+    var u = parseInt(lsGet(REVIEW_SNOOZE_KEY) || '0', 10);
+    return !!u && Date.now() < u;
+  }
+  function readReview() {
+    var raw = lsGet(REVIEW_DATA_KEY);
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+  function completedLevels() { return Object.keys(st.stats.levelDone || {}).length; }
+  /* 첫 급수 퀴즈를 마쳤거나 오늘 탐험을 마쳤을 때 한 번 띄운다. */
+  function reviewEligible() {
+    if (reviewDone() || reviewSnoozed()) return false;
+    return completedLevels() >= 1 || dailyDoneDays() >= 1;
+  }
+  function starsView(n) {
+    var out = '';
+    for (var i = 1; i <= 5; i++) out += '<span class="star-static' + (i <= n ? ' on' : '') + '">' + icon('star') + '</span>';
+    return '<div class="review-stars-view" aria-label="별점 ' + n + '점">' + out + '</div>';
+  }
+  function modalOpen() { return !!document.querySelector('#modal .modal-wrap'); }
+  function modalSet(cardHtml) {
+    var m = $('#modal');
+    if (!m) return false;
+    m.innerHTML = '<div class="modal-wrap"><div class="modal-card">' + cardHtml + '</div></div>';
+    return true;
+  }
+  function modalClose() {
+    var m = $('#modal');
+    if (m) m.innerHTML = '';
+  }
+  function reviewModal(auto) {
+    var prev = readReview();
+    reviewPick = prev && prev.rating ? clamp(prev.rating, 1, 5) : 0;
+    var card = '<div class="review-card" role="dialog" aria-modal="true" aria-label="부모님 응원 남기기">' +
+      '<div class="review-head"><span class="review-badge">' + icon('star') + '</span>' +
+      '<div class="review-head-t"><b>부모님, 응원 한마디 남겨 주세요</b><span>' +
+      (auto ? '아이가 오늘 한자 탐험을 마쳤어요' : '아이의 탐험은 언제나 응원할 수 있어요') + '</span></div>' +
+      '<button class="review-x" data-act="closeReview" aria-label="닫기">' + icon('x') + '</button></div>' +
+      '<div class="review-body">' +
+      '<p class="review-q">한자탐험대는 어떠셨나요?</p>' +
+      '<div class="review-stars" role="radiogroup" aria-label="별점">' +
+      [1, 2, 3, 4, 5].map(function (i) {
+        return '<button class="rate-star' + (i <= reviewPick ? ' on' : '') + '" data-act="rateStar" data-v="' + i +
+          '" role="radio" aria-checked="' + (i === reviewPick) + '" aria-label="' + i + '점">' + icon('star') + '</button>';
+      }).join('') + '</div>' +
+      '<div class="review-scale"><span>아쉬워요</span><span>최고예요</span></div>' +
+      '<label class="review-label" for="reviewText">한마디 (선택)</label>' +
+      '<textarea class="review-ta" id="reviewText" maxlength="' + REVIEW_MAX + '" rows="2" ' +
+      'placeholder="아이에게 힘이 되는 말을 적어 주세요">' + esc(prev && prev.text ? prev.text : '') + '</textarea>' +
+      '<div class="review-count" id="reviewCount">' + (prev && prev.text ? prev.text.length : 0) + '/' + REVIEW_MAX + '</div>' +
+      '<p class="review-err" id="reviewErr" hidden>별점을 먼저 골라 주세요.</p>' +
+      '<button class="btn primary wide" data-act="submitReview">' + icon('star') + '응원 남기기</button>' +
+      '<button class="btn ghost wide" data-act="closeReview">나중에 할게요</button>' +
+      '</div></div>';
+    if (!modalSet(card)) return;
+    if (auto) reviewShown = true;
+    var first = document.querySelector('#modal .rate-star');
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) { /* noop */ } }
+  }
+  function rateStar(v) {
+    reviewPick = clamp(v, 1, 5);
+    var stars = document.querySelectorAll('#modal .rate-star');
+    for (var i = 0; i < stars.length; i++) {
+      var on = (i + 1) <= reviewPick;
+      stars[i].classList.toggle('on', on);
+      stars[i].setAttribute('aria-checked', (i + 1) === reviewPick ? 'true' : 'false');
+    }
+    var er = $('#reviewErr');
+    if (er) er.hidden = true;
+  }
+  function submitReview() {
+    if (!reviewPick) {
+      var er = $('#reviewErr');
+      if (er) er.hidden = false;
+      toast('별점을 먼저 골라 주세요');
+      return;
+    }
+    var ta = $('#reviewText');
+    var payload = {
+      rating: reviewPick,
+      text: ta ? ta.value.replace(/\s+/g, ' ').trim().slice(0, REVIEW_MAX) : '',
+      at: new Date().toISOString(),
+      day: dkey(),
+      doneLevels: completedLevels(),
+      appVersion: APP_VERSION
+    };
+    if (!lsSet(REVIEW_DATA_KEY, JSON.stringify(payload))) toast('이 브라우저에서는 응원 저장이 막혀 있어요');
+    lsSet(REVIEW_DONE_KEY, dkey());
+    lsDel(REVIEW_SNOOZE_KEY);
+    sendReviewToHost(payload);
+    reviewThanks(payload);
+  }
+  /* 토스 리뷰 연동 지점 — 호스트 함수가 없거나 도중에 실패해도 앱은 그대로 동작한다. */
+  function sendReviewToHost(p) {
+    var handled = false, tried = false;
+    try {
+      if (typeof window.onAppReviewSubmit === 'function') { tried = true; window.onAppReviewSubmit(p); handled = true; }
+    } catch (e) { /* 호스트 실패가 앱을 막지 않게 */ }
+    if (!handled) {
+      try {
+        var b = window.aitBridge || window.AIT || null;
+        if (b) {
+          if (typeof b.requestReview === 'function') { tried = true; b.requestReview(p); handled = true; }
+          else if (typeof b.review === 'function') { tried = true; b.review(p); handled = true; }
+          else if (typeof b.send === 'function') { tried = true; b.send('review.submit', p); handled = true; }
+        }
+      } catch (e) { /* 브리지가 던진 오류도 삼킨다 */ }
+    }
+    if (!handled && !tried) {
+      try {
+        if (typeof window.TOSS_REVIEW_URL === 'string' && window.TOSS_REVIEW_URL) { window.open(window.TOSS_REVIEW_URL, '_blank'); handled = true; }
+      } catch (e) { /* noop */ }
+    }
+    if (!handled && !tried) triggerReviewIfEligible();
+    return handled;
+  }
+  function reviewThanks(p) {
+    modalSet('<div class="review-card thanks" role="dialog" aria-modal="true" aria-label="응원 감사">' +
+      starsView(p.rating) +
+      '<h2>응원 고마워요!</h2>' +
+      (p.text ? '<p class="thanks-quote">‘' + esc(p.text) + '’</p>' : '') +
+      '<p class="thanks-msg">남겨 주신 마음은 아이의 다음 탐험에 힘이 돼요.</p>' +
+      '<button class="btn primary wide" data-act="closeReview">확인</button></div>');
+  }
+  function closeReview() {
+    modalClose();
+    reviewPick = 0;
+    reviewShown = false;
+    if (!reviewDone()) lsSet(REVIEW_SNOOZE_KEY, String(Date.now() + 7 * 86400000));
+  }
+  function maybeAutoReview() {
+    if (route.view !== 'result') return;
+    if (!reviewEligible() || reviewShown) return;
+    if (modalOpen()) return;
+    var ae = document.activeElement;
+    if (ae && (ae.tagName === 'INPUT' || ae.tagName === 'TEXTAREA')) { setTimeout(maybeAutoReview, 2000); return; }
+    reviewModal(true);
   }
 
   /* ---------- 마스코트·아이콘 ---------- */
@@ -259,7 +625,11 @@
       brush: '<path d="M15.5 4.5 19.5 8.5 10 18H6v-4z"/><path d="M13.5 6.5 17.5 10.5"/>',
       stamp: '<path d="M9 4.5h6v3a3 3 0 0 1-1.6 2.7c-.6.3-.9.9-.9 1.6V13h-4v-1.2c0-.7-.3-1.3-.9-1.6A3 3 0 0 1 6 7.5v-3z"/><rect x="5" y="15" width="14" height="4.5" rx="1.2"/>',
       seed: '<path d="M12 20c5-2.5 7-6.5 7-11V5l-7-2-7 2v4c0 4.5 2 8.5 7 11z"/>',
-      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>'
+      star: '<path d="M12 3.6l2.6 5.4 5.8.8-4.2 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.6 9.8l5.8-.8z"/>',
+      note: '<path d="M5 5.5h14v10.5H9.5L5 19.5z"/><path d="M8.5 9h7M8.5 12.2h4.4"/>',
+      x: '<path d="M6 6l12 12M18 6L6 18"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19"/>',
+      share: '<path d="M12 15V4"/><path d="M8.5 7.5 12 4l3.5 3.5"/><path d="M5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6"/>'
     };
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (p[name] || '') + '</svg>';
   }
@@ -270,7 +640,8 @@
     var left = opts.back
       ? '<button class="iconbtn" data-act="back" aria-label="뒤로">' + icon('back') + '</button>'
       : '';
-    var right = '<button class="iconbtn ' + (st.settings.sound ? 'on' : '') + '" data-act="toggleSound" aria-label="소리 ' +
+    var right = '<button class="iconbtn" data-act="openReview" aria-label="부모님 응원 남기기" title="부모님 응원">' + icon('star') + '</button>' +
+      '<button class="iconbtn ' + (st.settings.sound ? 'on' : '') + '" data-act="toggleSound" aria-label="소리 ' +
       (st.settings.sound ? '끄기' : '켜기') + '">' + icon(st.settings.sound ? 'sound' : 'mute') + '</button>';
     return '<header class="appbar"><div class="appbar-in">' + left +
       '<div class="brand"><span class="brand-mark">' + miniMark() + '</span>' +
@@ -311,7 +682,9 @@
   }
   function formatQ(text) {
     var t = esc(text);
-    return t.replace(/「([^」]*)」/g, '<span class="ctx">「$1」</span>');
+    /* 닫는 낫표(」)는 전각 글리프라 오른쪽에 빈 자리가 있어, 뒤 조사가 떨어져 보인다.
+       낫표만 별도 span으로 감싸 자간을 당겨 「피난」에서처럼 붙여 읽히게 한다. */
+    return t.replace(/「([^」]*)」/g, '<span class="ctx">「$1<span class="ctx-close">」</span></span>');
   }
 
   /* ---------- 화면: 홈 ---------- */
@@ -375,6 +748,7 @@
       '<h1>오늘의 한자는<br>어떤 낱말 속에 있을까요?</h1>' +
       '<p>문장을 읽고 뜻을 유추하면, 한자가 저절로 낱말이 되어 머리에 남아요.</p>' +
       '</div><div class="hero-mascot">' + mascot('idle') + '</div></div></section>' +
+      '<p class="tiny" style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill gray">무료 · 무광고</span><span class="pill gray">초등 8급~4급 ' + TOTAL + '자</span></p>' +
 
       '<section class="daily-card">' +
       '<div class="daily-head"><span class="pill gold">오늘의 5문제</span>' +
@@ -392,7 +766,7 @@
       '</section>' +
 
       '<section class="stats">' +
-      '<div class="stat"><b class="tnum">' + learned + '<span class="tiny muted">/150</span></b><span>배운 한자</span></div>' +
+      '<div class="stat"><b class="tnum">' + learned + '<span class="tiny muted">/' + TOTAL + '</span></b><span>배운 한자</span></div>' +
       '<div class="stat"><b class="tnum">' + sc + '</b><span>연속 탐험일</span></div>' +
       '<div class="stat"><b class="tnum">' + (day.answered || 0) + '</b><span>오늘 푼 문제</span></div>' +
       '</section>' +
@@ -427,7 +801,7 @@
     return appbar() + '<main class="view has-tab">' +
       '<div class="page-head"><div><div class="page-title">급수별 탐험</div>' +
       '<div class="page-sub">한자를 익히고, 그 급수의 문제로 확인해요</div></div>' +
-      '<div class="progress-badge"><b class="tnum">' + learnedCount() + '/150</b>배운 한자</div></div>' +
+      '<div class="progress-badge"><b class="tnum">' + learnedCount() + '/' + TOTAL + '</b>배운 한자</div></div>' +
       '<div class="card tight" style="margin-bottom:12px"><div class="row small muted" style="gap:7px">' +
       icon('seed') + '<span>카드를 눌러 <b>뜻·어원·낱말</b>을 보고, <b>써 보기</b>로 손에 익혀요.</span></div></div>' +
       '<div class="level-list">' + rows + '</div>' +
@@ -516,6 +890,8 @@
       '<p class="tiny" style="margin-top:6px;color:#7A6B4C">한 획을 다 쓰면 손을 떼고, 붓 든 횟수를 총획과 맞춰 보세요.</p>' +
       '</details>' +
       '</section>' +
+
+      charNoteCard(lv, ch) +
 
       '<div class="card-foot">' +
       '<button class="btn ' + (done ? 'ghost' : 'primary') + '" data-act="toggleLearned" data-lv="' + lv + '" data-c="' + ch + '">' +
@@ -615,7 +991,10 @@
       (wrongs ? '<section class="card" style="margin-top:12px"><h3>틀린 문제 다시 보기</h3>' +
         '<div class="wrong-list">' + wrongs + '</div></section>' : '') +
 
+      noteCard() +
+
       '<div class="result-actions">' +
+      '<button class="btn ghost wide" data-act="shareResult">' + icon('share') + '친구에게 보내기</button>' +
       (r.mode === 'daily'
         ? '<button class="btn primary wide" data-act="startDaily">한 번 더 탐험하기</button>' +
           '<button class="btn ghost wide" data-act="go" data-view="levels">급수별로 이어가기</button>'
@@ -631,7 +1010,7 @@
   var colFilter = 'all';
   function viewCollection() {
     var learned = learnedCount();
-    var filters = '<button class="filter' + (colFilter === 'all' ? ' on' : '') + '" data-act="filterCol" data-f="all">전체 150</button>' +
+    var filters = '<button class="filter' + (colFilter === 'all' ? ' on' : '') + '" data-act="filterCol" data-f="all">전체 ' + TOTAL + '</button>' +
       LEVELS.map(function (lv) {
         return '<button class="filter' + (colFilter === lv.id ? ' on' : '') + '" data-act="filterCol" data-f="' + lv.id + '">' +
           lv.name + ' ' + levelLearned(lv.id) + '/' + charsOf(lv.id).length + '</button>';
@@ -646,12 +1025,13 @@
     return appbar() + '<main class="view has-tab">' +
       '<div class="page-head"><div><div class="page-title">내 한자 도감</div>' +
       '<div class="page-sub">만난 한자를 모아 두는 곳이에요</div></div>' +
-      '<div class="progress-badge"><b class="tnum">' + learned + '/150</b>모은 한자</div></div>' +
+      '<div class="progress-badge"><b class="tnum">' + learned + '/' + TOTAL + '</b>모은 한자</div></div>' +
       '<div class="filters">' + filters + '</div>' +
       '<div class="collection-grid">' + cells + '</div>' +
       '<div class="legend"><span><i style="background:#EEF6F1;border:1px solid #C9E0D3"></i>만난 한자</span>' +
       '<span><i style="background:#FFFDF8;border:1px solid #E9DFC9"></i>아직 ?</span></div>' +
       '<p class="tiny muted" style="margin-top:12px">카드를 열어 <b>외웠어요</b>를 누르거나 그 한자의 문제를 맞히면 도감에 채워져요.</p>' +
+      notesSection() +
       '</main>' + tabbar('collection');
   }
 
@@ -698,11 +1078,13 @@
 
   function go(view, opts) {
     opts = opts || {};
+    modalClose();
     navStack.push({ view: route.view, lv: route.lv, c: route.c });
     route = { view: view, lv: opts.lv || null, c: opts.c || null };
     draw();
   }
   function back() {
+    modalClose();
     var prev = navStack.pop();
     if (!prev) { route = { view: 'home', lv: null, c: null }; draw(); return; }
     route = prev; draw();
@@ -769,9 +1151,11 @@
       day.learned = (day.learned || 0) + 1;
       if (st.wrong[q.id]) { st.wrong[q.id] = 0; delete st.wrong[q.id]; }
       buzz(14);
+      sfx('correct');
     } else {
       st.wrong[q.id] = (st.wrong[q.id] || 0) + 1;
       buzz([14, 40, 14]);
+      sfx('wrong');
     }
     save();
     draw();
@@ -799,6 +1183,10 @@
       day.dailyTotal = session.items.length;
       day.dailyDate = dkey();
     }
+    if (session.mode === 'level') {
+      st.stats.levelDone = st.stats.levelDone || {};
+      st.stats.levelDone[session.lv] = 1;
+    }
     save();
     lastResult = { mode: session.mode, items: session.items, picks: session.picks.slice(), score: score, elapsed: elapsed, lv: session.lv };
     session = null;
@@ -806,8 +1194,10 @@
     navStack = [];
     route = { view: 'result', lv: lastResult.lv, c: null };
     draw();
-    if (score / Math.max(1, lastResult.items.length) >= 0.8) confetti();
-    if (lastResult.mode === 'daily') checkReviewHook(lastResult);
+    if (score / Math.max(1, lastResult.items.length) >= 0.8) { confetti(); sfx('complete'); } else { sfx('tap'); }
+    if (window.AITI) window.AITI.missionComplete({ mode: lastResult.mode, score: score, total: lastResult.items.length, streak: streak(), version: APP_VERSION });
+    /* 결과 화면을 먼저 보여 준 뒤, 응원 팝업을 한 번 띄운다. */
+    if (lastResult.mode !== 'review') setTimeout(maybeAutoReview, 900);
   }
   function quitQuiz() {
     if (!session) return;
@@ -818,11 +1208,7 @@
   }
 
   /* ---------- 리뷰 유도 훅 (토스 requestReview 자리) ---------- */
-  function checkReviewHook(res) {
-    var eligible = dailyDoneDays() >= 2 || res.score >= 4;
-    if (!eligible) return;
-    triggerReviewIfEligible();
-  }
+  /* 응원 팝업이 뜰 조건과 같은 기준을 밖에서도 쓸 수 있게 노출한다. */
   function triggerReviewIfEligible() {
     /* 토스 미니앱에 올릴 때 여기에 SDK 호출을 연결한다.
        웹/파일 환경에서는 아무 일도 하지 않고 콘솔에만 남긴다. */
@@ -830,6 +1216,11 @@
       var sdk = window.TossMiniApp || window.toss || window.TossSDK || null;
       if (sdk && typeof sdk.requestReview === 'function') {
         sdk.requestReview({});
+        return true;
+      }
+      var b = window.aitBridge;
+      if (b && typeof b.requestReview === 'function') {
+        b.requestReview({});
         return true;
       }
     } catch (e) { /* noop */ }
@@ -840,6 +1231,7 @@
     return false;
   }
   window.triggerReviewIfEligible = triggerReviewIfEligible;
+  window.hanjaReviewEligible = reviewEligible;
 
   /* ---------- 축하 이펙트 ---------- */
   function confetti() {
@@ -978,6 +1370,12 @@
         pad.strokes.push(pad.cur.points);
         if (pad.strokes.length > 40) pad.strokes.shift();
         if (navigator.vibrate) { try { navigator.vibrate(6); } catch (er) { /* noop */ } }
+        sfx('brush');
+        if (cv.parentNode) {
+          cv.parentNode.classList.remove('pad-live');
+          void cv.parentNode.offsetWidth;
+          cv.parentNode.classList.add('pad-live');
+        }
       }
       pad.cur = null;
       redrawPad();
@@ -991,12 +1389,25 @@
   }
 
   /* ---------- 이벤트 ---------- */
+  /* 버튼 종류에 맞는 효과음. 정답·오답과 도장은 각 동작 안에서 낸다. */
+  var ACT_SOUND = {
+    startDaily: 'start', startLevel: 'start', startReview: 'start', reviewToday: 'start',
+    nextQ: 'tap', cardPrev: 'card', cardNext: 'card', openCard: 'card',
+    padUndo: 'erase', padClear: 'erase'
+  };
   function onClick(e) {
     var t = e.target.closest ? e.target.closest('[data-act]') : null;
     if (!t) return;
     var act = t.getAttribute('data-act');
     var lv = t.getAttribute('data-lv');
     var ch = t.getAttribute('data-c');
+    var sName = ACT_SOUND[act] || 'tap';
+    if (act === 'answer' || act === 'toggleLearned' || act === 'toggleSound') sName = null;
+    if (act === 'rateStar') sName = 'star';
+    if (act === 'submitReview') sName = 'complete';
+    if (sName) sfx(sName);
+    if (act === 'speakCard') sfx('read');
+    if (t.tagName === 'BUTTON') pulse(t);
 
     switch (act) {
       case 'go': {
@@ -1019,8 +1430,24 @@
       case 'answer': answer(parseInt(t.getAttribute('data-i'), 10)); break;
       case 'nextQ': nextQ(); break;
       case 'quitQuiz': quitQuiz(); break;
+      case 'openReview': reviewModal(false); break;
+      case 'closeReview': closeReview(); break;
+      case 'rateStar': rateStar(parseInt(t.getAttribute('data-v'), 10)); break;
+      case 'submitReview': submitReview(); break;
+      case 'noteChip': {
+        var card = t.closest ? t.closest('.note-card') : null;
+        var inp = card ? card.querySelector('.note-input') : null;
+        if (inp) {
+          inp.value = t.getAttribute('data-text') || '';
+          try { inp.focus(); } catch (e) { /* noop */ }
+        }
+        break;
+      }
+      case 'saveNote': saveNoteFrom(t); break;
+      case 'saveCharNote': saveCharNoteFrom(t); break;
       case 'toggleSound':
         st.settings.sound = !st.settings.sound; save(); draw();
+        if (st.settings.sound) sfx('start');
         toast(st.settings.sound ? '소리를 켰어요' : '소리를 껐어요');
         break;
       case 'toggleLearned': {
@@ -1030,6 +1457,7 @@
           st.learned[k] = 1;
           var d = today(); d.learned = (d.learned || 0) + 1;
           toast('도감에 담았어요');
+          sfx('stamp');
           confettiSmall();
         }
         save(); draw();
@@ -1054,6 +1482,7 @@
         if (c2) speak(c2.e + ', ' + c2.h + ' ' + c2.e + '. ' + c2.s);
         break;
       }
+      case 'shareResult': if (window.AITI) window.AITI.shareResult(lastResult); break;
       case 'filterCol': colFilter = t.getAttribute('data-f'); draw(); break;
       case 'padUndo': if (pad.strokes.length) { pad.strokes.pop(); redrawPad(); updatePadCount(); } break;
       case 'padClear': pad.strokes = []; redrawPad(); updatePadCount(); break;
@@ -1085,6 +1514,7 @@
   /* ---------- 시작 ---------- */
   function boot() {
     loadState();
+    noteLoad();
     if (!CHARS.length) {
       $('#app').innerHTML = '<main class="view"><div class="card" style="margin-top:40px">' +
         '<h1>한자 자료를 불러오지 못했어요</h1><p class="small muted" style="margin-top:8px">' +
@@ -1093,9 +1523,43 @@
     }
     // voice 목록 미리 요청 (일부 브라우저 대비)
     try { if ('speechSynthesis' in window) window.speechSynthesis.getVoices(); } catch (e) { /* noop */ }
+    /* 모바일 웹뷰는 첫 터치 전까지 AudioContext 가 suspended — 첫 터치에서 풀어 둔다. */
+    try {
+      var unlock = function () {
+        try {
+          if (AC && AC.state === 'suspended' && typeof AC.resume === 'function') {
+            var up = AC.resume();
+            if (up && typeof up.catch === 'function') up.catch(function () { /* noop */ });
+          }
+        } catch (e) { /* noop */ }
+      };
+      ['pointerdown', 'touchstart', 'keydown'].forEach(function (ev) {
+        document.addEventListener(ev, unlock, { passive: true });
+      });
+    } catch (e) { /* noop */ }
     document.addEventListener('click', onClick);
+    document.addEventListener('input', function (e) {
+      var t = e.target;
+      if (!t || !t.id) return;
+      if (t.id === 'reviewText') {
+        var rc = $('#reviewCount');
+        if (rc) rc.textContent = t.value.length + '/' + REVIEW_MAX;
+      } else if (t.id === 'noteInput' || t.id === 'charNoteInput') {
+        var nc = t.parentNode ? t.parentNode.querySelector('.note-count') : null;
+        if (nc) nc.textContent = t.value.length + '/' + NOTE_MAX;
+      }
+    });
+    try {
+      var lvParam = (window.AITI && window.AITI.param('lv')) || '';
+      if (/^[4-8]$/.test(lvParam) && levelInfo(lvParam)) { route = { view: 'level', lv: lvParam, c: null }; }
+      if (window.AIT && window.AIT.screen) window.AIT.screen(route.view, { deep: lvParam || '' });
+    } catch (e) { /* 딥링크가 깨져도 앱은 그대로 */ }
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && navStack.length) back();
+      if (e.key === 'Escape') {
+        if (modalOpen()) { closeReview(); return; }
+        if (navStack.length) back();
+        return;
+      }
       if (route.view === 'quiz' && session) {
         var p = session.picks[session.idx];
         if (p != null && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); nextQ(); }

@@ -335,7 +335,9 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .q-card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-m);padding:16px 15px 15px}
 .q-tag{display:flex;gap:6px;align-items:center;margin-bottom:9px;flex-wrap:wrap}
 .q-text{font-size:1.03rem;font-weight:800;line-height:1.62;letter-spacing:-.02em;color:#1F2C25}
-.q-text .ctx{background:#FCF1DC;border-radius:6px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.q-text .ctx{background:#FCF1DC;border-radius:6px;padding:0 1px;box-shadow:0 0 0 2px #FCF1DC;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ctx-close{letter-spacing:-.42em}
 .q-opts{display:grid;gap:8px;margin-top:14px}
 .opt{
   display:flex;align-items:center;gap:10px;width:100%;text-align:left;
@@ -426,6 +428,77 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .empty-state{text-align:center;padding:26px 10px;color:var(--sub)}
 .empty-state .big{font-size:2rem;margin-bottom:6px}
 
+/* ---------- 아이 한 줄 소감 ---------- */
+.note-card{margin-top:12px}
+.note-card h3{display:flex;align-items:center;gap:6px;font-size:.95rem;line-height:1.45}
+.note-card h3 svg{width:17px;height:17px;flex:0 0 auto;color:var(--gold)}
+.note-sub{margin-top:4px}
+.note-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.note-chip{border:1px solid var(--line-2);background:#FCFAF3;color:#5A675F;border-radius:999px;
+  padding:6px 11px;font-size:.74rem;font-weight:800;line-height:1.3;text-align:left}
+.note-chip:active{transform:translateY(1px);background:var(--gold-s)}
+.note-field{display:flex;align-items:center;gap:8px;margin-top:10px;border:1px solid var(--line-2);
+  border-radius:12px;background:#fff;padding:0 10px}
+.note-input{flex:1 1 auto;min-width:0;border:0;background:transparent;font:inherit;font-size:.88rem;color:var(--ink);
+  padding:11px 0;outline:none}
+.note-input::placeholder{color:var(--sub-2);font-weight:600}
+.note-count{flex:0 0 auto;font-size:.68rem;font-weight:800;color:var(--sub-2);font-variant-numeric:tabular-nums}
+.note-card .btn{margin-top:10px}
+.note-saved{display:flex;align-items:flex-start;gap:4px;margin-top:8px;font-size:.74rem;font-weight:800;color:#3F6B4A;line-height:1.5}
+.note-saved svg{width:14px;height:14px;flex:0 0 auto;margin-top:2px}
+.noterows{margin-top:4px}
+.noterow{padding:9px 0;border-top:1px solid var(--line)}
+.noterow:first-child{border-top:0;padding-top:6px}
+.noterow-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.noterow-head b{font-size:.82rem;font-weight:900;color:var(--ink-2)}
+.noterow-date{font-size:.68rem;font-weight:800;color:var(--sub-2)}
+.noterow-text{margin-top:3px;font-size:.84rem;line-height:1.55;color:#3A4A42}
+
+/* ---------- 부모님 응원·별점 리뷰 팝업 ---------- */
+.modal-wrap{position:fixed;inset:0;z-index:85;background:rgba(35,48,42,.52);display:flex;
+  align-items:center;justify-content:center;padding:18px;
+  padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));animation:fade .2s ease}
+.modal-card{width:100%;max-width:360px;background:var(--card);border-radius:24px;padding:16px;
+  box-shadow:var(--sh-l);animation:pop .28s ease;max-height:calc(100vh - 36px);overflow:auto;
+  max-height:calc(100dvh - 36px)}
+.review-head{display:flex;align-items:flex-start;gap:9px}
+.review-badge{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:var(--gold-s);color:var(--gold);
+  display:grid;place-items:center;border:1px solid #EBD8AC}
+.review-badge svg{width:20px;height:20px;fill:currentColor}
+.review-head-t{flex:1 1 auto;min-width:0}
+.review-head-t b{display:block;font-size:.94rem;line-height:1.35;letter-spacing:-.03em}
+.review-head-t span{display:block;font-size:.72rem;color:var(--sub);margin-top:2px}
+.review-x{flex:0 0 auto;width:36px;height:36px;border-radius:11px;display:inline-flex;align-items:center;
+  justify-content:center;color:var(--sub);background:#F4EDDF}
+.review-x svg{width:15px;height:15px}
+.review-body{margin-top:12px}
+.review-q{font-size:.86rem;font-weight:800;color:var(--ink-2)}
+.review-stars{display:flex;justify-content:center;gap:2px;margin-top:6px}
+.rate-star{width:46px;height:46px;display:inline-flex;align-items:center;justify-content:center;
+  color:#DCCDAD;border-radius:12px}
+.rate-star svg{width:31px;height:31px}
+.rate-star.on{color:#D9A227}
+.rate-star.on svg{fill:currentColor}
+.rate-star:active{transform:scale(.94)}
+.review-scale{display:flex;justify-content:space-between;font-size:.66rem;color:var(--sub-2);font-weight:800;
+  margin-top:1px;padding:0 8px}
+.review-label{display:block;font-size:.74rem;font-weight:800;color:var(--sub);margin-top:12px}
+.review-ta{display:block;width:100%;min-height:68px;margin-top:5px;border:1px solid var(--line-2);border-radius:12px;
+  background:#fff;padding:9px 10px;font:inherit;font-size:.86rem;line-height:1.5;resize:none;outline:none;color:var(--ink)}
+.review-ta::placeholder{color:var(--sub-2);font-weight:600}
+.review-count{text-align:right;font-size:.68rem;font-weight:800;color:var(--sub-2);margin-top:2px;font-variant-numeric:tabular-nums}
+.review-err{font-size:.74rem;font-weight:800;color:#9A3B29;margin-top:4px}
+.review-card .btn{margin-top:8px}
+.review-stars-view{display:flex;justify-content:center;gap:3px;margin:4px 0 2px}
+.star-static{color:#E4D9BF;line-height:0}
+.star-static svg{width:25px;height:25px}
+.star-static.on{color:#D9A227}
+.star-static.on svg{fill:currentColor}
+.review-card.thanks{text-align:center;padding:6px 0 0}
+.review-card.thanks h2{font-size:1.16rem;margin-top:8px}
+.thanks-quote{margin-top:8px;font-size:.87rem;font-weight:800;color:#7E5A15;line-height:1.55}
+.thanks-msg{margin-top:6px;font-size:.82rem;color:var(--sub);line-height:1.6}
+
 /* ---------- 축하 이펙트 ---------- */
 #confetti{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
 .cf{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;opacity:.95;
@@ -462,3 +535,30 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.001s !important;transition-duration:.001s !important}
 }
+
+/* ============================================================
+   v1.2 — 상호작용 피드백 (버튼 눌림 · 정답 반짝임 · 도장 · 카드 전환)
+   소리는 app.js 의 Web Audio 가 만들고, 여기서는 눈으로 보이는 반응만 맡는다.
+   ============================================================ */
+.btn,.iconbtn,.tab,.level-row,.chip-char,.col-cell,.filter,.note-chip,.rate-star,.opt{
+  transition:transform .12s ease, box-shadow .22s ease, background .16s ease, border-color .16s ease;
+}
+.btn:active,.iconbtn:active,.tab:active,.level-row:active,.chip-char:active,
+.col-cell:active,.filter:active,.note-chip:active,.rate-star:active{transform:scale(.955)}
+.opt:active{transform:scale(.985)}
+.tap-pulse{animation:tapPulse .34s ease-out}
+@keyframes tapPulse{0%{box-shadow:0 0 0 0 rgba(35,48,42,.24)}100%{box-shadow:0 0 0 12px rgba(35,48,42,0)}}
+.opt.correct{animation:optGood .48s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes optGood{0%{transform:scale(.97)}55%{transform:scale(1.02)}100%{transform:scale(1)}}
+.opt.wrong{animation:optBad .42s ease}
+@keyframes optBad{0%,100%{transform:translateX(0)}18%{transform:translateX(-5px)}38%{transform:translateX(4px)}58%{transform:translateX(-3px)}78%{transform:translateX(2px)}}
+.card-hero{animation:cardIn .34s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes cardIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.chip-char .tick{animation:tickPop .5s cubic-bezier(.2,.9,.3,1.5)}
+@keyframes tickPop{0%{transform:scale(0) rotate(-14deg);opacity:0}70%{transform:scale(1.18) rotate(3deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+.result-mascot{animation:mascotIn .5s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes mascotIn{0%{transform:scale(.8) translateY(8px);opacity:0}70%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+.pad-box.pad-live{box-shadow:0 0 0 3px rgba(47,107,87,.16)}
+.stamp.on .dot{animation:tickPop .5s cubic-bezier(.2,.9,.3,1.5)}
+.reading.speaking .eum,.reading.speaking .hun{animation:speakPulse .9s ease 2}
+@keyframes speakPulse{0%,100%{transform:none;color:inherit}50%{transform:scale(1.07);color:var(--jade-d)}}
