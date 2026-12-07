@@ -218,6 +218,8 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid 
 .stage{position:relative;background:linear-gradient(165deg,#E9F7FF 0%,#F3FDF9 62%,#FFFAEE 100%);overflow:hidden}
 .stage svg.scene{display:block;width:100%;height:auto}
 .stage svg.scene text{font-family:inherit;letter-spacing:-.02em}
+.stage img.scene-photo{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.stage svg.scene-fallback{display:none}
 .panel-top{position:absolute;top:10px;left:12px;right:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:2}
 .panel-no{font-size:.68rem;font-weight:900;color:var(--blue-d);background:rgba(255,255,255,.82);
   border:1px solid #D6E8F4;border-radius:999px;padding:2px 9px;backdrop-filter:blur(6px)}

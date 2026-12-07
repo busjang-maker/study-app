@@ -18,7 +18,7 @@
     g.units.forEach(function (u) { u.grade = g.id; UNIT_BY[u.id] = u; });
   });
 
-  var APP_VERSION = '1.1.0';
+  var APP_VERSION = '1.3.0';
   var KEY = 'science_explorer_v1';
   var STEPS = ['실험', '이론', '퀴즈'];
 
@@ -326,10 +326,20 @@
       '</div></nav>';
   }
   function sceneSvg(unit, v, lab) {
-    var art = window.SCI_ART && window.SCI_ART[unit.panels[v].art];
-    if (!art) return '<div style="height:190px"></div>';
-    return '<svg class="scene" viewBox="0 0 320 190" role="img" aria-label="' + esc(lab || unit.title + ' 실험 장면') + '">' +
-      art(unit.panels[v].v) + '</svg>';
+    var p = unit.panels[v];
+    var art = window.SCI_ART && window.SCI_ART[p.art];
+    var label = esc(lab || unit.title + ' 실험 장면');
+    var svg = art ? '<svg class="scene' + (p.img ? ' scene-fallback' : '') + '" viewBox="0 0 320 190" role="img" aria-label="' + label + '">' +
+      art(p.v) + '</svg>' : '';
+    /* 그림 일러스트 단원: 4컷 실험 만화를 480×320 WebP로 보여 주고,
+       이미지가 없거나 로드되지 않으면 같은 장면의 SVG로 대신 보여 줍니다. */
+    if (p.img) {
+      return '<img class="scene scene-photo" src="assets/units/' + esc(p.img) + '.webp" width="480" height="320" alt="' + label +
+        '" loading="eager" decoding="async" draggable="false" ' +
+        'onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' + svg;
+    }
+    if (!svg) return '<div style="height:190px"></div>';
+    return svg;
   }
   /* 단원 대표 실험 일러스트 (assets/units/{id}.webp, 480×320) */
   function unitArtImg(u, cls, eager, alt) {
