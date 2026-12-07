@@ -109,6 +109,46 @@
   }
   .coin:nth-child(2){width:21px;height:21px;font-size:9px;margin-top:7px;}
 
+  /* ---------- rank / achievements ---------- */
+  .rank{
+    border-radius:20px; padding:12px 14px 11px;
+    background:linear-gradient(180deg,#FFFFFF 0%,#FFFCF5 100%);
+    border:1.5px solid #F0DFC4;
+    box-shadow:0 4px 0 rgba(196,164,120,.14), 0 8px 16px rgba(140,100,50,.06);
+    display:flex; flex-direction:column; gap:7px;
+  }
+  .rank-top{display:flex; align-items:center; gap:10px;}
+  .rank-badge{
+    width:38px; height:38px; border-radius:13px; flex:0 0 auto;
+    background:linear-gradient(160deg,#FFF0CC,#FFDFA0); border:1.5px solid #F0CE86;
+    display:grid; place-items:center; font-size:19px;
+    box-shadow:inset 0 1px 0 #fff;
+  }
+  .rank-badge.lv2{background:linear-gradient(160deg,#DDF3E6,#B6E7CB); border-color:#96D7B0;}
+  .rank-badge.lv3{background:linear-gradient(160deg,#DCE9FF,#B9D2FA); border-color:#9BBCEF;}
+  .rank-badge.lv4{background:linear-gradient(160deg,#FFE7B0,#F5C24E); border-color:#E0A829;}
+  .rank-name{min-width:0; flex:1 1 auto; display:flex; flex-direction:column; gap:0;}
+  .rank-name .rk{font-size:8.5px; font-weight:900; letter-spacing:.1em; color:#B6A78F;}
+  .rank-name b{font-size:15px; font-weight:900; letter-spacing:-.03em; line-height:1.25;}
+  .rank-name em{font-style:normal; font-size:9.5px; font-weight:700; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .rank-count{flex:0 0 auto; text-align:right;}
+  .rank-count b{font-size:15px; font-weight:900; color:var(--orange-d); font-variant-numeric:tabular-nums;}
+  .rank-count span{font-size:8.5px; font-weight:800; color:#B6A78F;}
+  .rank-bar{height:7px; border-radius:999px; background:#F2E6D3; overflow:hidden;}
+  .rank-bar i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#FFB45C,#F0871E); transition:width .5s ease;}
+  .rank-next{font-size:9.5px; font-weight:800; color:#A08A69; letter-spacing:-.01em;}
+  .rank-next b{color:#C4741B;}
+  .achvRow{display:grid; grid-template-columns:1fr 1fr; gap:5px 10px; margin-top:1px;}
+  .ach{display:flex; flex-direction:column; gap:2px; min-width:0;}
+  .ach .an{display:flex; align-items:center; gap:4px; font-size:9px; font-weight:800; color:#6E7787; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .ach .an .av{margin-left:auto; font-size:8px; font-weight:800; color:#B6A78F; font-variant-numeric:tabular-nums;}
+  .ach.done .an .av{color:#10824F;}
+  .ach .an s{text-decoration:none; color:#1CAF70; font-size:8px;}
+  .ach .ap{height:4px; border-radius:999px; background:#F0E6D6; overflow:hidden;}
+  .ach .ap i{display:block; height:100%; border-radius:999px; background:#F0A94B;}
+  .ach.done .ap i{background:#31B37C;}
+  .ach.done .an{color:#10824F;}
+
   /* ---------- section ---------- */
   .sec{display:flex; align-items:baseline; justify-content:space-between; padding:2px 3px 0;}
   .sec b{font-size:13px; font-weight:900; letter-spacing:-.02em;}
@@ -191,6 +231,19 @@
   .grow b{color:var(--ink); font-weight:900;}
   .grow em{font-style:normal; margin-left:auto; font-size:9.5px; color:#A8967C; text-align:right;}
 
+  /* ---------- share ---------- */
+  .shareBtn{
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    width:100%; padding:11px 14px;
+    border:1.5px solid #FFD2B5; border-radius:16px;
+    background:linear-gradient(180deg,#FFF6EA,#FFEDDC);
+    color:#C96313; font-family:inherit; font-size:12.5px; font-weight:900; letter-spacing:-.02em;
+    box-shadow:0 3px 0 #F3D3B4; cursor:pointer; -webkit-tap-highlight-color:transparent;
+    transition:transform .08s ease, box-shadow .08s ease;
+  }
+  .shareBtn:active{transform:translateY(3px); box-shadow:0 0 0 #F3D3B4;}
+  .shareBtn svg{width:16px; height:16px; display:block;}
+
   /* ---------- footer ---------- */
   .foot{
     margin-top:auto; padding:2px 4px 0;
@@ -202,6 +255,22 @@
     .mbody .t{font-size:15px;}
     .mbody .d{font-size:10px;}
     .best .v{font-size:11.5px;}
+  }
+  @media (max-height:880px){
+    #app{gap:8px;}
+    .today{padding:15px 18px 13px;}
+    .rank{padding:10px 12px 9px; gap:5px;}
+    .rank-name em{display:none;}
+    .achvRow{grid-template-columns:repeat(4,1fr); gap:4px 7px;}
+    .ach .an{font-size:8.5px;}
+    .guide{padding:10px 14px 9px;}
+  }
+  @media (max-height:790px){
+    .guide{display:none;}
+    .rank{padding:10px 12px 9px; gap:5px;}
+    .rank-name em{display:none;}
+    .achvRow{grid-template-columns:repeat(4,1fr); gap:4px 7px;}
+    .ach .an{font-size:8.5px;}
   }
   @media (max-height:720px){
     #app{gap:10px; padding-top:calc(8px + env(safe-area-inset-top));}
@@ -243,11 +312,26 @@
     <div class="today-amt"><b id="todayVal">0</b><span class="won">원</span></div>
     <div class="today-foot">
       <span id="todayDate">오늘</span>
-      <span>오늘 <b id="todayPlays">0</b>판 완료</span>
+      <span>누적 <b id="careerVal">0</b>원 · 오늘 <b id="todayPlays">0</b>판</span>
     </div>
     <div class="coins" aria-hidden="true">
       <div class="coin">₩</div><div class="coin">₩</div><div class="coin">₩</div>
     </div>
+  </section>
+
+  <section class="rank" id="rankCard" aria-label="내 칭호와 업적">
+    <div class="rank-top">
+      <div class="rank-badge" id="titleBadge">🌱</div>
+      <div class="rank-name">
+        <span class="rk">내 칭호</span>
+        <b id="titleName">신입 기사</b>
+        <em id="titleLine">오늘 첫 배송을 기다리는 중</em>
+      </div>
+      <div class="rank-count"><b id="achvCount">0</b><span>/<span id="achvTotal">8</span> 업적</span></div>
+    </div>
+    <div class="rank-bar"><i id="titleBar"></i></div>
+    <div class="rank-next" id="titleNext">첫 배송을 마치면 칭호가 올라가요</div>
+    <div class="achvRow" id="achvRow"></div>
   </section>
 
   <div class="sec"><b>모드 선택</b><span>탭 한 번으로 바로 시작</span></div>
@@ -338,6 +422,14 @@
     <div class="grow"><i>3</i><b>로비 복귀</b><em>오늘 누적 일당에 합산</em></div>
   </section>
 
+  <button id="shareBtn" class="shareBtn" type="button" aria-label="친구에게 K-택배 알려주기">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/>
+      <path d="M12 15V4"/><path d="M8 8l4-4 4 4"/>
+    </svg>
+    <span>친구에게 K-택배 알려주기</span>
+  </button>
+
   <footer class="foot">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l7 3v5.5c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>
     <span>기록은 이 기기에만 저장돼요 · 자정이 지나면 오늘 일당은 새로 시작해요</span>
@@ -346,6 +438,7 @@
 
 <script src="kdelivery-store.js"></script>
 <script src="ait-bridge.js"></script>
+<script src="ait-integration.js"></script>
 <script>
 (function(){
   'use strict';
@@ -381,12 +474,49 @@
     lastTotal = total;
     document.getElementById('todayPlays').textContent = s.plays;
     document.getElementById('todayDate').textContent = dateLabel();
+    document.getElementById('careerVal').textContent = fmt(s.career);
+    renderProgress();
     ['sort','rush','oneday'].forEach(function(m){
       var node = document.querySelector('[data-best="' + m + '"]');
       if(!node) return;
       if(s[m] > 0){ node.textContent = fmt(s[m]) + '원'; node.classList.remove('none'); }
       else { node.textContent = '기록 없음'; node.classList.add('none'); }
     });
+  }
+
+  var TITLE_ICON = ['🌱','🛵','🚚','👑'];
+  function renderProgress(){
+    var p = null;
+    try { p = K.progress ? K.progress() : null; } catch(e) { p = null; }
+    if(!p) return;
+    var t = p.title;
+    var badge = document.getElementById('titleBadge');
+    badge.className = 'rank-badge' + (t.idx > 0 ? ' lv' + (t.idx + 1) : '');
+    badge.textContent = TITLE_ICON[t.idx] || '🌱';
+    document.getElementById('titleName').textContent = t.name;
+    document.getElementById('titleLine').textContent = t.line;
+    document.getElementById('achvCount').textContent = p.achvDone;
+    document.getElementById('achvTotal').textContent = p.achvTotal;
+    var bar = document.getElementById('titleBar');
+    bar.style.width = (t.next ? t.next.pct : 100) + '%';
+    var nx = document.getElementById('titleNext');
+    if(t.next){
+      nx.innerHTML = '다음 <b>' + t.next.name + '</b>까지 <b>' + fmt(t.next.remain) + '원</b>' +
+        (t.next.conds.some(function(c){ return !c.done; }) ? ' · 조건 ' + t.next.conds.filter(function(c){ return c.done; }).length + '/' + t.next.conds.length + ' 충족' : '');
+    } else {
+      nx.innerHTML = '<b>최고 칭호 달성</b> · 전설의 택배왕';
+    }
+    // 가까운 업적 4개(미달성 우선, 진행률 높은 순)
+    var list = p.achv.slice().sort(function(a, b){
+      if(a.done !== b.done) return a.done ? 1 : -1;
+      return b.pct - a.pct;
+    }).slice(0, 4);
+    document.getElementById('achvRow').innerHTML = list.map(function(a){
+      var label = a.money ? fmt(a.cur) + '/' + fmt(a.goal) : a.cur + '/' + a.goal + (a.unit || '');
+      return '<div class="ach' + (a.done ? ' done' : '') + '" title="' + a.desc + '">' +
+        '<span class="an">' + (a.done ? '<s>✓</s>' : '') + a.name + '<span class="av">' + a.pct + '%</span></span>' +
+        '<span class="ap"><i style="width:' + a.pct + '%"></i></span></div>';
+    }).join('');
   }
 
   document.getElementById('modes').addEventListener('click', function(e){
@@ -408,13 +538,12 @@
     if(document.visibilityState === 'visible') render();
   });
 
-  render();
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    try { if(window.AIT) AIT.haptic('light'); } catch(e){}
+    try { if(window.AITI) AITI.share({}); } catch(e){}
+  });
 
-  // 검증용 읽기 전용 훅
-  window.__KDLobby = {
-    snapshot: function(){ return K.snapshot(); },
-    ready: true
-  };
+  render();
 
   try { if(window.AIT) AIT.ready({ screen:'lobby' }); } catch(e){}
 })();

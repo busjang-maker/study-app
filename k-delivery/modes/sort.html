@@ -102,6 +102,24 @@
   #stage.fever.rush{box-shadow:inset 0 0 0 5px rgba(226,96,63,.65), inset 0 0 54px rgba(255,170,60,.34);}
   #cv{position:relative; z-index:1; display:block; width:100%; height:100%; touch-action:none;}
 
+  /* ---------- event badge ---------- */
+  #eventBadge{
+    position:absolute; left:50%; top:2px; transform:translateX(-50%) translateY(-8px);
+    z-index:5; display:none; align-items:center; gap:5px;
+    padding:5px 11px 5px 10px; border-radius:999px;
+    font-size:10.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap;
+    color:#fff; background:linear-gradient(90deg,#3E7FD8,#5AA6E8);
+    box-shadow:0 5px 14px rgba(40,90,160,.28), inset 0 1px 0 rgba(255,255,255,.35);
+    pointer-events:none; max-width:calc(100% - 120px); overflow:hidden; text-overflow:ellipsis;
+    transition:opacity .3s, transform .3s;
+  }
+  #eventBadge.on{display:flex; animation:evIn .45s cubic-bezier(.2,1.3,.4,1) both;}
+  #eventBadge.vip{background:linear-gradient(90deg,#C98C00,#EDBE46); color:#3D2700;
+    box-shadow:0 5px 14px rgba(180,130,10,.3), inset 0 1px 0 rgba(255,255,255,.5);}
+  @keyframes evIn{0%{opacity:0; transform:translateX(-50%) translateY(-10px) scale(.9)}100%{opacity:1; transform:translateX(-50%) translateY(0) scale(1)}}
+  #eventBadge.vip{animation:evIn .45s cubic-bezier(.2,1.3,.4,1) both, vipShine 1.8s ease-in-out .5s infinite;}
+  @keyframes vipShine{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+
   /* ---------- chutes ---------- */
   #chutes{
     flex:0 0 auto; display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
@@ -194,6 +212,9 @@
     font-size:14px;
   }
   .btn.ghost:active{transform:translateY(3px); box-shadow:0 1px 0 #E2D9CB;}
+  .btn.share{background:#FFF3E6; color:#C96313; box-shadow:0 4px 0 #F3D3B4; margin-top:8px; min-height:46px; font-size:13.5px;}
+  .btn.share:active{transform:translateY(3px); box-shadow:0 0 0 #F3D3B4;}
+  .btn.share svg{width:16px; height:16px;}
   .best{margin-top:14px; font-size:11.5px; font-weight:800; color:#A08A69;}
 
   /* result */
@@ -222,6 +243,21 @@
   .stat .k{font-size:10.5px; font-weight:800; color:var(--ink2); letter-spacing:.02em;}
   .stat .v{font-size:17px; font-weight:900; margin-top:1px; letter-spacing:-.03em;}
   .stat .v small{font-size:10px; font-weight:800; color:var(--ink2); margin-left:1px;}
+  .evline{margin:7px 0 0; font-size:11px; font-weight:800; color:#3E7FD8; letter-spacing:-.01em;}
+  .evline.vip{color:#B07800;}
+
+  /* result progress */
+  .prog{margin:0 0 14px; padding:10px 12px 9px; border-radius:14px; background:#FAF7F2; border:1.5px solid #F1E9DD; text-align:left;}
+  .prog-head{display:flex; align-items:baseline; gap:6px;}
+  .prog-head span{font-size:9px; font-weight:900; letter-spacing:.1em; color:#B6A78F;}
+  .prog-head b{font-size:12.5px; font-weight:900; color:#C4741B; letter-spacing:-.02em;}
+  .prog-head em{margin-left:auto; font-style:normal; font-size:8.5px; font-weight:800; color:#A08A69;}
+  .prog-bar{height:6px; border-radius:999px; background:#EFE3D2; overflow:hidden; margin:6px 0 4px;}
+  .prog-bar i{display:block; height:100%; width:0%; border-radius:999px; background:linear-gradient(90deg,#FFB45C,#F0871E);}
+  .prog-next{font-size:9.5px; font-weight:800; color:#A08A69;}
+  .prog-next b{color:#C4741B;}
+  .prog-new{margin-top:4px; font-size:9.5px; font-weight:900; color:#10824F;}
+  .prog-new:empty{display:none;}
 </style>
 </head>
 <body>
@@ -252,6 +288,7 @@
 
   <section id="stage">
     <canvas id="cv"></canvas>
+    <div id="eventBadge" aria-live="polite"></div>
   </section>
 
   <nav id="chutes">
@@ -309,6 +346,7 @@
       </div>
       <div class="paycap">총 수입</div>
       <div class="pay" id="payVal">0<span class="u">원</span></div>
+      <div class="evline" id="eventLine"></div>
       <div class="record" id="recordLine"></div>
       <div class="stats">
         <div class="stat"><div class="k">처리한 상자</div><div class="v" id="stBoxes">0<small>개</small></div></div>
@@ -316,7 +354,19 @@
         <div class="stat"><div class="k">오분류</div><div class="v" id="stWrong">0<small>건</small></div></div>
         <div class="stat"><div class="k">만차 탑차</div><div class="v" id="stTrucks">0<small>대</small></div></div>
       </div>
+      <div class="prog">
+        <div class="prog-head"><span>칭호</span><b id="progTitle">신입 기사</b><em id="progAchv">업적 0/8</em></div>
+        <div class="prog-bar"><i id="progBar"></i></div>
+        <div class="prog-next" id="progNext">다음 칭호까지 0원</div>
+        <div class="prog-new" id="progNew"></div>
+      </div>
       <button id="retryBtn" class="btn primary">다시 하기</button>
+      <button id="shareBtn" class="btn share" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/>
+        </svg>
+        <span>친구에게 자랑하기</span>
+      </button>
       <button id="lobbyBtn" class="btn ghost">모드 선택으로</button>
     </div>
   </div>
@@ -324,6 +374,7 @@
 
 <script src="../kdelivery-store.js"></script>
 <script src="../ait-bridge.js"></script>
+<script src="../ait-integration.js"></script>
 <script>
 (function () {
   'use strict';
@@ -359,6 +410,14 @@
   };
   const FEVER_AT = 6;   // 이 콤보부터 피버
   const RUSH_AT = 40;   // 이 시각(경과 초)부터 러시
+
+  /* ---------- 랜덤 미니 이벤트 ---------- */
+  const EVENTS = {
+    rain: { k: 'rain', icon: '☔', name: '비 오는 날 배달 보너스', tag: '일당 1.2배', mult: 1.2 },
+    vip:  { k: 'vip',  icon: '⭐', name: 'VIP 신속 배송', tag: '골드 박스 +900원', mult: 1 }
+  };
+  const EVENT_KEYS = ['rain', 'vip'];
+  const VIP_BONUS = 900;
 
   const STORE = {
     cash: 'k_delivery_best_sort',
@@ -523,7 +582,19 @@
         tone(1047, 0.3, { type: 'sine', vol: 0.05, delay: 0.16 });
       },
       tick(hi) { tone(hi ? 1400 : 1050, 0.05, { type: 'square', vol: 0.05 }); },
-      rush() { tone(392, 0.16, { type: 'square', vol: 0.1, slide: 784 }); noise(0.25, { freq: 1600, vol: 0.06 }); }
+      rush() { tone(392, 0.16, { type: 'square', vol: 0.1, slide: 784 }); noise(0.25, { freq: 1600, vol: 0.06 }); },
+      // 콤보 구간 돌파 — 상승 아르페지오
+      comboUp(n) {
+        const base = 660 * Math.pow(1.04, Math.min(10, n));
+        [1, 1.25, 1.5, 2].forEach((r, i) => tone(base * r, 0.12, { type: 'triangle', vol: 0.1, delay: i * 0.055 }));
+      },
+      // VIP 골드 박스 — 반짝이는 종소리
+      vip() {
+        [1568, 2093, 2637, 3136].forEach((f, i) => tone(f, 0.18, { type: 'sine', vol: 0.09, delay: i * 0.06 }));
+        noise(0.24, { freq: 6200, q: 0.7, vol: 0.025, delay: 0.03 });
+      },
+      // 비 오는 날 — 잔잔한 빗소리 한 번
+      rain() { noise(0.5, { freq: 1500, q: 0.4, vol: 0.03 }); noise(0.4, { freq: 3200, q: 0.6, vol: 0.016, delay: 0.12 }); }
     };
   })();
 
@@ -563,7 +634,10 @@
     hintType: null,
     chutePress: null,
     glow: 0,
-    comboPop: 0
+    comboPop: 0,
+    bounce: 0,
+    event: null,
+    vipCount: 0
   };
 
   /* =========================================================
@@ -576,7 +650,8 @@
     const w = Math.max(240, r.width);
     const h = Math.max(300, r.height);
     const pad = Math.round(clamp(w * 0.031, 10, 16));
-    const headH = 24;
+    // 이벤트 배지가 상단에 떠도 짐칸 헤더를 가리지 않도록 머리 여백을 넓힌다.
+    const headH = state.event ? 46 : 24;
 
     const tw0 = w - pad * 2;
     const innerPad = Math.round(clamp(tw0 * 0.026, 7, 11));
@@ -712,6 +787,10 @@
     state.hintType = null;
     state.glow = 0;
     state.comboPop = 0;
+    state.bounce = 0;
+    state.vipCount = 0;
+    state.event = EVENTS[EVENT_KEYS[Math.floor(Math.random() * EVENT_KEYS.length)]] || null;
+    applyEventUi();
     fillNext();
     updateHud(true);
     stage.classList.remove('fever', 'rush');
@@ -721,6 +800,7 @@
 
   function startGame() {
     resetGame();
+    computeLayout();
     elStart.classList.add('hidden');
     elResult.classList.add('hidden');
     elToast.classList.remove('show');
@@ -741,11 +821,24 @@
     Object.keys(CHUTE).forEach(k => CHUTE[k].classList.remove('hint'));
   }
 
+  function applyEventUi() {
+    const el = document.getElementById('eventBadge');
+    const e = state.event;
+    if (!el) return;
+    stage.classList.remove('ev-rain', 'ev-vip');
+    if (!e) { el.className = ''; el.textContent = ''; return; }
+    el.className = 'on ' + e.k;
+    el.textContent = e.icon + ' ' + e.name + ' · ' + e.tag;
+    stage.classList.add('ev-' + e.k);
+  }
+
   function spawnBox() {
     fillNext();
     const t = state.next.shift();
     const pc = pace(state.elapsed);
-    state.box = { type: t, appear: 0, t: 1, dur: pc.dur, gap: pc.gap, wobble: Math.random() * 6 };
+    const vip = !!state.event && state.event.k === 'vip' && state.correct >= 4 && Math.random() < 0.17;
+    state.box = { type: t, appear: 0, t: 1, dur: pc.dur, gap: pc.gap, wobble: Math.random() * 6, vip: vip };
+    if (vip) Sfx.vip();
     if (state.correct < 3) showHint();
     else clearHint();
   }
@@ -818,9 +911,13 @@
     const wasFever = state.fever;
     state.fever = state.combo >= FEVER_AT;
     const mult = currentMult();
-    const gain = Math.round((CFG.base * mult) / 10) * 10;
+    const evMult = state.event && state.event.mult ? state.event.mult : 1;
+    let gain = Math.round((CFG.base * mult * evMult) / 10) * 10;
+    const vip = !!b.vip;
+    if (vip) { gain += VIP_BONUS; state.vipCount++; }
     addCash(gain);
     state.glow = 1;
+    state.bounce = 1;
 
     const boxPos = activeBoxRect();
     // 셀 예약
@@ -828,7 +925,7 @@
     if (idx < 0) { clearTruck(true); idx = freeCell(); }
     const cell = cellRect(idx);
     let placedRow = -1;
-    state.truck[idx] = { type: b.type, pending: true, pop: 0, flash: 0 };
+    state.truck[idx] = { type: b.type, pending: true, pop: 0, flash: 0, vip: vip };
     placedRow = Math.floor(idx / COLS);
 
     state.flyers.push({
@@ -838,7 +935,18 @@
 
     // 성공 이펙트
     burst(boxPos.cx, boxPos.cy, TYPE[b.type].color, 9, 150);
-    addFloat('+' + KR(gain), boxPos.cx + 34 + (Math.random() - 0.5) * 8, boxPos.cy - 24, '#1E8C5C', 19);
+    addFloat('+' + KR(gain), boxPos.cx + 34 + (Math.random() - 0.5) * 8, boxPos.cy - 24, vip ? '#B07800' : '#1E8C5C', vip ? 22 : 19);
+    if (vip) {
+      burst(boxPos.cx, boxPos.cy, '#FFE08A', 18, 240);
+      addFloat('VIP +' + KR(VIP_BONUS), boxPos.cx, boxPos.cy - 52, '#C98C00', 16);
+      state.flash = Math.max(state.flash, 0.75);
+      toast('⭐ VIP 골드 박스! +' + KR(VIP_BONUS) + '원', 'gold', 1200);
+    }
+    if (state.combo === 3 || state.combo === 5 || state.combo === 8 || state.combo === 12 || state.combo % 10 === 0) {
+      addFloat('COMBO ×' + state.combo + '!', L.w / 2, L.h * 0.42, '#E3A100', 22);
+      Sfx.comboUp(state.combo);
+      state.comboPop = 1;
+    }
     state.comboPop = 1;
     pulseChute(b.type, true);
     Sfx.correct(state.combo);
@@ -997,6 +1105,19 @@
     document.getElementById('stWrong').innerHTML = state.wrong + '<small>건</small>';
     document.getElementById('stTrucks').innerHTML = state.trucks + '<small>대</small>';
 
+    const evLine = document.getElementById('eventLine');
+    if (evLine) {
+      if (state.event && state.event.k === 'rain') {
+        evLine.className = 'evline';
+        evLine.textContent = '☔ 비 오는 날 배달 보너스 · 일당 1.2배 적용';
+      } else if (state.event && state.event.k === 'vip') {
+        evLine.className = 'evline vip';
+        evLine.textContent = '⭐ VIP 신속 배송 · 골드 박스 ' + state.vipCount + '개 +' + KR(state.vipCount * VIP_BONUS) + '원';
+      } else {
+        evLine.textContent = '';
+      }
+    }
+
     const rec = document.getElementById('recordLine');
     const prevCash = state.best.cash || 0;
     const prevCombo = state.best.combo || 0;
@@ -1015,7 +1136,10 @@
     if (state.bestCombo > prevCombo) state.best.combo = state.bestCombo;
     if (state.cash > state.best.cash) state.best.cash = state.cash;
     let run = null;
-    try { if (window.KDelivery) run = KDelivery.saveRun('sort', state.cash); } catch (e) {}
+    try {
+      if (window.KDelivery) run = KDelivery.saveRun('sort', state.cash, { combo: state.bestCombo, event: state.event ? state.event.k : '' });
+    } catch (e) {}
+    renderProgress(run);
     if (!run) writeNum(STORE.cash, state.best.cash);
     writeNum(STORE.combo, state.best.combo);
     if (run && run.best > state.best.cash) state.best.cash = run.best;
@@ -1026,8 +1150,29 @@
         AIT.haptic(run && run.isNew ? 'heavy' : 'medium');
       }
     } catch (e) {}
+    try { if (window.AITI) AITI.result('sort', { score: state.cash, best: state.best.cash, isNew: run && run.isNew }); } catch (e) {}
 
     elResult.classList.remove('hidden');
+  }
+
+  function renderProgress(run) {
+    if (!run || !run.progress) return;
+    const p = run.progress;
+    const t = p.title;
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('progTitle', t.name);
+    set('progAchv', '업적 ' + p.achvDone + '/' + p.achvTotal);
+    const bar = document.getElementById('progBar');
+    if (bar) bar.style.width = (t.next ? t.next.pct : 100) + '%';
+    const nx = document.getElementById('progNext');
+    if (nx) {
+      if (t.next) nx.innerHTML = '다음 <b>' + t.next.name + '</b>까지 <b>' + KR(t.next.remain) + '원</b>';
+      else nx.innerHTML = '<b>최고 칭호 달성</b> · 전설의 택배왕';
+    }
+    const nw = document.getElementById('progNew');
+    if (nw) nw.textContent = (run.newAchv && run.newAchv.length)
+      ? '✓ 새 업적 ' + run.newAchv.map(a => a.name).join(' · ')
+      : '';
   }
 
   /* =========================================================
@@ -1062,6 +1207,8 @@
   chuteEls.forEach(el => {
     el.addEventListener('pointerdown', (e) => {
       e.preventDefault();
+      el.classList.add('press');
+      setTimeout(() => el.classList.remove('press'), 110);
       sortByType(el.dataset.type);
     }, { passive: false });
     el.addEventListener('click', (e) => { e.preventDefault(); });
@@ -1243,6 +1390,7 @@
     if (state.flash > 0) state.flash = Math.max(0, state.flash - dt * 2.4);
     if (state.glow > 0) state.glow = Math.max(0, state.glow - dt * 1.8);
     if (state.comboPop > 0) state.comboPop = Math.max(0, state.comboPop - dt * 4);
+    if (state.bounce > 0) state.bounce = Math.max(0, state.bounce - dt * 4.5);
   }
 
   /* =========================================================
@@ -1432,6 +1580,8 @@
 
   function drawTruck() {
     const T = L.truck, G = T.grid;
+    ctx.save();
+    if (state.bounce > 0) ctx.translate(0, -state.bounce * 3.2);
 
     // 바닥 그림자
     ctx.save();
@@ -1448,10 +1598,11 @@
     ctx.font = '900 11px ' + FONT;
     ctx.fillStyle = '#8A7355';
     ctx.textAlign = 'left';
-    ctx.fillText('탑차 짐칸', L.pad + 2, 11);
+    const headY = L.headH - 13;
+    ctx.fillText('탑차 짐칸', L.pad + 2, headY);
     ctx.fillStyle = filled >= CELLS * 0.7 ? '#C4741B' : '#A08A69';
     ctx.font = '900 11px ' + FONT;
-    ctx.fillText(filled + ' / ' + CELLS, L.pad + 52, 11);
+    ctx.fillText(filled + ' / ' + CELLS, L.pad + 52, headY);
 
     // 콤보 배지 (오른쪽)
     if (state.combo >= 2 && state.phase === 'play') {
@@ -1461,7 +1612,7 @@
       ctx.font = '900 11px ' + FONT;
       const tw = ctx.measureText(txt).width + 20;
       const pop = state.comboPop || 0;
-      const bx = L.w - L.pad - tw, by = 1 - pop * 2, bh = 20 + pop * 2;
+      const bx = L.w - L.pad - tw, by = L.headH - 23 - pop * 2, bh = 20 + pop * 2;
       const fever = state.fever;
       ctx.save();
       if (pop > 0) {
@@ -1588,6 +1739,10 @@
       }
       ctx.restore();
       drawIcon(t.icon, 0, -chh * 0.07, Math.min(cw, chh) * 0.42, 'rgba(255,255,255,.95)');
+      if (c.vip) {
+        ctx.strokeStyle = '#FFD45E'; ctx.lineWidth = 2;
+        rr(-cw / 2 + 1, -chh / 2 + 1, cw - 2, chh - 2, Math.min(9, cw * 0.18)); ctx.stroke();
+      }
       if (c.pending) {
         ctx.strokeStyle = 'rgba(255,255,255,.9)';
         ctx.setLineDash([3, 3]); ctx.lineWidth = 1.5;
@@ -1642,6 +1797,7 @@
       ctx.fillStyle = 'rgba(255,255,255,' + (state.flash * 0.5) + ')';
       ctx.fill();
     }
+    ctx.restore();
   }
 
   function drawBelt() {
@@ -1762,6 +1918,32 @@
     }
 
     drawBoxAt(cx, cy, B.boxSize, state.box.type, 1, state.drag ? Math.sin(performance.now() / 220) * 0.05 : 0, 1);
+    if (state.box.vip) drawVipMark(cx, cy, B.boxSize);
+  }
+
+  function drawVipMark(cx, cy, size) {
+    const t = performance.now() / 1000;
+    ctx.save();
+    const p = 0.5 + 0.5 * Math.sin(t * 6);
+    ctx.strokeStyle = 'rgba(255,212,94,' + (0.55 + 0.3 * p).toFixed(2) + ')';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath(); ctx.arc(cx, cy, size * 0.62 + p * 2, 0, Math.PI * 2); ctx.stroke();
+    // 왕관
+    const cy0 = cy - size * 0.62 - 8 - p * 2;
+    ctx.fillStyle = '#FFD45E';
+    ctx.beginPath();
+    ctx.moveTo(cx - 11, cy0 + 7); ctx.lineTo(cx - 11, cy0 - 2); ctx.lineTo(cx - 5, cy0 + 3);
+    ctx.lineTo(cx, cy0 - 5); ctx.lineTo(cx + 5, cy0 + 3); ctx.lineTo(cx + 11, cy0 - 2);
+    ctx.lineTo(cx + 11, cy0 + 7); ctx.closePath(); ctx.fill();
+    ctx.fillStyle = '#FFF7D6';
+    rr(cx - 11, cy0 + 6, 22, 3, 1.5); ctx.fill();
+    ctx.font = '900 10px ' + FONT;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(255,255,255,.92)';
+    ctx.strokeText('VIP', cx, cy0 - 16);
+    ctx.fillStyle = '#C98C00';
+    ctx.fillText('VIP', cx, cy0 - 16);
+    ctx.restore();
   }
 
   function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
@@ -1817,6 +1999,44 @@
     });
   }
 
+  function drawWeather() {
+    const e = state.event;
+    if (!e || !L) return;
+    const now = performance.now() / 1000;
+    if (e.k === 'rain') {
+      ctx.save();
+      ctx.fillStyle = 'rgba(48,96,176,.07)';
+      ctx.fillRect(0, 0, L.w, L.h);
+      ctx.strokeStyle = 'rgba(150,200,255,.5)';
+      ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+      for (let i = 0; i < 26; i++) {
+        const seed = i * 37.7;
+        const x = ((seed * 13 + now * 95) % (L.w + 70)) - 35;
+        const y = ((seed * 29 + now * 430) % (L.h + 50)) - 25;
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 6, y + 15); ctx.stroke();
+      }
+      ctx.restore();
+    } else if (e.k === 'vip') {
+      ctx.save();
+      for (let i = 0; i < 3; i++) {
+        const x = L.w * (0.22 + 0.28 * i) + Math.sin(now * 0.9 + i) * 18;
+        const y = L.h * 0.14 + ((now * 42 + i * 120) % (L.h * 0.6));
+        const a = 0.22 + 0.22 * Math.sin(now * 4 + i * 2);
+        if (a <= 0) continue;
+        ctx.globalAlpha = a;
+        ctx.fillStyle = '#FFE08A';
+        ctx.beginPath();
+        for (let k = 0; k < 4; k++) {
+          const ang = k * Math.PI / 2;
+          const r = (k % 2) ? 2.2 : 7.5;
+          ctx.lineTo(x + Math.cos(ang) * r, y + Math.sin(ang) * r);
+        }
+        ctx.closePath(); ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
   function drawVignette() {
     if (state.redFlash > 0) {
       ctx.save();
@@ -1851,6 +2071,7 @@
     drawParticles();
     drawFloats();
     ctx.restore();
+    drawWeather();
     drawVignette();
   }
 
@@ -1914,6 +2135,10 @@
   }
   document.getElementById('startBtn').addEventListener('click', startGame);
   document.getElementById('retryBtn').addEventListener('click', startGame);
+  document.getElementById('shareBtn').addEventListener('click', () => {
+    try { if (window.AIT) AIT.haptic('light'); } catch (e) {}
+    try { if (window.AITI) AITI.share({ mode: 'sort', score: state.cash, best: state.best.cash }); } catch (e) {}
+  });
   document.getElementById('homeBtn').addEventListener('click', goLobby);
   document.getElementById('lobbyBtn').addEventListener('click', goLobby);
   document.getElementById('lobbyStartBtn').addEventListener('click', goLobby);
@@ -1940,15 +2165,6 @@
   window.addEventListener('orientationchange', () => setTimeout(resize, 120));
   requestAnimationFrame(loop);
   try { if (window.AIT) AIT.ready({ screen: 'mode', mode: 'sort' }); } catch (e) {}
-
-  // 테스트 훅
-  window.__KD = {
-    state: state,
-    sort: sortByType,
-    start: startGame,
-    end: endGame,
-    layout: () => L
-  };
 })();
 </script>
 </body>

@@ -55,6 +55,9 @@ body{
   cursor:pointer;box-shadow:0 3px 0 #e4d5be;
 }
 .ghost2:active{transform:translateY(2px);box-shadow:0 1px 0 #e4d5be;}
+.ghost2.share{background:#fff3e6;border-color:#f3d3b4;color:#c96313;box-shadow:0 3px 0 #f3d3b4;display:flex;align-items:center;justify-content:center;gap:6px;}
+.ghost2.share:active{box-shadow:0 0 0 #f3d3b4;}
+.ghost2.share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
 #soundBtn{
   flex:0 0 48px;height:48px;border-radius:14px;border:1px solid #ecd6b2;background:linear-gradient(180deg,#fffdf7,#ffeccb);
   display:flex;align-items:center;justify-content:center;color:#7b6647;box-shadow:0 2px 0 #eddcbf;
@@ -87,6 +90,15 @@ body{
 .chip b{color:#2f8f62;font-weight:900;}
 #goalChip{left:8px;top:8px;}
 #floorChip{right:8px;top:8px;color:#8a6b37;background:rgba(255,246,214,.95);border-color:#f0d994;}
+#eventChip{
+  left:50%;top:36px;transform:translateX(-50%);display:none;color:#fff;z-index:3;
+  background:linear-gradient(90deg,#3E7FD8,#5AA6E8);border-color:transparent;
+  box-shadow:0 4px 12px rgba(40,90,160,.28);font-weight:900;font-size:9.5px;
+  max-width:calc(100% - 130px);padding:4px 10px;
+}
+#eventChip.on{display:flex;animation:evPop .42s cubic-bezier(.2,1.3,.4,1) both;}
+#eventChip.elev{background:linear-gradient(90deg,#B4761A,#E0A93A);box-shadow:0 4px 12px rgba(150,100,10,.28);}
+@keyframes evPop{0%{opacity:0;transform:translateX(-50%) translateY(-8px) scale(.92)}100%{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
 #hintChip{
   left:50%;bottom:8px;transform:translateX(-50%);opacity:0;transition:opacity .22s;
   color:#4b3f31;max-width:calc(100% - 20px);font-size:10.5px;
@@ -235,6 +247,18 @@ h1 em{font-style:normal;color:#1e9a5f;}
 .rows .total span{color:#33443b;font-size:12px;font-weight:900;}
 .rows .total b{font-size:20px;color:#1e9a5f;}
 #resPenaltyRow b{color:#d05a48;}
+#resEventRow b{color:#2E6BE6;}
+.rprog{margin:0 0 11px;padding:9px 11px 8px;border-radius:12px;background:#F7F4EE;border:1px solid #EFE5D6;text-align:left;}
+.rprog .rh{display:flex;align-items:baseline;gap:6px;}
+.rprog .rh span{font-size:8.5px;font-weight:900;letter-spacing:.1em;color:#a89277;}
+.rprog .rh b{font-size:12px;font-weight:900;color:#96600a;}
+.rprog .rh em{margin-left:auto;font-style:normal;font-size:8px;font-weight:800;color:#a89277;}
+.rprog .rb{height:6px;border-radius:999px;background:#eadfc9;overflow:hidden;margin:5px 0 4px;}
+.rprog .rb i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#FFC861,#E0972A);}
+.rprog .rn{font-size:9px;font-weight:800;color:#a89277;}
+.rprog .rn b{color:#96600a;}
+.rprog .rnew{margin-top:3px;font-size:9px;font-weight:900;color:#1e8a58;}
+.rprog .rnew:empty{display:none;}
 @media (max-height:700px){
   .card{padding:14px 15px 13px;}
   h1{font-size:26px;}
@@ -271,6 +295,7 @@ h1 em{font-style:normal;color:#1e9a5f;}
     <canvas id="stage" aria-label="아파트 배송 게임 화면"></canvas>
     <div id="goalChip" class="chip">다음 <b>2F 201</b></div>
     <div id="floorChip" class="chip">현재 1F</div>
+    <div id="eventChip" class="chip"></div>
     <div id="toast" role="status" aria-live="polite"></div>
     <div id="hintChip" class="chip"></div>
     <div id="flash"></div>
@@ -344,6 +369,7 @@ h1 em{font-style:normal;color:#1e9a5f;}
       <div><span>반품 거절</span><b id="resRefund">0원</b></div>
       <div id="resPenaltyRow"><span>반품 피해</span><b id="resPenalty">0원</b></div>
       <div><span>러쉬 보너스</span><b id="resRush">+0원</b></div>
+      <div id="resEventRow"><span>이벤트 보너스</span><b id="resEvent">+0원</b></div>
       <div><span>시간 보너스</span><b id="resTime">0원</b></div>
       <div><span>전 세대 보너스</span><b id="resAll">0원</b></div>
       <div class="total"><span>총 수입</span><b id="resTotal">0원</b></div>
@@ -351,13 +377,24 @@ h1 em{font-style:normal;color:#1e9a5f;}
       <div><span>완료 사진</span><b id="resPhotos">0장</b></div>
       <div><span>내 최고 일당</span><b id="resBest">0원</b></div>
     </div>
+    <div class="rprog">
+      <div class="rh"><span>칭호</span><b id="progTitle">신입 기사</b><em id="progAchv">업적 0/8</em></div>
+      <div class="rb"><i id="progBar"></i></div>
+      <div class="rn" id="progNext">다음 칭호까지 0원</div>
+      <div class="rnew" id="progNew"></div>
+    </div>
     <button id="retryBtn" class="cta">다시 하기</button>
+    <button id="shareBtn" class="ghost2 share" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 15V4"/><path d="M8 8l4-4 4 4"/></svg>
+      <span>친구에게 자랑하기</span>
+    </button>
     <button id="lobbyBtn" class="ghost2">모드 선택으로</button>
   </div>
 </section>
 
 <script src="../kdelivery-store.js"></script>
 <script src="../ait-bridge.js"></script>
+<script src="../ait-integration.js"></script>
 <script>
 (() => {
 'use strict';
@@ -368,6 +405,14 @@ const GAME_TIME = 90;
 const PLAYER_SPEED = 168;
 const DOOR_COLORS = ['#F3A28F','#95C8E7','#93D2B8','#F2C96B','#B9AEE6','#F0A8BE'];
 const FONT = '"Noto Sans KR","Noto Sans CJK KR",system-ui,-apple-system,sans-serif';
+
+/* 랜덤 미니 이벤트 */
+const EVENTS = {
+  elev: { k:'elev', icon:'🛠', name:'엘리베이터 점검 · 계단 보너스', tag:'배송 +25%' },
+  rain: { k:'rain', icon:'☔', name:'비 오는 날 배달 보너스', tag:'일당 1.2배' }
+};
+const EVENT_KEYS = ['elev','rain'];
+const EV_RATE = { elev: 0.25, rain: 0.2 };
 
 const $ = (id) => document.getElementById(id);
 const clamp = (v,a,b) => v<a?a:(v>b?b:v);
@@ -380,6 +425,7 @@ const wrap = $('stagewrap');
 
 let W = 390, H = 600, DPR = 1;
 const L = {};
+let lastResult = { score: 0, best: 0 };
 
 /* ================= audio ================= */
 const GameAudio = (() => {
@@ -503,7 +549,7 @@ const GameAudio = (() => {
 const S = {
   phase: 'start',
   time: GAME_TIME,
-  player: { floor:0, x:0, vx:0, face:1, inElevator:false, stamina:100, walk:0 },
+  player: { floor:0, x:0, vx:0, face:1, inElevator:false, stamina:100, walk:0, punch:0 },
   cart: { x:0, boxes:6, extra:0, wobble:0, wobbleAt:-9, wobbleCount:0, lastWobble:0, lastDir:0, lastDirAt:0 },
   elev: { y:0, door:1, mode:'open', openT:0, from:0, to:0, t:0, dur:0, pending:null },
   targets: [],
@@ -517,6 +563,8 @@ const S = {
   comboIncome: 0,
   refundIncome: 0,
   rushIncome: 0,
+  eventIncome: 0,
+  event: null,
   penalty: 0,
   delivered: 0,
   combo: 0,
@@ -673,7 +721,7 @@ function makeWater(){
 
 function newRound(){
   S.time = GAME_TIME;
-  S.player = { floor:0, x:(L.sx0||300)-94, vx:0, face:1, inElevator:false, stamina:100, walk:0, lastPressDir:0, lastPressAt:-9, recentSpeed:0 };
+  S.player = { floor:0, x:(L.sx0||300)-94, vx:0, face:1, inElevator:false, stamina:100, walk:0, punch:0, lastPressDir:0, lastPressAt:-9, recentSpeed:0 };
   S.cart = { x:(L.sx0||300)-110, boxes:6, extra:0, wobble:0, wobbleAt:-9, wobbleCount:0, lastWobble:0, lastDir:0, lastDirAt:0 };
   S.elev = { y:0, door:1, mode:'open', openT:0, from:0, to:0, t:0, dur:0, pending:null };
   S.targets = makeTargets();
@@ -687,6 +735,9 @@ function newRound(){
   S.comboIncome = 0;
   S.refundIncome = 0;
   S.rushIncome = 0;
+  S.eventIncome = 0;
+  S.event = EVENTS[EVENT_KEYS[Math.floor(Math.random()*EVENT_KEYS.length)]] || null;
+  applyEventUi();
   S.penalty = 0;
   S.delivered = 0;
   S.combo = 0;
@@ -710,10 +761,20 @@ function newRound(){
   updateChips();
 }
 
+function applyEventUi(){
+  const el = $('eventChip');
+  if(!el) return;
+  const e = S.event;
+  if(!e){ el.className = 'chip'; el.textContent = ''; return; }
+  el.className = 'chip on ' + e.k;
+  el.textContent = e.icon + ' ' + e.name + ' · ' + e.tag;
+  document.body.classList.toggle('ev-rain', e.k === 'rain');
+}
+
 /* ================= helpers ================= */
 function doorXOf(t){ return L.doorX[t.door]; }
 function surface(i){ return L.surface(i); }
-function currentIncome(){ return Math.max(0, S.baseIncome + S.comboIncome + S.refundIncome + S.rushIncome - S.penalty); }
+function currentIncome(){ return Math.max(0, S.baseIncome + S.comboIncome + S.refundIncome + S.rushIncome + S.eventIncome - S.penalty); }
 function targetNear(){
   const p = S.player;
   if(p.inElevator) return null;
@@ -1075,14 +1136,19 @@ function takePhoto(t){
   const rushBonus = S.rush ? Math.round(base * 0.2) : 0;
   if(rushBonus) S.rushIncome += rushBonus;
   amount += rushBonus;
+  const evRate = S.event ? (EV_RATE[S.event.k] || 0) : 0;
+  const evBonus = evRate ? Math.round(base * evRate / 100) * 100 : 0;
+  if(evBonus) S.eventIncome += evBonus;
+  amount += evBonus;
   S.baseIncome += base;
-  S.comboIncome += Math.max(0, amount - base - rushBonus);
+  S.comboIncome += Math.max(0, amount - base - rushBonus - evBonus);
   S.delivered++;
   S.photos++;
   t.state = 'done';
   t.doneAt = now;
 
   S.focus = { x:x-4, y:s-L.doorH-6, w:L.doorW+8, h:L.doorH+8, t:0 };
+  S.player.punch = 0.75;
   GameAudio.shutter();
   setTimeout(()=>GameAudio.stamp(), 120);
   flashScreen(t.absent);
@@ -1091,7 +1157,10 @@ function takePhoto(t){
   if(fever){
     floater('FEVER ×' + S.combo + '!', x, s - L.doorH - 38, '#c47a00');
     burst(x, s - L.doorH*0.45, 12, ['#FFD45E','#FF9E3D','#FFF2B8']);
+  } else if(S.combo >= 2){
+    floater('COMBO ×' + S.combo + '!', x, s - L.doorH - 38, '#C47A00');
   }
+  if(evBonus) floater((S.event.k==='rain'?'☔ ':'🛠 ') + '+' + fmt(evBonus) + '원', x, s - L.doorH - (fever?62:50), '#2E6BE6');
   if(S.rush) floater('러쉬 +' + fmt(rushBonus) + '원', x, s - L.doorH - 30, '#d0583f');
   if(S.combo >= 2) GameAudio.combo(S.combo);
   burst(x, s - L.doorH*0.5, fever ? 22 : 14, ['#FFD45E','#7FD7AA','#F4A28F','#9FD4F4','#FFE9AE']);
@@ -1195,7 +1264,7 @@ function startMove(floor){
   const d = Math.abs(floor - e.y);
   e.from = e.y;
   e.to = floor;
-  e.dur = Math.max(0.26, 0.3*d + 0.06);
+  e.dur = Math.max(0.26, 0.3*d + 0.06) * (S.event && S.event.k === 'elev' ? 1.3 : 1);
   e.t = 0;
   e.mode = 'moving';
   GameAudio.door();
@@ -1225,6 +1294,15 @@ function enterElevator(){
   GameAudio.softDing();
   toast('탑승 · ▲▼로 층을 골라요', 1300);
   updateAction(true);
+}
+function elevArriveFx(){
+  const e = S.elev;
+  const carH = Math.max(38, L.fh - 12);
+  const cx = (L.sx0 + L.sx1) / 2;
+  const cy = L.bottom - e.y * L.fh - carH / 2 - 3;
+  burst(cx, cy, 10, ['#FFE08A','#FFF3C4','#FFC94A']);
+  floater('딩동! ' + (Math.round(e.y) + 1) + 'F', cx, cy - carH / 2 - 12, '#B4761A');
+  S.shake = Math.max(S.shake, 2.2);
 }
 function exitElevator(){
   const e = S.elev;
@@ -1267,6 +1345,7 @@ function updateElevator(dt){
       e.mode = 'opening';
       e.openT = 0;
       GameAudio.dingDong();
+      elevArriveFx();
     }
   }
   if(S.player.inElevator){
@@ -1404,6 +1483,7 @@ function updatePlayer(dt){
     p.vx = 0;
   }
   p.recentSpeed = Math.max(Math.abs(p.vx), (p.recentSpeed || 0)*0.93);
+  if(p.punch > 0) p.punch = Math.max(0, p.punch - dt * 3.4);
   if(p.vx > 6) p.face = 1;
   else if(p.vx < -6) p.face = -1;
 
@@ -1545,12 +1625,29 @@ function draw(t){
   drawPins(t);
   drawFeverAura(t);
   drawElevatorHint(t);
+  drawRain(t);
   drawFocus();
   drawFloaters();
   drawParticles();
   if(S.player.stamina < 27) drawVignette(t);
   if(S.rush) drawRushVignette(t);
   drawGo();
+  ctx.restore();
+}
+
+function drawRain(t){
+  if(!S.event || S.event.k !== 'rain') return;
+  ctx.save();
+  ctx.fillStyle = 'rgba(44,86,150,.07)';
+  ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(150,200,255,.5)';
+  ctx.lineWidth = 1.1; ctx.lineCap = 'round';
+  const seed = Math.floor(t * 60);
+  for(let i=0;i<30;i++){
+    const sx = ((i * 61.7 + seed * 3.1) % (W + 60)) - 30;
+    const sy = ((i * 41.3 + seed * 7.7) % (H + 50)) - 25;
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx - 6, sy + 16); ctx.stroke();
+  }
   ctx.restore();
 }
 
@@ -2057,6 +2154,18 @@ function drawShaft(t){
   ctx.fillStyle = e.mode === 'moving' ? '#FFD45E' : 'rgba(255,212,94,.35)';
   circle(x0+10, y0+22, 1.6);
 
+  // 엘리베이터 점검 이벤트 — 상단 경고 테이프
+  if(S.event && S.event.k === 'elev'){
+    const tapeY = y0 + 25;
+    ctx.save();
+    for(let i=0;i<6;i++){
+      ctx.fillStyle = i%2 ? '#2E2A24' : '#F2C33B';
+      ctx.fillRect(x0 + 6 + i * (dispW/6), tapeY, dispW/6 + 0.5, 5);
+    }
+    ctx.restore();
+    txt('점검 중', x0 + 6 + dispW/2, tapeY + 12, { size:6.4, color:'#8a5b00', weight:900 });
+  }
+
   // car
   const carH = Math.max(38, L.fh - 12);
   const carW = x1-x0-10;
@@ -2169,6 +2278,7 @@ function drawPlayer(t){
   ctx.beginPath(); ctx.ellipse(0, 0.5, 11, 3.2, 0, 0, 7); ctx.fill();
 
   ctx.translate(0, -bob);
+  if(p.punch > 0){ ctx.scale(1 + p.punch * 0.07, 1 - p.punch * 0.09); }
   const f = p.face;
   // legs
   const sw = moving ? Math.sin(p.walk)*4.5 : 0;
@@ -2640,7 +2750,7 @@ function showResult(){
   const remain = Math.max(0, S.time);
   const timeBonus = Math.round(remain * 250);
   const allBonus = n === S.targets.length ? 3000 : 0;
-  const total = Math.max(0, S.baseIncome + S.comboIncome + S.refundIncome + S.rushIncome - S.penalty + timeBonus + allBonus);
+  const total = Math.max(0, S.baseIncome + S.comboIncome + S.refundIncome + S.rushIncome + S.eventIncome - S.penalty + timeBonus + allBonus);
   let grade = 'D', title = '다음엔 더 빨리!', msg = '엘리베이터 동선을 외우면 훨씬 빨라져요.';
   if(n === S.targets.length && total >= 48000){ grade='S'; title='완벽 배송!'; msg='6세대 전부, 사진까지 완벽했어요.'; }
   else if(n === S.targets.length){ grade='A'; title='전 세대 완료!'; msg='칼퇴 각! 다음엔 콤보를 노려봐요.'; }
@@ -2656,8 +2766,13 @@ function showResult(){
   // 최고 기록
   const prevBest = best.income;
   let run = null;
-  try { if(window.KDelivery) run = KDelivery.saveRun('rush', total); } catch(e){}
+  try {
+    if(window.KDelivery) run = KDelivery.saveRun('rush', total, {
+      combo: S.maxCombo, delivered: S.delivered, event: S.event ? S.event.k : ''
+    });
+  } catch(e){}
   const isRecord = run ? run.isNew : (total > prevBest && total > 0);
+  lastResult = { score: total, best: Math.max(prevBest, total) };
   saveBest({
     income: Math.max(prevBest, total),
     delivered: isRecord ? n : best.delivered,
@@ -2671,6 +2786,7 @@ function showResult(){
       AIT.haptic(isRecord ? 'heavy' : 'medium');
     }
   } catch(e) {}
+  try { if(window.AITI) AITI.result('rush', { score: total, best: best.income, isNew: isRecord }); } catch(e) {}
   const rb = $('recordBanner');
   rb.classList.remove('warm');
   if(isRecord){
@@ -2693,17 +2809,37 @@ function showResult(){
   $('resPenalty').textContent = S.penalty > 0 ? '-' + fmt(S.penalty) + '원' : '0원';
   $('resPenaltyRow').style.display = S.penalty > 0 ? 'flex' : 'none';
   $('resRush').textContent = '+' + fmt(S.rushIncome) + '원';
+  $('resEvent').textContent = '+' + fmt(S.eventIncome) + '원';
+  $('resEventRow').style.display = S.eventIncome > 0 ? 'flex' : 'none';
   $('resTime').textContent = '+' + fmt(timeBonus) + '원';
   $('resAll').textContent = '+' + fmt(allBonus) + '원';
   $('resTotal').textContent = fmt(total) + '원';
   $('resMaxCombo').textContent = '×' + Math.max(1, S.maxCombo);
   $('resPhotos').textContent = S.photos + '장';
   $('resBest').textContent = fmt(best.income || 0) + '원';
+  renderProgress(run);
 
   $('resultScreen').classList.remove('hidden');
   GameAudio.jingle(n === S.targets.length && total >= 30000);
   GameAudio.setRoll(0);
   setTimeout(()=>{ try{ GameAudio.coins(); }catch(e){} }, 240);
+}
+
+function renderProgress(run){
+  if(!run || !run.progress) return;
+  const p = run.progress, t = p.title;
+  const set = (id, v) => { const el = $(id); if(el) el.textContent = v; };
+  set('progTitle', t.name);
+  set('progAchv', '업적 ' + p.achvDone + '/' + p.achvTotal);
+  const bar = $('progBar');
+  if(bar) bar.style.width = (t.next ? t.next.pct : 100) + '%';
+  const nx = $('progNext');
+  if(nx){
+    if(t.next) nx.innerHTML = '다음 <b>' + t.next.name + '</b>까지 <b>' + fmt(t.next.remain) + '원</b>';
+    else nx.innerHTML = '<b>최고 칭호 달성</b> · 전설의 택배왕';
+  }
+  const nw = $('progNew');
+  if(nw) nw.textContent = (run.newAchv && run.newAchv.length) ? '✓ 새 업적 ' + run.newAchv.map(a => a.name).join(' · ') : '';
 }
 
 /* ================= controls: start / retry / sound ================= */
@@ -2722,6 +2858,10 @@ function goLobby(){
   location.href = '../index.html';
 }
 $('startBtn').addEventListener('click', startGame);
+$('shareBtn').addEventListener('click', () => {
+  try { if(window.AIT) AIT.haptic('light'); } catch(e) {}
+  try { if(window.AITI) AITI.share({ mode:'rush', score: lastResult.score, best: lastResult.best }); } catch(e) {}
+});
 $('retryBtn').addEventListener('click', () => {
   $('resultScreen').classList.add('hidden');
   newRound();
@@ -2801,63 +2941,6 @@ try{
   if(window.AIT) AIT.ready({ screen:'mode', mode:'rush' });
 }catch(e){}
 
-/* test/diagnostic hook (read-only snapshot) */
-window.__game = {
-  /* 검증용: 남은 시간을 줄여 정산 화면까지 도달 */
-  endIn(sec){ if(S.phase === 'playing'){ S.time = Math.max(0.02, sec == null ? 0.2 : sec); } },
-  snapshot(){
-    const nx = S.targets.find(x => x.state !== 'done');
-    return {
-      phase: S.phase,
-      time: +S.time.toFixed(2),
-      delivered: S.delivered,
-      income: currentIncome(),
-      photos: S.photos,
-      combo: S.combo,
-      maxCombo: S.maxCombo,
-      rush: S.rush,
-      baseIncome: S.baseIncome,
-      comboIncome: S.comboIncome,
-      refundIncome: S.refundIncome,
-      rushIncome: S.rushIncome,
-      penalty: S.penalty,
-      player: {
-        floor: S.player.floor,
-        x: +S.player.x.toFixed(1),
-        inElevator: S.player.inElevator,
-        stamina: +S.player.stamina.toFixed(1),
-        vx: +S.player.vx.toFixed(1),
-        lastPressDir: S.player.lastPressDir,
-        pressAge: +(performance.now()/1000 - S.player.lastPressAt).toFixed(2)
-      },
-      elevator: {
-        y: +S.elev.y.toFixed(2),
-        mode: S.elev.mode,
-        door: +S.elev.door.toFixed(2)
-      },
-      cart: { boxes: S.cart.boxes, extra: S.cart.extra, wobbleCount: S.cart.wobbleCount, recentSpeed: +(S.player.recentSpeed||0).toFixed(1) },
-      spills: S.spills.map(sp => ({ floor: sp.floor, x: +sp.x.toFixed(1) })),
-      water: S.water.map(w => ({ floor: w.floor, x: +(L.cx0 + L.cw*w.fx).toFixed(1), taken: w.taken })),
-      villain: {
-        active: S.villain.active,
-        done: S.villain.done,
-        floor: S.villain.floor,
-        x: +S.villain.x.toFixed(1),
-        patience: +S.villain.patience.toFixed(1)
-      },
-      targets: S.targets.map(x => ({
-        floor: x.floor, door: x.door, x: +L.doorX[x.door].toFixed(1),
-        state: x.state, absent: x.absent, villain: x.villain
-      })),
-      next: nx ? { floor: nx.floor, x: +L.doorX[nx.door].toFixed(1), state: nx.state } : null,
-      layout: {
-        cx0: +L.cx0.toFixed(1), cw: +L.cw.toFixed(1),
-        sx0: +L.sx0.toFixed(1), zone: +L.zoneX.toFixed(1),
-        binX: +L.binX.toFixed(1), floorH: +L.fh.toFixed(1)
-      }
-    };
-  }
-};
 })();
 </script>
 </body>
