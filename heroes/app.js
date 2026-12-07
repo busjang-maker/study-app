@@ -1,5 +1,5 @@
 /* ============================================================
-   위인탐험대 — 앱 로직 (한국·세계 44명)
+   위인탐험대 — 앱 로직 (한국·세계 55명)
    외부 라이브러리·외부 이미지·오디오 0개(초상은 앱 내 WebP). 기록은 기기 localStorage.
    흐름: 홈(통합 검색) → 인물(일대기·업적·본받을 점) → 4컷 에피소드 → 퀴즈 3문제
         → 완료(한 줄 소감·부모님 별점 리뷰) → 도장판/상장
@@ -25,13 +25,13 @@
     return n + (c.heroes || []).reduce(function (m, h) { return m + ((h.quiz || []).length); }, 0);
   }, 0);
 
-  var APP_VERSION = '1.4.0';
+  var APP_VERSION = '1.6.0';
   var KEY = 'heroes_explorer_v1';
   var STEPS = ['인물', '에피소드', '퀴즈'];
-  var NOTE_KEY = 'hero_note_';
-  var REVIEW_DONE_KEY = 'hero_review_done';
-  var REVIEW_SNOOZE_KEY = 'hero_review_snooze';
-  var REVIEW_DATA_KEY = 'hero_review_data';
+  var NOTE_KEY = 'heroes_note_';
+  var REVIEW_DONE_KEY = 'heroes_review_done';
+  var REVIEW_SNOOZE_KEY = 'heroes_review_snooze';
+  var REVIEW_DATA_KEY = 'heroes_review_data';
   var NOTE_MAX = 60;
   var REVIEW_MAX = 80;
 
@@ -79,6 +79,7 @@
       hand: '<path d="M8 12V6.5a1.5 1.5 0 0 1 3 0V11M11 11V5a1.5 1.5 0 0 1 3 0v6M14 11V6.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 6.5-6 6.5S5 17 5 14.5V12"/>',
       book: '<path d="M4 5.5c3-1.2 5.5-1 8 1 2.5-2 5-2.2 8-1v13c-3-1.2-5.5-1-8 1-2.5-2-5-2.2-8-1z"/><path d="M12 6.5v13"/>',
       star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.7l5.9-.8z"/>',
+      share: '<path d="M12 15V4"/><path d="M8.5 7.5 12 4l3.5 3.5"/><path d="M5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6"/>',
       search: '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
       flag: '<path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/>',
       quote: '<path d="M9 6c-3 1-5 3.5-5 7v5h5v-6H6.5c0-2 1-3.4 3-4zM19 6c-3 1-5 3.5-5 7v5h5v-6h-2.5c0-2 1-3.4 3-4z"/>',
@@ -90,13 +91,17 @@
 
   /* ---------- 그림 ---------- */
   function portrait(key, size, cls, label) {
-    return '<img class="' + (cls || 'portrait') + '" src="assets/portraits/' + esc(key) + '.webp" width="' + size +
+    /* 미니앱 인라인 번들에서는 window.PORTRAIT_DATA(WebP data URI)를 먼저 씁니다. */
+    var pSrc = (window.PORTRAIT_DATA && window.PORTRAIT_DATA[key]) || ('assets/portraits/' + esc(key) + '.webp');
+    return '<img class="' + (cls || 'portrait') + '" src="' + pSrc + '" width="' + size +
       '" height="' + size + '" alt="' + esc(label || '위인 초상') + '" decoding="async" draggable="false">';
   }
   function sceneSvg(hero, panel, idx) {
     var fn = window.HERO_ART && window.HERO_ART.scenes[panel.art];
     var svg = fn ? '<svg class="scene" style="display:none" viewBox="0 0 320 190" role="img" aria-label="' + esc(panel.cap || hero.name + ' 이야기 장면') + '">' + fn() + '</svg>' : '';
-    var src = 'assets/episodes/' + esc(hero.id) + '_' + ((idx || 0) + 1) + '.webp';
+    var epKey = hero.id + '_' + ((idx || 0) + 1);
+    /* 미니앱 인라인 번들에서는 window.EPISODE_DATA(WebP data URI)를 먼저 씁니다. */
+    var src = (window.EPISODE_DATA && window.EPISODE_DATA[epKey]) || ('assets/episodes/' + esc(hero.id) + '_' + ((idx || 0) + 1) + '.webp');
     return '<img class="scene" src="' + src + '" width="480" height="320" alt="' + esc(panel.cap || hero.name + ' 이야기 장면') +
       '" decoding="async" draggable="false" onerror="this.style.display=\'none\';if(this.nextElementSibling)this.nextElementSibling.style.display=\'block\'">' + svg;
   }
@@ -389,7 +394,7 @@
   function searchResultsHtml() {
     var found = searchHeroes(searchQ);
     if (!found.length) {
-      return '<p class="tiny muted center" style="padding:26px 0">‘' + esc(searchQ) + '’ 검색 결과가 없어요.<br>다른 낱말로 찾아보세요.</p>';
+      return '<p class="tiny muted center" style="padding:26px 0">‘' + esc(searchQ) + '’와 맞는 위인이 없어요.<br>다른 낱말로 찾아보세요.</p>';
     }
     return '<div class="sec-head" style="margin:4px 2px 8px"><h2>검색 결과</h2>' +
       '<span class="today-meta">' + found.length + '명</span></div>' +
@@ -679,6 +684,7 @@
       '<div class="hero-greet">' + greet + ' · ' + (new Date().getMonth() + 1) + '월 ' + new Date().getDate() + '일 ' + weekday(new Date()) + '요일</div>' +
       '<h1>위인의 삶을<br><em>함께 걸어 봐요</em></h1>' +
       '<p>초상으로 만나고, 이야기로 느끼고, 퀴즈로 확인해요. 하루 두 명이면 충분해요.</p>' +
+      '<p class="tiny" style="margin-top:9px;display:flex;gap:6px;flex-wrap:wrap"><span class="pill gray">무료 · 무광고</span><span class="pill gray">한국·세계 ' + TOTAL_HEROES + '명</span></p>' +
       '</div><div class="hero-badge">' + icon('book') + '</div></div>' +
       '<div class="hero-stats"><span><b>' + TOTAL_HEROES + '</b>명의 위인</span><span class="dotsep">·</span><span><b>' + TOTAL_QUIZ + '</b>개의 퀴즈</span><span class="spacer"></span><span>' + doneCount(cat.heroes) + '명 완료</span></div>' +
       '</section>' +
@@ -960,6 +966,7 @@
     };
     session = null;
     reset('result', { heroId: h.id });
+    if (window.AITI) window.AITI.missionComplete({ hero: h.id, cat: h.cat, score: score, total: lastResult.total, streak: sc, version: APP_VERSION });
     if (lastResult.newBadge) setTimeout(certModal, 650);
     setTimeout(function () { if (route.view === 'result') maybeAutoReview(); }, 1800);
   }
@@ -1022,6 +1029,7 @@
         '<span>칭찬 상장을 열어 확인해 보세요</span></div></button>' : '') +
 
       '<div class="result-actions">' +
+      '<button class="btn ghost wide" data-act="shareResult">' + icon('share') + '친구에게 보내기</button>' +
       '<button class="btn primary wide" data-act="openHero" data-hero="' + next.id + '">' + icon('play') + '다음 위인: ' + esc(next.name) + '</button>' +
       '<button class="btn ghost wide" data-act="tab" data-tab="stamps">' + icon('medal') + '도장판 보기</button>' +
       '</div></main>' + tabbar('home');
@@ -1298,6 +1306,7 @@
         break;
       case 'editNote': noteModal(t.getAttribute('data-hero')); sfxTap(); break;
       case 'openReview': reviewModal(false); sfxTap(); break;
+      case 'shareResult': if (window.AITI) window.AITI.shareResult(lastResult); break;
       case 'rate': rate(parseInt(t.getAttribute('data-v'), 10)); break;
       case 'submitReview': submitReview(); break;
       case 'closeReview': closeReview(); break;
@@ -1331,6 +1340,15 @@
       return;
     }
     if (!catById(st.cat)) st.cat = CATS[0].id;
+    try {
+      var heroParam = (window.AITI && window.AITI.param('hero')) || '';
+      if (heroParam && HERO_BY[heroParam]) {
+        st.cat = HERO_BY[heroParam].cat;
+        save();
+        route = { view: 'bio', heroId: heroParam };
+      }
+      if (window.AIT && window.AIT.screen) window.AIT.screen(route.view, { deep: heroParam || '' });
+    } catch (e) { /* 딥링크가 깨져도 앱은 그대로 */ }
     document.addEventListener('click', onClick);
     document.addEventListener('input', onInput);
     document.addEventListener('keydown', onKey);
