@@ -231,7 +231,7 @@
     <div class="field">
       <div class="field-head">
         <label for="other">기타 소득 연 합계</label>
-        <span class="hint plain">금융·근로·임대</span>
+        <span class="hint plain">금융·근로·임대·사업</span>
       </div>
       <div class="stepper solo">
         <input id="other" type="number" inputmode="numeric" min="0" max="5000" step="100" value="0" aria-label="기타 소득 연 합계 만원 단위">
@@ -340,7 +340,7 @@
         <ul class="notes-ul">
           <li>직장가입자 건보료율 7.19%, 장기요양보험료율 0.9448%예요.</li>
           <li>피부양자 소득 기준은 연 2,000만원이고, 재산 과세표준 5.4억 초과~9억 이하 구간은 연 1,000만원이에요.</li>
-          <li>사업자등록이 있으면 사업소득 0원이어야 하고, 미등록 사업소득은 연 500만원까지 인정돼요.</li>
+          <li>사업자등록이 있으면 사업소득 0원이어야 하고, 미등록 사업소득은 연 500만원까지 인정돼요. 사업소득도 연 2,000만원 합산에 들어가요.</li>
         </ul>
       </section>
     </div>
@@ -387,7 +387,7 @@
              (state.prop === "mid" ? " (재산 구간 기준)" : "") },
       { no: "②", title: "사업자 요건", ok: bizOK,
         val: state.biz === "none" ? "사업소득 없음 (사업자등록 무관)"
-           : state.biz === "under" ? "미등록 사업소득 연 500만원 이하"
+           : state.biz === "under" ? "미등록 사업소득 연 500만원 이하 · 금액은 위 '기타 소득'에 함께 입력"
            : "사업자등록 + 사업소득 있음 · 사업소득 0원이어야 유지" },
       { no: "③", title: "재산 요건", ok: propOK,
         val: state.prop === "low" ? "과세표준 5.4억원 이하"
