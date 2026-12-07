@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2440">
+<meta name="description" content="공적연금과 소득·재산 네 가지만 고르면 2026년 건강보험 피부양자 유지 여부와 예상 지역건보료를 1분 안에 확인합니다.">
+<title>건보료·피부양자 1분 자가진단 계산기</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#f2f6f9;color:#12263a;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","AppleGothic","Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;
+    padding-bottom:104px;
+  }
+  h1,h2,p,ul,li{margin:0;padding:0}
+  ul{list-style:none}
+  button{font-family:inherit;font-size:15px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible{outline:3px solid #7fe0bd;outline-offset:2px}
+
+  /* ===== top band ===== */
+  .top{background:linear-gradient(158deg,#0a1d34 0%,#123354 58%,#0d4a44 100%);color:#fff;padding:12px 0 34px}
+  .top-in{max-width:760px;margin:0 auto;padding:0 18px}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;letter-spacing:.01em;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#3ddca0;display:block}
+  h1{font-size:22px;line-height:1.3;letter-spacing:-.7px;margin:9px 0 4px;font-weight:800}
+  h1 .hl{color:#5ce6b0}
+  .lead{font-size:14.5px;line-height:1.5;color:#b7c9dc;max-width:30em}
+
+  /* ===== layout ===== */
+  .wrap{max-width:760px;margin:0 auto;padding:0 14px}
+  .card{background:#fff;border:1px solid #e3eaf1;border-radius:18px;box-shadow:0 8px 24px rgba(11,30,54,.07)}
+  .sec-title{font-size:17px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;margin:0 0 3px}
+  .sec-title i{width:4px;height:16px;border-radius:2px;background:#0e9f6e;display:block}
+  .sec-sub{font-size:15px;color:#5b7186;margin:0 0 10px}
+
+  /* ===== input card ===== */
+  .input{margin-top:-26px;padding:12px 15px 10px;position:relative;z-index:2}
+  .field+.field{margin-top:6px;padding-top:6px;border-top:1px dashed #e8eef4}
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:5px}
+  .field-head label,.field-head .flabel{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+  .hint{font-size:13px;font-weight:600;color:#0a7c56;background:#e8f7f0;border-radius:7px;padding:2px 8px;line-height:1.25;white-space:nowrap}
+  .hint.plain{color:#5b7186;background:#f1f5f9}
+
+  .stepper{display:flex;align-items:center;gap:7px}
+  .step{width:40px;height:40px;flex:0 0 40px;border-radius:11px;background:#f1f5f9;color:#21507c;font-size:21px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1;transition:background .15s}
+  .step:active{background:#e2eaf3}
+  .stepper input{flex:1 1 auto;min-width:0;height:40px;text-align:center;border:1.5px solid #dbe4ee;border-radius:11px;
+    background:#fff;font-size:22px;font-weight:800;color:#0d2440;letter-spacing:-.5px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .unit{font-size:15px;font-weight:700;color:#5b7186;white-space:nowrap}
+  .stepper.solo input{text-align:center;font-size:20px}
+
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+  .quick button{height:36px;border-radius:10px;background:#f6f9fb;border:1px solid #e3eaf1;font-size:15px;font-weight:700;color:#3b566f;transition:.15s}
+  .quick button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 4px 10px rgba(14,159,110,.28)}
+
+
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .tabs button{min-height:42px;border-radius:11px;background:#f6f9fb;border:1px solid #e3eaf1;
+    font-size:13.5px;font-weight:700;color:#3b566f;line-height:1.22;padding:3px 2px;letter-spacing:-.4px;transition:.15s}
+  .tabs button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 4px 10px rgba(14,159,110,.26)}
+
+  .togrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .togcard{margin-top:10px;padding:11px 14px}
+  .tog-t{font-size:15px;font-weight:700;letter-spacing:-.2px}
+  .tog-p{font-size:13.5px;color:#6b8299;margin-top:1px}
+  .switch{width:54px;height:32px;flex:0 0 54px;border-radius:999px;background:#d7e1ea;position:relative;transition:background .18s}
+  .switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;
+    box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s;display:block}
+  .switch[aria-checked="true"]{background:#0e9f6e}
+  .switch[aria-checked="true"] i{transform:translateX(22px)}
+
+  .cont{margin-top:9px;border-radius:13px;padding:9px 12px 10px;background:#eef8f3;border:1px solid #cdeade}
+  .cont-h{display:flex;align-items:center;gap:6px;font-size:14.5px;font-weight:800;color:#0a7c56;letter-spacing:-.2px}
+  .cont-h svg{flex:0 0 16px}
+  .cont-p{font-size:14px;line-height:1.5;color:#3f586f;margin-top:3px;letter-spacing:-.2px}
+
+  /* ===== verdict hero ===== */
+  .hero{margin-top:10px;border-radius:20px;padding:11px 14px 10px;color:#fff;
+    background:linear-gradient(160deg,#0c2340,#13375a 66%,#0e4a45);box-shadow:0 14px 30px rgba(12,35,64,.22)}
+  .hero.bad{background:linear-gradient(160deg,#2b1c10,#3d2a15 60%,#4a2f16)}
+  .hero-top{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .hero-kicker{font-size:13.5px;font-weight:800;letter-spacing:.04em;color:#5ce6b0}
+  .hero.bad .hero-kicker{color:#ffc078}
+  .hero-note{font-size:13.5px;color:#9fb6cc;margin-left:auto}
+  .verdict{display:flex;align-items:center;gap:10px}
+  .vicon{width:40px;height:40px;flex:0 0 40px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:21px;font-weight:800;background:rgba(92,230,176,.16);color:#5ce6b0;border:1.5px solid rgba(92,230,176,.45)}
+  .hero.bad .vicon{background:rgba(240,164,75,.16);color:#ffc078;border-color:rgba(240,164,75,.5)}
+  .vt{font-size:25px;font-weight:800;letter-spacing:-.9px;line-height:1.15}
+  .vp{font-size:13.5px;color:#a9c1d6;letter-spacing:-.2px;margin-top:2px}
+  .hero.bad .vp{color:#e0c9b1}
+  .vwhy{margin-top:5px;font-size:13.5px;line-height:1.45;color:#ffd9b3;letter-spacing:-.2px}
+  .vwhy.good{color:#a9c1d6}
+  .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:13.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#cfe0ee;letter-spacing:-.2px}
+  .pill b{font-weight:800;color:#fff}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#5ce6b0;display:block}
+  .pill.bad{background:rgba(240,164,75,.13);border-color:rgba(240,164,75,.32);color:#ffd0a0}
+  .pill.bad i{background:#f2a24b}
+
+  .copy{width:100%;margin-top:8px;height:41px;border-radius:12px;background:#0e9f6e;color:#fff;font-size:16px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.2px;transition:.15s;box-shadow:0 6px 16px rgba(14,159,110,.32)}
+  .copy:active{transform:translateY(1px)}
+  .copy.done{background:#12b57e}
+
+  /* ===== panels ===== */
+  .panel{margin-top:12px;padding:14px 14px 12px}
+  .ck{display:grid;gap:7px}
+  .ck-row{display:flex;align-items:flex-start;gap:9px;padding:8px 10px;border-radius:12px;background:#f7fafc;border:1px solid #e9eff5}
+  .ck-ic{width:22px;height:22px;flex:0 0 22px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:13px;font-weight:800;background:#0e9f6e;color:#fff;line-height:1}
+  .ck-row.bad .ck-ic{background:#e07a1f}
+  .ck-b{flex:1 1 auto;min-width:0}
+  .ck-t{font-size:15px;font-weight:800;letter-spacing:-.2px}
+  .ck-v{font-size:14px;line-height:1.45;color:#4a6076;margin-top:1px;letter-spacing:-.2px}
+  .ck-s{flex:0 0 auto;font-size:13.5px;font-weight:800;color:#0a7c56;white-space:nowrap;padding-top:2px}
+  .ck-row.bad .ck-s{color:#b35f0f}
+
+  .pm-v{display:flex;align-items:baseline;gap:8px;margin-top:2px;flex-wrap:wrap}
+  .pm-v b{font-size:26px;font-weight:800;color:#0d2440;letter-spacing:-1px;line-height:1.1}
+  .pm-tag{font-size:13.5px;font-weight:700;color:#5b7186;background:#f1f5f9;border-radius:8px;padding:3px 8px;white-space:nowrap}
+  .hero.bad~.cols .pm-v b{color:#b35f0f}
+  .pm-p{font-size:14px;line-height:1.55;color:#4a6076;margin-top:6px;letter-spacing:-.2px}
+
+  .tips{display:grid;gap:7px;margin-top:2px}
+  .tips li{display:flex;gap:8px;font-size:14.5px;line-height:1.5;color:#3f586f;letter-spacing:-.2px}
+  .tips li b{flex:0 0 auto;font-weight:800;color:#0a7c56}
+  .notes-ul{display:grid;gap:4px;margin-top:2px}
+  .notes-ul li{position:relative;padding-left:11px;font-size:14px;line-height:1.5;color:#4a6076;letter-spacing:-.2px}
+  .notes-ul li::before{content:"";position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:#9db2c6}
+
+  /* ===== fixed disclaimer ===== */
+  .dis-bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#eef3f8;border-top:1px solid #dbe4ee;
+    box-shadow:0 -6px 18px rgba(11,30,54,.06);padding:9px 0 calc(9px + env(safe-area-inset-bottom))}
+  .dis-in{max-width:760px;margin:0 auto;padding:0 14px}
+  .dis-bar p{font-size:14px;line-height:1.45;color:#4a6076;letter-spacing:-.2px}
+
+  /* ===== toast ===== */
+  .toast{position:fixed;left:50%;top:10px;transform:translate(-50%,-14px);opacity:0;pointer-events:none;
+    background:#0d2440;color:#fff;font-size:15px;font-weight:700;padding:11px 18px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(13,36,64,.3);transition:.25s;z-index:20;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:620px){
+    h1{font-size:27px}
+    .input{padding:18px}
+    .step{width:44px;flex-basis:44px}
+    .tabs button{min-height:48px;font-size:15px}
+    .hero{padding:18px 18px 16px}
+    .vicon{width:50px;height:50px;flex-basis:50px;font-size:26px}
+    .vt{font-size:30px}
+    .vp{font-size:15px}
+    .vwhy{font-size:14.5px;margin-top:7px}
+    .pills{gap:8px;margin-top:10px}
+    .pill{font-size:14.5px;padding:4px 11px}
+    .copy{height:46px;margin-top:11px}
+    .togcard{padding:15px 17px}
+    .panel{padding:17px 17px 15px}
+    .pm-v b{font-size:30px}
+    .dis-bar p{font-size:15px}
+    body{padding-bottom:96px}
+    .toast{top:14px}
+  }
+  @media (min-width:780px){
+    .hero{display:grid;grid-template-columns:1fr 236px;grid-template-areas:"top top" "verdict side" "why side" "pills side";
+      align-content:center;gap:0 22px;padding:18px 20px 18px}
+    .hero-top{grid-area:top;margin-bottom:10px}
+    .verdict{grid-area:verdict}
+    .vwhy{grid-area:why}
+    .pills{grid-area:pills}
+    .copy{grid-area:side;align-self:center;margin-top:0;height:66px}
+    .input{display:grid;grid-template-columns:1fr 1fr;gap:0 22px;align-items:start}
+    .input .field+.field{margin-top:0;padding-top:0;border-top:0}
+    .input .field:nth-child(2){grid-column:2;grid-row:1}
+    .input .field:nth-child(3){grid-column:1;grid-row:2;margin-top:13px;padding-top:13px;border-top:1px dashed #e8eef4}
+    .input .field:nth-child(4){grid-column:2;grid-row:2;margin-top:13px;padding-top:13px;border-top:1px dashed #e8eef4}
+  }
+  @media (min-width:900px){
+    .wrap,.top-in{max-width:880px}
+    .dis-in{max-width:880px}
+    .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:start}
+    .panel{margin-top:14px}
+    .hero{margin-top:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <span class="badge"><i></i>2026 건보료 · 1분 자가진단</span>
+    <h1>건보료, <span class="hl">피부양자</span>로 남을까</h1>
+    <p class="lead">4가지만 고르면 바로 판정돼요.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card input" aria-label="조건 입력">
+    <div class="field">
+      <div class="field-head">
+        <label for="pension">공적연금 월 수령액</label>
+        <span class="hint">국민·공무원연금</span>
+      </div>
+      <div class="stepper">
+        <button class="step" id="penMinus" type="button" aria-label="공적연금 10만원 줄이기">&minus;</button>
+        <input id="pension" type="number" inputmode="numeric" min="0" max="500" step="10" value="150" aria-label="공적연금 월 수령액 만원 단위">
+        <span class="unit">만원</span>
+        <button class="step" id="penPlus" type="button" aria-label="공적연금 10만원 늘리기">+</button>
+      </div>
+      <div class="quick" id="quickPen" role="group" aria-label="공적연금 빠른 금액">
+        <button type="button" data-amt="100">100</button>
+        <button type="button" data-amt="150">150</button>
+        <button type="button" data-amt="167">167</button>
+        <button type="button" data-amt="200">200</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="other">기타 소득 연 합계</label>
+        <span class="hint plain">금융·근로·임대</span>
+      </div>
+      <div class="stepper solo">
+        <input id="other" type="number" inputmode="numeric" min="0" max="5000" step="100" value="0" aria-label="기타 소득 연 합계 만원 단위">
+        <span class="unit">만원</span>
+      </div>
+      <div class="quick" id="quickOther" role="group" aria-label="기타 소득 빠른 금액">
+        <button type="button" data-amt="0">0</button>
+        <button type="button" data-amt="300">300</button>
+        <button type="button" data-amt="500">500</button>
+        <button type="button" data-amt="1000">1000</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="bizLabel">사업자등록 · 사업소득</span>
+        <span class="hint plain" id="bizHint">소득 없음</span>
+      </div>
+      <div class="tabs" id="bizTabs" role="group" aria-labelledby="bizLabel">
+        <button type="button" data-v="none" class="on" aria-pressed="true">사업소득 없음</button>
+        <button type="button" data-v="under" aria-pressed="false">미등록<br>연 500만 이하</button>
+        <button type="button" data-v="reg" aria-pressed="false">등록·소득<br>있음</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="propLabel">부동산 재산세 과세표준</span>
+        <span class="hint plain" id="propHint">5.4억 이하</span>
+      </div>
+      <div class="tabs" id="propTabs" role="group" aria-labelledby="propLabel">
+        <button type="button" data-v="low" class="on" aria-pressed="true">5.4억 이하</button>
+        <button type="button" data-v="mid" aria-pressed="false">5.4억 초과<br>~9억 이하</button>
+        <button type="button" data-v="high" aria-pressed="false">9억 초과</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="hero" id="hero" aria-label="피부양자 유지 판정">
+    <div class="hero-top">
+      <span class="hero-kicker">피부양자 유지 판정</span>
+      <span class="hero-note">2026년 기준</span>
+    </div>
+    <div class="verdict" aria-live="polite">
+      <span class="vicon" id="vicon" aria-hidden="true">✓</span>
+      <div>
+        <div class="vt" id="vt">유지 가능</div>
+        <div class="vp" id="vp">연 합산소득 1,800만원 · 기준 2,000만원 이하</div>
+      </div>
+    </div>
+    <p class="vwhy good" id="vwhy">세 가지 조건을 모두 충족해요.</p>
+    <div class="pills">
+      <span class="pill" id="pIncome"><i></i><b>소득</b> 충족</span>
+      <span class="pill" id="pBiz"><i></i><b>사업자</b> 충족</span>
+      <span class="pill" id="pProp"><i></i><b>재산</b> 충족</span>
+    </div>
+    <button class="copy" id="copyBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"></path></svg>
+      <span id="copyLabel">결과 복사하기</span>
+    </button>
+  </section>
+
+  <section class="card togcard" aria-labelledby="retireTitle">
+    <div class="togrow">
+      <div>
+        <div class="tog-t" id="retireTitle">최근에 직장을 그만둔 사람</div>
+        <div class="tog-p">임의계속가입 대상인지 확인해요</div>
+      </div>
+      <button class="switch" id="retire" type="button" role="switch" aria-checked="false" aria-label="최근에 직장을 그만둔 사람"><i></i></button>
+    </div>
+    <div class="cont" id="contBox" hidden>
+      <div class="cont-h">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.2-2.9 7.6-7 9-4.1-1.4-7-4.8-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
+        임의계속가입 가능 · 최대 36개월
+      </div>
+      <p class="cont-p">지역가입자가 된 뒤 처음 받은 지역보험료의 납부기한에서 2개월이 지나기 전에 공단에 신청하면, 퇴직 다음 날부터 최대 36개월까지 직장가입자 보험료로 유지돼요. 퇴직 전 18개월 동안 통산 1년 이상 직장가입 이력이 필요하고, 개인사업자 대표자(공동대표자 포함)는 제외됩니다.</p>
+    </div>
+  </section>
+
+  <div class="cols">
+    <div class="col">
+      <section class="card panel" aria-labelledby="ckTitle">
+        <h2 class="sec-title" id="ckTitle"><i></i>조건별 판정</h2>
+        <p class="sec-sub">세 가지를 모두 충족해야 피부양자로 남아요.</p>
+        <ul class="ck" id="ckList"></ul>
+      </section>
+
+      <section class="card panel" aria-labelledby="pmTitle">
+        <h2 class="sec-title" id="pmTitle"><i></i><span id="pmTitleTxt">예상 지역건보료</span></h2>
+        <div class="pm-v">
+          <b id="pmVal">월 약 5만~22만원</b>
+          <span class="pm-tag" id="pmTag">건강보험료 기준</span>
+        </div>
+        <p class="pm-p" id="pmNote"></p>
+      </section>
+    </div>
+
+    <div class="col">
+      <section class="card panel" aria-labelledby="tipTitle">
+        <h2 class="sec-title" id="tipTitle"><i></i>절세 팁</h2>
+        <ul class="tips" id="tipList"></ul>
+      </section>
+
+      <section class="card panel" aria-labelledby="baseTitle">
+        <h2 class="sec-title" id="baseTitle"><i></i>2026년 판정 기준</h2>
+        <ul class="notes-ul">
+          <li>직장가입자 건보료율 7.19%, 장기요양보험료율 0.9448%예요.</li>
+          <li>피부양자 소득 기준은 연 2,000만원이고, 재산 과세표준 5.4억 초과~9억 이하 구간은 연 1,000만원이에요.</li>
+          <li>사업자등록이 있으면 사업소득 0원이어야 하고, 미등록 사업소득은 연 500만원까지 인정돼요.</li>
+        </ul>
+      </section>
+    </div>
+  </div>
+
+</main>
+
+<div class="dis-bar" role="note">
+  <div class="dis-in">
+    <p>본 계산기는 2026년 국민건강보험공단 일반 기준을 바탕으로 한 참고용 시뮬레이션이며, 실제 부과 여부는 공단 지사 확인이 필요합니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var MIN_PEN = 0, MAX_PEN = 500, MAX_OTHER = 5000;
+  var LIMIT_BASE = 2000, LIMIT_MID = 1000;
+  var RATE = 0.0719;
+  // 재산분(만원) = 재산세 과세표준에서 1억원 공제 후 별표4 점수 × 211.5원
+  // low(0~5.4억) 0~16.6만 · mid(5.4~9억) 16.6~20.3만 · high(9억 초과) 20.3~33만
+  var BANDS = { low: [0, 17], mid: [17, 20], high: [20, 34] };
+  var DISCLAIMER = "본 계산기는 2026년 국민건강보험공단 일반 기준을 바탕으로 한 참고용 시뮬레이션이며, 실제 부과 여부는 공단 지사 확인이 필요합니다.";
+
+  var state = { pension: 150, other: 0, biz: "none", prop: "low", retired: false };
+
+  function $(id){ return document.getElementById(id); }
+  function nf(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+
+  function judge(){
+    var annual = state.pension * 12 + state.other;
+    var limit = state.prop === "mid" ? LIMIT_MID : LIMIT_BASE;
+    var incomeOK = annual <= limit;
+    var bizOK = state.biz !== "reg";
+    var propOK = state.prop !== "high";
+
+    var rows = [
+      { no: "①", title: "소득 요건", ok: incomeOK,
+        val: "합산소득 " + nf(annual) + "만원 · 기준 " + nf(limit) + "만원" +
+             (state.prop === "mid" ? " (재산 구간 기준)" : "") },
+      { no: "②", title: "사업자 요건", ok: bizOK,
+        val: state.biz === "none" ? "사업소득 없음 (사업자등록 무관)"
+           : state.biz === "under" ? "미등록 사업소득 연 500만원 이하"
+           : "사업자등록 + 사업소득 있음 · 사업소득 0원이어야 유지" },
+      { no: "③", title: "재산 요건", ok: propOK,
+        val: state.prop === "low" ? "과세표준 5.4억원 이하"
+           : state.prop === "mid" ? "과세표준 5.4억 초과~9억 이하 · 소득 1,000만원 기준 적용"
+           : "과세표준 9억원 초과 · 소득과 관계없이 탈락" }
+    ];
+
+    return {
+      annual: annual, limit: limit, incomeOK: incomeOK, bizOK: bizOK,
+      propOK: propOK, pass: incomeOK && bizOK && propOK, rows: rows
+    };
+  }
+
+  function premium(){
+    var incMonthly = state.pension * 0.5 + state.other / 12;
+    var incPremium = incMonthly * RATE;
+    var band = BANDS[state.prop];
+    return {
+      lo: Math.max(2, incPremium + band[0]),
+      hi: incPremium + band[1],
+      incomePart: incPremium
+    };
+  }
+
+  function setPill(id, label, ok){
+    var el = $(id);
+    el.classList.toggle("bad", !ok);
+    el.innerHTML = "<i></i><b>" + label + "</b> " + (ok ? "충족" : "미달");
+  }
+
+  function render(){
+    var r = judge();
+    var est = premium();
+    var hero = $("hero");
+
+    hero.classList.toggle("bad", !r.pass);
+    $("vicon").textContent = r.pass ? "✓" : "!";
+    $("vt").textContent = r.pass ? "유지 가능" : "탈락";
+    $("vp").textContent = "연 합산소득 " + nf(r.annual) + "만원 · 기준 " + nf(r.limit) + "만원 이하";
+
+    var why = [];
+    if (!r.incomeOK) why.push(r.limit === LIMIT_MID
+      ? "재산 5.4억 초과 구간은 연 소득 1,000만원을 넘으면 탈락해요"
+      : "연 합산소득이 2,000만원을 넘었어요");
+    if (!r.bizOK) why.push("사업자등록이 있으면 사업소득이 0원이어야 해요");
+    if (state.prop === "high") why.push("과세표준 9억원 초과는 소득과 관계없이 탈락해요");
+    var whyEl = $("vwhy");
+    whyEl.classList.toggle("good", r.pass);
+    whyEl.hidden = r.pass;
+    whyEl.textContent = r.pass
+      ? (state.retired
+          ? "세 가지 조건을 모두 충족해요. 임의계속가입까지 함께 검토해 보세요."
+          : "세 가지 조건을 모두 충족해요.")
+      : why.join(" · ");
+
+    setPill("pIncome", "소득", r.incomeOK);
+    setPill("pBiz", "사업자", r.bizOK);
+    setPill("pProp", "재산", r.propOK);
+
+    // checklist
+    var html = "";
+    r.rows.forEach(function(x){
+      html += '<li class="ck-row' + (x.ok ? "" : " bad") + '">' +
+        '<span class="ck-ic" aria-hidden="true">' + (x.ok ? "✓" : "!") + "</span>" +
+        '<div class="ck-b"><div class="ck-t">' + x.no + " " + x.title + "</div>" +
+        '<div class="ck-v">' + x.val + "</div></div>" +
+        '<span class="ck-s">' + (x.ok ? "충족" : "미달") + "</span></li>";
+    });
+    $("ckList").innerHTML = html;
+
+    // premium card
+    if (r.pass){
+      $("pmTitleTxt").textContent = "지금은 건보료 0원";
+      $("pmVal").textContent = "0원";
+      $("pmTag").textContent = "피부양자 유지 시";
+      $("pmNote").textContent = "피부양자로 유지되는 동안 건보료는 0원이에요. 탈락하면 2026년 기준 월 약 " +
+        nf(est.lo) + "만~" + nf(est.hi) + "만원(재산 과표에 따라)이 붙고, 장기요양보험료가 약 13.14% 더해져요.";
+    } else {
+      $("pmTitleTxt").textContent = "예상 지역건보료";
+      $("pmVal").textContent = "월 약 " + nf(est.lo) + "만~" + nf(est.hi) + "만원";
+      $("pmTag").textContent = "건강보험료 기준";
+      $("pmNote").textContent = "2026년 지역가입자 보험료율 7.19%에 공적연금 50%를 반영하고, 재산은 과세표준에서 1억원을 공제한 뒤 " +
+        "점수당 211.5원으로 계산한 범위예요. 자동차·소득 종류에 따라 달라지고, 장기요양보험료(0.9448%)는 건강보험료의 약 13.14%가 따로 붙습니다." +
+        (state.retired ? " 임의계속가입이 되면 이 금액 대신 직장가입자 보험료가 적용돼요." : "");
+    }
+
+    // tips
+    var tip1 = state.retired
+      ? "임의계속가입 보험료는 퇴직 전 보험료 기준이라 지역건보료보다 유리할 수 있어요. 36개월이 지나면 다시 지역가입자로 바뀌어요."
+      : "지역가입자가 된 뒤 첫 지역보험료 고지서의 납부기한에서 2개월이 지나기 전에 신청하면 최대 36개월 직장가입자 보험료로 유지할 수 있어요.";
+    $("tipList").innerHTML =
+      '<li><b>임의계속</b><span>' + tip1 + "</span></li>" +
+      '<li><b>사적연금</b><span>IRP·연금저축 사적연금 수령액은 피부양자 소득 합산에서 빠져요. 다만 중도해지분은 기타소득으로 잡혀 합산될 수 있어요.</span></li>';
+
+    // badges / hint text
+    $("bizHint").textContent = state.biz === "none" ? "소득 없음" : state.biz === "under" ? "미등록 500만 이하" : "등록·소득 있음";
+    $("propHint").textContent = state.prop === "low" ? "5.4억 이하" : state.prop === "mid" ? "5.4억~9억" : "9억 초과";
+    $("contBox").hidden = !state.retired;
+    $("retire").setAttribute("aria-checked", state.retired ? "true" : "false");
+
+    // tabs
+    var bizBtns = $("bizTabs").getElementsByTagName("button");
+    for (var i = 0; i < bizBtns.length; i++){
+      var onB = bizBtns[i].getAttribute("data-v") === state.biz;
+      bizBtns[i].classList.toggle("on", onB);
+      bizBtns[i].setAttribute("aria-pressed", onB ? "true" : "false");
+    }
+    var propBtns = $("propTabs").getElementsByTagName("button");
+    for (var j = 0; j < propBtns.length; j++){
+      var onP = propBtns[j].getAttribute("data-v") === state.prop;
+      propBtns[j].classList.toggle("on", onP);
+      propBtns[j].setAttribute("aria-pressed", onP ? "true" : "false");
+    }
+
+    // quick buttons
+    var qp = $("quickPen").getElementsByTagName("button");
+    for (var k = 0; k < qp.length; k++){
+      var onQ = +qp[k].getAttribute("data-amt") === state.pension;
+      qp[k].classList.toggle("on", onQ);
+      qp[k].setAttribute("aria-pressed", onQ ? "true" : "false");
+    }
+    var qo = $("quickOther").getElementsByTagName("button");
+    for (var m = 0; m < qo.length; m++){
+      var onO = +qo[m].getAttribute("data-amt") === state.other;
+      qo[m].classList.toggle("on", onO);
+      qo[m].setAttribute("aria-pressed", onO ? "true" : "false");
+    }
+
+    // inputs reflect state
+    if (document.activeElement !== $("pension")) $("pension").value = state.pension;
+    if (document.activeElement !== $("other")) $("other").value = state.other;
+
+    return r;
+  }
+
+  // ---- events ----
+  $("penMinus").addEventListener("click", function(){ state.pension = clamp(state.pension - 10, MIN_PEN, MAX_PEN); render(); });
+  $("penPlus").addEventListener("click", function(){ state.pension = clamp(state.pension + 10, MIN_PEN, MAX_PEN); render(); });
+
+  $("pension").addEventListener("input", function(){
+    var v = parseInt(this.value, 10);
+    if (!isFinite(v)) { state.pension = 0; render(); return; }
+    state.pension = clamp(v, MIN_PEN, MAX_PEN);
+    render();
+  });
+  $("other").addEventListener("input", function(){
+    var v = parseInt(this.value, 10);
+    if (!isFinite(v)) { state.other = 0; render(); return; }
+    state.other = clamp(v, 0, MAX_OTHER);
+    render();
+  });
+  $("pension").addEventListener("change", function(){
+    state.pension = clamp(parseInt(this.value, 10) || 0, MIN_PEN, MAX_PEN);
+    this.value = state.pension; render();
+  });
+  $("other").addEventListener("change", function(){
+    state.other = clamp(parseInt(this.value, 10) || 0, 0, MAX_OTHER);
+    this.value = state.other; render();
+  });
+
+  $("quickPen").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-amt]");
+    if (!b) return;
+    state.pension = +b.getAttribute("data-amt");
+    render();
+  });
+  $("quickOther").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-amt]");
+    if (!b) return;
+    state.other = +b.getAttribute("data-amt");
+    render();
+  });
+  $("bizTabs").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.biz = b.getAttribute("data-v");
+    render();
+  });
+  $("propTabs").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.prop = b.getAttribute("data-v");
+    render();
+  });
+  $("retire").addEventListener("click", function(){
+    state.retired = !state.retired;
+    render();
+  });
+
+  // ---- copy ----
+  function buildCopyText(){
+    var r = judge();
+    var est = premium();
+    var L = [];
+    L.push("[2026 건강보험 피부양자 자가진단]");
+    L.push("· 판정: " + (r.pass ? "피부양자 유지 가능" : "피부양자 탈락"));
+    L.push("· 공적연금 월 " + nf(state.pension) + "만원 → 연 " + nf(state.pension * 12) + "만원");
+    L.push("· 기타 소득 연 " + nf(state.other) + "만원");
+    L.push("· 연 합산소득 " + nf(r.annual) + "만원 (기준 연 " + nf(r.limit) + "만원 이하)");
+    L.push("");
+    L.push("[조건별 판정]");
+    r.rows.forEach(function(x){
+      L.push("· " + x.no + " " + x.title + " " + (x.ok ? "충족" : "미달") + " — " + x.val);
+    });
+    L.push("");
+    L.push("[건보료]");
+    if (r.pass){
+      L.push("· 유지 시 0원");
+      L.push("· 탈락 시 예상 지역건보료: 월 약 " + nf(est.lo) + "만~" + nf(est.hi) + "만원 (장기요양 별도)");
+    } else {
+      L.push("· 예상 지역건보료: 월 약 " + nf(est.lo) + "만~" + nf(est.hi) + "만원 (장기요양 별도 약 13.14%)");
+    }
+    if (state.retired) L.push("· 임의계속가입: 최대 36개월 유지 가능 (지역보험료 첫 고지 납부기한+2개월 내 신청)");
+    L.push("");
+    L.push("[기준]");
+    L.push("· 직장가입자 건보료율 7.19% / 장기요양 0.9448%");
+    L.push("· 피부양자 소득 기준 연 2,000만원 (재산 5.4억 초과~9억 이하 구간은 연 1,000만원)");
+    L.push("· 사적연금(IRP·연금저축) 수령액은 소득 합산 제외");
+    L.push("");
+    L.push("※ " + DISCLAIMER);
+    return L.join("\n");
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $("copyBtn").addEventListener("click", function(){
+    var text = buildCopyText();
+    var btn = $("copyBtn");
+    function done(ok){
+      $("copyLabel").textContent = ok ? "복사 완료!" : "복사했어요";
+      btn.classList.add("done");
+      toast("결과를 복사했어요");
+      setTimeout(function(){
+        $("copyLabel").textContent = "결과 복사하기";
+        btn.classList.remove("done");
+      }, 1900);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){
+        done(legacyCopy(text));
+      });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
