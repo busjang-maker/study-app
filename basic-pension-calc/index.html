@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2440">
+<meta name="description" content="가구 형태와 소득·재산만 넣으면 2026년 기초연금 수급 가능 여부와 예상 월 수령액을 1분 안에 계산합니다.">
+<title>기초연금 1분 자가진단 계산기</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#f2f6f9;color:#12263a;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","AppleGothic","Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  }
+  h1,h2,p,ul,li{margin:0;padding:0}
+  ul{list-style:none}
+  button{font-family:inherit;font-size:15px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible{outline:3px solid #7fe0bd;outline-offset:2px}
+
+  /* ===== top band ===== */
+  .top{background:linear-gradient(158deg,#0a1d34 0%,#123354 58%,#0d4a44 100%);color:#fff;
+    padding:calc(10px + env(safe-area-inset-top)) 0 24px}
+  .top-in{max-width:760px;margin:0 auto;padding:0 calc(18px + env(safe-area-inset-left)) 0 calc(18px + env(safe-area-inset-right))}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.01em;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#3ddca0;display:block}
+  h1{font-size:22px;line-height:1.28;letter-spacing:-.7px;margin:7px 0 2px;font-weight:800}
+  h1 .hl{color:#5ce6b0}
+  .lead{font-size:14px;line-height:1.45;color:#b7c9dc;max-width:30em}
+
+  /* ===== layout ===== */
+  .wrap{max-width:760px;margin:0 auto;padding:0 calc(14px + env(safe-area-inset-left)) 0 calc(14px + env(safe-area-inset-right))}
+  .card{background:#fff;border:1px solid #e3eaf1;border-radius:18px;box-shadow:0 8px 24px rgba(11,30,54,.07)}
+  .sec-title{font-size:16.5px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;margin:0 0 3px}
+  .sec-title i{width:4px;height:16px;border-radius:2px;background:#0e9f6e;display:block}
+  .sec-sub{font-size:13.5px;color:#5b7186;margin:0 0 10px;letter-spacing:-.2px}
+
+  /* ===== input card ===== */
+  .input{margin-top:-22px;padding:10px 15px 9px;position:relative;z-index:2}
+  .field+.field{margin-top:5px;padding-top:5px;border-top:1px dashed #e8eef4}
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .field-head label,.flabel{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+  .hint{font-size:12.5px;font-weight:700;color:#0a7c56;background:#e8f7f0;border-radius:7px;padding:2px 7px;line-height:1.3;white-space:nowrap}
+  .hint.plain{color:#5b7186;background:#f1f5f9}
+  .hint.warn{color:#b35f0f;background:#fff2e2}
+
+  .segs{display:grid;gap:6px}
+  .segrow{display:flex;align-items:center;gap:8px}
+  .seg-l{flex:0 0 28px;font-size:12px;font-weight:800;color:#6b8299;letter-spacing:-.2px}
+  .seg-note{font-size:11.5px;font-weight:600;color:#7d93a9;letter-spacing:-.2px;margin-top:1px}
+  .tabs{display:grid;gap:6px;flex:1 1 auto;min-width:0}
+  .tabs.t2{grid-template-columns:1fr 1fr}
+  .tabs.t3{grid-template-columns:repeat(3,1fr)}
+  .tabs button{min-height:38px;border-radius:11px;background:#f6f9fb;border:1px solid #e3eaf1;
+    font-size:14px;font-weight:700;color:#3b566f;letter-spacing:-.4px;transition:.15s;padding:2px}
+  .tabs button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 4px 10px rgba(14,159,110,.26)}
+
+  .stepper{display:flex;align-items:center;gap:7px}
+  .step{width:40px;height:40px;flex:0 0 40px;border-radius:11px;background:#f1f5f9;color:#21507c;font-size:21px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1;transition:background .15s}
+  .step:active{background:#e2eaf3}
+  .stepper input{flex:1 1 auto;min-width:0;height:40px;text-align:center;border:1.5px solid #dbe4ee;border-radius:11px;
+    background:#fff;font-size:21px;font-weight:800;color:#0d2440;letter-spacing:-.5px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .unit{font-size:14px;font-weight:700;color:#5b7186;white-space:nowrap}
+
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+  .quick button{height:34px;border-radius:9px;background:#f6f9fb;border:1px solid #e3eaf1;font-size:13px;font-weight:700;color:#3b566f;transition:.15s}
+  .quick button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 3px 8px rgba(14,159,110,.26)}
+
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px 10px}
+  .pcell{min-width:0}
+  .pcell label{display:block;font-size:12.5px;font-weight:700;color:#3f586f;letter-spacing:-.3px;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pin{display:flex;align-items:center;gap:5px}
+  .pin input{flex:1 1 auto;min-width:0;width:100%;height:34px;text-align:right;padding:0 7px;border:1.5px solid #dbe4ee;border-radius:10px;
+    background:#fff;font-size:16px;font-weight:700;color:#0d2440;letter-spacing:-.4px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .pin input::-webkit-outer-spin-button,.pin input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .pin span{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#6b8299}
+  .conv{margin-top:5px;font-size:11.5px;font-weight:600;color:#7d93a9;letter-spacing:-.2px;text-align:right}
+  .inline{display:flex;align-items:center;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed #eef2f7}
+  .inline.couple-only{display:none}
+  body.couple .inline.couple-only{display:flex}
+  .inline label{flex:1 1 auto;font-size:13px;font-weight:700;color:#7d93a9;letter-spacing:-.2px}
+  .inline input{flex:0 0 104px;width:104px;height:34px;text-align:right;padding:0 8px;border:1.5px solid #dbe4ee;border-radius:10px;
+    background:#fff;font-size:16px;font-weight:700;color:#0d2440;letter-spacing:-.3px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .inline input::-webkit-outer-spin-button,.inline input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .inline .u{flex:0 0 24px;font-size:12.5px;font-weight:700;color:#6b8299}
+
+  /* ===== verdict hero ===== */
+  .hero{margin-top:8px;border-radius:20px;padding:10px 14px 11px;color:#fff;
+    background:linear-gradient(160deg,#0c2340,#13375a 66%,#0e4a45);box-shadow:0 14px 30px rgba(12,35,64,.22)}
+  .hero.bad{background:linear-gradient(160deg,#2b1c10,#3d2a15 60%,#4a2f16)}
+  .hero-top{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+  .hero-kicker{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#5ce6b0}
+  .hero.bad .hero-kicker{color:#ffc078}
+  .hero-note{font-size:12.5px;color:#9fb6cc;margin-left:auto;text-align:right;letter-spacing:-.2px}
+  .verdict{display:flex;align-items:center;gap:10px}
+  .vbody{flex:1 1 auto;min-width:0}
+  .vicon{width:38px;height:38px;flex:0 0 38px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:20px;font-weight:800;background:rgba(92,230,176,.16);color:#5ce6b0;border:1.5px solid rgba(92,230,176,.45)}
+  .hero.bad .vicon{background:rgba(240,164,75,.16);color:#ffc078;border-color:rgba(240,164,75,.5)}
+  .vt{font-size:24px;font-weight:800;letter-spacing:-.9px;line-height:1.15}
+  .vp{font-size:12.5px;color:#a9c1d6;letter-spacing:-.2px;margin-top:2px}
+  .hero.bad .vp{color:#e0c9b1}
+  .vamt{margin-left:auto;flex:0 0 auto;text-align:right}
+  .vamt-k{display:block;font-size:11px;font-weight:700;color:#9fb6cc;letter-spacing:-.1px;line-height:1.2}
+  .vamt-v{display:block;font-size:25px;font-weight:800;letter-spacing:-1.1px;line-height:1.15;white-space:nowrap}
+  .vamt-v i{font-style:normal;font-size:14px;font-weight:700;margin-left:1px;color:#dbe8f3}
+  .vwhy{margin-top:6px;font-size:12.5px;line-height:1.45;color:#a9c1d6;letter-spacing:-.2px}
+  .vwhy.bad{color:#ffd9b3}
+  .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#cfe0ee;letter-spacing:-.2px}
+  .pill b{font-weight:800;color:#fff}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#5ce6b0;display:block}
+  .pill.bad{background:rgba(240,164,75,.13);border-color:rgba(240,164,75,.32);color:#ffd0a0}
+  .pill.bad i{background:#f2a24b}
+
+  .copy{width:100%;margin-top:8px;height:41px;border-radius:12px;background:#0e9f6e;color:#fff;font-size:15.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.2px;transition:.15s;box-shadow:0 6px 16px rgba(14,159,110,.32)}
+  .copy:active{transform:translateY(1px)}
+  .copy.done{background:#12b57e}
+
+  /* ===== panels ===== */
+  .panel{margin-top:11px;padding:14px 14px 12px}
+  .cmp-nums{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:7px;margin:2px 0 8px}
+  .cmp-n{min-width:0}
+  .cmp-n span{display:block;font-size:12.5px;font-weight:700;color:#5b7186;letter-spacing:-.2px}
+  .cmp-n b{font-size:20px;font-weight:800;letter-spacing:-.9px;color:#0d2440;line-height:1.2;white-space:nowrap}
+  .cmp-n b em{font-style:normal;font-size:12px;font-weight:700;color:#5b7186;margin-left:1px}
+  .cmp-n:last-child{text-align:right}
+  .cmp-n.hi b{color:#0a7c56}
+  .over .cmp-n.hi b{color:#b35f0f}
+  .cmp-vs{font-size:14px;color:#9db2c6;padding-bottom:3px}
+  .bar{height:12px;border-radius:7px;background:#eef2f7;overflow:hidden;margin-top:1px}
+  .bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,#34c38f,#0e9f6e);
+    transition:width .35s cubic-bezier(.32,.72,.32,1)}
+  .over .bar i{background:linear-gradient(90deg,#f0a44b,#e07a1f)}
+  .bar-cap{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font-size:11.5px;font-weight:700;color:#6b8299;letter-spacing:-.2px}
+  .bar-cap .ov{color:#b35f0f}
+
+  .tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;margin-top:10px}
+  .tbl th,.tbl td{padding:7px 0;border-bottom:1px solid #eef2f7;text-align:right}
+  .tbl tbody th{text-align:left;font-weight:600;color:#3f586f;font-size:13.5px;letter-spacing:-.2px;width:55%}
+  .tbl td{font-weight:800;color:#243b52;white-space:nowrap;letter-spacing:-.2px}
+  .tbl tr.sum th,.tbl tr.sum td{border-top:1.5px solid #dfe8f0;border-bottom:0;padding-top:8px;font-size:14.5px;font-weight:800;color:#0d2440}
+  .tbl tr.sum td{color:#0a7c56;font-size:15.5px}
+  .tbl tr.minus td{color:#b35f0f}
+  .tbl tr.mute td{color:#9db2c6;font-weight:700}
+  .tbl tr.mute th{color:#7d93a9}
+  .tbl caption{caption-side:bottom;text-align:left;font-size:11.5px;line-height:1.5;color:#7288a0;padding-top:7px;letter-spacing:-.2px}
+  .pm-p{margin-top:8px;font-size:12.5px;line-height:1.55;color:#4a6076;letter-spacing:-.2px}
+  .hero.bad~.panel .sum td{color:#b35f0f}
+
+  .tips{display:grid;gap:8px}
+  .tips li{display:flex;gap:8px;font-size:13.5px;line-height:1.5;color:#3f586f;letter-spacing:-.2px}
+  .tips li b{flex:0 0 66px;font-weight:800;color:#0a7c56;font-size:13px;padding-top:1px;white-space:nowrap}
+  .tips li span{flex:1 1 auto;min-width:0}
+  .notes-ul{display:grid;gap:5px;margin-top:2px}
+  .notes-ul li{position:relative;padding-left:10px;font-size:12.5px;line-height:1.5;color:#4a6076;letter-spacing:-.2px}
+  .notes-ul li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#9db2c6}
+
+  /* ===== fixed disclaimer ===== */
+  .dis-bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#eef3f8;border-top:1px solid #dbe4ee;
+    box-shadow:0 -6px 18px rgba(11,30,54,.06);padding:9px 0 calc(8px + env(safe-area-inset-bottom))}
+  .dis-in{max-width:760px;margin:0 auto;padding:0 14px}
+  .dis-bar p{font-size:13px;line-height:1.4;color:#41586f;letter-spacing:-.3px;font-weight:600}
+
+  /* ===== toast ===== */
+  .toast{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#0d2440;color:#fff;font-size:14.5px;font-weight:700;padding:10px 17px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(13,36,64,.3);transition:.25s;z-index:20;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:620px){
+    h1{font-size:27px}
+    .lead{font-size:14.5px}
+    .input{padding:18px}
+    .step{width:46px;flex-basis:46px;height:44px}
+    .stepper input{height:44px}
+    .tabs button{min-height:44px;font-size:15px}
+    .quick button{height:34px;font-size:14px}
+    .hero{padding:18px 18px 15px}
+    .vicon{width:48px;height:48px;flex-basis:48px;font-size:25px}
+    .vt{font-size:29px}
+    .vp{font-size:14px}
+    .vamt{padding:9px 14px}
+    .vamt-v{font-size:30px}
+    .vwhy{font-size:13.5px;margin-top:8px}
+    .pill{font-size:13.5px;padding:4px 11px}
+    .copy{height:46px;margin-top:11px;font-size:16px}
+    .panel{padding:17px 17px 15px}
+    .cmp-n b{font-size:24px}
+    .tbl{font-size:15px}
+    .tbl tbody th{font-size:14.5px}
+    .dis-bar p{font-size:14.5px}
+    body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+  }
+  @media (min-width:900px){
+    .wrap,.top-in,.dis-in{max-width:880px}
+    .panel,.hero{margin-top:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <span class="badge"><i></i>2026 기초연금 · 1분 자가진단</span>
+    <h1>기초연금, <span class="hl">받을 수 있을까</span></h1>
+    <p class="lead">가구 형태와 소득·재산만 넣으면 바로 계산돼요.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card input" aria-label="조건 입력">
+    <div class="field segs">
+      <div class="segrow">
+        <span class="seg-l" id="hhLabel">가구</span>
+        <div class="tabs t2" id="hhTabs" role="group" aria-labelledby="hhLabel">
+          <button type="button" data-v="single" class="on" aria-pressed="true">단독가구</button>
+          <button type="button" data-v="couple" aria-pressed="false">부부가구</button>
+        </div>
+      </div>
+      <div class="segrow">
+        <span class="seg-l" id="regLabel">지역</span>
+        <div class="tabs t3" id="regTabs" role="group" aria-labelledby="regLabel">
+          <button type="button" data-v="metro" aria-pressed="false">대도시</button>
+          <button type="button" data-v="city" class="on" aria-pressed="true">중소도시</button>
+          <button type="button" data-v="rural" aria-pressed="false">농어촌</button>
+        </div>
+      </div>
+      <p class="seg-note" id="segNote">기준 247만원 이하 · 기본재산 8,500만원 공제</p>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="work" id="workLabel">월 근로소득</label>
+        <span class="hint" id="workHint">116만원 + 30% 공제</span>
+      </div>
+      <div class="stepper">
+        <button class="step" id="workMinus" type="button" aria-label="월 근로소득 10만원 줄이기">&minus;</button>
+        <input id="work" type="number" inputmode="numeric" min="0" max="1000" step="10" value="0" aria-label="월 근로소득 만원 단위">
+        <span class="unit">만원</span>
+        <button class="step" id="workPlus" type="button" aria-label="월 근로소득 10만원 늘리기">+</button>
+      </div>
+      <div class="quick" id="quickWork" role="group" aria-label="근로소득 빠른 금액">
+        <button type="button" data-v="0">0</button>
+        <button type="button" data-v="100">100만</button>
+        <button type="button" data-v="200">200만</button>
+        <button type="button" data-v="300">300만</button>
+      </div>
+      <div class="inline couple-only">
+        <label for="work2">배우자 근로소득</label>
+        <input id="work2" type="number" inputmode="numeric" min="0" max="1000" step="10" value="0" aria-label="배우자 월 근로소득 만원 단위">
+        <span class="u">만원</span>
+      </div>
+      <div class="inline">
+        <label for="biz">사업·기타소득</label>
+        <input id="biz" type="number" inputmode="numeric" min="0" max="1000" step="10" value="0" aria-label="월 사업·기타소득 만원 단위">
+        <span class="u">만원</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="pen" id="penLabel">월 공적연금</label>
+        <span class="hint plain" id="penHint">국민연금 등 · 연계감액 없음</span>
+      </div>
+      <div class="stepper">
+        <button class="step" id="penMinus" type="button" aria-label="월 공적연금 10만원 줄이기">&minus;</button>
+        <input id="pen" type="number" inputmode="numeric" min="0" max="500" step="10" value="30" aria-label="월 공적연금 만원 단위">
+        <span class="unit">만원</span>
+        <button class="step" id="penPlus" type="button" aria-label="월 공적연금 10만원 늘리기">+</button>
+      </div>
+      <div class="quick" id="quickPen" role="group" aria-label="공적연금 빠른 금액">
+        <button type="button" data-v="0">0</button>
+        <button type="button" data-v="30">30만</button>
+        <button type="button" data-v="50">50만</button>
+        <button type="button" data-v="100">100만</button>
+      </div>
+      <div class="inline couple-only">
+        <label for="pen2">배우자 공적연금</label>
+        <input id="pen2" type="number" inputmode="numeric" min="0" max="500" step="10" value="0" aria-label="배우자 월 공적연금 만원 단위">
+        <span class="u">만원</span>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel">보유 재산</span>
+        <span class="hint plain" id="propHint">시가표준액 기준</span>
+      </div>
+      <div class="pgrid">
+        <div class="pcell">
+          <label for="house">주택·부동산</label>
+          <div class="pin">
+            <input id="house" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="15000" aria-label="주택·부동산 시가표준액 만원 단위">
+            <span>만원</span>
+          </div>
+        </div>
+        <div class="pcell">
+          <label for="fin">금융자산</label>
+          <div class="pin">
+            <input id="fin" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="2000" aria-label="금융자산 만원 단위">
+            <span>만원</span>
+          </div>
+        </div>
+        <div class="pcell">
+          <label for="debt">부채(대출)</label>
+          <div class="pin">
+            <input id="debt" type="number" inputmode="numeric" min="0" max="1000000" step="100" value="0" aria-label="부채 만원 단위">
+            <span>만원</span>
+          </div>
+        </div>
+        <div class="pcell">
+          <label for="car">고급차·회원권</label>
+          <div class="pin">
+            <input id="car" type="number" inputmode="numeric" min="0" max="100000" step="100" value="0" aria-label="고급차·회원권 가액 만원 단위">
+            <span>만원</span>
+          </div>
+        </div>
+      </div>
+      <p class="conv" id="propConv">재산 합계 1억 7,000만원 · 부채 없음</p>
+    </div>
+  </section>
+
+  <section class="hero" id="hero" aria-label="기초연금 수급 판정">
+    <div class="hero-top">
+      <span class="hero-kicker">2026 기초연금 자가진단</span>
+      <span class="hero-note" id="heroNote">2026년 기준</span>
+    </div>
+    <div class="verdict" aria-live="polite">
+      <span class="vicon" id="vicon" aria-hidden="true">✓</span>
+      <div class="vbody">
+        <div class="vt" id="vt">수급 가능</div>
+        <div class="vp" id="vp">단독가구 · 중소도시</div>
+      </div>
+      <div class="vamt">
+        <span class="vamt-k" id="vamtK">월 예상</span>
+        <span class="vamt-v"><b id="vamt">349,700</b><i>원</i></span>
+      </div>
+    </div>
+    <p class="vwhy" id="vwhy">감액 없이 기준연금액 전액을 받아요.</p>
+    <div class="pills" id="pills">
+      <span class="pill"><i></i><b>감액 없음</b> 전액 지급</span>
+    </div>
+    <button class="copy" id="copyBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"></path></svg>
+      <span id="copyLabel">결과 복사하기</span>
+    </button>
+  </section>
+
+  <section class="card panel" id="cmpPanel" aria-labelledby="cmpTitle">
+    <h2 class="sec-title" id="cmpTitle"><i></i>소득인정액 vs 선정기준액</h2>
+    <p class="sec-sub">소득인정액이 선정기준액 이하면 받을 수 있어요.</p>
+    <div class="cmp-nums">
+      <div class="cmp-n hi">
+        <span>소득인정액</span>
+        <b id="cmpA">516,667<em>원</em></b>
+      </div>
+      <div class="cmp-vs">/</div>
+      <div class="cmp-n">
+        <span>선정기준액</span>
+        <b id="cmpL">2,470,000<em>원</em></b>
+      </div>
+    </div>
+    <div class="bar"><i id="cmpBar" style="width:21%"></i></div>
+    <div class="bar-cap"><span id="cmpPct">기준의 21%</span><span id="cmpGap">여유 1,953,333원</span></div>
+    <table class="tbl">
+      <caption id="cmpCap">단위: 원/월 · 근로소득은 116만원을 뺀 뒤 70%만 반영하고, 재산은 기본재산·금융 2,000만원을 빼고 연 4%로 월 환산해요.</caption>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card panel" id="resPanel" aria-labelledby="resTitle">
+    <h2 class="sec-title" id="resTitle"><i></i>예상 수령액 계산</h2>
+    <p class="sec-sub">기준연금액에서 감액 항목을 하나씩 뺀 금액이에요.</p>
+    <table class="tbl">
+      <caption>단위: 원/월 · 부부가구는 두 분 모두 수급권자인 경우예요.</caption>
+      <tbody id="resBody"></tbody>
+    </table>
+    <p class="pm-p" id="resNote"></p>
+  </section>
+
+  <section class="card panel" aria-labelledby="tipTitle">
+    <h2 class="sec-title" id="tipTitle"><i></i>알아두면 좋은 점</h2>
+    <ul class="tips" id="tipList"></ul>
+  </section>
+
+  <section class="card panel" aria-labelledby="baseTitle">
+    <h2 class="sec-title" id="baseTitle"><i></i>2026년 계산 기준</h2>
+    <ul class="notes-ul">
+      <li>2026년 선정기준액은 단독가구 월 247만원, 부부가구 월 395만 2,000원이에요.</li>
+      <li>2026년 기준연금액은 349,700원이고, 부부가 모두 받으면 각 20%씩 감액돼 1인 279,760원(합계 559,520원)이에요.</li>
+      <li>근로소득은 월 116만원을 뺀 뒤 30%를 더 공제하고(부부는 본인·배우자 각자), 사업·공적연금 소득은 그대로 반영해요.</li>
+      <li>재산은 (일반재산 − 기본재산액) + (금융재산 − 2,000만원) − 부채에 연 4%를 곱해 12로 나눠요. 기본재산액은 대도시 1억 3,500만원, 중소도시 8,500만원, 농어촌 7,250만원이에요.</li>
+      <li>차량가액 4,000만원 이상 자동차(차령 10년 미만, 생업용 제외)와 회원권은 가액 100%가 월 소득으로 잡혀요.</li>
+      <li>국민연금이 기준연금액의 150%(524,550원)를 넘으면 연계 감액이 시작되고, 200%(699,400원)를 넘으면 A급여 산식만 적용돼요. A급여액은 국민연금의 절반으로 가정했고, 부부가구는 본인·배우자 공적연금을 각각 따로 계산했어요.</li>
+      <li>소득인정액이 선정기준액에 가까우면 소득역전방지로 깎이고, 최소 34,970원(부부 69,940원)은 지급돼요.</li>
+      <li>자녀의 소득·재산은 반영되지 않지만, 자녀 소유 6억원 이상 집에 무료로 살면 월 39만원이 소득으로 잡혀요. 실제 수급액은 신청 시점의 조사 자료로 다시 산정돼요.</li>
+      <li>위 기준은 2026년 1월~12월 적용분이고, 매년 1월 선정기준액·기준연금액이 바뀌어요.</li>
+    </ul>
+  </section>
+
+</main>
+
+<div class="dis-bar" role="note">
+  <div class="dis-in">
+    <p>모의 계산 결과이며 실제 결정은 국민연금공단/복지로 심사 기준에 따름</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요</div>
+
+<script>
+(function(){
+  "use strict";
+
+  var BASE = 349700;
+  var LIMIT = { single: 2470000, couple: 3952000 };
+  var BPROP = { metro: 135000000, city: 85000000, rural: 72500000 };
+  var WDED = 1160000, FDED = 20000000, RATE = 0.04;
+  var T150 = BASE * 1.5, T200 = BASE * 2, T250 = BASE * 2.5;
+  var DISCLAIMER = "모의 계산 결과이며 실제 결정은 국민연금공단/복지로 심사 기준에 따름";
+
+  var state = {
+    hh: "single", region: "city",
+    work: 0, work2: 0, biz: 0, pen: 300000, pen2: 0,
+    house: 150000000, fin: 20000000, debt: 0, car: 0
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function won10(n){ return Math.round(n / 10) * 10; }
+  function kor(w){
+    var man = Math.round(w / 10000);
+    if (man === 0) return "0원";
+    var eok = Math.floor(man / 10000), rest = man % 10000, s = "";
+    if (eok) s += eok + "억";
+    if (rest) s += (s ? " " : "") + rest.toLocaleString("ko-KR") + "만";
+    return s + "원";
+  }
+  function regionName(){
+    return state.region === "metro" ? "대도시" : state.region === "rural" ? "농어촌" : "중소도시";
+  }
+
+  // 국민연금 급여액에 따른 1인 기초연금액 (A급여는 급여액의 절반으로 가정)
+  function linked(p){
+    if (p <= T150) return BASE;
+    var a = p * 0.5;
+    var alt = Math.min(BASE, Math.max(0, BASE - a * 2 / 3) + BASE / 2);
+    if (p <= T200) return Math.max(T250 - p, alt);
+    return alt;
+  }
+
+  function calc(){
+    var couple = state.hh === "couple";
+    var workR = Math.round(0.7 * Math.max(0, state.work - WDED));
+    if (couple) workR += Math.round(0.7 * Math.max(0, state.work2 - WDED));
+    var bizR = Math.round(state.biz);
+    var penR = Math.round(state.pen) + (couple ? Math.round(state.pen2) : 0);
+    var carR = Math.round(state.car);
+
+    // 일반재산·금융재산 각각 기본공제 후 0 미만은 0, 합산 뒤 부채 차감(기초연금법 시행규칙 제4조)
+    var genPart = Math.max(0, state.house - BPROP[state.region]);
+    var finPart = Math.max(0, state.fin - FDED);
+    var pBase = Math.max(0, genPart + finPart - state.debt);
+    var propR = Math.round(pBase * RATE / 12);
+
+    var rec = workR + bizR + penR + propR + carR;
+    var limit = LIMIT[state.hh];
+    var eligible = rec <= limit;
+
+    var n = couple ? 2 : 1;
+    var full = BASE * n;
+    var penA = linked(state.pen);
+    var penB = couple ? linked(state.pen2) : 0;
+    var raw = won10(penA + penB);
+    var linkedCut = full - raw;
+    var after = won10(raw * (n === 2 ? 0.8 : 1));
+    var coupleCut = raw - after;
+
+    var final = 0, antiCut = 0;
+    if (eligible){
+      final = after;
+      if (rec + after > limit){
+        var floor = n === 2 ? BASE * 0.2 : BASE * 0.1;
+        final = won10(Math.max(floor, Math.min(after, limit - rec)));
+        antiCut = after - final;
+      }
+    }
+
+    return {
+      work: workR, biz: bizR, pen: penR, prop: propR, car: carR,
+      propBase: pBase, rec: rec, limit: limit, eligible: eligible,
+      over: Math.max(0, rec - limit), room: limit - rec,
+      full: full, raw: raw, linkedCut: linkedCut, coupleCut: coupleCut,
+      after: after, antiCut: antiCut, final: final,
+      pct: rec / limit * 100
+    };
+  }
+
+  function pillHtml(c){
+    var h = "";
+    if (!c.eligible){
+      return '<span class="pill bad"><i></i><b>기준 초과</b> ' + won(c.over) + '원</span>' +
+             '<span class="pill"><b>소득인정액</b> ' + won(c.rec) + '원</span>';
+    }
+    if (c.coupleCut) h += '<span class="pill bad"><i></i><b>부부 20%</b> −' + won(c.coupleCut) + '원</span>';
+    if (c.linkedCut) h += '<span class="pill bad"><i></i><b>국민연금 연계</b> −' + won(c.linkedCut) + '원</span>';
+    if (c.antiCut) h += '<span class="pill bad"><i></i><b>소득역전방지</b> −' + won(c.antiCut) + '원</span>';
+    if (!h) h = '<span class="pill"><i></i><b>감액 없음</b> 전액 지급</span>';
+    return h;
+  }
+
+  function whyHtml(c){
+    if (!c.eligible){
+      var s = "소득인정액이 선정기준액을 " + won(c.over) + "원 넘었어요.";
+      var needWon = c.over * 300;
+      if (c.car > 0 && c.car >= c.over){
+        s += " 고급차·회원권 가액이 월 소득으로 그대로 잡혀서예요.";
+      } else if (c.prop > 0 && c.propBase >= needWon){
+        s += " 재산을 약 " + won(Math.ceil(needWon / 10000)) + "만원만 줄이면 기준 이하로 들어와요.";
+      } else {
+        s += " 월 소득을 " + won(c.over) + "원 줄여야 기준 이하가 돼요.";
+      }
+      return s;
+    }
+    var list = [];
+    if (c.coupleCut) list.push("부부 20% 감액 " + won(c.coupleCut) + "원");
+    if (c.linkedCut) list.push("국민연금 연계 감액 " + won(c.linkedCut) + "원");
+    if (c.antiCut) list.push("소득역전방지 감액 " + won(c.antiCut) + "원");
+    var base = list.length ? list.join(" · ") + "이 빠졌어요." : "감액 없이 기준연금액 전액을 받아요.";
+    if (state.hh === "couple") base += " · 1인 평균 약 " + won(Math.round(c.final / 2)) + "원";
+    return base;
+  }
+
+  function render(){
+    var c = calc();
+    var bad = !c.eligible;
+    var couple = state.hh === "couple";
+    var hero = $("hero");
+    document.body.classList.toggle("couple", couple);
+    $("workLabel").textContent = couple ? "본인 월 근로소득" : "월 근로소득";
+    $("penLabel").textContent = couple ? "본인 월 공적연금" : "월 공적연금";
+    hero.classList.toggle("bad", bad);
+    $("vicon").textContent = bad ? "!" : "✓";
+    $("vt").textContent = bad ? "기준 초과 예상" : "수급 가능";
+    $("vamt").textContent = won(c.eligible ? c.final : 0);
+    $("vp").textContent = (state.hh === "couple" ? "부부가구" : "단독가구") + " · " + regionName();
+    $("vamtK").textContent = state.hh === "couple" ? "부부 합계 월" : "월 예상 수령액";
+
+    var why = $("vwhy");
+    why.classList.toggle("bad", bad);
+    why.textContent = whyHtml(c);
+    $("pills").innerHTML = pillHtml(c);
+
+    // comparison
+    $("cmpA").innerHTML = won(c.rec) + "<em>원</em>";
+    $("cmpL").innerHTML = won(c.limit) + "<em>원</em>";
+    $("cmpPanel").classList.toggle("over", bad);
+    $("cmpBar").style.width = Math.min(100, Math.max(c.rec > 0 ? 0.8 : 0, c.pct)).toFixed(2) + "%";
+    $("cmpPct").textContent = "기준의 " + (c.pct < 1 ? "1% 미만" : Math.round(c.pct) + "%");
+    var gap = $("cmpGap");
+    gap.textContent = bad ? won(c.over) + "원 초과" : "여유 " + won(c.room) + "원";
+    gap.classList.toggle("ov", bad);
+
+    var tb = "";
+    tb += '<tr><th scope="row">근로소득 평가</th><td>' + won(c.work) + '원</td></tr>';
+    tb += '<tr><th scope="row">사업·기타소득</th><td>' + won(c.biz) + '원</td></tr>';
+    tb += '<tr><th scope="row">공적연금</th><td>' + won(c.pen) + '원</td></tr>';
+    tb += '<tr><th scope="row">재산 소득환산</th><td>' + won(c.prop) + '원</td></tr>';
+    if (c.car > 0) tb += '<tr><th scope="row">고급차·회원권</th><td>' + won(c.car) + '원</td></tr>';
+    tb += '<tr class="sum"><th scope="row">소득인정액</th><td>' + won(c.rec) + '원</td></tr>';
+    $("cmpBody").innerHTML = tb;
+
+    // result table
+    var rb = "";
+    rb += '<tr><th scope="row">기준연금액' + (state.hh === "couple" ? " (2인)" : "") + '</th><td>' + won(c.full) + '원</td></tr>';
+    if (c.coupleCut) rb += '<tr class="minus"><th scope="row">부부가구 20% 감액</th><td>−' + won(c.coupleCut) + '원</td></tr>';
+    rb += '<tr class="' + (c.linkedCut ? 'minus' : 'mute') + '"><th scope="row">국민연금 연계 감액</th><td>' + (c.linkedCut ? '−' + won(c.linkedCut) + '원' : '0원') + '</td></tr>';
+    rb += '<tr class="' + (c.antiCut ? 'minus' : 'mute') + '"><th scope="row">소득역전방지 감액</th><td>' + (c.antiCut ? '−' + won(c.antiCut) + '원' : '0원') + '</td></tr>';
+    rb += '<tr class="sum"><th scope="row">최종 월 수령액</th><td>' + won(c.eligible ? c.final : 0) + '원</td></tr>';
+    $("resBody").innerHTML = rb;
+
+    var notes = [];
+    if (bad){
+      notes.push("선정기준액을 넘어 수급 대상에서 제외돼요. 위 내역은 기준 이하일 때 받을 수 있는 금액이에요.");
+    } else {
+      if (c.coupleCut) notes.push("부부가 모두 수급권자라 각 20%씩 감액했어요.");
+      if (c.linkedCut) notes.push("공적연금이 기준연금액의 150%(524,550원)를 넘어 국민연금 연계 감액이 적용됐어요" +
+        (couple ? " (본인 " + won(state.pen) + "원 · 배우자 " + won(state.pen2) + "원)" : " (월 " + won(state.pen) + "원)") +
+        ". A급여액에 따라 실제 금액은 더 높을 수 있어요.");
+      if (c.antiCut) notes.push("소득인정액이 선정기준액에 가까워 소득역전방지로 깎였고, 최소 지급액은 남겨 두었어요.");
+      if (!notes.length) notes.push("감액 없이 2026년 기준연금액 전액이에요.");
+    }
+    $("resNote").textContent = notes.join(" ");
+
+    // tips
+    if (bad){
+      $("tipTitle").textContent = "기준을 넘었을 때 점검할 것";
+      $("tipList").innerHTML =
+        '<li><b>부채</b><span>대출잔액은 재산에서 그대로 빠지고, 임대보증금은 공시가격의 50%까지 재산에서 제외돼요. 빠뜨린 부채가 있으면 먼저 반영해 보세요.</span></li>' +
+        '<li><b>시가표준액</b><span>재산은 시세가 아니라 시가표준액으로 잡히고, 기본재산 8,500만원(중소도시)과 금융 2,000만원이 공제돼요. 최근 증여·처분한 재산도 의료비·교육비·생활비로 쓴 만큼은 빼고 계산돼요.</span></li>';
+    } else {
+      $("tipTitle").textContent = "받을 수 있다면 알아둘 것";
+      $("tipList").innerHTML =
+        '<li><b>국민연금</b><span>월 52만 4,550원을 넘으면 연계 감액이 시작돼요. 국민연금공단(1355)에서 내 A급여액을 확인하면 더 정확해요.</span></li>' +
+        '<li><b>매년 1월</b><span>선정기준액과 기준연금액이 매년 바뀌어요. 탈락해도 ‘수급희망 이력관리’를 신청해 두면 다시 대상이 될 때 안내받을 수 있어요.</span></li>';
+    }
+
+    // hints
+    $("segNote").textContent = (state.hh === "couple" ? "기준 395만 2,000원 이하" : "기준 247만원 이하") +
+      " · 기본재산 " + kor(BPROP[state.region]) + " 공제";
+    var ph = $("penHint"), linkedOn = c.linkedCut > 0 || linked(state.pen) < BASE || (couple && linked(state.pen2) < BASE);
+    ph.textContent = linkedOn ? "국민연금 연계감액 구간" : "국민연금 등 · 연계감액 없음";
+    ph.className = "hint" + (linkedOn ? " warn" : " plain");
+    $("propConv").textContent = "재산 합계 " + kor(state.house + state.fin + state.car) +
+      (state.debt > 0 ? " · 부채 " + kor(state.debt) : " · 부채 없음");
+    $("cmpCap").textContent = "단위: 원/월 · " +
+      (couple ? "부부는 본인·배우자 근로소득 각각에서 116만원을 빼고, " : "근로소득은 116만원을 뺀 뒤 ") +
+      "70%만 반영하고, 재산은 기본재산·금융 2,000만원을 빼고 연 4%로 월 환산해요.";
+
+    // inputs
+    ["work", "work2", "biz", "pen", "pen2", "house", "fin", "debt", "car"].forEach(function(k){
+      var el = $(k);
+      if (document.activeElement !== el) el.value = state[k] / 10000;
+    });
+
+    // tabs
+    var hb = $("hhTabs").getElementsByTagName("button");
+    for (var i = 0; i < hb.length; i++){
+      var onH = hb[i].getAttribute("data-v") === state.hh;
+      hb[i].classList.toggle("on", onH);
+      hb[i].setAttribute("aria-pressed", onH ? "true" : "false");
+    }
+    var rbts = $("regTabs").getElementsByTagName("button");
+    for (var j = 0; j < rbts.length; j++){
+      var onR = rbts[j].getAttribute("data-v") === state.region;
+      rbts[j].classList.toggle("on", onR);
+      rbts[j].setAttribute("aria-pressed", onR ? "true" : "false");
+    }
+
+    // quick chips
+    var qw = $("quickWork").getElementsByTagName("button");
+    for (var k = 0; k < qw.length; k++){
+      var onW = (+qw[k].getAttribute("data-v")) * 10000 === state.work;
+      qw[k].classList.toggle("on", onW);
+      qw[k].setAttribute("aria-pressed", onW ? "true" : "false");
+    }
+    var qp = $("quickPen").getElementsByTagName("button");
+    for (var m = 0; m < qp.length; m++){
+      var onP = (+qp[m].getAttribute("data-v")) * 10000 === state.pen;
+      qp[m].classList.toggle("on", onP);
+      qp[m].setAttribute("aria-pressed", onP ? "true" : "false");
+    }
+
+    return c;
+  }
+
+  // ---- events ----
+  function bindTab(id, key){
+    $(id).addEventListener("click", function(e){
+      var b = e.target.closest("button[data-v]");
+      if (!b) return;
+      state[key] = b.getAttribute("data-v");
+      render();
+    });
+  }
+  bindTab("hhTabs", "hh");
+  bindTab("regTabs", "region");
+
+  function step(id, key, delta, min, max){
+    $(id).addEventListener("click", function(){
+      state[key] = clamp(state[key] + delta, min, max);
+      render();
+    });
+  }
+  step("workMinus", "work", -100000, 0, 10000000);
+  step("workPlus", "work", 100000, 0, 10000000);
+  step("penMinus", "pen", -100000, 0, 5000000);
+  step("penPlus", "pen", 100000, 0, 5000000);
+
+  function bindQuick(id, key, stepWon){
+    $(id).addEventListener("click", function(e){
+      var b = e.target.closest("button[data-v]");
+      if (!b) return;
+      state[key] = (+b.getAttribute("data-v")) * stepWon;
+      render();
+    });
+  }
+  bindQuick("quickWork", "work", 10000);
+  bindQuick("quickPen", "pen", 10000);
+
+  function bindMoney(id, key, max){
+    var el = $(id);
+    el.addEventListener("input", function(){
+      var v = this.value === "" ? 0 : parseFloat(this.value);
+      if (!isFinite(v)) return;
+      state[key] = clamp(v, 0, max) * 10000;
+      render();
+    });
+    el.addEventListener("change", function(){ this.value = state[key] / 10000; });
+    el.addEventListener("blur", function(){ this.value = state[key] / 10000; });
+  }
+  bindMoney("work", "work", 1000);
+  bindMoney("work2", "work2", 1000);
+  bindMoney("biz", "biz", 1000);
+  bindMoney("pen", "pen", 500);
+  bindMoney("pen2", "pen2", 500);
+  bindMoney("house", "house", 1000000);
+  bindMoney("fin", "fin", 1000000);
+  bindMoney("debt", "debt", 1000000);
+  bindMoney("car", "car", 100000);
+
+  // ---- copy ----
+  function buildCopyText(){
+    var c = calc();
+    var L = [];
+    L.push("[2026 기초연금 1분 자가진단]");
+    L.push("· 가구: " + (state.hh === "couple" ? "부부가구" : "단독가구") + " · " + regionName());
+    L.push("· 소득인정액: " + won(c.rec) + "원 / 선정기준액: " + won(c.limit) + "원");
+    L.push("· 판정: " + (c.eligible ? "수급 가능" : "기준 초과 예상 (" + won(c.over) + "원 초과)"));
+    L.push("· 예상 월 수령액: " + won(c.eligible ? c.final : 0) + "원" +
+      (state.hh === "couple" && c.eligible ? " (부부 합계, 1인 약 " + won(Math.round(c.final / 2)) + "원)" : ""));
+    L.push("");
+    L.push("[감액 내역]");
+    L.push("· 기준연금액: " + won(c.full) + "원");
+    if (c.coupleCut) L.push("· 부부가구 20% 감액: −" + won(c.coupleCut) + "원");
+    L.push("· 국민연금 연계 감액: −" + won(c.linkedCut) + "원");
+    L.push("· 소득역전방지 감액: −" + won(c.antiCut) + "원");
+    L.push("");
+    L.push("[입력]");
+    L.push("· 월 근로소득 " + won(state.work) + "원" + (state.hh === "couple" ? " (배우자 " + won(state.work2) + "원)" : "") +
+      " · 사업·기타 " + won(state.biz) + "원 · 공적연금 " + won(state.pen) + "원" + (state.hh === "couple" ? " (배우자 " + won(state.pen2) + "원)" : ""));
+    L.push("· 부동산 " + won(state.house) + "원 · 금융 " + won(state.fin) + "원 · 부채 " + won(state.debt) + "원");
+    if (state.car > 0) L.push("· 고급차·회원권 " + won(state.car) + "원");
+    L.push("");
+    L.push("※ " + DISCLAIMER);
+    return L.join("\n");
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $("copyBtn").addEventListener("click", function(){
+    var text = buildCopyText();
+    var btn = $("copyBtn");
+    function done(ok){
+      $("copyLabel").textContent = ok ? "복사 완료!" : "복사했어요";
+      btn.classList.add("done");
+      toast("결과를 복사했어요");
+      setTimeout(function(){
+        $("copyLabel").textContent = "결과 복사하기";
+        btn.classList.remove("done");
+      }, 1900);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){
+        done(legacyCopy(text));
+      });
+    } else {
+      done(legacyCopy(text));
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
