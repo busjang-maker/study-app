@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2440">
+<meta name="description" content="공시가격과 명의 형태만 넣으면 2026년 귀속 종합부동산세를 1분 안에 계산하고, 단독명의·부부 공동명의(각 9억)·공동명의 특례를 한 화면에서 비교합니다.">
+<title>종부세 단독 vs 공동명의 1분 계산기</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#f2f6f9;color:#12263a;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","AppleGothic","Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;
+    padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  }
+  h1,h2,p,ul,li{margin:0;padding:0}
+  ul{list-style:none}
+  button{font-family:inherit;font-size:15px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible{outline:3px solid #7fe0bd;outline-offset:2px}
+
+  /* ===== top band ===== */
+  .top{background:linear-gradient(158deg,#0a1d34 0%,#142f52 58%,#0d4a44 100%);color:#fff;
+    padding:calc(10px + env(safe-area-inset-top)) 0 24px}
+  .top-in{max-width:760px;margin:0 auto;padding:0 calc(18px + env(safe-area-inset-left)) 0 calc(18px + env(safe-area-inset-right))}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.01em;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#3ddca0;display:block}
+  h1{font-size:22px;line-height:1.28;letter-spacing:-.7px;margin:7px 0 2px;font-weight:800}
+  h1 .hl{color:#5ce6b0}
+  .lead{font-size:14px;line-height:1.45;color:#b7c9dc;max-width:32em}
+
+  /* ===== layout ===== */
+  .wrap{max-width:760px;margin:0 auto;padding:0 calc(14px + env(safe-area-inset-left)) 0 calc(14px + env(safe-area-inset-right))}
+  .card{background:#fff;border:1px solid #e3eaf1;border-radius:18px;box-shadow:0 8px 24px rgba(11,30,54,.07)}
+  .sec-title{font-size:16.5px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;margin:0 0 3px}
+  .sec-title i{width:4px;height:16px;border-radius:2px;background:#0e9f6e;display:block}
+  .sec-sub{font-size:13.5px;color:#5b7186;margin:0 0 10px;letter-spacing:-.2px}
+
+  /* ===== input card ===== */
+  .input{margin-top:-22px;padding:10px 15px 11px;position:relative;z-index:2}
+  .field+.field{margin-top:8px;padding-top:8px;border-top:1px dashed #e8eef4}
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .field-head label,.flabel{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+  .hint{font-size:12.5px;font-weight:700;color:#0a7c56;background:#e8f7f0;border-radius:7px;padding:2px 7px;line-height:1.3;white-space:nowrap}
+  .hint.plain{color:#5b7186;background:#f1f5f9}
+  .hint.warn{color:#b35f0f;background:#fff2e2}
+
+  .stepper{display:flex;align-items:center;gap:7px}
+  .step{width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:#f1f5f9;color:#21507c;font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1;transition:background .15s}
+  .step:active{background:#e2eaf3}
+  .stepper input{flex:1 1 auto;min-width:0;height:44px;text-align:center;border:1.5px solid #dbe4ee;border-radius:11px;
+    background:#fff;font-size:22px;font-weight:800;color:#0d2440;letter-spacing:-.5px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .unit{font-size:15px;font-weight:700;color:#5b7186;white-space:nowrap}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+  .quick button{min-height:44px;border-radius:10px;background:#f6f9fb;border:1px solid #e3eaf1;font-size:14px;font-weight:700;color:#3b566f;transition:.15s}
+  .quick button:active{background:#eef4f8}
+  .quick button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 3px 8px rgba(14,159,110,.26)}
+
+  /* 명의 형태 선택 */
+  .kinds{display:grid;gap:7px}
+  .kind{display:flex;align-items:center;gap:9px;min-height:56px;padding:8px 11px;border-radius:13px;
+    border:1.5px solid #e3eaf1;background:#fff;text-align:left;transition:.15s;width:100%}
+  .kind:active{background:#f7fbfa}
+  .kind .dot{flex:0 0 20px;width:20px;height:20px;border-radius:50%;border:2px solid #c9d6e3;position:relative;display:flex;align-items:center;justify-content:center}
+  .kind.on{border-color:#0e9f6e;background:#f1fbf7;box-shadow:0 4px 12px rgba(14,159,110,.14)}
+  .kind.on .dot{border-color:#0e9f6e;background:#0e9f6e}
+  .kind.on .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+  .kind .kt{flex:1 1 auto;min-width:0}
+  .kind b{display:block;font-size:15.5px;font-weight:800;letter-spacing:-.5px;line-height:1.28}
+  .kind span{display:block;font-size:12px;font-weight:600;color:#6b8299;letter-spacing:-.3px;margin-top:1px;line-height:1.3}
+  .kind.on span{color:#0a7c56}
+  .sub-tabs{margin-top:7px}
+
+  .tabs{display:grid;gap:6px;flex:1 1 auto;min-width:0}
+  .tabs.t2{grid-template-columns:1fr 1fr}
+  .tabs.t4{grid-template-columns:repeat(4,1fr)}
+  .tabs button{min-height:44px;border-radius:11px;background:#f6f9fb;border:1px solid #e3eaf1;
+    font-size:13.5px;font-weight:700;color:#3b566f;letter-spacing:-.4px;transition:.15s;padding:2px}
+  .tabs button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 4px 10px rgba(14,159,110,.26)}
+  .tabs button:disabled{color:#a7b6c6;background:#f8fafc;cursor:default;box-shadow:none;border-color:#e8eef4}
+  .segrow{display:flex;align-items:center;gap:8px}
+  .segrow+.segrow{margin-top:6px}
+  .seg-l{flex:0 0 30px;font-size:12px;font-weight:800;color:#6b8299;letter-spacing:-.2px}
+  .seg-note{font-size:11.5px;font-weight:600;color:#7d93a9;letter-spacing:-.2px;margin-top:6px}
+  .cred.off{opacity:.55}
+  .cred.off .tabs button{background:#f8fafc;color:#a7b6c6;border-color:#e8eef4;box-shadow:none;cursor:default}
+
+  /* ===== verdict hero ===== */
+  .hero{margin-top:8px;border-radius:20px;padding:11px 14px 12px;color:#fff;
+    background:linear-gradient(160deg,#0c2340,#13375a 66%,#0e4a45);box-shadow:0 14px 30px rgba(12,35,64,.22)}
+  .hero-top{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+  .hero-kicker{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#5ce6b0}
+  .hero-note{font-size:12px;color:#9fb6cc;margin-left:auto;text-align:right;letter-spacing:-.2px;white-space:nowrap}
+  .vline{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+  .vt{font-size:16px;font-weight:800;letter-spacing:-.4px;line-height:1.25;flex:1 1 auto;min-width:0}
+  .vamt{flex:0 0 auto;text-align:right;margin-left:auto}
+  .vamt-k{display:block;font-size:11px;font-weight:700;color:#9fb6cc;letter-spacing:-.1px;line-height:1.2;white-space:nowrap}
+  .vamt-v{display:block;font-size:26px;font-weight:800;letter-spacing:-1.1px;line-height:1.15;white-space:nowrap}
+  .vamt-v i{font-style:normal;font-size:14px;font-weight:700;margin-left:1px;color:#dbe8f3}
+  .vp{font-size:12.5px;color:#a9c1d6;letter-spacing:-.2px;margin-top:2px}
+  .vwhy{margin-top:7px;font-size:12.5px;line-height:1.45;color:#a9c1d6;letter-spacing:-.2px}
+  .vwhy b{color:#fff;font-weight:800}
+  .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#cfe0ee;letter-spacing:-.2px}
+  .pill b{font-weight:800;color:#fff}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#5ce6b0;display:block}
+  .pill.best{background:rgba(92,230,176,.16);border-color:rgba(92,230,176,.42);color:#9ff0cd}
+
+  .hero-fine{margin-top:8px;font-size:11.5px;line-height:1.45;color:#8fa9c1;letter-spacing:-.2px}
+  .copy{width:100%;margin-top:9px;min-height:44px;border-radius:12px;background:#0e9f6e;color:#fff;font-size:15.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.2px;transition:.15s;box-shadow:0 6px 16px rgba(14,159,110,.32)}
+  .copy:active{transform:translateY(1px)}
+  .copy.done{background:#12b57e}
+
+  /* ===== panels ===== */
+  .panel{margin-top:11px;padding:14px 14px 13px}
+  .cmp-list{display:grid;gap:7px;margin-top:2px}
+  .cli{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;border:1.5px solid #e8eef4;background:#fff}
+  .cli.best{border-color:#0e9f6e;background:#f2fbf7}
+  .cli.sel{box-shadow:inset 0 0 0 1.5px #cfe9df}
+  .cli .cl-l{flex:1 1 auto;min-width:0}
+  .cli .cl-l b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.4px;line-height:1.3}
+  .cli .cl-l span{display:block;font-size:11.5px;font-weight:600;color:#71879c;letter-spacing:-.3px;margin-top:1px;line-height:1.35}
+  .cli .cl-r{flex:0 0 auto;text-align:right}
+  .cli .cl-r b{display:block;font-size:16.5px;font-weight:800;letter-spacing:-.5px;white-space:nowrap;line-height:1.25}
+  .cli .cl-r span{display:block;font-size:11.5px;font-weight:700;color:#8b9fb2;margin-top:1px;white-space:nowrap}
+  .cli.best .cl-r b{color:#0a7c56}
+  .cli.best .cl-r span{color:#0a7c56}
+  .tag{display:inline-block;font-size:11px;font-weight:800;color:#0a7c56;background:#dff5eb;border-radius:6px;padding:1px 6px;margin-left:5px;vertical-align:1px;letter-spacing:-.2px}
+  .cmp-foot{margin-top:9px;font-size:12.5px;line-height:1.5;color:#3f586f;letter-spacing:-.2px;background:#f6f9fb;border-radius:10px;padding:8px 10px}
+  .cmp-foot b{color:#0a7c56}
+
+  .tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;margin-top:6px}
+  .tbl th,.tbl td{padding:7px 0;border-bottom:1px solid #eef2f7;text-align:right;vertical-align:top}
+  .tbl tbody th{text-align:left;font-weight:600;color:#3f586f;font-size:13.5px;letter-spacing:-.2px;width:56%}
+  .tbl td{font-weight:800;color:#243b52;white-space:nowrap;letter-spacing:-.2px}
+  .tbl td em{font-style:normal;font-size:11.5px;font-weight:700;color:#8b9fb2;display:block;white-space:normal;line-height:1.35}
+  .tbl tr.sum th,.tbl tr.sum td{border-top:1.5px solid #dfe8f0;border-bottom:0;padding-top:9px;font-size:14.5px;font-weight:800;color:#0d2440}
+  .tbl tr.sum td{color:#0a7c56;font-size:16px}
+  .tbl tr.minus td{color:#b35f0f}
+  .tbl tr.mute td,.tbl tr.mute th{color:#93a7bb;font-weight:700}
+  .tbl caption{caption-side:bottom;text-align:left;font-size:11.5px;line-height:1.5;color:#7288a0;padding-top:8px;letter-spacing:-.2px}
+  .pm-p{margin-top:9px;font-size:12.5px;line-height:1.55;color:#4a6076;letter-spacing:-.2px}
+  .pm-p b{color:#0d2440}
+
+  .t2027{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap}
+  .t2027 .seg-l{flex:0 0 auto;font-size:12.5px}
+  .t2027 .tabs{flex:0 0 auto;grid-auto-flow:column}
+  .t2027 .tabs button{min-width:84px;min-height:44px;font-size:14px}
+  .yr{display:flex;align-items:center;justify-content:space-between;gap:6px}
+  .yr span:first-child{font-size:11.5px;font-weight:700;color:#71879c}
+
+  .tips{display:grid;gap:9px}
+  .tips li{display:flex;gap:8px;font-size:13.5px;line-height:1.5;color:#3f586f;letter-spacing:-.2px}
+  .tips li b{flex:0 0 62px;font-weight:800;color:#0a7c56;font-size:13px;padding-top:1px;white-space:nowrap}
+  .tips li span{flex:1 1 auto;min-width:0}
+  .notes-ul{display:grid;gap:5px;margin-top:2px}
+  .notes-ul li{position:relative;padding-left:10px;font-size:12.5px;line-height:1.5;color:#4a6076;letter-spacing:-.2px}
+  .notes-ul li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#9db2c6}
+  .src{margin-top:8px;font-size:11.5px;line-height:1.5;color:#7288a0;letter-spacing:-.2px}
+
+  /* ===== fixed disclaimer ===== */
+  .dis-bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#eef3f8;border-top:1px solid #dbe4ee;
+    box-shadow:0 -6px 18px rgba(11,30,54,.06);padding:9px 0 calc(8px + env(safe-area-inset-bottom))}
+  .dis-in{max-width:760px;margin:0 auto;padding:0 14px}
+  .dis-bar p{font-size:13px;line-height:1.4;color:#41586f;letter-spacing:-.3px;font-weight:600}
+
+  /* ===== toast ===== */
+  .toast{position:fixed;left:50%;bottom:calc(112px + env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#0d2440;color:#fff;font-size:14.5px;font-weight:700;padding:10px 17px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(13,36,64,.3);transition:.25s;z-index:20;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:620px){
+    h1{font-size:27px}
+    .lead{font-size:14.5px}
+    .input{padding:18px}
+    .stepper input,.step{height:48px}
+    .step{width:46px;flex-basis:46px}
+    .quick button{min-height:44px;font-size:14px}
+    .kinds{grid-template-columns:1fr 1fr}
+    .kind b{font-size:15px}
+    .hero{padding:18px 18px 16px}
+    .vt{font-size:18px}
+    .vamt-v{font-size:32px}
+    .vp{font-size:13.5px}
+    .vwhy{font-size:13.5px;margin-top:9px}
+    .pill{font-size:13.5px;padding:4px 11px}
+    .copy{height:48px;margin-top:11px;font-size:16px}
+    .panel{padding:17px 17px 15px}
+    .cli .cl-l b{font-size:15.5px}
+    .cli .cl-r b{font-size:19px}
+    .tbl{font-size:15px}
+    .tbl tbody th{font-size:14.5px}
+    .dis-bar p{font-size:14.5px}
+    body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+    .toast{bottom:calc(104px + env(safe-area-inset-bottom))}
+  }
+  @media (min-width:900px){
+    .wrap,.top-in,.dis-in{max-width:880px}
+    .panel,.hero{margin-top:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <span class="badge"><i></i>2026년 귀속 · 12월 고지분</span>
+    <h1>종부세, <span class="hl">단독명의 vs 공동명의</span></h1>
+    <p class="lead">공시가격과 명의 형태만 넣으면 2026년 귀속 예상 종부세와 명의별 차액을 바로 볼 수 있어요.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card input" aria-label="조건 입력">
+    <div class="field">
+      <div class="field-head">
+        <label for="price">공시가격</label>
+        <span class="hint" id="priceHint">1주택 12억 공제</span>
+      </div>
+      <div class="stepper">
+        <button class="step" id="priceMinus" type="button" aria-label="공시가격 1억원 줄이기">&minus;</button>
+        <input id="price" type="number" inputmode="decimal" min="0" max="300" step="1" value="18" aria-label="공시가격 억원 단위">
+        <span class="unit">억원</span>
+        <button class="step" id="pricePlus" type="button" aria-label="공시가격 1억원 늘리기">+</button>
+      </div>
+      <div class="quick" id="quickPrice" role="group" aria-label="공시가격 빠른 선택">
+        <button type="button" data-v="12">12억</button>
+        <button type="button" data-v="15">15억</button>
+        <button type="button" data-v="18">18억</button>
+        <button type="button" data-v="25">25억</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="kindLabel">명의 형태</span>
+        <span class="hint plain" id="kindHint">부부 50:50 가정</span>
+      </div>
+      <div class="kinds" id="kinds" role="radiogroup" aria-labelledby="kindLabel">
+        <button type="button" class="kind on" data-v="single" role="radio" aria-checked="true">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="kt"><b>1주택 단독명의</b><span>공제 12억 · 세액공제 적용</span></span>
+        </button>
+        <button type="button" class="kind" data-v="joint9" role="radio" aria-checked="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="kt"><b>부부 공동명의</b><span>각 9억 공제 · 세액공제 없음</span></span>
+        </button>
+        <button type="button" class="kind" data-v="special" role="radio" aria-checked="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="kt"><b>공동명의 1주택 특례</b><span>12억 공제 · 세액공제 적용</span></span>
+        </button>
+        <button type="button" class="kind" data-v="multi" role="radio" aria-checked="false">
+          <span class="dot" aria-hidden="true"></span>
+          <span class="kt"><b>다주택</b><span>기본공제 9억 · 주택 수별 세율</span></span>
+        </button>
+      </div>
+      <div class="tabs t2 sub-tabs" id="multiTabs" role="group" aria-label="다주택 주택 수">
+        <button type="button" data-v="multi2" class="on" aria-pressed="true">2주택 이하</button>
+        <button type="button" data-v="multi3" aria-pressed="false">3주택 이상</button>
+      </div>
+    </div>
+
+    <div class="field cred" id="credField">
+      <div class="field-head">
+        <span class="flabel">1주택 세액공제 조건</span>
+        <span class="hint" id="credHint">합산 90% → 한도 80%</span>
+      </div>
+      <div class="segrow">
+        <span class="seg-l">연령</span>
+        <div class="tabs t4" id="ageTabs" role="group" aria-label="연령 공제">
+          <button type="button" data-v="0">해당없음</button>
+          <button type="button" data-v="0.2">60세</button>
+          <button type="button" data-v="0.3">65세</button>
+          <button type="button" data-v="0.4" class="on">70세</button>
+        </div>
+      </div>
+      <div class="segrow">
+        <span class="seg-l">보유</span>
+        <div class="tabs t4" id="holdTabs" role="group" aria-label="보유기간 공제">
+          <button type="button" data-v="0">해당없음</button>
+          <button type="button" data-v="0.2">5년</button>
+          <button type="button" data-v="0.4">10년</button>
+          <button type="button" data-v="0.5" class="on">15년</button>
+        </div>
+      </div>
+      <p class="seg-note" id="credNote">고령자·장기보유 공제율은 합쳐 최대 80%까지만 적용돼요.</p>
+    </div>
+  </section>
+
+  <section class="hero" id="hero" aria-label="예상 종부세">
+    <div class="hero-top">
+      <span class="hero-kicker">2026년 귀속 예상 종부세</span>
+      <span class="hero-note" id="heroNote">2026년 6월 1일 보유분</span>
+    </div>
+    <div class="vline">
+      <div class="vt" id="vt">1주택 단독명의</div>
+      <div class="vamt">
+        <span class="vamt-k">본세</span>
+        <span class="vamt-v"><b id="vamt">384,000</b><i>원</i></span>
+      </div>
+    </div>
+    <div class="vp" id="vp">공시가격 18억원 · 공제 12억원 · 세액공제 80%</div>
+    <p class="vwhy" id="vwhy">공동명의(각 9억)가 38만 4,000원 적어요.</p>
+    <div class="pills" id="pills"></div>
+    <p class="hero-fine">재산세 중복분 공제 전 · 농어촌특별세(20%) 별도 금액이에요.</p>
+    <button class="copy" id="copyBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"></path></svg>
+      <span id="copyLabel">결과 복사하기</span>
+    </button>
+  </section>
+
+  <section class="card panel" aria-labelledby="cmpTitle">
+    <h2 class="sec-title" id="cmpTitle"><i></i>같은 공시가, 명의별 비교</h2>
+    <p class="sec-sub" id="cmpSub">2026년 귀속 기준 · 가장 적은 쪽이 유리해요.</p>
+    <div class="cmp-list" id="cmpList"></div>
+    <p class="cmp-foot" id="cmpFoot"></p>
+  </section>
+
+  <section class="card panel" aria-labelledby="detTitle">
+    <h2 class="sec-title" id="detTitle"><i></i>계산 과정</h2>
+    <p class="sec-sub" id="detSub"></p>
+    <table class="tbl">
+      <caption id="detCap">단위: 원 · 10원 미만 절사 · 재산세 중복분 공제와 세부담상한은 반영하지 않았어요.</caption>
+      <tbody id="detBody"></tbody>
+    </table>
+    <p class="pm-p" id="detNote"></p>
+  </section>
+
+  <section class="card panel" aria-labelledby="t27">
+    <h2 class="sec-title" id="t27"><i></i>2027년 개정법이면?</h2>
+    <p class="sec-sub">1주택 실거주 14억 공제 · 공정시장가액비율 70% · 2027년 세율표 적용 시 예상 변화예요.</p>
+    <div class="t2027">
+      <span class="seg-l" id="liveL">거주</span>
+      <div class="tabs" id="liveTabs" role="group" aria-labelledby="liveL">
+        <button type="button" data-v="live" class="on" aria-pressed="true">실거주</button>
+        <button type="button" data-v="nonlive" aria-pressed="false">비거주</button>
+      </div>
+    </div>
+    <div id="y2027"></div>
+    <p class="pm-p" id="note2027"></p>
+  </section>
+
+  <section class="card panel" aria-labelledby="tipTitle">
+    <h2 class="sec-title" id="tipTitle"><i></i>알아두면 좋은 점</h2>
+    <ul class="tips" id="tipList"></ul>
+  </section>
+
+  <section class="card panel" aria-labelledby="baseTitle">
+    <h2 class="sec-title" id="baseTitle"><i></i>계산 기준</h2>
+    <ul class="notes-ul">
+      <li>과세표준 = (공시가격 합계 − 기본공제) × 공정시장가액비율 60%. 공시가격이 2026년 6월 1일 기준이에요.</li>
+      <li>기본공제는 1세대 1주택자 12억원, 그 밖의 개인 9억원이에요. 부부 공동명의를 특례 신청하면 12억원 한 번, 신청하지 않으면 각 9억원씩이에요. 공시가격이 이 금액을 넘어야 종부세 대상이 돼요.</li>
+      <li>세율은 2주택 이하 0.5~2.7%, 3주택 이상 0.5~5.0%예요. 과세표준 12억원 이하 구간은 두 표가 같아요.</li>
+      <li>1세대 1주택자는 연령(60세 20%·65세 30%·70세 40%)과 보유기간(5년 20%·10년 40%·15년 50%) 공제를 합쳐 최대 80%까지 산출세액에서 빼요.</li>
+      <li>종부세는 12월 1~15일에 납부하고, 부부 공동명의 특례는 9월 16~30일(올해는 12월 신고기간에도 가능)에 신청해요.</li>
+      <li>2027년 과세분부터 공시가 14억원 이하 1세대 1주택은 거주 여부와 관계없이 종부세가 0원이고, 14억원을 넘으면 실거주자 14억원·비거주자 12억원을 공제해요. 공정시장가액비율 법정 하한은 70%로 올라가고, 세액공제에는 2027년 800만원, 2028년부터 600만원 한도가 붙어요.</li>
+      <li>2027년부터 부부 공동명의는 실거주 각 9억원·비거주 각 6억원, 다주택자는 4억원에 거주주택 가액 비율만큼 더해 공제해요. 1주택 세액공제는 보유기간 대신 거주기간 기준(2027년은 절반 보유공제와 비교)으로 바뀌고, 2주택 이하 세율도 과세표준 6억원 초과 구간부터 올라요.</li>
+    </ul>
+    <p class="src">근거: 종합부동산세법 제8조·제9조·제9조의2(2027년부터 제10조의2), 같은 법 시행령 제2조의4(2026년 시행), 국세청 2026년 종합부동산세 요약표, 2026년 12월 2일 국회 본회의 의결 종합부동산세법 개정안(의안 2223417, 12월 8일 현재 공포 전, 2027년 과세분부터).</p>
+    <p class="src">이 화면은 공개된 세법 기준을 정리한 참고 자료이며, 개별 사안의 판단을 대신하지 않아요. 입력한 값은 서버로 보내지 않고 저장하지 않아요(쿠키·분석 도구 없음).</p>
+  </section>
+
+</main>
+
+<div class="dis-bar" role="note">
+  <div class="dis-in">
+    <p>이 계산기는 공개된 법령 기준으로 계산한 참고용 도구예요. 실제 고지액은 국세청(126)·홈택스에서 확인하세요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite">결과를 복사했어요</div>
+
+<script id="jb-core">
+/*JBCORE-START*/
+var JBCore = (function(){
+  "use strict";
+
+  var EOK = 100000000;
+
+  /* 세율표: [구간 상한(원), 세율] — 구간별 누진 계산 */
+  var TABLES = {
+    y2026: {
+      ratio: 0.6,
+      cap: Infinity,
+      t2: [[3*EOK,0.005],[6*EOK,0.007],[12*EOK,0.010],[25*EOK,0.013],[50*EOK,0.015],[94*EOK,0.020],[Infinity,0.027]],
+      t3: [[3*EOK,0.005],[6*EOK,0.007],[12*EOK,0.010],[25*EOK,0.020],[50*EOK,0.030],[94*EOK,0.040],[Infinity,0.050]]
+    },
+    y2027: {
+      ratio: 0.7,
+      cap: 8000000,
+      t2: [[3*EOK,0.005],[6*EOK,0.007],[12*EOK,0.013],[25*EOK,0.015],[50*EOK,0.020],[94*EOK,0.027],[Infinity,0.035]],
+      t3: [[3*EOK,0.005],[6*EOK,0.007],[12*EOK,0.013],[25*EOK,0.020],[50*EOK,0.030],[94*EOK,0.040],[Infinity,0.050]]
+    }
+  };
+
+  var KINDS = {
+    single:   { label: "1주택 단독명의",        short: "단독",  payers: 1, credit: true },
+    joint9:   { label: "부부 공동명의(각 9억)", short: "공동",  payers: 2, credit: false },
+    special:  { label: "공동명의 1주택 특례",   short: "특례",  payers: 1, credit: true },
+    multi2:   { label: "다주택 2주택 이하",     short: "2주택", payers: 1, credit: false },
+    multi3:   { label: "다주택 3주택 이상",     short: "3주택", payers: 1, credit: false }
+  };
+
+  function floor10(x){ return Math.floor(x / 10 + 1e-6) * 10; }
+
+  /* 누진 계산: 과세표준 base, 세율표 table */
+  function taxOf(base, table){
+    var prev = 0, tax = 0, rate = 0;
+    if (!(base > 0)) return { tax: 0, rate: 0, progDed: 0 };
+    for (var i = 0; i < table.length; i++){
+      var cap = table[i][0], r = table[i][1];
+      if (base <= prev) break;
+      tax += (Math.min(base, cap) - prev) * r;
+      rate = r;
+      prev = cap;
+      if (base <= cap) break;
+    }
+    tax = Math.round(tax);
+    return { tax: tax, rate: rate, progDed: Math.round(base * rate) - tax };
+  }
+
+  /* 기본공제 */
+  function deduction(kind, year, live){
+    var y = (year === 2027) ? "y2027" : "y2026";
+    if (kind === "joint9"){
+      if (y === "y2027") return live ? 9*EOK : 6*EOK;   /* 2027년부터 공동명의 각 9억(거주)·6억(비거주) */
+      return 9*EOK;
+    }
+    if (kind === "multi2" || kind === "multi3"){
+      /* 2027년부터 4억원 + 5억원 × 거주주택 가액 비율 — 비율은 입력받지 않아 4억원만 반영 */
+      if (y === "y2027") return 4*EOK;
+      return 9*EOK;
+    }
+    if (kind === "special"){
+      if (y === "y2027") return live ? 14*EOK : 12*EOK;
+      return 12*EOK;
+    }
+    /* single */
+    if (y === "y2027") return live ? 14*EOK : 12*EOK;
+    return 12*EOK;
+  }
+
+  /* 한 시나리오 계산 */
+  function scenario(price, kind, opt){
+    opt = opt || {};
+    var year = (opt.year === 2027) ? 2027 : 2026;
+    var live = opt.live !== false;
+    var ageRate = opt.ageRate || 0;
+    var holdRate = opt.holdRate || 0;
+
+    var T = (year === 2027) ? TABLES.y2027 : TABLES.y2026;
+    var K = KINDS[kind] || KINDS.single;
+    var ded = deduction(kind, year, live);
+    var payers = K.payers;
+    var table = (kind === "multi3") ? T.t3 : T.t2;
+
+    var perPrice = price / payers;
+    /* 과세(납세의무) 기준 금액: 2026년은 기본공제와 같고, 2027년부터 1세대 1주택 14억·그 밖의 개인 9억 */
+    var limit = (kind === "single" || kind === "special")
+      ? (year === 2027 ? 14*EOK : 12*EOK)
+      : 9*EOK;
+    var belowLimit = perPrice <= limit;
+    var exempt = belowLimit && K.credit;
+    var afterDed = belowLimit ? 0 : Math.max(0, perPrice - ded);
+    var base = Math.round(afterDed * T.ratio);
+    var st = taxOf(base, table);
+
+    var creditRate = 0;
+    if (K.credit){
+      var holdEff = holdRate * ((year === 2027 && !live) ? 0.5 : 1);
+      creditRate = Math.min(0.8, ageRate + holdEff);
+    }
+    var credit = Math.round(st.tax * creditRate);
+    var capped = false;
+    if (credit > T.cap){ credit = T.cap; capped = true; }
+
+    var perFinal = floor10(Math.max(0, st.tax - credit));
+    var final = perFinal * payers;
+    var agri = floor10(final * 0.2);
+
+    return {
+      kind: kind, year: year, live: live, payers: payers,
+      price: price, perPrice: perPrice, ded: ded, afterDed: afterDed, limit: limit, belowLimit: belowLimit,
+      ratio: T.ratio, base: base, basePer: base,
+      rawTax: st.tax, rate: st.rate, progDed: st.progDed,
+      creditRate: creditRate, ageRate: ageRate, holdRate: holdRate, exempt: exempt,
+      credit: credit, capped: capped,
+      perFinal: perFinal, final: final, agri: agri
+    };
+  }
+
+  /* 4안 비교 (같은 공시가) */
+  function compare(price, opt){
+    var list = ["single", "joint9", "special", (opt && opt.multiKind === "multi3") ? "multi3" : "multi2"];
+    var out = list.map(function(k){ return scenario(price, k, opt); });
+    var min = Infinity;
+    out.forEach(function(r){ if (r.final < min) min = r.final; });
+    out.forEach(function(r){ r.delta = r.final - min; r.best = (r.final === min); });
+    return { list: out, min: min };
+  }
+
+  return {
+    EOK: EOK, TABLES: TABLES, KINDS: KINDS,
+    floor10: floor10, taxOf: taxOf, deduction: deduction,
+    scenario: scenario, compare: compare
+  };
+})();
+if (typeof module === "object" && module.exports) module.exports = JBCore;
+/*JBCORE-END*/
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var J = window.JBCore;
+
+  var state = {
+    price: 18 * J.EOK,
+    kind: "single",
+    multiKind: "multi2",
+    ageRate: 0.4,
+    holdRate: 0.5,
+    live: true
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function clamp(v, a, b){ return Math.min(b, Math.max(a, v)); }
+  function won(n){ return Math.round(n).toLocaleString("ko-KR"); }
+  function eokText(v){
+    var s = (Math.round(v * 10) / 10).toString();
+    return s + "억원";
+  }
+  function manwon(n){
+    n = Math.round(n);
+    if (n === 0) return "0원";
+    var eok = Math.floor(n / J.EOK);
+    var man = Math.floor((n % J.EOK) / 10000);
+    var wonR = n % 10000;
+    var s = "";
+    if (eok) s += eok + "억";
+    if (man) s += (s ? " " : "") + man.toLocaleString("ko-KR") + "만";
+    if (wonR) s += (s ? " " : "") + wonR.toLocaleString("ko-KR");
+    return s + "원";
+  }
+  function kindKey(){
+    if (state.kind === "multi") return "multi" + (state.multiKind === "multi3" ? "3" : "2");
+    return state.kind;
+  }
+  function opt(extra){
+    var o = { ageRate: state.ageRate, holdRate: state.holdRate, live: state.live };
+    if (extra) for (var k in extra) o[k] = extra[k];
+    return o;
+  }
+  function cur2026(){ return J.scenario(state.price, kindKey(), opt({ year: 2026 })); }
+  function cur2027(){ return J.scenario(state.price, kindKey(), opt({ year: 2027 })); }
+
+  /* ---------- render ---------- */
+  function render(){
+    var key = kindKey();
+    var c = cur2026();
+    var cmp = J.compare(state.price, opt({ year: 2026, multiKind: state.multiKind }));
+    var creditOn = J.KINDS[key].credit;
+
+    /* hero */
+    $("vt").textContent = J.KINDS[key].label;
+    $("vamt").textContent = won(c.final);
+    $("heroNote").textContent = "2026년 6월 1일 보유분";
+    $("vp").textContent = "공시가격 " + eokText(state.price / J.EOK) +
+      " · 공제 " + manwon(c.ded) +
+      (creditOn ? " · 세액공제 " + Math.round(c.creditRate * 100) + "%" : " · 세액공제 없음") +
+      (c.payers === 2 ? " · 두 사람 합계" : "");
+
+    var best = cmp.list.filter(function(r){ return r.best; });
+    var bestKey = best.length ? best[0].kind : key;
+    var gap = c.final - cmp.min;
+    var why;
+    if (cmp.min === c.final && best.length === 1){
+      why = "이 조건에서는 <b>" + J.KINDS[key].label + "</b>이 가장 유리해요.";
+    } else if (best.length > 1 && cmp.min === c.final){
+      why = "이 조건에서는 최저 금액인 안이 여러 개예요(" + best.map(function(r){ return J.KINDS[r.kind].label; }).join(" · ") + ").";
+    } else {
+      why = "<b>" + J.KINDS[bestKey].label + "</b>가 " + manwon(gap) + " 적어요.";
+    }
+    if (c.final === 0 && cmp.min === 0){
+      why = "이 조건에서는 계산상 종부세가 0원이에요(재산세 중복분 공제 전 기준).";
+    }
+    $("vwhy").innerHTML = why;
+
+    var pills = "";
+    pills += '<span class="pill"><b>과세표준</b> ' + manwon(c.base) + (c.payers === 2 ? " (1인)" : "") + "</span>";
+    pills += '<span class="pill"><b>적용세율</b> ' + (c.rate * 100).toFixed(1).replace(/\.0$/, "") + "%</span>";
+    if (creditOn && c.creditRate > 0) pills += '<span class="pill"><b>세액공제</b> ' + Math.round(c.creditRate * 100) + "% (−" + manwon(c.credit) + ")</span>";
+    var cBest = cmp.list.some(function(r){ return r.kind === key && r.best; });
+    if (cBest) pills += '<span class="pill best"><i></i><b>4안 중 최저</b></span>';
+    $("pills").innerHTML = pills;
+
+    /* compare list */
+    var html = "";
+    cmp.list.forEach(function(r){
+      var k = J.KINDS[r.kind];
+      var sub = "공제 " + manwon(r.ded) + (r.payers === 2 ? "씩" : "") +
+        (k.credit ? (r.creditRate > 0 ? " · 세액공제 " + Math.round(r.creditRate * 100) + "%" : " · 세액공제 없음") : " · 세액공제 없음");
+      var right = r.final === 0 ? "0원" : won(r.final) + "원";
+      var delta = r.best ? "최저" : "+" + manwon(r.delta);
+      var cls = "cli" + (r.best ? " best" : "") + (r.kind === key ? " sel" : "");
+      html += '<div class="' + cls + '">' +
+        '<div class="cl-l"><b>' + k.label + (r.kind === key ? '<i class="tag">선택</i>' : "") + "</b><span>" + sub + "</span></div>" +
+        '<div class="cl-r"><b>' + right + "</b><span>" + delta + "</span></div>" +
+        "</div>";
+    });
+    $("cmpList").innerHTML = html;
+
+    if (cmp.min === 0){
+      $("cmpFoot").innerHTML = "가장 적은 안은 <b>0원</b>이에요. 공제만으로 과세표준이 0이 되는 구간이라, 재산세만 부담하면 돼요.";
+    } else if (best.length === 1){
+      var maxFinal = Math.max.apply(null, cmp.list.map(function(r){ return r.final; }));
+      $("cmpFoot").innerHTML = "가장 유리한 안은 <b>" + J.KINDS[bestKey].label + "</b>이고, 가장 비싼 안과는 <b>" + manwon(maxFinal - cmp.min) + "</b> 차이가 나요.";
+    } else {
+      $("cmpFoot").innerHTML = "이 조건에서는 <b>" + best.map(function(r){ return J.KINDS[r.kind].label; }).join(" · ") + "</b>의 세액이 같아요.";
+    }
+    $("cmpSub").textContent = "2026년 귀속 기준 · 공시가격 " + eokText(state.price / J.EOK) + " · 가장 적은 쪽이 유리해요.";
+    if (state.kind === "multi"){
+      $("cmpSub").textContent += " (다주택은 " + (state.multiKind === "multi3" ? "3주택 이상" : "2주택 이하") + " 세율)";
+    }
+
+    /* detail table */
+    var rows = "";
+    rows += '<tr><th scope="row">공시가격' + (c.payers === 2 ? " (1인 지분)" : "") + "</th><td>" +
+      (c.payers === 2 ? won(c.perPrice) + "원" : won(c.price) + "원") + "</td></tr>";
+    rows += '<tr class="minus"><th scope="row">기본공제' + (c.payers === 2 ? " (1인)" : "") + "</th><td>−" + won(c.ded) + "원</td></tr>";
+    rows += '<tr><th scope="row">공제 후 금액</th><td>' + won(c.afterDed) + "원</td></tr>";
+    rows += '<tr><th scope="row">× 공정시장가액비율 ' + Math.round(c.ratio * 100) + "%</th><td>" +
+      won(c.base) + "원<em>과세표준</em></td></tr>";
+    rows += '<tr><th scope="row">× 세율 ' + (c.rate * 100).toFixed(1).replace(/\.0$/, "") + "%</th><td>" +
+      won(c.rawTax) + "원<em>산출세액 · 누진공제 " + manwon(c.progDed) + " 반영</em></td></tr>";
+    if (c.creditRate > 0){
+      rows += '<tr class="minus"><th scope="row">1주택 세액공제 ' + Math.round(c.creditRate * 100) + "%</th><td>−" + won(c.credit) + "원<em>연령 " +
+        Math.round(c.ageRate * 100) + "% + " + (state.live || c.year === 2026 ? "보유" : "보유(절반)") + " " +
+        Math.round((c.holdRate * ((c.year === 2027 && !c.live) ? 0.5 : 1)) * 100) + "%</em></td></tr>";
+    } else {
+      rows += '<tr class="mute"><th scope="row">1주택 세액공제</th><td>해당 없음</td></tr>';
+    }
+    if (c.payers === 2){
+      rows += '<tr><th scope="row">1인 종부세</th><td>' + won(c.perFinal) + "원</td></tr>";
+    }
+    rows += '<tr class="sum"><th scope="row">2026년 귀속 예상 종부세</th><td>' + won(c.final) + "원</td></tr>";
+    rows += '<tr class="mute"><th scope="row">농어촌특별세 20% (별도)</th><td>' + won(c.agri) + "원</td></tr>";
+    rows += '<tr class="mute"><th scope="row">재산세 중복분 공제</th><td>반영 안 함</td></tr>';
+    $("detBody").innerHTML = rows;
+
+    $("detSub").textContent = J.KINDS[key].label + " · 공시가격 " + eokText(state.price / J.EOK) +
+      (c.payers === 2 ? " · 부부 50:50 가정" : "");
+    var dn = "";
+    if (c.final === 0){
+      dn = "공제금액이 공시가격보다 커서 과세표준이 0원이에요. 종부세는 나오지 않고 재산세만 부담해요.";
+    } else if (c.payers === 2){
+      dn = "부부가 각자 납세의무자가 되어 9억원씩 공제받고, 세액공제는 받지 못해요. 두 사람 세액을 합친 금액이에요.";
+    } else if (c.creditRate >= 0.8){
+      dn = "연령·보유기간 공제율 합계가 80%를 넘어 한도인 80%만 적용했어요.";
+    } else if (c.creditRate > 0){
+      dn = "산출세액에서 세액공제 " + Math.round(c.creditRate * 100) + "%를 뺀 금액이에요.";
+    } else {
+      dn = "세액공제 조건을 넣으면 여기서 금액이 더 줄어요.";
+    }
+    if (c.final > 0) dn += " 실제 고지액은 재산세로 이미 낸 만큼(중복분)이 공제돼 이보다 낮아요.";
+    $("detNote").textContent = dn;
+
+    /* 2027 */
+    var y27 = cur2027();
+    var cmp27 = J.compare(state.price, opt({ year: 2027, multiKind: state.multiKind }));
+    var h27 = "";
+    cmp27.list.forEach(function(r){
+      var k = J.KINDS[r.kind];
+      var r26 = J.scenario(state.price, r.kind, opt({ year: 2026 }));
+      var lab27 = (r.kind === "joint9") ? "부부 공동명의(각 " + (r.ded / J.EOK) + "억)" : k.label;
+      var diff = r.final - r26.final;
+      var dTxt = diff === 0 ? "변동 없음" : (diff > 0 ? "+" : "−") + manwon(Math.abs(diff));
+      var dCls = diff > 0 ? "color:#b35f0f" : (diff < 0 ? "color:#0a7c56" : "color:#8b9fb2");
+      h27 += '<div class="cli' + (r.best ? " best" : "") + (r.kind === kindKey() ? " sel" : "") + '">' +
+        '<div class="cl-l"><b>' + lab27 + '</b><span>2026 ' + manwon(r26.final) + ' · ' +
+        (r.belowLimit ? (r.payers === 2 ? "1인 지분 " : "공시가 ") + manwon(r.limit) + " 이하 비과세"
+          : ("공제 " + manwon(r.ded) + (r.payers === 2 ? "씩" : "") +
+            (k.credit && r.creditRate > 0 ? " · 세액공제 " + Math.round(r.creditRate * 100) + "%" : ""))) + "</span></div>" +
+        '<div class="cl-r"><b>' + won(r.final) + '원</b><span style="' + dCls + '">' + dTxt + "</span></div></div>";
+    });
+    $("y2027").innerHTML = h27;
+    var n27 = "2027년 과세분(2027년 6월 1일 보유분)부터 적용되는 개정법 기준이에요. 2026년 12월 2일 국회 본회의를 통과했고, 공정시장가액비율 70%는 법정 하한이라 실제 비율과 거주 판정 기준은 시행령에서 정해요. 2주택 이하 세율도 과세표준 6억원 초과 구간부터 올라요. 확정 전 모의 비교로 봐 주세요.";
+    if (kindKey() === "multi2" || kindKey() === "multi3"){
+      n27 += " 다주택 공제는 4억원에 거주주택 가액 비율만큼 5억원을 더하는데, 이 화면은 기본 4억원만 반영해 실제보다 높게 나올 수 있어요.";
+    }
+    if (state.live) n27 += " 실거주로 보고 거주기간을 보유기간과 같게 잡았어요.";
+    else n27 += " 비거주라 거주기간이 없어, 2027년 한 해 경과규정(절반으로 줄인 보유기간 공제와 거주기간 공제 중 큰 금액)에 따라 보유기간 공제율의 절반만 적용했어요.";
+    n27 += " 2027년부터는 부부 공동명의 특례를 신청하면 세무서가 특례와 각자 과세 중 적은 금액으로 고지해요.";
+    $("note2027").textContent = n27;
+
+    /* hints */
+    var ph = $("priceHint");
+    var ded = J.deduction(key, 2026, true);
+    ph.textContent = "공제 " + manwon(ded) + (c.payers === 2 ? "씩" : "");
+    ph.className = "hint";
+    $("credHint").textContent = creditOn
+      ? ("합산 " + Math.round((state.ageRate + state.holdRate) * 100) + "%" + ((state.ageRate + state.holdRate) > 0.8 ? " → 한도 80%" : ""))
+      : "이 명의는 적용 안 됨";
+    $("credHint").className = "hint" + (creditOn ? "" : " plain");
+    var cn = $("credNote");
+    if (creditOn){
+      cn.textContent = "고령자·장기보유 공제율은 합쳐 최대 80%까지만 적용돼요. 부부 공동명의 특례는 납세의무자(부부 중 선택)의 나이·보유기간 기준이에요.";
+    } else if (kindKey() === "joint9"){
+      cn.textContent = "각 9억원씩 공제받는 대신 고령자·장기보유 세액공제는 받을 수 없어요. 특례로 바꾸면 12억원 공제와 세액공제를 받아요.";
+    } else {
+      cn.textContent = "1세대 1주택자(단독명의·공동명의 특례)만 고령자·장기보유 세액공제를 받을 수 있어요.";
+    }
+
+    /* state → controls */
+    var pi = $("price");
+    if (document.activeElement !== pi) pi.value = Math.round(state.price / J.EOK * 10) / 10;
+    var qb = $("quickPrice").getElementsByTagName("button");
+    for (var i = 0; i < qb.length; i++){
+      var onQ = (+qb[i].getAttribute("data-v")) * J.EOK === state.price;
+      qb[i].classList.toggle("on", onQ);
+      qb[i].setAttribute("aria-pressed", onQ ? "true" : "false");
+    }
+    var kb = $("kinds").getElementsByTagName("button");
+    for (var j = 0; j < kb.length; j++){
+      var onK = kb[j].getAttribute("data-v") === state.kind;
+      kb[j].classList.toggle("on", onK);
+      kb[j].setAttribute("aria-checked", onK ? "true" : "false");
+    }
+    $("multiTabs").style.display = state.kind === "multi" ? "" : "none";
+    var mb = $("multiTabs").getElementsByTagName("button");
+    for (var m = 0; m < mb.length; m++){
+      var onM = mb[m].getAttribute("data-v") === state.multiKind;
+      mb[m].classList.toggle("on", onM);
+      mb[m].setAttribute("aria-pressed", onM ? "true" : "false");
+    }
+    var ab = $("ageTabs").getElementsByTagName("button");
+    for (var a = 0; a < ab.length; a++){
+      var onA = Math.abs((+ab[a].getAttribute("data-v")) - state.ageRate) < 1e-9;
+      ab[a].classList.toggle("on", onA);
+      ab[a].setAttribute("aria-pressed", onA ? "true" : "false");
+      ab[a].disabled = !creditOn;
+    }
+    var hb = $("holdTabs").getElementsByTagName("button");
+    for (var h = 0; h < hb.length; h++){
+      var onH = Math.abs((+hb[h].getAttribute("data-v")) - state.holdRate) < 1e-9;
+      hb[h].classList.toggle("on", onH);
+      hb[h].setAttribute("aria-pressed", onH ? "true" : "false");
+      hb[h].disabled = !creditOn;
+    }
+    $("credField").classList.toggle("off", !creditOn);
+    var lb = $("liveTabs").getElementsByTagName("button");
+    for (var l = 0; l < lb.length; l++){
+      var onL = lb[l].getAttribute("data-v") === (state.live ? "live" : "nonlive");
+      lb[l].classList.toggle("on", onL);
+      lb[l].setAttribute("aria-pressed", onL ? "true" : "false");
+    }
+
+    /* tips */
+    var tips = [];
+    tips.push(['신청', '부부 공동명의 특례는 9월 16~30일에 신청하고, 올해는 12월 1~15일 신고기간에도 신청·변경할 수 있어요. 신청하지 않으면 각 9억원 공제만 받아요.']);
+    if (state.price <= 19 * J.EOK){
+      tips.push(['유불리', '공시가 18억원 안팔에서는 각 9억원씩 공제받는 쪽이 0원이 되는 경우가 많아요. 다만 세액공제율이 80%까지 되면 20억원 안팔부터 단독·특례가 유리해져요.']);
+    } else {
+      tips.push(['유불리', '세액공제율이 높을수록 단독명의·특례가 유리해지는 공시가격이 낮아져요(80%면 20억원 안팔). 공제율이 낮으면 그 기준은 더 올라가니 위 비교에서 차액을 확인하세요.']);
+    }
+    tips.push(['세율', '과세표준 12억원 이하에서는 2주택 이하와 3주택 이상 세율이 같아요. 다주택 중과는 과세표준 12억원을 넘을 때부터 차이가 나요.']);
+    tips.push(['실제 고지', '이 화면은 재산세 중복분을 빼지 않은 금액이고 농어촌특별세(20%)도 별도예요. 실제 고지액은 재산세로 이미 낸 만큼과 세부담상한(전년 150%)에 따라 더 낮아질 수 있어요.']);
+    tips.push(['확인', '최종 금액은 홈택스(손택스) 종부세 모의세액계산으로 확인하고, 12월 1~15일 안에 납부하세요.']);
+    $("tipList").innerHTML = tips.map(function(t){
+      return "<li><b>" + t[0] + "</b><span>" + t[1] + "</span></li>";
+    }).join("");
+
+    return c;
+  }
+
+  /* ---------- events ---------- */
+  function bindTabs(id, key, cast){
+    $(id).addEventListener("click", function(e){
+      var b = e.target.closest("button[data-v]");
+      if (!b || b.disabled) return;
+      state[key] = cast ? cast(b.getAttribute("data-v")) : b.getAttribute("data-v");
+      render();
+    });
+  }
+  $("kinds").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.kind = b.getAttribute("data-v");
+    render();
+  });
+  bindTabs("multiTabs", "multiKind");
+  bindTabs("ageTabs", "ageRate", parseFloat);
+  bindTabs("holdTabs", "holdRate", parseFloat);
+  $("liveTabs").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.live = b.getAttribute("data-v") === "live";
+    render();
+  });
+  $("quickPrice").addEventListener("click", function(e){
+    var b = e.target.closest("button[data-v]");
+    if (!b) return;
+    state.price = (+b.getAttribute("data-v")) * J.EOK;
+    render();
+  });
+  function stepPrice(d){
+    state.price = clamp(state.price + d * J.EOK, 0, 300 * J.EOK);
+    render();
+  }
+  $("priceMinus").addEventListener("click", function(){ stepPrice(-1); });
+  $("pricePlus").addEventListener("click", function(){ stepPrice(1); });
+  (function(){
+    var el = $("price");
+    el.addEventListener("input", function(){
+      var v = this.value === "" ? 0 : parseFloat(this.value);
+      if (!isFinite(v)) return;
+      state.price = clamp(v, 0, 300) * J.EOK;
+      render();
+    });
+    el.addEventListener("change", function(){ this.value = Math.round(state.price / J.EOK * 10) / 10; });
+    el.addEventListener("blur", function(){ this.value = Math.round(state.price / J.EOK * 10) / 10; });
+  })();
+
+  /* ---------- copy ---------- */
+  function buildCopyText(){
+    var c = cur2026();
+    var y = cur2027();
+    var cmp = J.compare(state.price, opt({ year: 2026, multiKind: state.multiKind }));
+    var key = kindKey();
+    var L = [];
+    L.push("[2026년 귀속 종부세 모의계산]");
+    L.push("· 공시가격 " + eokText(state.price / J.EOK) + " · " + J.KINDS[key].label +
+      (J.KINDS[key].credit && c.creditRate > 0 ? " · 세액공제 " + Math.round(c.creditRate * 100) + "%" : ""));
+    L.push("· 과세표준 " + won(c.base) + "원 (공제 " + won(c.ded) + "원 후 × " + Math.round(c.ratio * 100) + "%)");
+    L.push("· 산출세액 " + won(c.rawTax) + "원 → 세액공제 " + won(c.credit) + "원");
+    L.push("· 예상 종부세 " + won(c.final) + "원 (재산세 중복분 공제 전, 농어촌특별세 " + won(c.agri) + "원 별도)");
+    L.push("");
+    L.push("[같은 공시가 비교]");
+    cmp.list.forEach(function(r){
+      L.push("· " + J.KINDS[r.kind].label + ": " + won(r.final) + "원" + (r.best ? " (최저)" : " (+" + won(r.delta) + ")"));
+    });
+    L.push("");
+    L.push("[2027년 개정법" + (state.live ? "·실거주" : "·비거주") + "]");
+    var lab27 = (key === "joint9") ? "부부 공동명의(각 " + (y.ded / J.EOK) + "억)" : J.KINDS[key].label;
+    L.push("· " + lab27 + ": " + won(c.final) + "원 → " + won(y.final) + "원");
+    L.push("");
+    L.push("※ 공개된 법령 기준으로 계산한 예상 금액이며 실제 고지액과 다를 수 있습니다. 최종 확인은 홈택스 모의계산·국세청(126).");
+    return L.join("\n");
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  $("copyBtn").addEventListener("click", function(){
+    var text = buildCopyText();
+    var btn = $("copyBtn");
+    function done(){
+      $("copyLabel").textContent = "복사했어요";
+      btn.classList.add("done");
+      toast("결과를 복사했어요");
+      setTimeout(function(){
+        $("copyLabel").textContent = "결과 복사하기";
+        btn.classList.remove("done");
+      }, 1900);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){ legacyCopy(text); done(); });
+    } else {
+      legacyCopy(text); done();
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
