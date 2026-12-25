@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T2ZJDFFCZE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T2ZJDFFCZE');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2440">
+<meta name="description" content="가구원 수·월 소득·재산·부양가족 수만 넣으면 2027년 구직촉진수당 Ⅰ유형 자격 가능성과 예상 수당(월 65~105만 원), 실업급여 종료 뒤 신청 가능 시기를 바로 계산해요.">
+<title>2027 구직촉진수당 자격·금액 계산기</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#f2f6f9;color:#12263a;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","AppleGothic","Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;
+    padding-bottom:calc(140px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font-family:inherit;font-size:15px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible{outline:3px solid #7fe0bd;outline-offset:2px}
+
+  /* ===== top band ===== */
+  .top{background:linear-gradient(158deg,#0a1d34 0%,#142f52 58%,#0d4a44 100%);color:#fff;
+    padding:calc(10px + env(safe-area-inset-top)) 0 24px}
+  .top-in{max-width:760px;margin:0 auto;padding:0 calc(18px + env(safe-area-inset-left)) 0 calc(18px + env(safe-area-inset-right))}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.01em;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#3ddca0;display:block}
+  h1{font-size:22px;line-height:1.28;letter-spacing:-.7px;margin:7px 0 2px;font-weight:800}
+  h1 .hl{color:#5ce6b0}
+  .lead{font-size:14px;line-height:1.45;color:#b7c9dc;max-width:34em}
+
+  /* ===== layout ===== */
+  .wrap{max-width:760px;margin:0 auto;padding:0 calc(14px + env(safe-area-inset-left)) 0 calc(14px + env(safe-area-inset-right))}
+  .card{background:#fff;border:1px solid #e3eaf1;border-radius:18px;box-shadow:0 8px 24px rgba(11,30,54,.07)}
+  .sec-title{font-size:16.5px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;margin:0 0 3px}
+  .sec-title i{width:4px;height:16px;border-radius:2px;background:#0e9f6e;display:block}
+  .sec-sub{font-size:13.5px;color:#5b7186;margin:0 0 10px;letter-spacing:-.2px}
+
+  /* ===== input card ===== */
+  .input{margin-top:-22px;padding:10px 15px 11px;position:relative;z-index:2}
+  .field+.field{margin-top:8px;padding-top:8px;border-top:1px dashed #e8eef4}
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .field-head label,.flabel{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+  .hint{font-size:12.5px;font-weight:700;color:#0a7c56;background:#e8f7f0;border-radius:7px;padding:2px 7px;line-height:1.3;white-space:nowrap}
+  .hint.plain{color:#5b7186;background:#f1f5f9}
+  .hint.warn{color:#b35f0f;background:#fff2e2}
+
+  .stepper{display:flex;align-items:center;gap:7px}
+  .step{width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:#f1f5f9;color:#21507c;font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1;transition:background .15s}
+  .step:active{background:#e2eaf3}
+  .stepper input{flex:1 1 auto;min-width:0;height:44px;text-align:center;border:1.5px solid #dbe4ee;border-radius:11px;
+    background:#fff;font-size:22px;font-weight:800;color:#0d2440;letter-spacing:-.5px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .unit{font-size:15px;font-weight:700;color:#5b7186;white-space:nowrap}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+  .quick button{min-height:44px;border-radius:10px;background:#f6f9fb;border:1px solid #e3eaf1;font-size:14px;font-weight:700;color:#3b566f;transition:.15s}
+  .quick button:active{background:#eef4f8}
+  .quick button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 3px 8px rgba(14,159,110,.26)}
+
+  .asset-row{display:flex;align-items:center;gap:6px}
+  .asset-row input{flex:1 1 0;min-width:0;height:44px;text-align:center;border:1.5px solid #dbe4ee;border-radius:11px;
+    background:#fff;font-size:20px;font-weight:800;color:#0d2440;letter-spacing:-.5px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .asset-row input::-webkit-outer-spin-button,.asset-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+  .date-row{display:flex;align-items:center;gap:6px}
+  .date-row input[type=date]{flex:1 1 auto;min-width:0;height:46px;border:1.5px solid #dbe4ee;border-radius:11px;background:#fff;
+    padding:0 10px;font-family:inherit;font-size:15.5px;font-weight:700;color:#0d2440;letter-spacing:-.2px;-webkit-appearance:none;appearance:none}
+  .mini-clear{flex:0 0 auto;min-width:56px;min-height:46px;padding:0 11px;border-radius:11px;background:#f1f5f9;color:#3b566f;font-size:13.5px;font-weight:800}
+  .mini-clear:active{background:#e2eaf3}
+
+  .tabs{display:grid;gap:6px;flex:1 1 auto;min-width:0}
+  .tabs.t2{grid-template-columns:1fr 1fr}
+  .tabs.t5{grid-template-columns:repeat(5,1fr)}
+  .tabs.t6{grid-template-columns:repeat(6,1fr)}
+  .tabs button{min-height:44px;border-radius:11px;background:#f6f9fb;border:1px solid #e3eaf1;
+    font-size:13.5px;font-weight:700;color:#3b566f;letter-spacing:-.4px;transition:.15s;padding:2px}
+  .tabs button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 4px 10px rgba(14,159,110,.26)}
+  .seg-note{font-size:11.5px;font-weight:600;color:#7d93a9;letter-spacing:-.2px;margin-top:6px;line-height:1.45}
+
+  /* ===== verdict hero ===== */
+  .hero{margin-top:8px;border-radius:20px;padding:11px 14px 12px;color:#fff;
+    background:linear-gradient(160deg,#0c2340,#13375a 66%,#0e4a45);box-shadow:0 14px 30px rgba(12,35,64,.22)}
+  .hero-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .hero-kicker{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#5ce6b0}
+  .hero-note{font-size:12px;color:#9fb6cc;margin-left:auto;text-align:right;letter-spacing:-.2px;white-space:nowrap}
+  .verdict{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-size:14.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3;
+    padding:5px 11px;border-radius:11px;margin-bottom:8px;
+    background:rgba(92,230,176,.16);border:1px solid rgba(92,230,176,.45);color:#c4f8e1}
+  .verdict i{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#3ddca0;box-shadow:0 0 0 3px rgba(61,220,160,.22);display:block}
+  .verdict.warn{background:rgba(255,200,87,.16);border-color:rgba(255,200,87,.5);color:#ffe4b3}
+  .verdict.warn i{background:#ffc857;box-shadow:0 0 0 3px rgba(255,200,87,.22)}
+  .verdict.bad{background:rgba(255,125,114,.16);border-color:rgba(255,125,114,.5);color:#ffc9c3}
+  .verdict.bad i{background:#ff8a80;box-shadow:0 0 0 3px rgba(255,138,128,.22)}
+  .vline{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+  .vt{font-size:14.5px;font-weight:700;letter-spacing:-.3px;line-height:1.25;flex:1 1 auto;min-width:0;color:#dbe8f3}
+  .vt b{color:#fff;font-weight:800}
+  .vt span{display:block;font-size:11.5px;font-weight:700;color:#9fb6cc;letter-spacing:-.1px;margin-top:2px}
+  .vamt{flex:0 0 auto;text-align:right;margin-left:auto}
+  .vamt-k{display:block;font-size:11px;font-weight:700;color:#9fb6cc;letter-spacing:-.1px;line-height:1.2;white-space:nowrap}
+  .vamt-k b{font-weight:800;color:#cfe0ee}
+  .vamt-v{display:block;font-size:28px;font-weight:800;letter-spacing:-1.1px;line-height:1.15;white-space:nowrap}
+  .vamt-v i{font-style:normal;font-size:14px;font-weight:700;margin-left:2px;color:#dbe8f3}
+  .vp{font-size:12.5px;color:#a9c1d6;letter-spacing:-.2px;margin-top:3px}
+  .vwhy{margin-top:7px;font-size:12.5px;line-height:1.45;color:#a9c1d6;letter-spacing:-.2px}
+  .vwhy b{color:#fff;font-weight:800}
+  .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#cfe0ee;letter-spacing:-.2px}
+  .pill b{font-weight:800;color:#fff}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#5ce6b0;display:block}
+  .hero-fine{margin-top:8px;font-size:11.5px;line-height:1.45;color:#8fa9c1;letter-spacing:-.2px}
+  .copy{width:100%;margin-top:9px;min-height:44px;border-radius:12px;background:#0e9f6e;color:#fff;font-size:15.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.2px;transition:.15s;box-shadow:0 6px 16px rgba(14,159,110,.32)}
+  .copy:active{transform:translateY(1px)}
+  .copy.done{background:#12b57e}
+
+  /* ===== panels ===== */
+  .panel{margin-top:11px;padding:14px 14px 13px}
+  .chk-list{display:grid;gap:7px;margin-top:2px}
+  .chk{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;border:1.5px solid #e8eef4;background:#fff}
+  .chk.ok{border-color:#c6ebdc;background:#f4fcfa}
+  .chk.warn{border-color:#f5dcb8;background:#fffaf2}
+  .chk.no{border-color:#f3d0c8;background:#fff7f5}
+  .chk .ic{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:900;line-height:1;color:#fff;background:#0e9f6e}
+  .chk.warn .ic{background:#e08a1e}
+  .chk.no .ic{background:#d9534f}
+  .chk .cl{flex:1 1 auto;min-width:0}
+  .chk .cl b{display:block;font-size:14px;font-weight:800;letter-spacing:-.4px;line-height:1.3}
+  .chk .cl span{display:block;font-size:11.5px;font-weight:600;color:#6b8299;letter-spacing:-.3px;margin-top:1px;line-height:1.4}
+  .chk .st{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#0a7c56;white-space:nowrap;letter-spacing:-.2px}
+  .chk.warn .st{color:#b35f0f}
+  .chk.no .st{color:#b23a36}
+
+  .tl{position:relative;margin:2px 0 0}
+  .tl li{position:relative;padding:0 0 12px 22px;border-left:2px solid #e3eaf1;margin-left:6px}
+  .tl li:last-child{border-left-color:transparent;padding-bottom:2px}
+  .tl li .dot{position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:#c3d2e0;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #c3d2e0;display:block}
+  .tl li b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3;color:#24405a}
+  .tl li .tl-d{display:block;font-size:13px;font-weight:700;color:#5b7186;letter-spacing:-.2px;margin-top:1px}
+  .tl li em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:#7d93a9;letter-spacing:-.2px;margin-top:1px;line-height:1.4}
+  .tl li.hi .dot{background:#0e9f6e;box-shadow:0 0 0 1.5px #0e9f6e}
+  .tl li.hi b{color:#0a7c56}
+  .tl li.hi .tl-d{color:#0d2440;font-weight:800}
+  .tl-note{font-size:12.5px;line-height:1.5;color:#3f586f;letter-spacing:-.2px;background:#f6f9fb;border-radius:10px;padding:8px 10px;margin-top:8px}
+  .tl-note b{color:#0a7c56}
+  .tl-note.warn b{color:#b35f0f}
+  .tl-note.bad b{color:#b23a36}
+
+  .tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;margin-top:6px}
+  .tbl th,.tbl td{padding:7px 0;border-bottom:1px solid #eef2f7;text-align:right;vertical-align:top}
+  .tbl tbody th{text-align:left;font-weight:600;color:#3f586f;font-size:13.5px;letter-spacing:-.2px;width:56%}
+  .tbl td{font-weight:800;color:#243b52;white-space:nowrap;letter-spacing:-.2px}
+  .tbl td em{font-style:normal;font-size:11.5px;font-weight:700;color:#8b9fb2;display:block;white-space:normal;line-height:1.35}
+  .tbl tr.sum th,.tbl tr.sum td{border-top:1.5px solid #dfe8f0;border-bottom:0;padding-top:9px;font-size:14.5px;font-weight:800;color:#0d2440}
+  .tbl tr.sum td{color:#0a7c56;font-size:16px}
+  .tbl caption{caption-side:bottom;text-align:left;font-size:11.5px;line-height:1.5;color:#7288a0;padding-top:8px;letter-spacing:-.2px}
+  .tbl.med th,.tbl.med td{width:auto;text-align:right;padding:7px 4px;font-size:13.5px;white-space:nowrap}
+  .tbl.med th:first-child,.tbl.med td:first-child{text-align:left;width:22%}
+  .tbl.med thead th{font-size:11.5px;font-weight:700;color:#71879c;border-bottom:1.5px solid #dfe8f0;padding-top:0}
+  .tbl.med tbody th{text-align:left;font-weight:800;color:#24405a;font-size:14px;width:22%}
+  .tbl.med tbody td{font-weight:700;color:#3f586f}
+  .tbl.med tbody tr:last-child th,.tbl.med tbody tr:last-child td{border-bottom:1px solid #eef2f7}
+  .tbl.med tr.hi th,.tbl.med tr.hi td{background:#effaf5;color:#0a7c56;font-weight:800}
+  .tbl.med tr.hi th:first-child{border-radius:8px 0 0 8px;padding-left:6px}
+  .tbl.med tr.hi td:last-child{border-radius:0 8px 8px 0;padding-right:6px}
+  .tbl.med tr.hi td:last-child::after{content:" · 내 가구";font-size:10.5px;font-weight:800;color:#0a7c56}
+  .pm-p{margin-top:9px;font-size:12.5px;line-height:1.55;color:#4a6076;letter-spacing:-.2px}
+  .pm-p b{color:#0d2440}
+
+  .tips{display:grid;gap:9px}
+  .tips li{display:flex;gap:8px;font-size:13.5px;line-height:1.5;color:#3f586f;letter-spacing:-.2px}
+  .tips li b{flex:0 0 62px;font-weight:800;color:#0a7c56;font-size:13px;padding-top:1px;white-space:nowrap}
+  .tips li span{flex:1 1 auto;min-width:0}
+  .notes-ul{display:grid;gap:5px;margin-top:2px}
+  .notes-ul li{position:relative;padding-left:10px;font-size:12.5px;line-height:1.5;color:#4a6076;letter-spacing:-.2px}
+  .notes-ul li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#9db2c6}
+  .src{margin-top:8px;font-size:11.5px;line-height:1.5;color:#7288a0;letter-spacing:-.2px}
+
+  .links{display:grid;gap:7px;margin-top:2px}
+  .links a{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:12px;border:1.5px solid #e8eef4;
+    background:#fff;text-decoration:none;color:#12263a;min-height:52px}
+  .links a:active{background:#f7fbfa}
+  .links a .lk{flex:1 1 auto;min-width:0;display:block;color:#12263a}
+  .links a .lk b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.4px;line-height:1.3;color:#12263a}
+  .links a .lk span{display:block;font-size:11.5px;font-weight:600;color:#71879c;letter-spacing:-.3px;margin-top:1px;line-height:1.35}
+  .links a .ar{margin-left:auto;flex:0 0 auto;color:#a3b6c8;font-size:16px;font-weight:800}
+  .links-h{font-size:13px;font-weight:800;color:#3f586f;letter-spacing:-.2px;margin:13px 0 6px}
+
+  /* ===== fixed disclaimer ===== */
+  .dis-bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#eef3f8;border-top:1px solid #dbe4ee;
+    box-shadow:0 -6px 18px rgba(11,30,54,.06);padding:9px 0 calc(8px + env(safe-area-inset-bottom))}
+  .dis-in{max-width:760px;margin:0 auto;padding:0 14px}
+  .dis-bar p{font-size:12.5px;line-height:1.4;color:#41586f;letter-spacing:-.3px;font-weight:600}
+
+  /* ===== toast ===== */
+  .toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#0d2440;color:#fff;font-size:14.5px;font-weight:700;padding:10px 17px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(13,36,64,.3);transition:.25s;z-index:20;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:620px){
+    h1{font-size:27px}
+    .lead{font-size:14.5px}
+    .input{padding:18px}
+    .stepper input,.step{height:48px}
+    .step{width:46px;flex-basis:46px}
+    .asset-row input{height:48px;font-size:22px}
+    .date-row input[type=date],.mini-clear{height:48px}
+    .quick button{min-height:44px;font-size:14px}
+    .hero{padding:18px 18px 16px}
+    .vt{font-size:16px}
+    .vamt-v{font-size:34px}
+    .vp{font-size:13.5px}
+    .vwhy{font-size:13.5px;margin-top:9px}
+    .pill{font-size:13px;padding:4px 11px}
+    .copy{height:48px;margin-top:11px;font-size:16px}
+    .panel{padding:17px 17px 15px}
+    .chk .cl b{font-size:15px}
+    .chk .cl span{font-size:12px}
+    .tbl{font-size:15px}
+    .tbl tbody th{font-size:14.5px}
+    .links{grid-template-columns:1fr 1fr}
+    .dis-bar p{font-size:13.5px}
+    body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+    .toast{bottom:calc(136px + env(safe-area-inset-bottom))}
+  }
+  @media (min-width:900px){
+    .wrap,.top-in,.dis-in{max-width:880px}
+    .panel,.hero{margin-top:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <span class="badge"><i></i>2027년 1월 시행 · 월 65만 원</span>
+    <h1>2027 구직촉진수당, <span class="hl">자격·금액</span> 계산기</h1>
+    <p class="lead">가구원 수·소득·재산만 넣으면 Ⅰ유형 자격 가능성, 예상 수당(월 65~105만 원), 실업급여 뒤 신청 가능 시기를 바로 보여 드려요.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card input" aria-label="조건 입력">
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="hhLabel">가구원 수</span>
+        <span class="hint plain">본인 포함</span>
+      </div>
+      <div class="tabs t6" id="hhTabs" role="group" aria-labelledby="hhLabel">
+        <button type="button" data-v="1">1인</button>
+        <button type="button" data-v="2">2인</button>
+        <button type="button" data-v="3">3인</button>
+        <button type="button" data-v="4" class="on">4인</button>
+        <button type="button" data-v="5">5인</button>
+        <button type="button" data-v="6">6인</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="income">가구 월평균 총소득</label>
+        <span class="hint" id="incomeHint">4인 기준 4,157,931원 이하</span>
+      </div>
+      <div class="stepper">
+        <button class="step" id="incMinus" type="button" aria-label="소득 10만 원 줄이기">&minus;</button>
+        <input id="income" type="number" inputmode="numeric" min="0" max="9999" step="1" value="300" aria-label="가구 월평균 총소득 만원 단위">
+        <span class="unit">만원</span>
+        <button class="step" id="incPlus" type="button" aria-label="소득 10만 원 늘리기">+</button>
+      </div>
+      <div class="quick" id="quickIncome" role="group" aria-label="소득 빠른 선택">
+        <button type="button" data-v="0">0원</button>
+        <button type="button" data-v="100">100만</button>
+        <button type="button" data-v="200">200만</button>
+        <button type="button" data-v="300">300만</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="assetEok">가구원 합산 재산</label>
+        <span class="hint" id="assetHint">4억 원 이하</span>
+      </div>
+      <div class="asset-row">
+        <input id="assetEok" type="number" inputmode="numeric" min="0" max="20" step="1" value="2" aria-label="가구원 합산 재산 억원 단위">
+        <span class="unit">억</span>
+        <input id="assetMan" type="number" inputmode="numeric" min="0" max="9999" step="1" value="0" aria-label="가구원 합산 재산 만원 단위">
+        <span class="unit">만원</span>
+      </div>
+      <div class="quick" id="quickAsset" role="group" aria-label="재산 빠른 선택">
+        <button type="button" data-v="0">0원</button>
+        <button type="button" data-v="200000000">2억</button>
+        <button type="button" data-v="300000000">3억</button>
+        <button type="button" data-v="400000000">4억</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="ageLabel">만 15~69세인가요?</span>
+        <span class="hint plain">참여 연령</span>
+      </div>
+      <div class="tabs t2" id="ageTabs" role="group" aria-labelledby="ageLabel">
+        <button type="button" data-v="1" class="on">예</button>
+        <button type="button" data-v="0">아니오</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="expLabel">최근 2년 내 100일(800시간) 이상 일했나요?</span>
+      </div>
+      <div class="tabs t2" id="expTabs" role="group" aria-labelledby="expLabel">
+        <button type="button" data-v="1" class="on">예</button>
+        <button type="button" data-v="0">아니오</button>
+      </div>
+      <p class="seg-note">아니오면 Ⅰ유형 ‘선발형’으로 심사받을 수 있어요(예산 범위 내 선발).</p>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="depLabel">부양가족 수</span>
+        <span class="hint" id="depHint">1인당 월 10만 원</span>
+      </div>
+      <div class="tabs t5" id="depTabs" role="group" aria-labelledby="depLabel">
+        <button type="button" data-v="0">0명</button>
+        <button type="button" data-v="1">1명</button>
+        <button type="button" data-v="2" class="on">2명</button>
+        <button type="button" data-v="3">3명</button>
+        <button type="button" data-v="4">4명 이상</button>
+      </div>
+      <p class="seg-note">만 18세 이하, 만 70세 이상, 중증장애인만 해당 · 추가 수당은 최대 월 40만 원</p>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <label for="lastPay">실업급여(구직급여) 마지막 수급일</label>
+        <span class="hint plain">선택</span>
+      </div>
+      <div class="date-row">
+        <input id="lastPay" type="date" aria-describedby="payNote">
+        <button type="button" class="mini-clear" id="payClear">지우기</button>
+      </div>
+      <p class="seg-note" id="payNote">받은 적이 없으면 비워 두세요. Ⅰ유형은 마지막 수급일 다음 날부터 6개월 뒤 신청할 수 있어요.</p>
+    </div>
+  </section>
+
+  <section class="hero" id="hero" aria-label="2027 구직촉진수당 예상 결과">
+    <div class="hero-top">
+      <span class="hero-kicker">2027년 예상 월 수당</span>
+      <span class="hero-note" id="heroNote">Ⅰ유형 · 최대 6개월</span>
+    </div>
+    <div class="verdict" id="verdict" role="status" aria-live="polite"><i></i><span id="verdictText">Ⅰ유형 요건심사형 가능성 높음</span></div>
+    <div class="vline">
+      <div class="vt">예상 <b>월 수당</b><span id="vtSub">부양가족 2명 포함</span></div>
+      <div class="vamt">
+        <span class="vamt-k">최대 6개월 <b id="vtTotal">510만 원</b></span>
+        <span class="vamt-v"><b id="vamt">85</b><i>만 원</i></span>
+      </div>
+    </div>
+    <div class="vp" id="vp">기본 65만 원 + 부양가족 추가 20만 원</div>
+    <p class="vwhy" id="vwhy"></p>
+    <div class="pills" id="pills"></div>
+    <p class="hero-fine">Ⅰ유형(구직촉진수당) 기준 예상액이에요. 요건을 충족하지 못하면 받을 수 없어요.</p>
+    <button class="copy" id="copyBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"></path></svg>
+      <span id="copyLabel">결과 복사하기</span>
+    </button>
+  </section>
+
+  <section class="card panel" aria-labelledby="chkTitle">
+    <h2 class="sec-title" id="chkTitle"><i></i>판정 결과 자세히</h2>
+    <p class="sec-sub" id="chkSub">입력한 값으로 본 Ⅰ유형 요건 확인이에요.</p>
+    <div class="chk-list" id="chkList"></div>
+    <p class="pm-p">실제 수급자격은 고용센터가 가구 소득·재산·가구원을 확인해 결정해요.</p>
+  </section>
+
+  <section class="card panel" aria-labelledby="waitTitle">
+    <h2 class="sec-title" id="waitTitle"><i></i>실업급여 뒤 6개월, 신청 가능 시기</h2>
+    <p class="sec-sub">Ⅰ유형 구직촉진수당은 구직급여를 마지막으로 받은 날의 다음 날부터 6개월이 지나야 참여할 수 있어요.</p>
+    <div id="waitBox"></div>
+  </section>
+
+  <section class="card panel" aria-labelledby="moneyTitle">
+    <h2 class="sec-title" id="moneyTitle"><i></i>예상 수당 계산</h2>
+    <p class="sec-sub">2027년 1월부터 월 65만 원 · 최대 6개월 지급이에요.</p>
+    <table class="tbl">
+      <caption>단위: 원 · 취업활동계획(IAP) 이행 등 구직활동을 완료해야 회차별로 지급돼요.</caption>
+      <tbody id="moneyBody"></tbody>
+    </table>
+    <p class="pm-p">2026년 기준(월 60만 원, 6개월 360만 원)보다 기본 수당이 6개월에 30만 원 많아요. 기존 참여자도 2027년 1월부터 남은 지급기간은 65만 원이 적용돼요.</p>
+    <p class="pm-p">부양가족 추가는 만 18세 이하·만 70세 이상·중증장애인이 대상이에요. 미성년자·고령자가 중증장애인이면 1인 20만 원까지 인정되고, 추가 수당은 월 최대 40만 원이에요.</p>
+  </section>
+
+  <section class="card panel" aria-labelledby="medTitle">
+    <h2 class="sec-title" id="medTitle"><i></i>2027년 기준 중위소득 60% 참고 표</h2>
+    <p class="sec-sub">가구원 수별 월 기준 중위소득과 60% 기준액(Ⅰ유형 소득 상한)이에요.</p>
+    <table class="tbl med">
+      <caption>출처: 보건복지부 고시 제2026-157호(2026. 7. 29. 전부개정, 2027. 1. 1. 시행). 60% 기준액은 기준 중위소득 × 60%, 원 미만 반올림.</caption>
+      <thead>
+        <tr><th scope="col">가구원 수</th><th scope="col">기준 중위소득(월)</th><th scope="col">60% 기준</th></tr>
+      </thead>
+      <tbody id="medBody">
+        <tr data-hh="1"><th scope="row">1인</th><td>2,736,042원</td><td>1,641,625원</td></tr>
+        <tr data-hh="2"><th scope="row">2인</th><td>4,480,645원</td><td>2,688,387원</td></tr>
+        <tr data-hh="3"><th scope="row">3인</th><td>5,718,091원</td><td>3,430,855원</td></tr>
+        <tr data-hh="4"><th scope="row">4인</th><td>6,929,885원</td><td>4,157,931원</td></tr>
+        <tr data-hh="5"><th scope="row">5인</th><td>8,063,019원</td><td>4,837,811원</td></tr>
+        <tr data-hh="6"><th scope="row">6인</th><td>9,129,201원</td><td>5,477,521원</td></tr>
+      </tbody>
+    </table>
+    <p class="pm-p">7인 이상 가구는 7인 기준 중위소득 10,152,665원(60% 6,091,599원)에 1명 늘 때마다 1,023,464원(60% 614,078원)씩 더해요.</p>
+  </section>
+
+  <section class="card panel" aria-labelledby="tipTitle">
+    <h2 class="sec-title" id="tipTitle"><i></i>알아두면 좋은 점</h2>
+    <ul class="tips">
+      <li><b>Ⅱ유형</b><span>Ⅱ유형은 취업지원서비스와 취업활동비용만 받아요(중장년은 중위소득 100% 이하, 특정계층은 소득 요건 없음). 구직촉진수당은 Ⅰ유형(요건심사형·선발형) 참여자에게만 나와요.</span></li>
+      <li><b>선발형</b><span>최근 2년 취업경험이 100일(800시간)이 안 되거나 15~34세 청년 특례(중위소득 120% 이하, 재산 5억 원 이하)에 해당하면 Ⅰ유형 선발형으로 심사받을 수 있어요. 예산 범위에서 뽑기 때문에 요건심사형처럼 보장되지는 않아요.</span></li>
+      <li><b>청년</b><span>2027년 1월 신설되는 ‘청년 첫취업지원제도’ Ⅰ유형은 15~34세, 중위소득 120% 이하, 재산 5억 원 이하, 취업경험 무관으로 같은 월 65만 원을 받아요. 세부 기준은 2027년 운영지침을 확인하세요.</span></li>
+      <li><b>기존 참여</b><span>2027년 1월 전에 참여했어도 남은 지급기간은 월 65만 원이 적용돼요. 따로 신청하지 않아도 돼요.</span></li>
+      <li><b>본인 소득</b><span>신청인 본인의 월평균 소득이 1인 가구 기준 중위소득 60%(2027년 164만 1,625원)를 넘으면 참여가 제한돼요.</span></li>
+      <li><b>지급 조건</b><span>수급자격을 인정받고 취업활동계획(IAP)을 세운 뒤, 정해진 구직활동을 이행·보고해야 회차별 수당이 나와요. 지급기간 중 소득이 생기면 그 회차 수당이 지급되지 않을 수 있어요.</span></li>
+      <li><b>신청처</b><span>고용24 온라인 또는 거주지 관할 고용센터에서 구직등록 후 신청해요. 문의는 고용노동부 고객상담센터 1350.</span></li>
+    </ul>
+  </section>
+
+  <section class="card panel" aria-labelledby="baseTitle">
+    <h2 class="sec-title" id="baseTitle"><i></i>계산 기준</h2>
+    <ul class="notes-ul">
+      <li>2027년 1월부터 국민취업지원제도 Ⅰ유형 구직촉진수당이 월 60만 원에서 65만 원으로 올라요. 최대 6개월 기본 합계 390만 원이고, 이미 참여 중인 사람도 2027년 1월부터 남은 지급기간에 인상분이 적용돼요(2026년 제8차 고용정책심의회 의결, 2026. 12. 17. 보도자료).</li>
+      <li>부양가족 추가수당은 1인당 월 10만 원, 최대 월 40만 원이에요. 대상은 만 18세 이하, 만 70세 이상, 중증장애인이에요. 미성년자·고령자가 중증장애인이면 1인 20만 원까지 인정돼요.</li>
+      <li>Ⅰ유형 요건심사형: 만 15~69세, 가구단위 월평균 총소득이 기준 중위소득 60% 이하, 가구원 합산 재산 4억 원 이하(15~34세 청년은 5억 원 이하), 최근 2년 이내 100일 또는 800시간 이상 취업경험.</li>
+      <li>2027년 기준 중위소득은 보건복지부 고시 제2026-157호(2026. 7. 29. 전부개정, 2027. 1. 1. 시행) 기준이에요. 60% 기준액은 기준 중위소득 × 60%, 원 미만 반올림이에요.</li>
+      <li>실업급여(구직급여)를 받는 중에는 Ⅰ·Ⅱ유형 모두 참여할 수 없어요. Ⅰ유형 구직촉진수당은 구직급여를 마지막으로 받은 날의 다음 날부터 6개월이 지나야 참여할 수 있고, Ⅱ유형은 구직급여 수급이 끝나면 바로 참여할 수 있어요.</li>
+      <li>소득은 근로·사업·재산·이전소득을 합한 가구의 월평균 총소득(세전) 기준이고, 재산은 가구원이 소유한 토지·건물·자동차 등 재산의 합계액이에요. 실제 심사에서는 건강보험료·소득금액증명 등 공적 자료로 확인해요.</li>
+      <li>2026년 12월 25일 기준이에요. 2027년 국민취업지원제도 운영지침이 확정되면 세부 기준이 달라질 수 있어요.</li>
+    </ul>
+    <p class="src">근거: 고용노동부 보도자료 「울산 남구 고용위기 선제대응지역 1년 연장, 국민취업지원제도 구직촉진수당 인상」(2026. 12. 17.), 고용24 국민취업지원제도 안내·자주하는 질문, 보건복지부 고시 제2026-157호, 「구직자 취업촉진 및 생활안정지원에 관한 법률」 제7조·시행령 제5조.</p>
+    <p class="src">이 화면은 공개된 기준을 정리한 참고 자료이며, 개별 수급자격 판정을 대신하지 않아요. 입력한 값은 서버로 보내지 않고 저장하지 않아요.</p>
+  </section>
+
+  <section class="card panel" aria-labelledby="linkTitle">
+    <h2 class="sec-title" id="linkTitle"><i></i>공식 확인·무료 계산기</h2>
+    <p class="sec-sub">신청·자격 확인은 공식 사이트에서, 다른 계산기는 아래에서 바로 열어 보세요.</p>
+    <div class="links">
+      <a href="https://www.work24.go.kr" target="_blank" rel="noopener">
+        <span class="lk"><b>고용24</b><span>국민취업지원제도 신청·자격 안내</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://litt.ly/busjang" target="_blank" rel="noopener">
+        <span class="lk"><b>인생 2막 설계노트 계산기 모음</b><span>국민연금·건보료·기초연금·종부세</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <h3 class="links-h">다른 1분 계산기</h3>
+    <div class="links">
+      <a href="https://busjang-maker.github.io/study-app/pension-calc/">
+        <span class="lk"><b>국민연금 손익분기점</b><span>조기·연기 수령 비교</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/health-calc/">
+        <span class="lk"><b>건보료·피부양자</b><span>자가진단 계산기</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/basic-pension-calc/">
+        <span class="lk"><b>기초연금</b><span>자가진단 계산기</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/jongbu-calc/">
+        <span class="lk"><b>종부세 단독 vs 공동명의</b><span>명의별 세액 비교</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/janggi-calc/">
+        <span class="lk"><b>노인장기요양보험</b><span>월 본인부담 계산</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+</main>
+
+<div class="dis-bar" role="note">
+  <div class="dis-in">
+    <p>2026년 12월 기준 고용노동부 보도자료·보건복지부 고시 참고. 실제 수급자격과 금액은 고용센터 심사 결과에 따라 달라질 수 있습니다.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="jscore">
+/*JSCORE-START*/
+var JSCore = (function(){
+  "use strict";
+
+  /* 2027년 기준 중위소득(월, 원) — 보건복지부 고시 제2026-157호(2026.7.29., 2027.1.1. 시행) */
+  var MEDIANS = { 1: 2736042, 2: 4480645, 3: 5718091, 4: 6929885, 5: 8063019, 6: 9129201 };
+  var PCT = 0.6;
+  var ASSET_LIMIT = 400000000;
+  var BASE_MONTH = 650000;      /* 2027년 1월부터 월 65만 원 */
+  var PREV_BASE_MONTH = 600000; /* 2026년 월 60만 원 */
+  var DEP_MONTH = 100000;       /* 부양가족 1인당 월 10만 원 */
+  var DEP_MAX = 4;              /* 최대 월 40만 원 */
+  var MONTHS = 6;               /* 최대 6개월 */
+  var WEEKDAYS = ["일", "월", "화", "수", "목", "금", "토"];
+
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function isoOf(y, m, d){ return y + "-" + pad2(m) + "-" + pad2(d); }
+  function validIso(s){
+    if (typeof s !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+    var p = s.split("-"), y = +p[0], m = +p[1], d = +p[2];
+    if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+    var dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
+  }
+  function parts(iso){ var p = iso.split("-"); return { y: +p[0], m: +p[1], d: +p[2] }; }
+  function dayNum(iso){ var p = parts(iso); return Math.floor(Date.UTC(p.y, p.m - 1, p.d) / 86400000); }
+  function isoFromDayNum(n){ var dt = new Date(n * 86400000); return isoOf(dt.getUTCFullYear(), dt.getUTCMonth() + 1, dt.getUTCDate()); }
+  function addDays(iso, n){ return isoFromDayNum(dayNum(iso) + n); }
+  function addMonths(iso, n){
+    var p = parts(iso);
+    var total = p.y * 12 + (p.m - 1) + n;
+    var ny = Math.floor(total / 12), nm = ((total % 12) + 12) % 12;
+    var dim = new Date(Date.UTC(ny, nm + 1, 0)).getUTCDate();
+    return isoOf(ny, nm + 1, Math.min(p.d, dim));
+  }
+  function weekday(iso){ var p = parts(iso); return WEEKDAYS[new Date(Date.UTC(p.y, p.m - 1, p.d)).getUTCDay()]; }
+
+  function clampInt(v, a, b){
+    v = Math.round(Number(v));
+    if (!isFinite(v)) v = a;
+    return Math.min(b, Math.max(a, v));
+  }
+  function limit60(hh){
+    hh = clampInt(hh, 1, 6);
+    return Math.round(MEDIANS[hh] * PCT); /* 원 미만 반올림 */
+  }
+  function amount(deps){
+    deps = Math.min(DEP_MAX, Math.max(0, Math.round(Number(deps) || 0)));
+    var depAdd = deps * DEP_MONTH;
+    var monthly = BASE_MONTH + depAdd;
+    return {
+      deps: deps, base: BASE_MONTH, depAdd: depAdd, monthly: monthly,
+      baseTotal: BASE_MONTH * MONTHS, depTotal: depAdd * MONTHS, total: monthly * MONTHS
+    };
+  }
+  function won(n){ return Math.round(Number(n) || 0).toLocaleString("ko-KR"); }
+
+  /* 실업급여(구직급여) 마지막 수급일 → Ⅰ유형 신청 가능일
+     = 마지막 수급일 다음 날부터 6개월이 되는 날 (6개월 기간은 그 전날에 끝남) */
+  function waitInfo(lastPay, todayIso){
+    if (!validIso(lastPay)) return null;
+    if (!validIso(todayIso)) todayIso = "2026-12-25";
+    var nextDay = addDays(lastPay, 1);
+    var avail = addMonths(nextDay, 6);
+    var waitEnd = addDays(avail, -1);
+    var state;
+    if (dayNum(todayIso) <= dayNum(lastPay)) state = "receiving";
+    else if (dayNum(todayIso) < dayNum(avail)) state = "waiting";
+    else state = "ready";
+    return {
+      lastPay: lastPay, nextDay: nextDay, waitEnd: waitEnd, avail: avail,
+      daysLeft: Math.max(0, dayNum(avail) - dayNum(todayIso)), state: state
+    };
+  }
+
+  function evaluate(inp, todayIso){
+    inp = inp || {};
+    var hh = clampInt(inp.hh, 1, 6);
+    var income = Math.max(0, Math.round(Number(inp.income) || 0));
+    var asset = Math.max(0, Math.round(Number(inp.asset) || 0));
+    var deps = Math.min(DEP_MAX, Math.max(0, Math.round(Number(inp.deps) || 0)));
+    var ageOk = !!inp.ageOk;
+    var expOk = !!inp.expOk;
+    var median = MEDIANS[hh];
+    var limit = limit60(hh);
+    var incOk = income <= limit;
+    var assetOk = asset <= ASSET_LIMIT;
+    var money = amount(deps);
+    var wait = waitInfo(inp.lastPay, todayIso);
+    var waitOk = !wait || wait.state === "ready";
+
+    var level = "ok", label = "Ⅰ유형 요건심사형 가능성 높음";
+    if (!ageOk) { level = "bad"; label = "참여 연령(15~69세) 아님"; }
+    else if (!incOk && !assetOk) { level = "bad"; label = "소득·재산 초과 — Ⅰ유형 어려움"; }
+    else if (!incOk) { level = "bad"; label = "소득 초과 — Ⅰ유형 어려움"; }
+    else if (!assetOk) { level = "bad"; label = "재산 초과 — Ⅰ유형 어려움"; }
+    else if (!expOk && !waitOk) { level = "warn"; label = "Ⅰ유형 선발형 검토 · 실업급여 6개월 대기"; }
+    else if (!expOk) { level = "warn"; label = "Ⅰ유형 선발형 검토 필요"; }
+    else if (!waitOk) {
+      level = "warn";
+      label = wait.state === "receiving" ? "실업급여 수급 중 — 신청 대기" : "Ⅰ유형 요건 충족 · 실업급여 6개월 대기";
+    }
+
+    var waitDetail, waitRight, waitStatus;
+    if (!wait) {
+      waitStatus = "ok";
+      waitDetail = "마지막 수급일 입력 없음 — 실업급여를 받은 적이 없으면 6개월 대기가 없어요.";
+      waitRight = "해당 없음";
+    } else if (wait.state === "ready") {
+      waitStatus = "ok";
+      waitDetail = "마지막 수급일 " + wait.lastPay + " → Ⅰ유형 신청 가능일(" + wait.avail + ")이 지났어요.";
+      waitRight = "대기 끝남";
+    } else if (wait.state === "waiting") {
+      waitStatus = "warn";
+      waitDetail = "마지막 수급일 " + wait.lastPay + " → Ⅰ유형은 " + wait.avail + "부터 신청 가능해요. " + wait.daysLeft + "일 남았어요.";
+      waitRight = "대기 중";
+    } else {
+      waitStatus = "warn";
+      waitDetail = "실업급여 수급 중에는 참여할 수 없어요. Ⅰ유형은 " + wait.avail + "부터 신청 가능해요.";
+      waitRight = "수급 중";
+    }
+
+    var checks = [
+      { key: "age", status: ageOk ? "ok" : "no", label: "연령",
+        detail: ageOk ? "만 15~69세 구직자에 해당해요." : "만 15~69세가 아니면 Ⅰ·Ⅱ유형 모두 참여할 수 없어요.",
+        right: ageOk ? "충족" : "대상 아님" },
+      { key: "income", status: incOk ? "ok" : "no", label: "가구 소득",
+        detail: "월 " + won(income) + "원 / 기준 " + won(limit) + "원 (" + hh + "인 가구 중위소득 60%)",
+        right: incOk ? "기준 이하" : "기준 초과" },
+      { key: "asset", status: assetOk ? "ok" : "no", label: "가구 재산",
+        detail: "합산 " + won(asset) + "원 / 기준 4억 원 이하",
+        right: assetOk ? "기준 이하" : "기준 초과" },
+      { key: "exp", status: expOk ? "ok" : "warn", label: "최근 2년 취업경험",
+        detail: expOk ? "100일(800시간) 이상 취업 경험이 있어요." : "100일(800시간) 미만 — 요건심사형 대신 선발형으로 심사받아요.",
+        right: expOk ? "충족" : "선발형 검토" },
+      { key: "wait", status: waitStatus, label: "실업급여(구직급여)",
+        detail: waitDetail, right: waitRight }
+    ];
+
+    var reasons = [];
+    if (!ageOk) reasons.push("만 15~69세 구직자만 국민취업지원제도에 참여할 수 있어요.");
+    if (!incOk) {
+      var s = "가구 월 소득 " + won(income) + "원이 " + hh + "인 가구 기준 중위소득 60%(" + won(limit) + "원)를 넘어요. Ⅰ유형 구직촉진수당은 어려워요.";
+      if (income <= median) s += " 중위소득 100% 이하라면 Ⅱ유형(중장년 35~69세) 참여는 가능할 수 있지만 구직촉진수당은 나오지 않아요.";
+      else s += " 중위소득 100%(" + won(median) + "원)도 넘어 Ⅱ유형 중장년 요건에도 해당하지 않아요(특정계층은 별도).";
+      reasons.push(s);
+    }
+    if (!assetOk) reasons.push("가구원 합산 재산 " + won(asset) + "원이 기준 4억 원을 넘어요.");
+    if (!expOk) reasons.push((ageOk && incOk && assetOk)
+      ? "소득·재산은 기준 이하이지만 최근 2년 취업경험이 100일(800시간) 미만이라 Ⅰ유형 선발형으로 심사받게 돼요. 선발형은 예산 범위에서 뽑아요."
+      : "최근 2년 취업경험이 100일(800시간) 미만이면 Ⅰ유형 요건심사형 대신 선발형으로 심사받아요.");
+    if (wait && !waitOk) {
+      reasons.push(wait.state === "receiving"
+        ? "실업급여 수급 중에는 참여할 수 없어요. Ⅰ유형은 " + wait.avail + "부터 신청할 수 있어요."
+        : "마지막 수급일(" + wait.lastPay + ") 다음 날부터 6개월이 되는 " + wait.avail + "부터 Ⅰ유형 신청이 가능해요. 그전에는 Ⅱ유형(취업활동비용)만 참여할 수 있어요.");
+    }
+    if (!reasons.length) {
+      reasons.push("나이·소득·재산·취업경험 모두 Ⅰ유형 요건심사형 기준을 충족해요. 부양가족 " + deps + "명이면 6개월 최대 " + (money.total / 10000) + "만 원을 받아요.");
+    }
+
+    return {
+      hh: hh, income: income, asset: asset, deps: deps, ageOk: ageOk, expOk: expOk,
+      median: median, limit: limit, limit100: median,
+      incomePct: Math.round(income / median * 1000) / 10,
+      incOk: incOk, assetOk: assetOk, waitOk: waitOk, wait: wait,
+      money: money, level: level, label: label, reasons: reasons, checks: checks
+    };
+  }
+
+  return {
+    MEDIANS: MEDIANS, PCT: PCT, ASSET_LIMIT: ASSET_LIMIT,
+    BASE_MONTH: BASE_MONTH, PREV_BASE_MONTH: PREV_BASE_MONTH, DEP_MONTH: DEP_MONTH, DEP_MAX: DEP_MAX, MONTHS: MONTHS,
+    validIso: validIso, addDays: addDays, addMonths: addMonths, dayNum: dayNum, weekday: weekday,
+    limit60: limit60, amount: amount, waitInfo: waitInfo, evaluate: evaluate
+  };
+})();
+/*JSCORE-END*/
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var J = window.JSCore;
+
+  var state = {
+    hh: 4,
+    income: 300,          /* 만원 */
+    asset: 200000000,     /* 원 */
+    ageOk: true,
+    expOk: true,
+    deps: 2,
+    lastPay: ""
+  };
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function won(n){ return Math.round(Number(n) || 0).toLocaleString("ko-KR"); }
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function todayIso(){
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function fmtDate(iso){
+    if (!J.validIso(iso)) return iso || "";
+    var p = iso.split("-");
+    return (+p[0]) + "년 " + (+p[1]) + "월 " + (+p[2]) + "일";
+  }
+  function fmtDateDow(iso){ return fmtDate(iso) + " (" + J.weekday(iso) + ")"; }
+
+  function setTabs(id, val){
+    var box = $(id);
+    var btns = box.querySelectorAll("button[data-v]");
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute("data-v") === String(val);
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function setQuick(id, val){
+    var box = $(id);
+    if (!box) return;
+    var btns = box.querySelectorAll("button[data-v]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle("on", btns[i].getAttribute("data-v") === String(val));
+    }
+  }
+
+  function syncInputs(){
+    $("income").value = state.income;
+    $("assetEok").value = Math.floor(state.asset / 100000000);
+    $("assetMan").value = Math.floor((state.asset % 100000000) / 10000);
+    $("lastPay").value = state.lastPay;
+  }
+
+  function currentResult(){
+    return J.evaluate({
+      hh: state.hh, income: state.income * 10000, asset: state.asset,
+      ageOk: state.ageOk, expOk: state.expOk, deps: state.deps, lastPay: state.lastPay
+    }, todayIso());
+  }
+
+  var lastResult = null;
+
+  function render(){
+    var r = currentResult();
+    lastResult = r;
+
+    /* hints */
+    $("incomeHint").textContent = r.hh + "인 기준 " + won(r.limit) + "원 이하";
+    $("incomeHint").className = "hint" + (r.incOk ? "" : " warn");
+    $("assetHint").textContent = "4억 원 이하";
+    $("assetHint").className = "hint" + (r.assetOk ? "" : " warn");
+
+    /* hero */
+    $("verdict").className = "verdict " + r.level;
+    $("verdictText").textContent = r.label;
+    $("vamt").textContent = (r.money.monthly / 10000);
+    $("vtTotal").textContent = (r.money.total / 10000) + "만 원";
+    $("vtSub").textContent = r.deps ? ("부양가족 " + r.deps + "명 포함") : "부양가족 추가 없음";
+    $("vp").textContent = "기본 65만 원" +
+      (r.money.depAdd ? " + 부양가족 추가 " + (r.money.depAdd / 10000) + "만 원" : " · 부양가족 추가 0원") +
+      " · 최대 6개월 " + (r.money.total / 10000) + "만 원";
+    $("vwhy").innerHTML = esc(r.reasons[0]) +
+      (r.reasons.length > 1 ? " <b>외 " + (r.reasons.length - 1) + "개 요건도 확인하세요.</b>" : "");
+
+    var pills = "";
+    pills += '<span class="pill"><b>기본</b> 월 65만 원</span>';
+    pills += r.money.depAdd
+      ? '<span class="pill"><b>부양가족 ' + r.deps + '명</b> +월 ' + (r.money.depAdd / 10000) + '만 원</span>'
+      : '<span class="pill">부양가족 추가 0원</span>';
+    pills += '<span class="pill"><b>6개월</b> ' + (r.money.total / 10000) + '만 원</span>';
+    if (r.wait) {
+      if (r.wait.state === "ready") pills += '<span class="pill"><b>실업급여 6개월</b> 경과</span>';
+      else if (r.wait.state === "waiting") pills += '<span class="pill"><b>' + r.wait.avail + '</b>부터 Ⅰ유형</span>';
+      else pills += '<span class="pill"><b>실업급여 수급 중</b></span>';
+    }
+    pills += '<span class="pill"><b>' + r.hh + '인 60%</b> ' + won(r.limit) + '원</span>';
+    $("pills").innerHTML = pills;
+
+    /* checks */
+    $("chkSub").textContent = r.hh + "인 가구 기준 · 소득 " + won(r.income) + "원(중위소득 " + r.incomePct + "%) · 재산 " + won(r.asset) + "원";
+    var ch = "";
+    for (var i = 0; i < r.checks.length; i++) {
+      var c = r.checks[i];
+      var ic = c.status === "ok" ? "✓" : (c.status === "no" ? "✕" : "!");
+      ch += '<div class="chk ' + c.status + '">' +
+        '<span class="ic" aria-hidden="true">' + ic + '</span>' +
+        '<span class="cl"><b>' + esc(c.label) + '</b><span>' + esc(c.detail) + '</span></span>' +
+        '<span class="st">' + esc(c.right) + '</span></div>';
+    }
+    $("chkList").innerHTML = ch;
+
+    /* wait box */
+    renderWait(r);
+
+    /* money table */
+    var m = r.money, mh = "";
+    mh += '<tr><th scope="row">기본 수당<em>월 650,000원 × 6개월</em></th><td>' + won(m.baseTotal) + '원<em>월 ' + won(m.base) + '원</em></td></tr>';
+    mh += '<tr><th scope="row">부양가족 추가<em>' + (m.deps ? (m.deps + '명 × 월 100,000원 × 6개월') : '해당 없음') + '</em></th><td>' + won(m.depTotal) + '원<em>' + (m.deps ? ('월 ' + won(m.depAdd) + '원') : '0원') + '</em></td></tr>';
+    mh += '<tr class="sum"><th scope="row">합계<em>월 ' + won(m.monthly) + '원 × 6개월</em></th><td>' + won(m.total) + '원<em>월 ' + won(m.monthly) + '원</em></td></tr>';
+    $("moneyBody").innerHTML = mh;
+
+    /* median table highlight */
+    var rows = document.querySelectorAll("#medBody tr");
+    for (var j = 0; j < rows.length; j++) {
+      rows[j].classList.toggle("hi", +rows[j].getAttribute("data-hh") === r.hh);
+    }
+
+    /* quick active */
+    setQuick("quickIncome", state.income);
+    var assetQuick = [0, 200000000, 300000000, 400000000];
+    var aq = -1;
+    for (var k = 0; k < assetQuick.length; k++) if (assetQuick[k] === state.asset) aq = k;
+    setQuick("quickAsset", aq >= 0 ? assetQuick[aq] : -1);
+  }
+
+  function renderWait(r){
+    var box = $("waitBox");
+    var w = r.wait;
+    if (!w) {
+      box.innerHTML =
+        '<p class="pm-p">실업급여(구직급여)를 받은 적이 없거나 마지막 수급일을 모르면 <b>비워 두세요</b>. Ⅰ유형 구직촉진수당은 구직급여를 마지막으로 받은 날의 <b>다음 날부터 6개월이 지나야</b> 참여할 수 있어요.</p>' +
+        '<p class="pm-p"><b>Ⅱ유형</b>(취업활동비용)은 구직급여 수급이 끝나면 바로 참여할 수 있지만, 구직촉진수당은 Ⅰ유형 참여자에게만 나와요.</p>';
+      return;
+    }
+    var today = todayIso();
+    var html = '<ol class="tl">' +
+      '<li><span class="dot" aria-hidden="true"></span><b>마지막 수급일</b><span class="tl-d">' + fmtDateDow(w.lastPay) + '</span><em>구직급여를 마지막으로 받은 날(지급 대상일)</em></li>' +
+      '<li><span class="dot" aria-hidden="true"></span><b>수급 종료 다음 날</b><span class="tl-d">' + fmtDateDow(w.nextDay) + '</span><em>Ⅱ유형(취업활동비용)·취업지원서비스 참여 가능</em></li>' +
+      '<li><span class="dot" aria-hidden="true"></span><b>6개월이 끝나는 날</b><span class="tl-d">' + fmtDateDow(w.waitEnd) + '</span><em>마지막 수급일 다음 날부터 6개월</em></li>' +
+      '<li class="hi"><span class="dot" aria-hidden="true"></span><b>Ⅰ유형 구직촉진수당 신청 가능일</b><span class="tl-d">' + fmtDateDow(w.avail) + '</span><em>6개월이 지난 첫날부터 다른 요건을 갖추면 신청할 수 있어요</em></li>' +
+      '</ol>';
+    if (w.state === "receiving") {
+      html += '<p class="tl-note bad"><b>실업급여 수급 중이에요.</b> 수급 중에는 Ⅰ·Ⅱ유형 모두 참여할 수 없어요. Ⅰ유형은 ' + fmtDate(w.avail) + '부터 신청할 수 있어요.' +
+        (today < w.lastPay ? ' 입력한 마지막 수급일이 오늘보다 뒤예요.' : '') + '</p>';
+    } else if (w.state === "waiting") {
+      html += '<p class="tl-note warn"><b>아직 ' + w.daysLeft + '일 남았어요.</b> ' + fmtDate(w.avail) + '부터 Ⅰ유형(구직촉진수당) 신청이 가능해요. 그전에는 Ⅱ유형(취업활동비용)만 참여할 수 있어요.</p>';
+    } else {
+      html += '<p class="tl-note"><b>6개월이 지났어요(지금 신청 가능).</b> 나이·소득·재산·취업경험 요건을 갖추면 Ⅰ유형으로 신청할 수 있어요.</p>';
+    }
+    html += '<p class="pm-p">6개월은 구직급여를 마지막으로 받은 날의 다음 날부터 세요. 실제 기준일은 관할 고용센터에서 한 번 더 확인하세요.</p>';
+    box.innerHTML = html;
+  }
+
+  function buildCopy(r){
+    var lines = [];
+    lines.push("2027 구직촉진수당 계산 결과");
+    lines.push("· 판정: " + r.label);
+    lines.push("· 가구: " + r.hh + "인 · 월 소득 " + won(r.income) + "원 · 재산 " + won(r.asset) + "원 · 부양가족 " + r.deps + "명");
+    lines.push("· 예상 수당: 월 " + won(r.money.monthly) + "원 (기본 " + won(r.money.base) + "원" + (r.money.depAdd ? (" + 부양가족 " + won(r.money.depAdd) + "원") : "") + ")");
+    lines.push("· 최대 6개월: " + won(r.money.total) + "원 (기본 " + won(r.money.baseTotal) + "원 + 부양가족 " + won(r.money.depTotal) + "원)");
+    if (r.wait) {
+      if (r.wait.state === "ready") lines.push("· 실업급여 6개월 대기: 경과 (" + r.wait.avail + "부터 신청 가능)");
+      else if (r.wait.state === "waiting") lines.push("· 실업급여 6개월 대기: " + r.wait.avail + "부터 Ⅰ유형 신청 가능 (" + r.wait.daysLeft + "일 남음)");
+      else lines.push("· 실업급여 수급 중: Ⅰ유형은 " + r.wait.avail + "부터 신청 가능");
+    }
+    lines.push("※ 2026년 12월 기준 고용노동부 보도자료·보건복지부 고시 참고. 실제 수급자격과 금액은 고용센터 심사 결과에 따라 달라질 수 있습니다.");
+    lines.push("https://busjang-maker.github.io/study-app/job-support-calc/");
+    return lines.join("\n");
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+
+  function copyDone(){
+    var b = $("copyBtn"), l = $("copyLabel");
+    b.classList.add("done");
+    l.textContent = "복사했어요";
+    toast("결과를 복사했어요");
+    setTimeout(function(){ b.classList.remove("done"); l.textContent = "결과 복사하기"; }, 1900);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    copyDone();
+  }
+  function copyResult(){
+    if (!lastResult) return;
+    var text = buildCopy(lastResult);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copyDone, function(){ legacyCopy(text); });
+    } else {
+      legacyCopy(text);
+    }
+  }
+
+  /* ---------- events ---------- */
+  function bindTabs(id, apply){
+    var box = $(id);
+    box.addEventListener("click", function(e){
+      var btn = e.target.closest("button[data-v]");
+      if (!btn) return;
+      apply(btn.getAttribute("data-v"));
+      render();
+    });
+  }
+
+  bindTabs("hhTabs", function(v){ state.hh = +v; setTabs("hhTabs", v); });
+  bindTabs("ageTabs", function(v){ state.ageOk = v === "1"; setTabs("ageTabs", v); });
+  bindTabs("expTabs", function(v){ state.expOk = v === "1"; setTabs("expTabs", v); });
+  bindTabs("depTabs", function(v){ state.deps = +v; setTabs("depTabs", v); });
+
+  $("income").addEventListener("input", function(){
+    var v = parseFloat(this.value);
+    if (!isFinite(v) || v < 0) v = 0;
+    if (v > 9999) v = 9999;
+    state.income = Math.round(v);
+    render();
+  });
+  $("incMinus").addEventListener("click", function(){
+    state.income = Math.max(0, state.income - 10);
+    $("income").value = state.income;
+    render();
+  });
+  $("incPlus").addEventListener("click", function(){
+    state.income = Math.min(9999, state.income + 10);
+    $("income").value = state.income;
+    render();
+  });
+  $("quickIncome").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-v]");
+    if (!btn) return;
+    state.income = +btn.getAttribute("data-v");
+    $("income").value = state.income;
+    render();
+  });
+
+  function readAsset(){
+    var eok = parseFloat($("assetEok").value);
+    var man = parseFloat($("assetMan").value);
+    if (!isFinite(eok) || eok < 0) eok = 0;
+    if (!isFinite(man) || man < 0) man = 0;
+    if (eok > 20) eok = 20;
+    if (man > 9999) man = 9999;
+    state.asset = Math.round(eok * 100000000) + Math.round(man) * 10000;
+  }
+  $("assetEok").addEventListener("input", function(){ readAsset(); render(); });
+  $("assetMan").addEventListener("input", function(){ readAsset(); render(); });
+  $("quickAsset").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-v]");
+    if (!btn) return;
+    state.asset = +btn.getAttribute("data-v");
+    $("assetEok").value = Math.floor(state.asset / 100000000);
+    $("assetMan").value = Math.floor((state.asset % 100000000) / 10000);
+    render();
+  });
+
+  $("lastPay").addEventListener("change", function(){
+    state.lastPay = J.validIso(this.value) ? this.value : "";
+    render();
+  });
+  $("lastPay").addEventListener("input", function(){
+    state.lastPay = J.validIso(this.value) ? this.value : "";
+    render();
+  });
+  $("payClear").addEventListener("click", function(){
+    state.lastPay = "";
+    $("lastPay").value = "";
+    render();
+  });
+
+  $("copyBtn").addEventListener("click", copyResult);
+
+  /* init */
+  syncInputs();
+  setTabs("hhTabs", state.hh);
+  setTabs("ageTabs", state.ageOk ? "1" : "0");
+  setTabs("expTabs", state.expOk ? "1" : "0");
+  setTabs("depTabs", state.deps);
+  render();
+
+  /* expose for QA */
+  window.__calc = { state: state, render: render, currentResult: currentResult };
+})();
+</script>
+</body>
+</html>
