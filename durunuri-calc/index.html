@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-T2ZJDFFCZE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-T2ZJDFFCZE');
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d2440">
+<meta name="description" content="월 보수와 근로자·사업주 구분만 고르면 2026년과 2027년 두루누리 국민연금·고용보험 본인 부담금, 지원금, 인상 차액을 1분 안에 계산합니다.">
+<!-- Open Graph / Twitter -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="인생 2막 설계노트">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="2027 두루누리 사회보험료 부담금 1분 계산기">
+<meta property="og:description" content="월 보수와 근로자·사업주 구분만 고르면 2026년과 2027년 두루누리 국민연금·고용보험 본인 부담금, 지원금, 인상 차액을 1분 안에 계산합니다.">
+<meta property="og:url" content="https://busjang-maker.github.io/study-app/durunuri-calc/">
+<meta property="og:image" content="https://busjang-maker.github.io/study-app/durunuri-calc/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="2027 두루누리 부담금 계산기 — 지원율 80%→60%·월급 200만 원 각 1만 9,000→4만 원">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2027 두루누리 사회보험료 부담금 1분 계산기">
+<meta name="twitter:description" content="월 보수와 근로자·사업주 구분만 고르면 2026년과 2027년 두루누리 국민연금·고용보험 본인 부담금, 지원금, 인상 차액을 1분 안에 계산합니다.">
+<meta name="twitter:image" content="https://busjang-maker.github.io/study-app/durunuri-calc/og-image.png">
+<title>2027 두루누리 사회보험료 부담금 1분 계산기</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;background:#f2f6f9;color:#12263a;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR","Noto Sans CJK KR","AppleGothic","Segoe UI",Roboto,Arial,sans-serif;
+    font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;
+    font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;
+    padding-bottom:calc(140px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3,p,ul,ol,li{margin:0;padding:0}
+  ul,ol{list-style:none}
+  button{font-family:inherit;font-size:15px;border:0;background:none;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button:focus-visible,input:focus-visible{outline:3px solid #7fe0bd;outline-offset:2px}
+
+  /* ===== top band ===== */
+  .top{background:linear-gradient(158deg,#0a1d34 0%,#142f52 58%,#0d4a44 100%);color:#fff;
+    padding:calc(10px + env(safe-area-inset-top)) 0 24px}
+  .top-in{max-width:760px;margin:0 auto;padding:0 calc(18px + env(safe-area-inset-left)) 0 calc(18px + env(safe-area-inset-right))}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;letter-spacing:.01em;
+    background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:4px 10px;border-radius:999px}
+  .badge i{width:7px;height:7px;border-radius:50%;background:#3ddca0;display:block}
+  h1{font-size:22px;line-height:1.28;letter-spacing:-.7px;margin:7px 0 2px;font-weight:800}
+  h1 .hl{color:#5ce6b0}
+  .lead{font-size:14px;line-height:1.45;color:#b7c9dc;max-width:34em}
+
+  /* ===== layout ===== */
+  .wrap{max-width:760px;margin:0 auto;padding:0 calc(14px + env(safe-area-inset-left)) 0 calc(14px + env(safe-area-inset-right))}
+  .card{background:#fff;border:1px solid #e3eaf1;border-radius:18px;box-shadow:0 8px 24px rgba(11,30,54,.07)}
+  .sec-title{font-size:16.5px;font-weight:800;letter-spacing:-.3px;display:flex;align-items:center;gap:8px;margin:0 0 3px}
+  .sec-title i{width:4px;height:16px;border-radius:2px;background:#0e9f6e;display:block}
+  .sec-sub{font-size:13.5px;color:#5b7186;margin:0 0 10px;letter-spacing:-.2px}
+
+  /* ===== input card ===== */
+  .input{margin-top:-22px;padding:10px 15px 11px;position:relative;z-index:2}
+  .field+.field{margin-top:8px;padding-top:8px;border-top:1px dashed #e8eef4}
+  .field-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:6px}
+  .field-head label,.flabel{font-size:15px;font-weight:700;letter-spacing:-.2px;line-height:1.3}
+  .hint{font-size:12.5px;font-weight:700;color:#0a7c56;background:#e8f7f0;border-radius:7px;padding:2px 7px;line-height:1.3;white-space:nowrap}
+  .hint.plain{color:#5b7186;background:#f1f5f9}
+  .hint.warn{color:#b35f0f;background:#fff2e2}
+
+  .stepper{display:flex;align-items:center;gap:7px}
+  .step{width:44px;height:44px;flex:0 0 44px;border-radius:11px;background:#f1f5f9;color:#21507c;font-size:22px;font-weight:700;
+    display:flex;align-items:center;justify-content:center;line-height:1;transition:background .15s}
+  .step:active{background:#e2eaf3}
+  .stepper input{flex:1 1 auto;min-width:0;height:44px;text-align:center;border:1.5px solid #dbe4ee;border-radius:11px;
+    background:#fff;font-size:22px;font-weight:800;color:#0d2440;letter-spacing:-.5px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .stepper input::-webkit-outer-spin-button,.stepper input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .unit{font-size:15px;font-weight:700;color:#5b7186;white-space:nowrap}
+  .quick{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+  .quick button{min-height:44px;border-radius:10px;background:#f6f9fb;border:1px solid #e3eaf1;font-size:14px;font-weight:700;color:#3b566f;transition:.15s}
+  .quick button:active{background:#eef4f8}
+  .quick button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 3px 8px rgba(14,159,110,.26)}
+
+  .asset-row{display:flex;align-items:center;gap:6px}
+  .asset-row input{flex:1 1 0;min-width:0;height:44px;text-align:center;border:1.5px solid #dbe4ee;border-radius:11px;
+    background:#fff;font-size:20px;font-weight:800;color:#0d2440;letter-spacing:-.5px;
+    -webkit-appearance:none;appearance:none;font-family:inherit;font-variant-numeric:tabular-nums}
+  .asset-row input::-webkit-outer-spin-button,.asset-row input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+  .date-row{display:flex;align-items:center;gap:6px}
+  .date-row input[type=date]{flex:1 1 auto;min-width:0;height:46px;border:1.5px solid #dbe4ee;border-radius:11px;background:#fff;
+    padding:0 10px;font-family:inherit;font-size:15.5px;font-weight:700;color:#0d2440;letter-spacing:-.2px;-webkit-appearance:none;appearance:none}
+  .mini-clear{flex:0 0 auto;min-width:56px;min-height:46px;padding:0 11px;border-radius:11px;background:#f1f5f9;color:#3b566f;font-size:13.5px;font-weight:800}
+  .mini-clear:active{background:#e2eaf3}
+
+  .tabs{display:grid;gap:6px;flex:1 1 auto;min-width:0}
+  .tabs.t2{grid-template-columns:1fr 1fr}
+  .tabs.t5{grid-template-columns:repeat(5,1fr)}
+  .tabs.t6{grid-template-columns:repeat(6,1fr)}
+  .tabs button{min-height:44px;border-radius:11px;background:#f6f9fb;border:1px solid #e3eaf1;
+    font-size:13.5px;font-weight:700;color:#3b566f;letter-spacing:-.4px;transition:.15s;padding:2px}
+  .tabs button.on{background:#0e9f6e;border-color:#0e9f6e;color:#fff;box-shadow:0 4px 10px rgba(14,159,110,.26)}
+  .seg-note{font-size:11.5px;font-weight:600;color:#7d93a9;letter-spacing:-.2px;margin-top:6px;line-height:1.45}
+
+  /* ===== verdict hero ===== */
+  .hero{margin-top:8px;border-radius:20px;padding:11px 14px 12px;color:#fff;
+    background:linear-gradient(160deg,#0c2340,#13375a 66%,#0e4a45);box-shadow:0 14px 30px rgba(12,35,64,.22)}
+  .hero-top{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+  .hero-kicker{font-size:12.5px;font-weight:800;letter-spacing:.04em;color:#5ce6b0}
+  .hero-note{font-size:12px;color:#9fb6cc;margin-left:auto;text-align:right;letter-spacing:-.2px;white-space:nowrap}
+  .verdict{display:inline-flex;align-items:center;gap:8px;max-width:100%;font-size:14.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3;
+    padding:5px 11px;border-radius:11px;margin-bottom:8px;
+    background:rgba(92,230,176,.16);border:1px solid rgba(92,230,176,.45);color:#c4f8e1}
+  .verdict i{flex:0 0 9px;width:9px;height:9px;border-radius:50%;background:#3ddca0;box-shadow:0 0 0 3px rgba(61,220,160,.22);display:block}
+  .verdict.warn{background:rgba(255,200,87,.16);border-color:rgba(255,200,87,.5);color:#ffe4b3}
+  .verdict.warn i{background:#ffc857;box-shadow:0 0 0 3px rgba(255,200,87,.22)}
+  .verdict.bad{background:rgba(255,125,114,.16);border-color:rgba(255,125,114,.5);color:#ffc9c3}
+  .verdict.bad i{background:#ff8a80;box-shadow:0 0 0 3px rgba(255,138,128,.22)}
+  .vline{display:flex;align-items:flex-end;gap:8px;flex-wrap:wrap}
+  .vt{font-size:14.5px;font-weight:700;letter-spacing:-.3px;line-height:1.25;flex:1 1 auto;min-width:0;color:#dbe8f3}
+  .vt b{color:#fff;font-weight:800}
+  .vt span{display:block;font-size:11.5px;font-weight:700;color:#9fb6cc;letter-spacing:-.1px;margin-top:2px}
+  .vamt{flex:0 0 auto;text-align:right;margin-left:auto}
+  .vamt-k{display:block;font-size:11px;font-weight:700;color:#9fb6cc;letter-spacing:-.1px;line-height:1.2;white-space:nowrap}
+  .vamt-k b{font-weight:800;color:#cfe0ee}
+  .vamt-v{display:block;font-size:28px;font-weight:800;letter-spacing:-1.1px;line-height:1.15;white-space:nowrap}
+  .vamt-v i{font-style:normal;font-size:14px;font-weight:700;margin-left:2px;color:#dbe8f3}
+  .vp{font-size:12.5px;color:#a9c1d6;letter-spacing:-.2px;margin-top:3px}
+  .vwhy{margin-top:7px;font-size:12.5px;line-height:1.45;color:#a9c1d6;letter-spacing:-.2px}
+  .vwhy b{color:#fff;font-weight:800}
+  .pills{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+  .pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#cfe0ee;letter-spacing:-.2px}
+  .pill b{font-weight:800;color:#fff}
+  .pill i{width:6px;height:6px;border-radius:50%;background:#5ce6b0;display:block}
+  .hero-fine{margin-top:8px;font-size:11.5px;line-height:1.45;color:#8fa9c1;letter-spacing:-.2px}
+  .copy{width:100%;margin-top:9px;min-height:44px;border-radius:12px;background:#0e9f6e;color:#fff;font-size:15.5px;font-weight:800;
+    display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:-.2px;transition:.15s;box-shadow:0 6px 16px rgba(14,159,110,.32)}
+  .copy:active{transform:translateY(1px)}
+  .copy.done{background:#12b57e}
+
+  /* ===== panels ===== */
+  .panel{margin-top:11px;padding:14px 14px 13px}
+  .chk-list{display:grid;gap:7px;margin-top:2px}
+  .chk{display:flex;align-items:center;gap:9px;padding:9px 11px;border-radius:12px;border:1.5px solid #e8eef4;background:#fff}
+  .chk.ok{border-color:#c6ebdc;background:#f4fcfa}
+  .chk.warn{border-color:#f5dcb8;background:#fffaf2}
+  .chk.no{border-color:#f3d0c8;background:#fff7f5}
+  .chk .ic{flex:0 0 24px;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-size:12.5px;font-weight:900;line-height:1;color:#fff;background:#0e9f6e}
+  .chk.warn .ic{background:#e08a1e}
+  .chk.no .ic{background:#d9534f}
+  .chk .cl{flex:1 1 auto;min-width:0}
+  .chk .cl b{display:block;font-size:14px;font-weight:800;letter-spacing:-.4px;line-height:1.3}
+  .chk .cl span{display:block;font-size:11.5px;font-weight:600;color:#6b8299;letter-spacing:-.3px;margin-top:1px;line-height:1.4}
+  .chk .st{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#0a7c56;white-space:nowrap;letter-spacing:-.2px}
+  .chk.warn .st{color:#b35f0f}
+  .chk.no .st{color:#b23a36}
+
+  .tl{position:relative;margin:2px 0 0}
+  .tl li{position:relative;padding:0 0 12px 22px;border-left:2px solid #e3eaf1;margin-left:6px}
+  .tl li:last-child{border-left-color:transparent;padding-bottom:2px}
+  .tl li .dot{position:absolute;left:-7px;top:2px;width:12px;height:12px;border-radius:50%;background:#c3d2e0;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #c3d2e0;display:block}
+  .tl li b{display:block;font-size:13.5px;font-weight:800;letter-spacing:-.3px;line-height:1.3;color:#24405a}
+  .tl li .tl-d{display:block;font-size:13px;font-weight:700;color:#5b7186;letter-spacing:-.2px;margin-top:1px}
+  .tl li em{display:block;font-style:normal;font-size:11.5px;font-weight:600;color:#7d93a9;letter-spacing:-.2px;margin-top:1px;line-height:1.4}
+  .tl li.hi .dot{background:#0e9f6e;box-shadow:0 0 0 1.5px #0e9f6e}
+  .tl li.hi b{color:#0a7c56}
+  .tl li.hi .tl-d{color:#0d2440;font-weight:800}
+  .tl-note{font-size:12.5px;line-height:1.5;color:#3f586f;letter-spacing:-.2px;background:#f6f9fb;border-radius:10px;padding:8px 10px;margin-top:8px}
+  .tl-note b{color:#0a7c56}
+  .tl-note.warn b{color:#b35f0f}
+  .tl-note.bad b{color:#b23a36}
+
+  .tbl{width:100%;border-collapse:collapse;table-layout:fixed;font-size:14px;margin-top:6px}
+  .tbl th,.tbl td{padding:7px 0;border-bottom:1px solid #eef2f7;text-align:right;vertical-align:top}
+  .tbl tbody th{text-align:left;font-weight:600;color:#3f586f;font-size:13.5px;letter-spacing:-.2px;width:56%}
+  .tbl td{font-weight:800;color:#243b52;white-space:nowrap;letter-spacing:-.2px}
+  .tbl td em{font-style:normal;font-size:11.5px;font-weight:700;color:#8b9fb2;display:block;white-space:normal;line-height:1.35}
+  .tbl tr.sum th,.tbl tr.sum td{border-top:1.5px solid #dfe8f0;border-bottom:0;padding-top:9px;font-size:14.5px;font-weight:800;color:#0d2440}
+  .tbl tr.sum td{color:#0a7c56;font-size:16px}
+  .tbl caption{caption-side:bottom;text-align:left;font-size:11.5px;line-height:1.5;color:#7288a0;padding-top:8px;letter-spacing:-.2px}
+  .tbl.med th,.tbl.med td{width:auto;text-align:right;padding:7px 4px;font-size:13.5px;white-space:nowrap}
+  .tbl.med th:first-child,.tbl.med td:first-child{text-align:left;width:22%}
+  .tbl.med thead th{font-size:11.5px;font-weight:700;color:#71879c;border-bottom:1.5px solid #dfe8f0;padding-top:0}
+  .tbl.med tbody th{text-align:left;font-weight:800;color:#24405a;font-size:14px;width:22%}
+  .tbl.med tbody td{font-weight:700;color:#3f586f}
+  .tbl.med tbody tr:last-child th,.tbl.med tbody tr:last-child td{border-bottom:1px solid #eef2f7}
+  .tbl.med tr.hi th,.tbl.med tr.hi td{background:#effaf5;color:#0a7c56;font-weight:800}
+  .tbl.med tr.hi th:first-child{border-radius:8px 0 0 8px;padding-left:6px}
+  .tbl.med tr.hi td:last-child{border-radius:0 8px 8px 0;padding-right:6px}
+  .tbl.med tr.hi td:last-child::after{content:" · 내 가구";font-size:10.5px;font-weight:800;color:#0a7c56}
+  .pm-p{margin-top:9px;font-size:12.5px;line-height:1.55;color:#4a6076;letter-spacing:-.2px}
+  .pm-p b{color:#0d2440}
+
+  .tips{display:grid;gap:9px}
+  .tips li{display:flex;gap:8px;font-size:13.5px;line-height:1.5;color:#3f586f;letter-spacing:-.2px}
+  .tips li b{flex:0 0 62px;font-weight:800;color:#0a7c56;font-size:13px;padding-top:1px;white-space:nowrap}
+  .tips li span{flex:1 1 auto;min-width:0}
+  .notes-ul{display:grid;gap:5px;margin-top:2px}
+  .notes-ul li{position:relative;padding-left:10px;font-size:12.5px;line-height:1.5;color:#4a6076;letter-spacing:-.2px}
+  .notes-ul li::before{content:"";position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:#9db2c6}
+  .src{margin-top:8px;font-size:11.5px;line-height:1.5;color:#7288a0;letter-spacing:-.2px}
+
+  .links{display:grid;gap:7px;margin-top:2px}
+  .links a{display:flex;align-items:center;gap:9px;padding:10px 11px;border-radius:12px;border:1.5px solid #e8eef4;
+    background:#fff;text-decoration:none;color:#12263a;min-height:52px}
+  .links a:active{background:#f7fbfa}
+  .links a .lk{flex:1 1 auto;min-width:0;display:block;color:#12263a}
+  .links a .lk b{display:block;font-size:14.5px;font-weight:800;letter-spacing:-.4px;line-height:1.3;color:#12263a}
+  .links a .lk span{display:block;font-size:11.5px;font-weight:600;color:#71879c;letter-spacing:-.3px;margin-top:1px;line-height:1.35}
+  .links a .ar{margin-left:auto;flex:0 0 auto;color:#a3b6c8;font-size:16px;font-weight:800}
+  .links-h{font-size:13px;font-weight:800;color:#3f586f;letter-spacing:-.2px;margin:13px 0 6px}
+
+  /* ===== fixed disclaimer ===== */
+  .dis-bar{position:fixed;left:0;right:0;bottom:0;z-index:15;background:#eef3f8;border-top:1px solid #dbe4ee;
+    box-shadow:0 -6px 18px rgba(11,30,54,.06);padding:9px 0 calc(8px + env(safe-area-inset-bottom))}
+  .dis-in{max-width:760px;margin:0 auto;padding:0 14px}
+  .dis-bar p{font-size:12.5px;line-height:1.4;color:#41586f;letter-spacing:-.3px;font-weight:600}
+
+  /* ===== toast ===== */
+  .toast{position:fixed;left:50%;bottom:calc(156px + env(safe-area-inset-bottom));transform:translate(-50%,14px);opacity:0;pointer-events:none;
+    background:#0d2440;color:#fff;font-size:14.5px;font-weight:700;padding:10px 17px;border-radius:999px;
+    box-shadow:0 10px 26px rgba(13,36,64,.3);transition:.25s;z-index:20;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @media (min-width:620px){
+    h1{font-size:27px}
+    .lead{font-size:14.5px}
+    .input{padding:18px}
+    .stepper input,.step{height:48px}
+    .step{width:46px;flex-basis:46px}
+    .asset-row input{height:48px;font-size:22px}
+    .date-row input[type=date],.mini-clear{height:48px}
+    .quick button{min-height:44px;font-size:14px}
+    .hero{padding:18px 18px 16px}
+    .vt{font-size:16px}
+    .vamt-v{font-size:34px}
+    .vp{font-size:13.5px}
+    .vwhy{font-size:13.5px;margin-top:9px}
+    .pill{font-size:13px;padding:4px 11px}
+    .copy{height:48px;margin-top:11px;font-size:16px}
+    .panel{padding:17px 17px 15px}
+    .chk .cl b{font-size:15px}
+    .chk .cl span{font-size:12px}
+    .tbl{font-size:15px}
+    .tbl tbody th{font-size:14.5px}
+    .links{grid-template-columns:1fr 1fr}
+    .dis-bar p{font-size:13.5px}
+    body{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+    .toast{bottom:calc(136px + env(safe-area-inset-bottom))}
+  }
+  @media (min-width:900px){
+    .wrap,.top-in,.dis-in{max-width:880px}
+    .panel,.hero{margin-top:14px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+  /* ===== 스레드 안내 1줄 ===== */
+  .thr{margin:14px 0 0;background:#fff;border:1px solid #e3eaf1;border-radius:14px;padding:11px 14px;
+    font-size:13.5px;line-height:1.55;color:#5b7186;letter-spacing:-.2px}
+  .thr-tag{display:inline-flex;align-items:center;height:21px;padding:0 8px;margin-right:7px;border-radius:6px;
+    background:#e8f7f0;color:#0a7c56;font-size:11px;font-weight:800;letter-spacing:.04em;line-height:1;vertical-align:2px}
+  .thr a{color:#0a7c56;font-weight:800;text-decoration:underline;text-underline-offset:2px;white-space:nowrap}
+
+  /* ===== 12/30 신규 계산기 추가분 ===== */
+  .tabs.t3{grid-template-columns:repeat(3,1fr)}
+  .tabs.t2.wide{grid-template-columns:1fr 1fr}
+  .hint.warn{color:#b35f0f;background:#fff2e2}
+
+  /* 3열 비교 표 (항목 | 2026년 | 2027년 + 차이 em) */
+  .tbl.cmp{table-layout:auto;font-size:12.5px}
+  .tbl.cmp th,.tbl.cmp td{padding:7px 2px;white-space:nowrap;font-size:12.5px;letter-spacing:-.3px;vertical-align:top}
+  .tbl.cmp thead th{font-size:11px;font-weight:700;color:#71879c;border-bottom:1.5px solid #dfe8f0;padding-top:0;text-align:right}
+  .tbl.cmp thead th:first-child{text-align:left}
+  .tbl.cmp tbody th{width:auto;text-align:left;font-size:12.5px;font-weight:700;color:#3f586f;white-space:normal;padding-right:6px}
+  .tbl.cmp tbody th em{font-style:normal;font-size:10.5px;font-weight:600;color:#7d93a9;display:block;line-height:1.35;letter-spacing:-.2px}
+  .tbl.cmp td{text-align:right;font-weight:800;color:#243b52}
+  .tbl.cmp td em{font-style:normal;font-size:10.5px;font-weight:800;display:block;margin-top:1px;color:#8b9fb2;letter-spacing:-.2px}
+  .tbl.cmp td em.bad{color:#b23a36}
+  .tbl.cmp td em.good{color:#0a7c56}
+  .tbl.cmp tr.grp th{background:#f1f5f9;font-weight:800;color:#0d2440;border-radius:8px;padding:5px 7px;font-size:12.5px;letter-spacing:-.3px;white-space:normal}
+  .tbl.cmp tr.grp th em{display:inline;margin-left:5px;font-weight:700;color:#5b7186}
+  .tbl.cmp tr.sum th,.tbl.cmp tr.sum td{border-top:1.5px solid #dfe8f0;border-bottom:0;padding-top:9px;font-weight:800;color:#0d2440;font-size:13px}
+  .tbl.cmp tr.sum td{color:#0d2440}
+  .tbl.cmp tr.sub th{padding-left:8px;font-weight:600;color:#5b7186}
+  .tbl.cmp caption{caption-side:bottom}
+
+  /* 행정예고·확정 구분 배지 */
+  .tag{display:inline-flex;align-items:center;height:18px;padding:0 6px;margin-left:4px;border-radius:5px;
+    font-size:10px;font-weight:800;letter-spacing:-.1px;line-height:1;vertical-align:1px;white-space:nowrap}
+  .tag.plan{color:#b35f0f;background:#fff2e2}
+  .tag.fix{color:#0a7c56;background:#e8f7f0}
+
+  /* 안내 박스 */
+  .mini-note{margin-top:8px;font-size:12.5px;line-height:1.55;color:#7a5a1f;background:#fff8ea;
+    border:1px solid #f3e0bd;border-radius:11px;padding:8px 11px;letter-spacing:-.2px}
+  .mini-note b{color:#8a5a12;font-weight:800}
+  .mini-note.bad{color:#8f3530;background:#fff3f1;border-color:#f3d0c8}
+  .mini-note.bad b{color:#8f3530}
+  .mini-note.ok{color:#0a6a4a;background:#f1fbf6;border-color:#c6ebdc}
+  .mini-note.ok b{color:#0a6a4a}
+  .mini-note+.mini-note{margin-top:6px}
+  .mini-note:first-of-type{margin-top:2px}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-in">
+    <span class="badge"><i></i>2027년 1월부터 · 지원율 80%→60%</span>
+    <h1>2027 두루누리, <span class="hl">월 부담금</span> 계산기</h1>
+    <p class="lead">월 보수와 근로자·사업주 구분만 고르면 2026년과 2027년 국민연금·고용보험 본인 부담금, 지원금, 인상 차액을 바로 보여 드려요.</p>
+  </div>
+</div>
+
+<main class="wrap">
+
+  <section class="card input" aria-label="조건 입력">
+    <div class="field">
+      <div class="field-head">
+        <label for="pay">월 보수</label>
+        <span class="hint" id="payHint">270만 원 미만 지원 대상</span>
+      </div>
+      <div class="stepper">
+        <button class="step" id="payMinus" type="button" aria-label="월 보수 10만 원 줄이기">&minus;</button>
+        <input id="pay" type="number" inputmode="numeric" min="0" max="999" step="1" value="200" aria-label="월 보수(기준소득월액) 만원 단위">
+        <span class="unit">만원</span>
+        <button class="step" id="payPlus" type="button" aria-label="월 보수 10만 원 늘리기">+</button>
+      </div>
+      <div class="quick" id="quickPay" role="group" aria-label="월 보수 빠른 선택">
+        <button type="button" data-v="180">180만</button>
+        <button type="button" data-v="200">200만</button>
+        <button type="button" data-v="230">230만</button>
+        <button type="button" data-v="270">270만</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="sideLabel">부담 주체</span>
+        <span class="hint plain">노·사 같은 요율</span>
+      </div>
+      <div class="tabs t3" id="sideTabs" role="group" aria-labelledby="sideLabel">
+        <button type="button" data-v="worker" class="on">근로자</button>
+        <button type="button" data-v="employer">사업주</button>
+        <button type="button" data-v="both">둘 다</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-head">
+        <span class="flabel" id="uiLabel">보험 범위</span>
+        <span class="hint warn" id="uiHint">고용보험 60%는 행정예고</span>
+      </div>
+      <div class="tabs t2" id="uiTabs" role="group" aria-labelledby="uiLabel">
+        <button type="button" data-v="0" class="on">국민연금만</button>
+        <button type="button" data-v="1">+ 고용보험</button>
+      </div>
+      <p class="seg-note">국민연금 두루누리 60%는 국민연금공단이 2026.12.22 확정 공지했어요. 고용보험 두루누리 60%는 고용노동부 행정예고안(의견수렴 12.28 마감)이라 확정 전 숫자예요.</p>
+    </div>
+  </section>
+
+  <section class="hero" id="hero" aria-label="2027 두루누리 부담금 계산 결과">
+    <div class="hero-top">
+      <span class="hero-kicker">2027년 1월 월 부담</span>
+      <span class="hero-note" id="heroNote">근로자 · 국민연금만</span>
+    </div>
+    <div class="verdict" id="verdict" role="status" aria-live="polite"><i></i><span id="verdictText">2027년 1월부터 월 21,000원 더 냅니다</span></div>
+    <div class="vline">
+      <div class="vt">2027년 <b id="vtMain">월 부담 40,000원</b><span id="vtSub">2026년 19,000원 → 2027년 40,000원</span></div>
+      <div class="vamt">
+        <span class="vamt-k">2026년 대비 <b id="vtTotal">+21,000원</b></span>
+        <span class="vamt-v"><b id="vamt">40,000</b><i>원</i></span>
+      </div>
+    </div>
+    <div class="vp" id="vp">국민연금 보험료 100,000원 − 두루누리 지원 60,000원</div>
+    <p class="vwhy" id="vwhy"></p>
+    <div class="pills" id="pills"></div>
+    <p class="hero-fine">두루누리 요건(10인 미만 사업장·신규가입·기준소득월액 270만 원 미만 등)을 모두 갖춘 경우의 예상액이에요.</p>
+    <button class="copy" id="copyBtn" type="button">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2.5"></rect><path d="M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17"></path></svg>
+      <span id="copyLabel">결과 복사하기</span>
+    </button>
+  </section>
+
+  <section class="card panel" aria-labelledby="cmpTitle">
+    <h2 class="sec-title" id="cmpTitle"><i></i>2026년 vs 2027년 부담 비교</h2>
+    <p class="sec-sub" id="cmpSub">입력한 월 보수로 본 월·연간 부담금이에요.</p>
+    <table class="tbl cmp">
+      <caption>단위: 원. 2026년 국민연금 9.5%·두루누리 80% → 2027년 국민연금 10%·두루누리 60%. 고용보험 2027년은 행정예고안(실업급여 보험료율 2.0% 입법예고안 반영)이에요.</caption>
+      <thead><tr><th scope="col">항목</th><th scope="col">2026년</th><th scope="col">2027년</th></tr></thead>
+      <tbody id="cmpBody"></tbody>
+    </table>
+  </section>
+
+  <section class="card panel" aria-labelledby="chkTitle">
+    <h2 class="sec-title" id="chkTitle"><i></i>지원 대상·상한 확인</h2>
+    <p class="sec-sub" id="chkSub">입력한 월 보수로 본 두루누리 국민연금 요건이에요.</p>
+    <div class="chk-list" id="chkList"></div>
+    <p class="pm-p">두루누리는 사업주가 신청해야 하고, 이 밖에 사업장 규모·가입이력·재산·소득 요건이 있어요. 아래 ‘지원 요건’을 함께 확인하세요.</p>
+  </section>
+
+  <section class="card panel" aria-labelledby="reqTitle">
+    <h2 class="sec-title" id="reqTitle"><i></i>두루누리 지원 요건</h2>
+    <p class="sec-sub">요건을 모두 갖춰야 지원금이 다음 달 보험료에서 차감돼요.</p>
+    <ul class="tips">
+      <li><b>사업장</b><span>근로자 10명 미만 사업장이어야 해요(공단이 정한 인원 산정 기준). 사업주 본인의 보험료는 지원 대상이 아니에요.</span></li>
+      <li><b>신규가입</b><span>대한민국 국민으로 지원 신청일 직전 1년간 사업장 가입 이력이 없는 근로자예요. 일용직은 국세청 일용근로소득 지급명세서를 기한 내 제출해야 해요.</span></li>
+      <li><b>소득·재산</b><span>국민연금 기준소득월액 270만 원 미만(정확히 270만 원은 제외)이어야 해요. 재산세 과세표준 합계 6억 원 이상 또는 종합소득 4,300만 원 이상이면 제외돼요.</span></li>
+      <li><b>기간</b><span>근로자별 최대 36개월이에요. 2026년 12월 급여분까지는 종전 80%가 적용되고, 60%는 2027년 1월 급여분부터 적용돼요.</span></li>
+      <li><b>납부</b><span>이번 달 연금보험료를 납부기한 내 전액 납부해야 다음 달 보험료에서 지원금이 차감돼요. 사업주가 받는 근로자 몫 지원금은 근로자에게 지급해야 해요.</span></li>
+      <li><b>신청</b><span>사업주가 팩스·우편, 국민연금 EDI(edi.nps.or.kr), 4대사회보험 정보연계센터(4insure.or.kr), 가까운 국민연금공단 지사에서 신청해요. 문의는 국민연금공단 1355.</span></li>
+    </ul>
+  </section>
+
+  <section class="card panel" aria-labelledby="tipTitle">
+    <h2 class="sec-title" id="tipTitle"><i></i>알아두면 좋은 점</h2>
+    <ul class="tips">
+      <li><b>230만 상한</b><span>지원 ‘대상’은 270만 원 미만이지만, 지원‘금’은 230만 원을 기준으로 계산해요. 월 보수가 230만 원 이상 270만 원 미만이면 지원금은 230만 원 기준 상한(2027년 국민연금 각 69,000원)이 걸려요.</span></li>
+      <li><b>10% 겹침</b><span>지원율만 80%에서 60%로 내려간 게 아니라 같은 달 국민연금 보험료율이 9.5%에서 10%로 올라요. 그래서 실제 부담은 지원금 감소분보다 더 커져요.</span></li>
+      <li><b>고용보험</b><span>2027년 고용보험 두루누리 60%는 아직 행정예고예요(고용노동부 공고 제2026-560호, 2026.12.8~12.28). 월 한도는 근로자 16,560→13,800원, 사업주 21,160→17,250원(안)이고, 실업급여 보험료율 2.0% 입법예고안이 함께 반영된 숫자예요. 예술인·노무제공자도 80→60%, 각 14,720→11,040원(안)이에요.</span></li>
+      <li><b>산재보험</b><span>2027년 7월 예정으로 10인 미만 사업장의 저소득 근로자를 고용한 사업주에 산재보험료 20%, 노무제공자에 산재·건강보험료 각 20% 지원이 신설 논의 중이에요(예산 기준·확정 여부 미확인).</span></li>
+      <li><b>내 부담</b><span>근로자는 급여명세서의 국민연금·고용보험 공제액으로 확인하고, 미반영이 의심되면 국민연금공단 1355나 근로복지공단 1588-0075에 문의하세요.</span></li>
+    </ul>
+  </section>
+
+  <section class="card panel" aria-labelledby="baseTitle">
+    <h2 class="sec-title" id="baseTitle"><i></i>계산 기준</h2>
+    <ul class="notes-ul">
+      <li>2026년: 국민연금 보험료율 9.5%(사업주·근로자 각 4.75%), 두루누리 지원율 80%, 월 최대 174,800원(사업주·근로자 각 87,400원)이에요.</li>
+      <li>2027년 1월부터: 국민연금 보험료율 10%(각 5%, 국민연금법 부칙 제4조·법률 제20903호), 국민연금 두루누리 지원율 60%, 월 최대 138,000원(각 69,000원)이에요(국민연금공단 2026.12.22 공지).</li>
+      <li>지원금은 월 보수(기준소득월액) 230만 원을 상한으로 계산해요. 국민연금 보험료는 기준소득월액 × 요율을 10원 미만 버리고 사업주·근로자가 절반씩 부담해요.</li>
+      <li>고용보험 2026년: 근로자 0.9%(실업급여), 사업주 1.15%(실업급여 0.9% + 고용안정·직업능력개발 0.25%, 150인 미만 사업장). 2027년 행정예고안: 지원율 60%, 실업급여 보험료율 2.0%(근로자·사업주 각 1.0%)·사업주 1.25% 가정 시 월 최대 근로자 13,800원·사업주 17,250원이에요.</li>
+      <li>월 보수(기준소득월액)가 270만 원 이상이면 두루누리 지원 대상이 아니어서 지원금 0원, 보험료 전액 부담으로 계산해요. 국민연금 기준소득월액 상한(2026년 하반기 월 659만 원)은 따로 반영하지 않았어요.</li>
+      <li>2026년 12월 26일 기준이에요. 고용보험 두루누리 최종 고시와 2027년 사업 시행지침이 나오면 세부 금액이 달라질 수 있어요.</li>
+    </ul>
+    <p class="src">근거: 국민연금공단 「2027년 두루누리 지원제도 변경 안내」(2026.12.22), 국민연금법 부칙 제4조(법률 제20903호, 2025.4.2), 고용노동부 공고 제2026-560호 행정예고(2026.12.8), 고용보험료의 지원 대상 및 지원 수준 등에 관한 고시(고용노동부고시 제2024-97호), 고용보험법 시행령 개정 입법예고안(고용노동부 공고 제2026-450호).</p>
+    <p class="src">이 화면은 공개된 기준을 정리한 참고 자료이며, 개별 지원 여부·고지액을 대신하지 않아요. 입력한 값은 서버로 보내지 않고 저장하지 않아요.</p>
+  </section>
+
+  <section class="card panel" aria-labelledby="linkTitle">
+    <h2 class="sec-title" id="linkTitle"><i></i>공식 확인·무료 계산기</h2>
+    <p class="sec-sub">신청·고지 확인은 공식 사이트에서, 다른 계산기는 아래에서 바로 열어 보세요.</p>
+    <div class="links">
+      <a href="https://www.nps.or.kr/pnsgdnc/newgdnc/getOHAE0001M1.do?hmpgBbsCd=BS20240137&hmpgCd=01&menuId=MN24000897&pageIndex=1&pstId=ZZ202600000000001403" target="_blank" rel="noopener">
+        <span class="lk"><b>국민연금공단 공지</b><span>2027년 두루누리 지원제도 변경 안내</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://www.4insure.or.kr" target="_blank" rel="noopener">
+        <span class="lk"><b>4대사회보험 정보연계센터</b><span>두루누리 신청·안내</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://moel.go.kr/info/lawinfo/lawmaking/view.do?bbs_seq=20261200412" target="_blank" rel="noopener">
+        <span class="lk"><b>고용노동부 행정예고</b><span>고용보험료 지원 고시 개정안(2026.12.8)</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <h3 class="links-h">다른 1분 계산기</h3>
+    <div class="links">
+      <a href="https://busjang-maker.github.io/study-app/rent-tax-calc/">
+        <span class="lk"><b>2027 월세 세액공제</b><span>한도 1,400만 원·최대 238만 원</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/pension-calc/">
+        <span class="lk"><b>국민연금 손익분기점</b><span>조기·연기 수령 비교</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/health-calc/">
+        <span class="lk"><b>건보료·피부양자</b><span>자가진단 계산기</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/basic-pension-calc/">
+        <span class="lk"><b>기초연금</b><span>자가진단 계산기</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/jongbu-calc/">
+        <span class="lk"><b>종부세 단독 vs 공동명의</b><span>명의별 세액 비교</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/janggi-calc/">
+        <span class="lk"><b>노인장기요양보험</b><span>월 본인부담 계산</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+      <a href="https://busjang-maker.github.io/study-app/job-support-calc/">
+        <span class="lk"><b>2027 구직촉진수당</b><span>자격·금액 계산기(월 65~105만)</span></span><span class="ar" aria-hidden="true">›</span>
+      </a>
+    </div>
+  </section>
+
+  <p class="thr"><span class="thr-tag">THREADS</span>이런 지원금·절세 소식은 스레드 <a href="https://www.threads.com/@jangwonick" target="_blank" rel="noopener noreferrer">@jangwonick</a>에서 매주 정리해요</p>
+
+</main>
+
+<div class="dis-bar" role="note">
+  <div class="dis-in">
+    <p>2026년 12월 국민연금공단 공지·고용노동부 행정예고안 기준 참고용. 실제 고지액은 국민연금공단(1355)·근로복지공단 고지서로 확인하세요.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script id="jscore">
+/*JSCORE-START*/
+var JSCore = (function(){
+  "use strict";
+
+  /* 국민연금 보험료율: 2026년 9.5% → 2027년 10% (국민연금법 부칙 제4조·법률 제20903호) */
+  var PENSION_2026 = 0.095, PENSION_2027 = 0.10;
+  /* 고용보험: 2026년 근로자 0.9%·사업주 1.15%(실업급여 0.9%+고용안정 0.25%) */
+  var UI_WORKER_2026 = 0.009, UI_EMPLOYER_2026 = 0.0115;
+  /* 2027년 고용보험 행정예고안(60%)은 실업급여 2.0% 입법예고안 반영 → 근로자 1.0%·사업주 1.25% */
+  var UI_WORKER_2027 = 0.010, UI_EMPLOYER_2027 = 0.0125;
+  /* 두루누리 지원율: 2026년 80% → 2027년 60% */
+  var SUPPORT_2026 = 0.80, SUPPORT_2027 = 0.60;
+  var LIMIT = 2700000;   /* 국민연금 기준소득월액 270만 원 미만 */
+  var CAP = 2300000;     /* 지원금 계산 상한 230만 원 */
+  var MAX_PAY = 9990000; /* 입력 상한(만 999만 원) */
+  var MAX = {
+    "2026": { worker: { pension: 87400, ui: 16560 }, employer: { pension: 87400, ui: 21160 } },
+    "2027": { worker: { pension: 69000, ui: 13800 }, employer: { pension: 69000, ui: 17250 } }
+  };
+
+  function floor10(n){ return Math.floor(n / 10) * 10; }
+  function clampPay(v){
+    v = Math.round(Number(v));
+    if (!isFinite(v) || v < 0) v = 0;
+    return Math.min(MAX_PAY, v);
+  }
+
+  function sideYear(pay, side, year, includeUI, eligible){
+    var pensionRate = year === "2026" ? PENSION_2026 : PENSION_2027;
+    var uiRate = year === "2026"
+      ? (side === "worker" ? UI_WORKER_2026 : UI_EMPLOYER_2026)
+      : (side === "worker" ? UI_WORKER_2027 : UI_EMPLOYER_2027);
+    var supportRate = year === "2026" ? SUPPORT_2026 : SUPPORT_2027;
+
+    /* 국민연금: 기준소득월액 × 요율(10원 미만 버림)을 사업주·근로자가 절반씩 */
+    var pensionPremium = Math.round(floor10(pay * pensionRate) / 2);
+    var pensionSupport = 0;
+    if (eligible && pay > 0) {
+      var pBase = Math.min(pay, CAP);
+      var pEach = Math.round(floor10(pBase * pensionRate) / 2);
+      pensionSupport = Math.min(MAX[year][side].pension, floor10(pEach * supportRate));
+    }
+
+    var uiPremium = 0, uiSupport = 0;
+    if (includeUI) {
+      uiPremium = floor10(pay * uiRate);
+      if (eligible && pay > 0) {
+        var uBase = Math.min(pay, CAP);
+        uiSupport = Math.min(MAX[year][side].ui, floor10(floor10(uBase * uiRate) * supportRate));
+      }
+    }
+
+    var pensionBurden = pensionPremium - pensionSupport;
+    var uiBurden = uiPremium - uiSupport;
+    var monthly = pensionBurden + uiBurden;
+    return {
+      pensionRate: pensionRate, uiRate: uiRate, supportRate: supportRate,
+      pensionPremium: pensionPremium, pensionSupport: pensionSupport, pensionBurden: pensionBurden,
+      uiPremium: uiPremium, uiSupport: uiSupport, uiBurden: uiBurden,
+      totalSupport: pensionSupport + uiSupport,
+      monthly: monthly, yearly: monthly * 12
+    };
+  }
+
+  function evaluate(inp){
+    inp = inp || {};
+    var pay = clampPay(inp.pay);
+    var includeUI = !!inp.includeUI;
+    var eligible = pay > 0 && pay < LIMIT;
+    var over = pay >= LIMIT;
+    var capApplied = eligible && pay > CAP;
+
+    var w26 = sideYear(pay, "worker", "2026", includeUI, eligible);
+    var w27 = sideYear(pay, "worker", "2027", includeUI, eligible);
+    var e26 = sideYear(pay, "employer", "2026", includeUI, eligible);
+    var e27 = sideYear(pay, "employer", "2027", includeUI, eligible);
+
+    var sides = {
+      worker: { "2026": w26, "2027": w27, delta: w27.monthly - w26.monthly, yearlyDelta: (w27.monthly - w26.monthly) * 12 },
+      employer: { "2026": e26, "2027": e27, delta: e27.monthly - e26.monthly, yearlyDelta: (e27.monthly - e26.monthly) * 12 }
+    };
+    var c26 = { monthly: w26.monthly + e26.monthly, yearly: w26.yearly + e26.yearly, totalSupport: w26.totalSupport + e26.totalSupport };
+    var c27 = { monthly: w27.monthly + e27.monthly, yearly: w27.yearly + e27.yearly, totalSupport: w27.totalSupport + e27.totalSupport };
+    sides.both = { "2026": c26, "2027": c27, delta: c27.monthly - c26.monthly, yearlyDelta: (c27.monthly - c26.monthly) * 12 };
+
+    /* 판정 */
+    var level, label, reasons = [];
+    if (pay === 0) {
+      level = "warn"; label = "월 보수를 입력하세요";
+      reasons.push("월 보수(기준소득월액)를 입력하면 2026년과 2027년 부담금을 계산해 드려요.");
+    } else if (over) {
+      level = "bad"; label = "두루누리 대상 아님 — 270만 원 이상";
+      reasons.push("월 보수(기준소득월액) " + pay.toLocaleString("ko-KR") + "원은 두루누리 소득 기준(270만 원 미만)에 해당하지 않아요. 지원금 없이 보험료 전액을 부담하는 금액이에요.");
+    } else {
+      level = "warn"; label = "2027년 1월부터 부담이 오릅니다";
+      var s = "2027년 1월부터 국민연금 두루누리 지원율이 80%에서 60%로 내려가요. 같은 달 국민연금 보험료율도 9.5%에서 10%로 올라 부담이 함께 커져요.";
+      if (capApplied) s += " 월 보수가 230만 원을 넘어 지원금은 230만 원 기준 상한(2027년 국민연금 각 69,000원)으로 계산했어요.";
+      if (includeUI) s += " 고용보험 2027년 숫자는 행정예고안(60%) 기준이에요.";
+      reasons.push(s);
+    }
+
+    /* 기준 확인 체크 */
+    var checks = [];
+    if (pay === 0) {
+      checks.push({ key: "income", status: "warn", label: "소득 기준", detail: "월 보수를 입력해 주세요. 국민연금 기준소득월액 270만 원 미만이 지원 대상이에요.", right: "입력 필요" });
+    } else if (over) {
+      checks.push({ key: "income", status: "no", label: "소득 기준", detail: "월 보수 " + pay.toLocaleString("ko-KR") + "원 / 기준 2,700,000원 미만 — 270만 원 이상은 지원 대상에서 빠져요(정확히 270만 원도 제외).", right: "대상 아님" });
+    } else {
+      checks.push({ key: "income", status: "ok", label: "소득 기준", detail: "월 보수 " + pay.toLocaleString("ko-KR") + "원 / 기준 2,700,000원 미만 — 지원 대상 소득 구간이에요.", right: "충족" });
+    }
+
+    if (pay === 0) {
+      checks.push({ key: "cap", status: "warn", label: "지원금 상한(230만 원)", detail: "지원 대상은 270만 원 미만, 지원금 계산은 230만 원 상한이에요.", right: "확인 전" });
+    } else if (over) {
+      checks.push({ key: "cap", status: "warn", label: "지원금 상한(230만 원)", detail: "지원 대상이 아니라 상한을 따로 보지 않아요. 지원금 0원으로 계산했어요.", right: "해당 없음" });
+    } else if (capApplied) {
+      checks.push({ key: "cap", status: "warn", label: "지원금 상한(230만 원)", detail: "월 보수가 230만 원을 넘어 지원금은 230만 원 기준 상한으로 계산돼요(국민연금 각 87,400→69,000원).", right: "상한 적용" });
+    } else {
+      checks.push({ key: "cap", status: "ok", label: "지원금 상한(230만 원)", detail: "월 보수가 230만 원 이하라 상한 전이에요. 보험료의 80%→60%를 그대로 지원받아요.", right: "상한 전" });
+    }
+
+    checks.push({ key: "rate", status: "warn", label: "국민연금 보험료율", detail: "2026년 9.5%(각 4.75%) → 2027년 10%(각 5%). 국민연금법 부칙 제4조(법률 제20903호), 2027.1.1 시행.", right: "9.5%→10%" });
+    checks.push({ key: "ui", status: "warn", label: "고용보험 두루누리 60%", detail: "행정예고안이에요(고용노동부 공고 제2026-560호, 의견수렴 12.28). 월 한도 근로자 16,560→13,800원·사업주 21,160→17,250원(안), 실업급여 보험료율 2.0% 입법예고안 반영.", right: "행정예고" });
+
+    return {
+      pay: pay, includeUI: includeUI, eligible: eligible, over: over, capApplied: capApplied,
+      LIMIT: LIMIT, CAP: CAP, sides: sides, level: level, label: label, reasons: reasons, checks: checks
+    };
+  }
+
+  return {
+    PENSION_2026: PENSION_2026, PENSION_2027: PENSION_2027,
+    UI_WORKER_2026: UI_WORKER_2026, UI_EMPLOYER_2026: UI_EMPLOYER_2026,
+    UI_WORKER_2027: UI_WORKER_2027, UI_EMPLOYER_2027: UI_EMPLOYER_2027,
+    SUPPORT_2026: SUPPORT_2026, SUPPORT_2027: SUPPORT_2027,
+    LIMIT: LIMIT, CAP: CAP, MAX: MAX,
+    sideYear: sideYear, evaluate: evaluate
+  };
+})();
+/*JSCORE-END*/
+</script>
+
+<script>
+(function(){
+  "use strict";
+  var J = window.JSCore;
+
+  var state = { pay: 200, side: "worker", includeUI: false }; /* pay: 만원 */
+
+  function $(id){ return document.getElementById(id); }
+  function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function won(n){ return Math.round(Number(n) || 0).toLocaleString("ko-KR"); }
+  function signed(n){ n = Math.round(Number(n) || 0); return (n > 0 ? "+" : (n < 0 ? "−" : "")) + won(Math.abs(n)); }
+
+  var SIDE_NAME = { worker: "근로자", employer: "사업주", both: "근로자+사업주" };
+
+  function setTabs(id, val){
+    var box = $(id);
+    if (!box) return;
+    var btns = box.querySelectorAll("button[data-v]");
+    for (var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute("data-v") === String(val);
+      btns[i].classList.toggle("on", on);
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+  function setQuick(id, val){
+    var box = $(id);
+    if (!box) return;
+    var btns = box.querySelectorAll("button[data-v]");
+    for (var i = 0; i < btns.length; i++){
+      btns[i].classList.toggle("on", btns[i].getAttribute("data-v") === String(val));
+    }
+  }
+
+  function currentResult(){
+    return J.evaluate({ pay: state.pay * 10000, includeUI: state.includeUI });
+  }
+
+  var lastResult = null;
+
+  function render(){
+    var r = currentResult();
+    lastResult = r;
+    var sel = r.sides[state.side];
+    var m26 = sel["2026"].monthly, m27 = sel["2027"].monthly, delta = sel.delta;
+    var sup26 = sel["2026"].totalSupport, sup27 = sel["2027"].totalSupport;
+
+    /* hint */
+    var ph = $("payHint");
+    if (r.over) { ph.textContent = "270만 원 이상 · 지원 대상 아님"; ph.className = "hint warn"; }
+    else if (r.capApplied) { ph.textContent = "230만 원 초과 · 상한 적용"; ph.className = "hint warn"; }
+    else { ph.textContent = "270만 원 미만 지원 대상"; ph.className = "hint"; }
+    $("uiHint").textContent = r.includeUI ? "고용보험 2027년은 행정예고안" : "고용보험 60%는 행정예고";
+    $("uiHint").className = "hint warn";
+
+    /* hero */
+    $("heroNote").textContent = SIDE_NAME[state.side] + (r.includeUI ? " · 국민연금+고용보험" : " · 국민연금만");
+    $("verdict").className = "verdict " + r.level;
+    var label = r.label;
+    if (r.pay > 0 && !r.over) label = "2027년 1월부터 월 " + won(delta) + "원 더 냅니다";
+    $("verdictText").textContent = label;
+
+    if (state.side === "both") {
+      $("vtMain").textContent = "월 부담 합계 " + won(m27) + "원";
+      $("vtSub").textContent = "2026년 " + won(m26) + "원 → 2027년 " + won(m27) + "원 (근로자+사업주)";
+    } else {
+      $("vtMain").textContent = "월 부담 " + won(m27) + "원";
+      $("vtSub").textContent = "2026년 " + won(m26) + "원 → 2027년 " + won(m27) + "원";
+    }
+    $("vamt").textContent = won(m27);
+    $("vtTotal").textContent = signed(delta) + "원";
+
+    var s27 = sel["2027"];
+    var vp;
+    if (state.side === "both") {
+      var w27 = r.sides.worker["2027"], e27 = r.sides.employer["2027"];
+      vp = "근로자 " + won(w27.monthly) + "원 + 사업주 " + won(e27.monthly) + "원";
+    } else if (r.includeUI) {
+      vp = "국민연금 " + won(s27.pensionPremium) + "원 + 고용보험 " + won(s27.uiPremium) + "원 − 두루누리 지원 " + won(s27.totalSupport) + "원";
+    } else {
+      vp = "국민연금 보험료 " + won(s27.pensionPremium) + "원 − 두루누리 지원 " + won(s27.pensionSupport) + "원";
+    }
+    $("vp").textContent = vp;
+
+    $("vwhy").innerHTML = esc(r.reasons[0]);
+
+    var pills = "";
+    if (r.pay > 0) {
+      pills += '<span class="pill"><b>2026 지원</b> ' + won(sup26) + '원</span>';
+      pills += '<span class="pill"><b>2027 지원</b> ' + (r.over ? "0원" : (won(sup27) + '원')) + '</span>';
+      pills += '<span class="pill"><b>월 차이</b> ' + signed(delta) + '원</span>';
+      pills += '<span class="pill"><b>연 차이</b> ' + signed(sel.yearlyDelta) + '원</span>';
+    }
+    if (r.includeUI) pills += '<span class="pill"><b>고용보험 60%</b> 행정예고(확정 전)</span>';
+    if (!r.over && r.pay > 0) pills += '<span class="pill"><b>국민연금 9.5%→10%</b> 겹침</span>';
+    $("pills").innerHTML = pills;
+
+    renderCmp(r);
+    renderChecks(r);
+    setQuick("quickPay", state.pay);
+  }
+
+  function diffEm(diff, worseWhenUp){
+    if (diff === 0) return '<em>변동 없음</em>';
+    var worse = worseWhenUp ? diff > 0 : diff < 0;
+    return '<em class="' + (worse ? "bad" : "good") + '">' + signed(diff) + '</em>';
+  }
+
+  function sideRows(title, sub, d26, d27, eligible, includeUI){
+    var html = "";
+    if (title) {
+      html += '<tr class="grp"><th colspan="3" scope="rowgroup">' + esc(title) + (sub ? ' <em>' + esc(sub) + '</em>' : '') + '</th></tr>';
+    }
+    var pRateNote = (d26.pensionRate * 100) + "% → " + (d27.pensionRate * 100) + "%";
+    html += '<tr><th scope="row">국민연금 보험료 <em>본인 몫 ' + pRateNote + '</em></th><td>' + won(d26.pensionPremium) + '</td><td>' + won(d27.pensionPremium) + diffEm(d27.pensionPremium - d26.pensionPremium, true) + '</td></tr>';
+    html += '<tr><th scope="row">두루누리 국민연금 지원 <em>80% → 60%</em></th><td>' + (eligible ? ("−" + won(d26.pensionSupport)) : "0") + '</td><td>' + (eligible ? ("−" + won(d27.pensionSupport)) : "0") + (eligible ? diffEm(d27.pensionSupport - d26.pensionSupport, false) : '<em>대상 아님</em>') + '</td></tr>';
+    html += '<tr><th scope="row">국민연금 실부담</th><td>' + won(d26.pensionBurden) + '</td><td>' + won(d27.pensionBurden) + diffEm(d27.pensionBurden - d26.pensionBurden, true) + '</td></tr>';
+    if (includeUI) {
+      var uNote = (d26.uiRate * 100).toFixed(2).replace(/0$/, "") + "% → " + (d27.uiRate * 100).toFixed(2).replace(/0$/, "") + "%";
+      html += '<tr><th scope="row">고용보험 보험료 <em>' + uNote + ' (2027 행정예고안)</em></th><td>' + won(d26.uiPremium) + '</td><td>' + won(d27.uiPremium) + diffEm(d27.uiPremium - d26.uiPremium, true) + '</td></tr>';
+      html += '<tr><th scope="row">두루누리 고용보험 지원 <em>80% → 60% 행정예고</em></th><td>' + (eligible ? ("−" + won(d26.uiSupport)) : "0") + '</td><td>' + (eligible ? ("−" + won(d27.uiSupport)) : "0") + (eligible ? diffEm(d27.uiSupport - d26.uiSupport, false) : '<em>대상 아님</em>') + '</td></tr>';
+      html += '<tr><th scope="row">고용보험 실부담</th><td>' + won(d26.uiBurden) + '</td><td>' + won(d27.uiBurden) + diffEm(d27.uiBurden - d26.uiBurden, true) + '</td></tr>';
+    }
+    html += '<tr class="sum"><th scope="row">월 부담 합계</th><td>' + won(d26.monthly) + '</td><td>' + won(d27.monthly) + diffEm(d27.monthly - d26.monthly, true) + '</td></tr>';
+    html += '<tr class="sub"><th scope="row">연 부담 (×12)</th><td>' + won(d26.yearly) + '</td><td>' + won(d27.yearly) + diffEm(d27.yearly - d26.yearly, true) + '</td></tr>';
+    return html;
+  }
+
+  function renderCmp(r){
+    var html = "";
+    var show = state.side === "both" ? ["worker", "employer"] : [state.side];
+    $("cmpSub").textContent = "월 보수 " + won(r.pay) + "원 · " + SIDE_NAME[state.side] + " · " + (r.includeUI ? "국민연금+고용보험" : "국민연금만") + (r.eligible ? "" : " · 지원 대상 아님(보험료 전액)");
+    if (r.pay === 0) {
+      $("cmpBody").innerHTML = '<tr><td colspan="3" style="text-align:left;font-weight:600;color:#5b7186">월 보수를 입력하면 2026년과 2027년 부담금을 비교해 드려요.</td></tr>';
+      return;
+    }
+    if (state.side === "both") {
+      html += sideRows("근로자", "월급에서 공제", r.sides.worker["2026"], r.sides.worker["2027"], r.eligible, r.includeUI);
+      html += sideRows("사업주", "회사가 부담", r.sides.employer["2026"], r.sides.employer["2027"], r.eligible, r.includeUI);
+      var c26 = r.sides.both["2026"], c27 = r.sides.both["2027"], d = r.sides.both.delta;
+      html += '<tr class="grp"><th colspan="3" scope="rowgroup">근로자+사업주 합계</th></tr>';
+      html += '<tr class="sum"><th scope="row">월 부담 합계</th><td>' + won(c26.monthly) + '</td><td>' + won(c27.monthly) + diffEm(d, true) + '</td></tr>';
+      html += '<tr class="sub"><th scope="row">연 부담 (×12)</th><td>' + won(c26.yearly) + '</td><td>' + won(c27.yearly) + diffEm(c27.yearly - c26.yearly, true) + '</td></tr>';
+    } else {
+      html += sideRows("", "", r.sides[state.side]["2026"], r.sides[state.side]["2027"], r.eligible, r.includeUI);
+    }
+    $("cmpBody").innerHTML = html;
+  }
+
+  function renderChecks(r){
+    $("chkSub").textContent = "월 보수 " + won(r.pay) + "원 기준 · " + (r.over ? "270만 원 이상이라 지원 대상이 아니에요." : (r.capApplied ? "230만 원을 넘어 지원금 상한이 적용돼요." : "270만 원 미만 · 230만 원 이하예요."));
+    var ch = "";
+    for (var i = 0; i < r.checks.length; i++) {
+      var c = r.checks[i];
+      var ic = c.status === "ok" ? "✓" : (c.status === "no" ? "✕" : "!");
+      ch += '<div class="chk ' + c.status + '">' +
+        '<span class="ic" aria-hidden="true">' + ic + '</span>' +
+        '<span class="cl"><b>' + esc(c.label) + '</b><span>' + esc(c.detail) + '</span></span>' +
+        '<span class="st">' + esc(c.right) + '</span></div>';
+    }
+    $("chkList").innerHTML = ch;
+  }
+
+  function buildCopy(r){
+    var sel = r.sides[state.side];
+    var lines = [];
+    lines.push("2027 두루누리 부담금 계산 결과");
+    lines.push("· 월 보수 " + won(r.pay) + "원 · 구분: " + SIDE_NAME[state.side] + " · " + (r.includeUI ? "국민연금+고용보험" : "국민연금만"));
+    if (r.pay === 0) {
+      lines.push("· 월 보수를 입력하면 계산 결과가 나와요.");
+    } else if (r.over) {
+      lines.push("· 두루누리 지원 대상 아님(기준소득월액 270만 원 미만) — 보험료 전액 부담");
+      lines.push("· 2026년 월 " + won(sel["2026"].monthly) + "원 → 2027년 월 " + won(sel["2027"].monthly) + "원 (월 " + signed(sel.delta) + "원)");
+    } else {
+      lines.push("· 2026년 월 부담 " + won(sel["2026"].monthly) + "원 → 2027년 월 부담 " + won(sel["2027"].monthly) + "원");
+      lines.push("· 월 차이 " + signed(sel.delta) + "원 · 연 차이 " + signed(sel.yearlyDelta) + "원");
+      lines.push("· 두루누리 지원금: 2026년 " + won(sel["2026"].totalSupport) + "원 → 2027년 " + won(sel["2027"].totalSupport) + "원");
+      if (r.capApplied) lines.push("· 월 보수 230만 원 초과 — 지원금은 230만 원 기준 상한 적용");
+    }
+    if (r.includeUI) lines.push("※ 고용보험 2027년 수치는 고용노동부 행정예고안(60%) 기준으로 확정 전입니다.");
+    lines.push("※ 2026년 12월 국민연금공단 공지·고용노동부 행정예고안 기준 참고. 실제 고지액은 공단 고지서로 확인하세요.");
+    lines.push("https://busjang-maker.github.io/study-app/durunuri-calc/");
+    return lines.join("\n");
+  }
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = $("toast");
+    t.textContent = msg;
+    t.classList.add("on");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ t.classList.remove("on"); }, 1900);
+  }
+  function copyDone(){
+    var b = $("copyBtn"), l = $("copyLabel");
+    b.classList.add("done");
+    l.textContent = "복사했어요";
+    toast("결과를 복사했어요");
+    setTimeout(function(){ b.classList.remove("done"); l.textContent = "결과 복사하기"; }, 1900);
+  }
+  function legacyCopy(text){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    copyDone();
+  }
+  function copyResult(){
+    if (!lastResult) return;
+    var text = buildCopy(lastResult);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(copyDone, function(){ legacyCopy(text); });
+    } else {
+      legacyCopy(text);
+    }
+  }
+
+  function bindTabs(id, apply){
+    var box = $(id);
+    if (!box) return;
+    box.addEventListener("click", function(e){
+      var btn = e.target.closest("button[data-v]");
+      if (!btn) return;
+      apply(btn.getAttribute("data-v"));
+      render();
+    });
+  }
+
+  bindTabs("sideTabs", function(v){ state.side = v; setTabs("sideTabs", v); });
+  bindTabs("uiTabs", function(v){ state.includeUI = v === "1"; setTabs("uiTabs", v); });
+
+  $("pay").addEventListener("input", function(){
+    var v = parseFloat(this.value);
+    if (!isFinite(v) || v < 0) v = 0;
+    if (v > 999) v = 999;
+    state.pay = Math.round(v);
+    render();
+  });
+  $("payMinus").addEventListener("click", function(){
+    state.pay = Math.max(0, state.pay - 10);
+    $("pay").value = state.pay;
+    render();
+  });
+  $("payPlus").addEventListener("click", function(){
+    state.pay = Math.min(999, state.pay + 10);
+    $("pay").value = state.pay;
+    render();
+  });
+  $("quickPay").addEventListener("click", function(e){
+    var btn = e.target.closest("button[data-v]");
+    if (!btn) return;
+    state.pay = +btn.getAttribute("data-v");
+    $("pay").value = state.pay;
+    render();
+  });
+  $("copyBtn").addEventListener("click", copyResult);
+
+  /* init */
+  $("pay").value = state.pay;
+  setTabs("sideTabs", state.side);
+  setTabs("uiTabs", state.includeUI ? "1" : "0");
+  render();
+
+  /* expose for QA */
+  window.__calc = { state: state, render: render, currentResult: currentResult };
+})();
+</script>
+</body>
+</html>
